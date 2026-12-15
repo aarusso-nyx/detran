@@ -41,7 +41,7 @@ jobs:
   # DEVAI verifier must still publish the required `verified-local-rc` check.
   # A malformed claim therefore blocks; it never silently falls back or opens.
   evidence-gate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       evidence_mode: ${{ steps.attested.outputs.evidence_mode }}
     steps:
@@ -107,7 +107,7 @@ jobs:
   # Ordinary CI: nine complete semantic suites, independently isolated DB.
   # Foundation requires every suite job to succeed; native custody remains deferred.
   invariant-producers:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     services:
       postgres:
         image: postgis/postgis@sha256:44126d872ac91993766c341e369c539e8196614321765d36a6f1bab0419a5fa5
@@ -186,7 +186,7 @@ jobs:
         run: detran-native-vitest run --config ./tools/security/invariants/errors.config.mjs --configLoader native --reporter @aarusso-nyx/devai/native-vitest-reporter
 
   foundation:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [evidence-gate, invariant-producers]
     # Run even when evidence-gate fails so this required check goes RED instead
     # of SKIPPED (a skipped required check would satisfy branch protection —
@@ -265,7 +265,7 @@ jobs:
     name: backend-kernel
     needs: evidence-gate
     if: ${{ !cancelled() && needs.evidence-gate.result == 'success' && needs.evidence-gate.outputs.evidence_mode != 'true' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
       checks: write
@@ -343,7 +343,7 @@ jobs:
           test "$conclusion" = success
 
   boat-documents-real:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -394,7 +394,7 @@ jobs:
   # senatran-mock's own pull-request.yml ran tests standalone.
   # ---------------------------------------------------------------------------
   senatran-mock:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -454,7 +454,7 @@ jobs:
   # zero @stynx-nyx/@devai-nyx deps: the root workspace install resolves every
   # member together.
   senatran-mock-tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     services:
       postgres:
         image: postgres:16
@@ -505,7 +505,7 @@ jobs:
 
   stack-smoke:
     if: ${{ github.event_name == 'workflow_dispatch' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
