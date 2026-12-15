@@ -11,7 +11,7 @@ sources:
     REF-LEI-13709-2018,
     REF-CONTRAN-927-2022,
   ]
-updated: 2026-08-24
+updated: 2026-08-28
 ---
 
 **Regra.** Nenhum artefato do corpus PEC trata de **por quanto tempo** o laudo, o adendo e o
@@ -53,6 +53,12 @@ controlador"_) autoriza e **impõe** a guarda identificada durante todo o perío
    **preservação de longo prazo** (carimbos de tempo sucessivos — PAdES-LTA), ao fim do período o
    documento estará conservado mas **não verificável**, o que esvazia a própria obrigação.
 
+**Decisão do Owner (2026-08-28, `_meta/open-issues.md` DT-023):** o responsável pela guarda e pela
+preservação criptográfica de longo prazo do prontuário é a **plataforma técnica (PEC)** — não a
+clínica credenciada, nem o DETRAN-AM diretamente. Resolve a controvérsia (a) abaixo quanto ao
+_responsável_; não resolve a premissa da controvérsia (b) (se o laudo pericial é "prontuário de
+paciente" para fins da Lei 13.787/2018) nem os pontos (c)/(d).
+
 **Base legal.**
 
 - [REF-LEI-13787-2018] art. 6º: _"Decorrido o prazo mínimo de 20 (vinte) anos a partir do último
@@ -88,10 +94,10 @@ controlador"_) autoriza e **impõe** a guarda identificada durante todo o perío
    evidência de qualquer política no corpus.
 
 **Controvérsia/risco.** _Severidade: alta — item nº 3 da lista de validação humana._ Quatro questões
-abertas: (a) **quem é o responsável** pelos 20 anos — a clínica credenciada (que pode descredenciar-se
-e, aí, só deve 5 anos), o DETRAN-AM (que não é prestador de saúde) ou a plataforma PEC (que não é
-sujeito de direito)? **Nenhuma norma responde**, e a resposta determina onde o dado mora e quem
-responde por perdê-lo; (b) o prazo depende da premissa de que o laudo pericial é **"prontuário de
+abertas: (a) ~~quem é o responsável pelos 20 anos~~ — **RESPONDIDO (Decisão do Owner, DT-023,
+2026-08-28): a plataforma técnica (PEC)**, não a clínica credenciada nem o DETRAN-AM diretamente —
+decisão de produto, não achado normativo (nenhuma norma capturada responde a essa pergunta por
+si); (b) o prazo depende da premissa de que o laudo pericial é **"prontuário de
 paciente"** ([RN-PEC-140], controvérsia (b)) — se um parecer afastar essa qualificação, o piso de 20
 anos cai e **não há prazo substituto**, restando apenas os 5 anos estaduais; (c) o § 1º admite prazos
 diferenciados **em regulamento** — não foi localizado regulamento aplicável, mas ele pode existir e

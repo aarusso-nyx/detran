@@ -4,7 +4,7 @@ title: Parcelamento é operação de cartão, não moratória do órgão — sem
 status: draft
 apps: [portal]
 sources: [REF-CONTRAN-918, REF-CONTRAN-931, REF-CONTRAN-809-2020]
-updated: 2026-08-24
+updated: 2026-08-28
 ---
 
 **Regra.** O "parcelamento" de multas do art. 27 da Res. 918/2022 **não é parcelamento do crédito
@@ -82,6 +82,13 @@ habilitação**: autorização específica do órgão máximo executivo de trân
 atos foi localizado neste corpus.** Isso não é detalhe de implementação: sem eles, oferecer
 parcelamento por cartão é operar sem autorização normativa. É verificação administrativa barata e de
 resposta binária, e deve preceder qualquer investimento de desenvolvimento no módulo.
+
+**Decisão do Owner (2026-08-28, `_meta/open-issues.md` DT-031):** prosseguir com o desenvolvimento
+do módulo **assumindo a autorização como existente**, sem aguardar a confirmação formal. A
+confirmação institucional dos dois atos (autorização de arrecadação por cartão e credenciamento das
+processadoras) segue como pedido em paralelo ao órgão máximo executivo de trânsito da União
+(`_meta/open-issues.md` DT-072). Se a confirmação vier negativa, o módulo precisa ser
+desativado/revertido — risco assumido conscientemente pelo Owner, não eliminado.
 
 Riscos secundários: (a) o § 7º permite **suspender a autorização** por falta de prestação de contas
 mensal — a funcionalidade pode ser desligada por descumprimento administrativo do próprio órgão, o

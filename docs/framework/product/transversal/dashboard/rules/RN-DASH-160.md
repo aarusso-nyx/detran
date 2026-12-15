@@ -4,7 +4,7 @@ title: Quando um painel agregado deixa de ser dado pessoal — art. 12 da LGPD e
 status: draft
 apps: [dashboard, boat, pec, rait]
 sources: [REF-LEI-13709-2018, REF-SENATRAN-PORTARIA-139-2025]
-updated: 2026-08-24
+updated: 2026-08-28
 ---
 
 **Regra.** Um painel agregado **só sai do regime da LGPD se o dado que o compõe estiver
@@ -66,4 +66,7 @@ critério quantitativo. Não existe, no corpus, norma que fixe limiar de célula
 metodologia obrigatória para o setor de trânsito. Isso significa que **a definição do que é "razoável"
 é decisão do órgão**, tomada com apoio do Encarregado ([RN-BOAT-127]) e **documentada** — e é
 precisamente o tipo de decisão que precisa de parecer jurídico formal antes de qualquer publicação
-envolvendo sinistros. Ver `_intake/legal-assessment.md`.
+envolvendo sinistros. **Decisão do Owner (2026-08-28, `_meta/open-issues.md` DT-029):** publicar já
+com limiar conservador (supressão `< 10`, confirmado em 2026-09-13, steering.md H.54 — ver
+[RN-DASH-161]), sem aguardar o parecer — risco assumido conscientemente. Ver
+`_intake/legal-assessment.md`.
