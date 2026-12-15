@@ -246,6 +246,12 @@ export function detranDataOptions(): StynxDataModuleOptions {
   }
 
   return {
+    // STYNX >= 1.5.7 (ADR-OUTBOX-0003 D1) verifies at bootstrap that the app
+    // pool's `current_user` is this role, that it is neither superuser nor
+    // BYPASSRLS, and that a different `session_user` behind `SET ROLE` is not
+    // either. DETRAN's application role is `role_app_backend` (DDL 01), not
+    // the STYNX default `stynx_app` (ADR-0063).
+    appRoleName: process.env.STYNX_APP_ROLE_NAME?.trim() || 'role_app_backend',
     connections: {
       owner: {
         connectionString: owner,
@@ -842,7 +848,7 @@ export class DetranTenantMembershipVerifier {
 /**
  * Rotas públicas do portal (`seedPortalPublicRequest`): tenant resolvido pelo
  * Host/X-Tenant-Id e ator nominal (OD-P27), sem _membership_ por desenho; a
- * tenancy também não é chamada para elas (`patchTenantContextInterceptorOrdering`).
+ * tenancy também não é chamada para elas (`bypassTenancyForPortalPublicRequests` em `app.module.ts`).
  */
 function isPortalPublicRequest(request: unknown): boolean {
   return (

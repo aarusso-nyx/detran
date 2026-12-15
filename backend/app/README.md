@@ -15,6 +15,14 @@ Runtime profiles are selected with `DETRAN_RUNTIME_PROFILE`:
   `STYNX_OWNER_DATABASE_URL`, `STYNX_APP_DATABASE_URL`, and
   `STYNX_READER_DATABASE_URL` identities.
 
+STYNX 3.x verifies at startup that the app pool's `current_user` is the
+application role `role_app_backend` (override with `STYNX_APP_ROLE_NAME`), that
+it is neither superuser nor `BYPASSRLS`, and that a different `session_user`
+behind `SET ROLE` is neither. Connect the app and reader pools through a
+non-owner login that is a member of `role_app_backend`. Every HTTP request
+except a liveness/readiness probe must carry a client-minted UUIDv7
+`X-Request-Id` (ADR-0063).
+
 The inbound RENACH acknowledgement route is
 `POST /v1/ch/transmissions/callbacks/renach`. The deployment must terminate the
 RENACH mTLS channel and inject `DETRAN_RENACH_WEBHOOK_SECRET`. The sender signs

@@ -202,15 +202,29 @@ import { UniqueViolationInterceptorModule } from './unique-violation.interceptor
 import { DetranPolicyErrorGuard } from './detran-policy-error.guard.js';
 import { RaitTransactionalAuditInterceptor } from './rait-transactional-audit.interceptor.js';
 
-patchTenantContextInterceptorOrdering();
+bypassTenancyForPortalPublicRequests();
 
 /**
- * Compatibility for @stynx-nyx/tenancy 1.1.1: its global interceptor may be
- * ordered before the core request-context interceptor. Seed only the missing
- * outer scope, then delegate to the published implementation unchanged.
- * Retain until a later STYNX release proves the platform-level ordering fix.
+ * STYNX >= 1.5 initializes one request context before guards (core CLS
+ * middleware) and `TenantContextInterceptor` patches that active context
+ * after validating membership, whatever the order of the global
+ * interceptors (tenancy-context-1.5 UPS-TEN-01). The former ordering shim
+ * for @stynx-nyx/tenancy 1.1.1 is therefore gone (ADR-0063).
+ *
+ * What remains is the portal public-route bypass: `@Public()` routes under
+ * `/v1/portal/*` (R-0009 CTG-0001 §8/§9, M11) resolve their tenant from Host
+ * and/or `X-Tenant-Id` in `seedPortalPublicRequest` and run under the nominal
+ * actor (OD-P27) without membership. The published replacement
+ * (`StynxTenancyModule.forRoot({ publicTenant })` + `@PublicTenantRoute`)
+ * selects the tenant from Host only, answers source conflicts with 400
+ * `TENANCY:CONFLICT:*`, requires a v4/v7 nominal actor and turns the
+ * opportunistic manifestation route's tenant mismatch into an error. Adopting
+ * it is the R-0022 CTG-0003 change (OD-R22-37/47/49/62/63, criteria
+ * C-03-05/06/18/19), not a dependency update; until then the published
+ * interceptor is not called for these requests and every other request goes
+ * to it unchanged.
  */
-function patchTenantContextInterceptorOrdering(): void {
+function bypassTenancyForPortalPublicRequests(): void {
   type Internals = {
     requestContext: {
       hasActiveContext(): boolean;
@@ -233,64 +247,38 @@ function patchTenantContextInterceptorOrdering(): void {
   const prototype = TenantContextInterceptor.prototype as unknown as {
     intercept: Intercept;
   };
-  if (prototype.intercept.name === 'detranOrderedTenantContext') return;
+  if (prototype.intercept.name === 'detranPortalPublicTenantContext') return;
   const original = prototype.intercept;
-  prototype.intercept = function detranOrderedTenantContext(context, next) {
+  prototype.intercept = function detranPortalPublicTenantContext(
+    context,
+    next,
+  ) {
+    const request = context.switchToHttp().getRequest<{
+      portalPublic?: { tenantId: string; actorId: string };
+    }>();
+    if (!request.portalPublic) return original.call(this, context, next);
+    // Rotas `@Public()` de `/v1/portal/*` (R-0009 CTG-0001 §8/§9, M11): sem
+    // sessão nem membership, o tenant já foi resolvido pelo Host/X-Tenant-Id
+    // em `seedPortalPublicRequest` (guard de autenticação do app). O
+    // interceptor de tenancy do STYNX exige X-Tenant-Id + ator com
+    // membership ativa — inaplicável a uma leitura pública —, por isso o
+    // contexto é semeado aqui com o ator nominal (OD-P27) e o interceptor
+    // publicado não é chamado para essas rotas.
     const active = this.requestContext.hasActiveContext()
       ? this.requestContext.snapshot()
       : undefined;
-    if (active?.tenantId && active.actorId) {
-      return original.call(this, context, next);
-    }
-    const request = context.switchToHttp().getRequest<{
-      principal?: { id?: string };
-      actor?: { id?: string };
-      user?: { id?: string };
-      tenantId?: string;
-      portalPublic?: { tenantId: string; actorId: string };
-    }>();
-    if (request.portalPublic) {
-      // Rotas `@Public()` de `/v1/portal/*` (R-0009 CTG-0001 §8/§9, M11): sem
-      // sessão nem membership, o tenant já foi resolvido pelo Host/X-Tenant-Id
-      // em `seedPortalPublicRequest` (guard de autenticação do app). O
-      // interceptor de tenancy do STYNX exige X-Tenant-Id + ator com
-      // membership ativa — inaplicável a uma leitura pública —, por isso o
-      // contexto é semeado aqui com o ator nominal (OD-P27) e o interceptor
-      // publicado não é chamado para essas rotas.
-      const { tenantId, actorId } = request.portalPublic;
-      return new Observable((subscriber) => {
-        let subscription: { unsubscribe(): void } | undefined;
-        this.requestContextMutator.runWithRequestContext(
-          {
-            requestId: active?.requestId ?? generateRequestId(),
-            startedAt: active?.startedAt ?? new Date(),
-            tenantId,
-            actorId,
-          },
-          () => {
-            subscription = next.handle().subscribe({
-              next: (value) => subscriber.next(value),
-              error: (error) => subscriber.error(error),
-              complete: () => subscriber.complete(),
-            });
-          },
-        );
-        return () => subscription?.unsubscribe();
-      });
-    }
+    const { tenantId, actorId } = request.portalPublic;
     return new Observable((subscriber) => {
       let subscription: { unsubscribe(): void } | undefined;
-      const actorId =
-        request.principal?.id ?? request.actor?.id ?? request.user?.id;
       this.requestContextMutator.runWithRequestContext(
         {
           requestId: active?.requestId ?? generateRequestId(),
           startedAt: active?.startedAt ?? new Date(),
-          ...(request.tenantId ? { tenantId: request.tenantId } : {}),
-          ...(actorId ? { actorId } : {}),
+          tenantId,
+          actorId,
         },
         () => {
-          subscription = original.call(this, context, next).subscribe({
+          subscription = next.handle().subscribe({
             next: (value) => subscriber.next(value),
             error: (error) => subscriber.error(error),
             complete: () => subscriber.complete(),
