@@ -4,7 +4,7 @@ title: Operar a distribuição de exames entre clínicas credenciadas
 status: draft
 apps: [pec]
 sources: [REF-CFM-1636-2002, REF-CONTRAN-927-2022]
-updated: 2026-08-26
+updated: 2026-08-28
 ---
 
 ## Ator e objetivo
@@ -13,11 +13,12 @@ Sistema distribui a solicitação de exame entre as clínicas e peritos credenci
 candidato **não escolha o examinador** — exigência do art. 3º da Res. CFM 1.636/2002, cuja
 inobservância expõe pessoalmente o diretor médico do DETRAN em regime ético-disciplinar.
 
-> **Decisão de produto em aberto (DT-021).** [RN-PEC-113] propõe quatro posições de conformidade;
-> a recomendação técnica de LEGAL é a **P2** — o candidato escolhe região e data, o sistema sorteia
-> clínica e perito dentro do conjunto elegível. Este caso de uso está escrito **para P2**, com os
-> pontos que mudariam sob P1 (sorteio puro) ou P3 (status quo) marcados. Promovido de `stub` na
-> rodada de 2026-08-26; permanece `draft` até a decisão.
+> **Decisão do Owner confirmada (2026-08-28, `_meta/open-issues.md` DT-021).** [RN-PEC-113] propunha
+> quatro posições de conformidade; o Owner adotou a recomendação técnica de LEGAL, posição **P2** —
+> o candidato escolhe região e data, o sistema sorteia clínica e perito dentro do conjunto elegível.
+> Este caso de uso já estava escrito **para P2**; os pontos que mudariam sob P1 (sorteio puro) ou P3
+> (status quo), abaixo, ficam como registro histórico — não são mais alternativas em aberto.
+> Permanece `draft` até validação jurídica formal do risco ético-disciplinar pessoal.
 
 ## Pré-condições
 

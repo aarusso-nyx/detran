@@ -4,7 +4,7 @@ title: CRLV-e — documento suficiente que dispensa via impressa, mas condiciona
 status: draft
 apps: [portal]
 sources: [REF-CONTRAN-809-2020, REF-CONTRAN-918, REF-CTB-280-290]
-updated: 2026-08-24
+updated: 2026-08-28
 ---
 
 **Regra.** O CRLV-e unifica, em documento digital único, o CRV e o CLA. No PORTAL ele obedece a
@@ -68,6 +68,11 @@ sistemática e prudencial, **não** há dispositivo que a diga literalmente, e n
 localizada trata do ponto. É item de validação jurídica: se o parecerista discordar, a consequência
 de produto é grave (o cidadão que recorre fica impedido de licenciar), e a tela precisa dizer isso com
 todas as letras antes de ele decidir entre pagar e recorrer. Ver `_intake/legal-assessment.md`.
+
+**Decisão do Owner (2026-08-28, `_meta/open-issues.md` DT-027):** confirma a leitura sistemática
+acima como política de produto — multa cuja exigibilidade está suspensa por recurso tempestivo
+**não é tratada como débito** para efeito do art. 4º, e portanto **não bloqueia** a emissão do
+CRLV-e. Decisão de produto; não substitui validação jurídica formal caso um parecer futuro divirja.
 
 Risco secundário: o art. 4º menciona o **Seguro DPVAT**, cujo regime sofreu alterações legislativas
 posteriores à Res. 809/2020 não capturadas neste corpus. Antes de implementar a verificação de

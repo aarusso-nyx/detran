@@ -4,7 +4,7 @@ title: Cidadão paga uma multa (à vista com desconto, ou parcelado)
 status: reviewed
 apps: [portal]
 sources: [REF-CONTRAN-918, REF-CONTRAN-931, REF-DECRETO-10543-2020]
-updated: 2026-08-26
+updated: 2026-08-28
 ---
 
 ## Ator e objetivo
@@ -12,6 +12,11 @@ updated: 2026-08-26
 Cidadão paga uma multa de trânsito, vendo sempre lado a lado os dois regimes de desconto
 disponíveis (80% padrão / 60% via SNE — [REF-CONTRAN-918] arts.20-21, [REF-CONTRAN-931] art.9º §1º)
 e, quando aplicável, a opção de parcelamento por cartão.
+
+**Nota de decisão (`_meta/open-issues.md` DT-031, 2026-08-28):** o módulo de parcelamento por
+cartão é desenvolvido assumindo que a autorização do órgão máximo executivo de trânsito da União
+(Res. 918/2022 art.27 §§1º-2º) existe — decisão do Owner de prosseguir em paralelo à confirmação
+institucional (ver [RN-PORTAL-126], `_meta/open-issues.md` DT-072).
 
 ## Pré-condições
 
@@ -61,12 +66,14 @@ removida quando aplicável; recibo/comprovante emitido.
 - **Então** as faixas aplicáveis são exibidas simultaneamente, nenhuma escondida atrás de clique
   ([RN-PORTAL-128])
 
-**AC-PORTAL-015-2 — só a faixa de 40% encerra defesa e recurso**
+**AC-PORTAL-015-2 — só a faixa de 40% encerra defesa e recurso, mediante termo digital assinado**
 
 - **Dado** as faixas disponíveis
-- **Quando** o cidadão escolhe
-- **Então** o sistema deixa explícito que **apenas** a de 40% implica renúncia ao questionamento
-  ([RN-PORTAL-128], [RN-RAIT-127]) — pagar nas demais **não** prejudica o processo
+- **Quando** o cidadão escolhe a faixa de 40%
+- **Então** o sistema exige a assinatura de um **termo digital de renúncia no próprio PORTAL**
+  (Decisão do Owner, `_meta/open-issues.md` DT-026, 2026-08-28 — instrumento independente do SNE)
+  antes de confirmar o pagamento, e deixa explícito que **apenas** essa faixa implica renúncia ao
+  questionamento ([RN-PORTAL-128], [RN-RAIT-127]) — pagar nas demais **não** prejudica o processo
 
 **AC-PORTAL-015-3 — parcelamento não tem limite normativo de parcelas**
 

@@ -9,7 +9,7 @@ sources:
     REF-DETRANAM-PORTARIA-005-2021,
     REF-CTB-147-148-habilitacao,
   ]
-updated: 2026-08-24
+updated: 2026-08-28
 ---
 
 **Regra.** O resultado do exame é **dado normativo de vocabulário fechado**, não rótulo de
@@ -47,6 +47,12 @@ valores do art. 8º da Res. 927/2022 são **exaustivos como resultado**; "PENDEN
 **estado do processo** (exame não concluído, aguardando complemento ou junta), não uma conclusão
 pericial — e deve ser modelado como estado do `encounter`, jamais gravado em `medical_result` nem
 transmitido ao RENACH como resultado.
+
+**Decisão do Owner (2026-08-28, `_meta/open-issues.md` DT-022):** confirma o mapeamento do item 3
+acima como política de produto adotada — o rótulo exibido ao candidato e transmitido ao RENACH é
+sempre **"apto com restrições"** (trilha médica), nunca o identificador interno `CONDICIONADO`. A
+decisão não fecha, por si, as demais questões abertas na seção Controvérsia/risco abaixo
+(taxonomia efetivamente aceita pelo RENACH, tabela prazo↔rótulo da Portaria, códigos do Anexo XV).
 
 **Base legal.**
 

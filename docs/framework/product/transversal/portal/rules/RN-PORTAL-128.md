@@ -4,7 +4,7 @@ title: Faixas de desconto no PORTAL — a de 40% é a única em que pagar encerr
 status: draft
 apps: [portal, rait]
 sources: [REF-CTB-280-290, REF-CONTRAN-918, REF-CONTRAN-931, REF-LEI-13460-2017]
-updated: 2026-08-24
+updated: 2026-08-28
 ---
 
 **Regra.** O regime de descontos está integralmente descrito em [RN-RAIT-127] e não é repetido aqui.
@@ -73,3 +73,10 @@ que o infrator "declara" a opção por não recorrer (Res. 918 art. 21). A decla
 colhida pelo próprio PORTAL, com valor jurídico não normatizado. Como se trata de renúncia a direito
 de defesa, essa fragilidade probatória é o risco mais sério do módulo de pagamento. Ver
 `_meta/steering.md` §"Pontos que a múltipla escolha não fechou" e `_intake/legal-assessment.md`.
+
+**Decisão do Owner (2026-08-28, `_meta/open-issues.md` DT-026):** o instrumento é um **termo
+digital de renúncia, assinado pelo cidadão no próprio PORTAL** — não depende de adesão ao SNE nem
+de campo normativo equivalente ao do art. 21 da Res. 918/2022. O termo exibido na confirmação em
+duas etapas (dever 3 acima) _é_ a declaração de reconhecimento e renúncia; sua assinatura (nível a
+definir por [RN-PORTAL-101]/DT-051) e o registro de versão/timestamp constituem a prova. Resolve a
+lacuna probatória descrita acima; não resolve, por si, o nível de assinatura exigido.

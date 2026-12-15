@@ -10,7 +10,7 @@ sources:
   - RN-PEC-105
   - RN-PEC-106
   - WF-PEC-001
-updated: 2026-08-26
+updated: 2026-08-28
 ---
 
 ## Ator e objetivo
@@ -28,6 +28,11 @@ paralela já produziu [RN-PEC-105] (vocabulário) e [RN-PEC-106] (efeitos juríd
 que fixam a leitura de trabalho usada abaixo. O que este UC acrescenta é o **fluxo operacional**
 em torno do resultado, hoje ausente: como o código de restrição chega da decisão clínica até o
 campo que o RENACH espera.
+
+**Decisão do Owner (2026-08-28, `_meta/open-issues.md` DT-022):** o mapeamento `CONDICIONADO` →
+"apto com restrições" (exclusivo da trilha médica, nunca exposto como identificador interno) está
+confirmado como política de produto — ver [RN-PEC-105]. O que segue em aberto é só o que a seção
+Controvérsia/risco de [RN-PEC-105] já registra (taxonomia RENACH, tabela prazo↔rótulo, Anexo XV).
 
 ## Vocabulário confirmado (referência, não normativo deste UC)
 

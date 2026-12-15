@@ -10,7 +10,7 @@ sources:
     REF-LEI-12527-2011,
     REF-LEI-13460-2017,
   ]
-updated: 2026-08-24
+updated: 2026-08-28
 ---
 
 **Regra.** A acessibilidade do PORTAL é **obrigação legal vinculante**, e não requisito de qualidade
@@ -39,6 +39,10 @@ governo federal adota. Registro honesto do seu status: o eMAG foi institucionali
 está fora do SISP; e o gov.br Design System é diretriz de identidade visual federal sem força
 normativa própria. Nem um nem outro vincula o DETRAN-AM por si só. O que vincula é o **art. 63**; o
 WCAG/eMAG é a régua com que se demonstra tê-lo cumprido.
+
+**Decisão do Owner (2026-08-28, `_meta/open-issues.md` DT-028):** declarar formalmente o padrão
+WCAG 2.1 AA + eMAG como o critério de conformidade adotado pelo PORTAL — confirmado como decisão
+de produto, reduzindo a exposição descrita na Controvérsia (a) abaixo.
 
 **Base legal.**
 
@@ -85,7 +89,7 @@ prazo; equivalente textual completo em toda notificação.
 em tese, sustentar cumprimento por outro caminho técnico. Isso é liberdade, mas também exposição —
 sem um critério objetivo declarado, o cumprimento vira matéria de opinião numa eventual ação civil
 pública. Declarar formalmente o padrão adotado (WCAG 2.1 AA + eMAG) **reduz** o risco, e é ato de
-custo próximo de zero. (b) A LBI não fixa prazo, sanção específica nem autoridade fiscalizadora
+custo próximo de zero — **declarado pelo Owner (DT-028, 2026-08-28)**, ver nota acima. (b) A LBI não fixa prazo, sanção específica nem autoridade fiscalizadora
 própria para o art. 63; a exigibilidade prática vem por via de Ministério Público, ação civil pública
 e órgãos de controle. Isso significa risco **de baixa frequência e alto impacto** — o oposto do perfil
 de risco dos prazos processuais —, e é a razão de esta regra existir como conformidade medida, e não

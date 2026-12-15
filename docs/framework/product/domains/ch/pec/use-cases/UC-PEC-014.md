@@ -8,7 +8,7 @@ sources:
   - REF-CONTRAN-927-2022
   - REF-DETRANAM-PORTARIA-005-2021
   - REF-CONTRAN-923-1009-toxicologico
-updated: 2026-08-26
+updated: 2026-08-28
 ---
 
 ## Ator e objetivo
@@ -21,11 +21,11 @@ apesar de existirem três prazos legais capturados para objetos/atores distintos
 
 ## Os três prazos de retenção confirmados (não sobrepostos — objetos/atores diferentes)
 
-| Objeto                                                                                                                | Prazo                                    | Responsável                                                  | Base                                                                                  |
-| --------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
-| Prontuário eletrônico como um todo (inclusive documentos nascidos eletrônicos — laudo PDF/A)                          | **20 anos**, a partir do último registro | não confirmado — Lei não indica se PEC, DETRAN-AM ou clínica | Lei 13.787/2018 art. 6º, §5º [REF-LEI-13787-2018]                                     |
-| Laudos médicos/psicológicos guardados pela entidade credenciada, especificamente **após pedido de descredenciamento** | 5 anos                                   | entidade credenciada (clínica)                               | Portaria DETRAN-AM 005/2021 art. 21, parágrafo único [REF-DETRANAM-PORTARIA-005-2021] |
-| Resultado/material biológico do exame toxicológico C/D/E                                                              | 5 anos                                   | laboratório credenciado (externo ao PEC)                     | Res. CONTRAN 923/2022 art. 9º §§1º-2º [REF-CONTRAN-923-1009-toxicologico]             |
+| Objeto                                                                                                                | Prazo                                    | Responsável                                                                                  | Base                                                                                  |
+| --------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Prontuário eletrônico como um todo (inclusive documentos nascidos eletrônicos — laudo PDF/A)                          | **20 anos**, a partir do último registro | **plataforma técnica (PEC)** — Decisão do Owner, DT-023 (2026-08-28); a Lei em si não indica | Lei 13.787/2018 art. 6º, §5º [REF-LEI-13787-2018]                                     |
+| Laudos médicos/psicológicos guardados pela entidade credenciada, especificamente **após pedido de descredenciamento** | 5 anos                                   | entidade credenciada (clínica)                                                               | Portaria DETRAN-AM 005/2021 art. 21, parágrafo único [REF-DETRANAM-PORTARIA-005-2021] |
+| Resultado/material biológico do exame toxicológico C/D/E                                                              | 5 anos                                   | laboratório credenciado (externo ao PEC)                                                     | Res. CONTRAN 923/2022 art. 9º §§1º-2º [REF-CONTRAN-923-1009-toxicologico]             |
 
 Os três prazos podem coexistir sem conflito (ex.: a clínica guarda por 5 anos após
 descredenciar-se; o sistema central retém o prontuário por 20 anos no total) — mas **nenhuma
@@ -108,9 +108,10 @@ acima. Esta aceitação não afirma que uma eliminação real já ocorreu.
 
 - **Dado** o regime de retenção
 - **Quando** o processo é implantado
-- **Então** está definido quem guarda — clínica, DETRAN ou plataforma — e como se dá a
-  preservação criptográfica de longo prazo; enquanto isso é pendência (DT-023), nenhuma
-  eliminação deve ser executada
+- **Então** o responsável pela guarda é a **plataforma técnica (PEC)** — Decisão do Owner,
+  `_meta/open-issues.md` DT-023 (2026-08-28) — não a clínica nem o DETRAN-AM diretamente; a
+  preservação criptográfica de longo prazo (PAdES-LTA/carimbos sucessivos) é responsabilidade de
+  produto, ainda não implementada; nenhuma eliminação deve ser executada até que esteja
 
 ## Regras aplicáveis
 

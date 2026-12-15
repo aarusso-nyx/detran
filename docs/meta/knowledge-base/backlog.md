@@ -609,7 +609,8 @@ citação de regras fechada em cinco dos seis apps (RAIT em 32/43 — ver abaixo
 
 ### Divergência especificação × código encontrada nesta rodada
 
-- [ ] **O relógio D existe no código, mas não neste repositório.** `aarusso-nyx/detran` main tem a
+- [x] **O relógio D existe no código, mas não neste repositório.** — **FECHADO (2026-12-15):**
+      [WF-RAIT-002] §4.4 publicado com a propagação de DT-030 (branch do `detran-refs` portado). `aarusso-nyx/detran` main tem a
       constraint `clock_code in ('A','B','C','D')` e o PR #20 mergeado; aqui, [WF-RAIT-002] §4.4
       ainda é "SLA operacional local" — a seção do relógio D nunca foi publicada. A regra
       [RN-DASH-131] foi ancorada no modelo de dados (verificável hoje) em vez de na seção ausente,

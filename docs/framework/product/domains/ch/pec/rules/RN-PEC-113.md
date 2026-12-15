@@ -10,7 +10,7 @@ sources:
     REF-CTB-147-148-habilitacao,
     REF-DETRANAM-PORTARIA-005-2021,
   ]
-updated: 2026-08-24
+updated: 2026-08-28
 ---
 
 **Regra.** Existe norma vigente que **proíbe o candidato de escolher onde fazer o exame de aptidão
@@ -84,6 +84,12 @@ escolha seria a regra implícita do sistema de habilitação.
 | **P2** | **Conformidade mitigada** — o candidato escolhe **região e data**; o sistema sorteia a **clínica e o perito** dentro do conjunto elegível | [WF-PEC-003] ganha um alocador aleatório com semente auditável; a escolha remanescente é de conveniência geográfica, não de prestador | médio-baixo: satisfaz "aleatória e impessoal" quanto ao prestador; a delimitação por região é justificável por acessibilidade                 |
 | **P3** | **Status quo com risco documentado** — mantém a escolha, registra a divergência e consulta formalmente DETRAN-AM e CRM-AM                 | nada                                                                                                                                  | **médio-alto**, e recai sobre pessoas físicas (art. 5º): diretor médico do DETRAN e diretores das clínicas                                    |
 | **P4** | **Tese da superação tácita** — sustentar que a Res. 927/2022 esgotou a matéria                                                            | nada                                                                                                                                  | **alto**: a tese depende de silêncio, e um conselho profissional pode aplicar sua própria resolução independentemente do que o CONTRAN regule |
+
+**Decisão do Owner (2026-08-28, `_meta/open-issues.md` DT-021):** adotada a posição **P2**,
+seguindo a recomendação técnica de LEGAL abaixo — o candidato escolhe região e data, o sistema
+sorteia clínica e perito no pool elegível. Decisão de produto confirmada; a regra permanece
+`draft` até validação jurídica formal do risco ético-disciplinar pessoal do art. 5º (não substitui
+parecer). Ver [UC-PEC-013], já escrito para P2.
 
 **Recomendação técnica (não substitui parecer).** **P2**. Preserva a usabilidade e a viabilidade
 logística num estado de dimensões amazônicas, satisfaz o núcleo do art. 3º (impessoalidade e
