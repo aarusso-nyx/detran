@@ -28,6 +28,7 @@ const keys = [
   'DETRAN_RUNTIME_PROFILE',
   'NODE_ENV',
   'STYNX_APP_DATABASE_URL',
+  'STYNX_APP_ROLE_NAME',
   'STYNX_COGNITO_ISSUER',
   'STYNX_COGNITO_JWKS_URI',
   'STYNX_OWNER_DATABASE_URL',
@@ -107,6 +108,16 @@ describe('DETRAN runtime hooks', () => {
     expect(() => detranDataOptions()).toThrow(
       'distinct owner/app/reader principals',
     );
+  });
+
+  it('declares role_app_backend as the STYNX application SQL role (ADR-0063)', () => {
+    process.env.DETRAN_RUNTIME_PROFILE = 'test';
+    delete process.env.STYNX_APP_ROLE_NAME;
+    expect(detranDataOptions().appRoleName).toBe('role_app_backend');
+    process.env.STYNX_APP_ROLE_NAME = ' detran_app ';
+    expect(detranDataOptions().appRoleName).toBe('detran_app');
+    process.env.STYNX_APP_ROLE_NAME = '';
+    expect(detranDataOptions().appRoleName).toBe('role_app_backend');
   });
 
   it('requires externally signed TLS-backed sessions outside local profiles', () => {

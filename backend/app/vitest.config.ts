@@ -217,6 +217,8 @@ export default defineConfig({
     environment: 'node',
     globals: true,
     include: includeByTier[tier],
+    // STYNX 3.x: HTTP tiers send a UUIDv7 X-Request-Id like real clients.
+    setupFiles: tier === 'unit' ? [] : ['./tests/shared/request-id.setup.ts'],
     passWithNoTests: true,
     fileParallelism: false,
     testTimeout:

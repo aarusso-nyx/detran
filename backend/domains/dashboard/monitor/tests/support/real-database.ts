@@ -55,13 +55,42 @@ export function createRealDatabase(): RealDatabaseHandle {
     max: 4,
   });
   pool.on('error', () => undefined);
-  const pools = { get: () => pool };
+  // STYNX >= 1.5.7 proves the app role once before the first app-role
+  // transaction (`StynxPoolRegistry.ensureAppRole`, ADR-OUTBOX-0003 D1); the
+  // hand-built registry keeps that check against DETRAN's role (ADR-0063).
+  const appRoleName = 'role_app_backend';
+  let appRoleVerified: Promise<void> | undefined;
+  const ensureAppRole = () =>
+    (appRoleVerified ??= pool
+      .query<{
+        current_user: string;
+        rolsuper: boolean;
+        rolbypassrls: boolean;
+      }>(
+        `select current_user::text as current_user, r.rolsuper, r.rolbypassrls
+           from pg_catalog.pg_roles r where r.rolname = current_user`,
+      )
+      .then(({ rows: [live] }) => {
+        if (
+          live?.current_user !== appRoleName ||
+          live.rolsuper ||
+          live.rolbypassrls
+        )
+          throw new Error(
+            `app pool must run as ${appRoleName} without RLS bypass`,
+          );
+      })
+      .catch((error: unknown) => {
+        appRoleVerified = undefined;
+        throw error;
+      }));
+  const pools = { get: () => pool, ensureAppRole };
   const database = new Database(
     requestContext,
     systemContext,
     pools as never,
     cls as never,
-    {} as never,
+    { appRoleName } as never,
     undefined as never,
     mutator,
   );
