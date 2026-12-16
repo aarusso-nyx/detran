@@ -39,7 +39,7 @@ this index. The sensor may recognize this error contract file while still report
 ## Approved helper obligation
 
 [ADR-0056](../../meta/adr/ADR-0056-source-bound-security-invariants.md) transcribes
-`INV-API-001` from the approved [R-0008 CTG-0001 §1 and C-0001-01–04](../../../work/rounds/R-0008/contracts/CTG-0001.md):
+`INV-API-001` from the approved [R-0008 CTG-0001 §1 and C-0001-01–04](https://github.com/aarusso-nyx/detran/blob/71d24465e539fe2755692c18c527793445b7cbba/work/rounds/R-0008/contracts/CTG-0001.md):
 `DetranError`, `assertIfMatch` and `etagOf` only. Its dedicated producer executes all
 13 existing helper tests. This declaration does not ratify the draft RAIT catalog,
 extend If-Match to every route, promise PII redaction or establish a passing native

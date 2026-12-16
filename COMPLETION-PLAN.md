@@ -9,9 +9,15 @@
 > approve any later exact packet, new authority exception, upstream write or release.
 > [ADR-0060](docs/meta/adr/ADR-0060-consolidated-completion-roadmap.md) records this cutover.
 
+> **2026-12-16 — DEVAI removed.** [ADR-0063](docs/meta/adr/ADR-0063-remove-devai.md) removed
+> the DEVAI framework (constitution, rounds, proofs, local RC, scorecard). Milestone steps that
+> exist only to operate DEVAI (attested local RC, governed scorecard/provider adoption, proof
+> chains, round seals) are void. Links below into `work/`, `record/` and `.devai/` point to
+> records that are kept only in git history.
+
 ## Historical completion baseline — 2026-10-18 and subsequent amendments
 
-**Authority:** Architect, Constitution Articles 6–10. **Status: P1–P3 integrated by #195; P4 contract packets and S1 integrated through #203; S2 approved in #205 and implemented in unmerged draft #211; parallel S3 packet preparation approved and scheduling integrated #217.**
+**Authority:** Architect. **Status: P1–P3 integrated by #195; P4 contract packets and S1 integrated through #203; S2 approved in #205 and implemented in unmerged draft #211; parallel S3 packet preparation approved and scheduling integrated #217.**
 This is the single completion baseline approved under P1–P3, not a new governance framework or an
 implementation authorization. Planning labels CP-00…CP-11 are document references,
 not reserved DEVAI rounds, task IDs, queues or new lifecycle states.
@@ -56,14 +62,14 @@ or a decision from the proper authority before the affected code changes.
 
 Supporting inventories, not competing plans:
 
-- [Scope crosswalk](work/planning/2026-10-18-completion/scope-crosswalk.md): all40
+- [Scope crosswalk](https://github.com/aarusso-nyx/detran/blob/71d24465e539fe2755692c18c527793445b7cbba/work/planning/2026-10-18-completion/scope-crosswalk.md): all40
   imported JNY records,110 UCs,12 overlapping RAIT JW views,38 unstruck DT entries
   and26 open issues mapped to outcomes. No item disappears because its branch is old.
-- [Branch/task snapshot](work/planning/2026-10-18-completion/branch-inventory.json):
+- [Branch/task snapshot](https://github.com/aarusso-nyx/detran/blob/71d24465e539fe2755692c18c527793445b7cbba/work/planning/2026-10-18-completion/branch-inventory.json):
   exact fetched heads, ancestry, original task IDs/statuses and no-loss dispositions.
-- [Reconciliation findings](work/planning/2026-10-18-completion/reconciliation.md):
+- [Reconciliation findings](https://github.com/aarusso-nyx/detran/blob/71d24465e539fe2755692c18c527793445b7cbba/work/planning/2026-10-18-completion/reconciliation.md):
   evidence limits, contradictions, existing decisions and historical round crosswalk.
-- [Open-item snapshot](work/planning/2026-10-18-completion/open-items-snapshot.json):
+- [Open-item snapshot](https://github.com/aarusso-nyx/detran/blob/71d24465e539fe2755692c18c527793445b7cbba/work/planning/2026-10-18-completion/open-items-snapshot.json):
   original DT rows and GitHub issue metadata. Issue counts are not feature counts.
 
 Inventory scope is committed repository content and preserved refs. Runtime receipts
@@ -151,9 +157,9 @@ Documents/availability travel with each slice; the final coverage audit remains 
 Admissibility #193/#194 and the S1 scope/projection/parent/replay prerequisite
 #203 are integrated. D1–D11 and ADR0045–49/0052 resolve the earlier pool, handoff,
 access, legacy and risk design choices; do not reopen them as unsolved discovery.
-See [PR203 exact-merge evidence/audit](work/rounds/R-0025/reports/PR203-post-merge/README.md).
+See [PR203 exact-merge evidence/audit](https://github.com/aarusso-nyx/detran/blob/71d24465e539fe2755692c18c527793445b7cbba/work/rounds/R-0025/reports/PR203-post-merge/README.md).
 
-The [exact approved S2 packet](work/rounds/R-0025/reports/P4-02-S2-approval-packet.md)
+The [exact approved S2 packet](https://github.com/aarusso-nyx/detran/blob/71d24465e539fe2755692c18c527793445b7cbba/work/rounds/R-0025/reports/P4-02-S2-approval-packet.md)
 authorizes backend risk + legacy qualification + atomic claim/context as one PR,
 then separately approved S3 typed claim→dossier/header/browser activation. This is
 an explicit delivery split, not removal of original UI/journey acceptance. S2 is
@@ -230,7 +236,7 @@ replace with an equivalent source-backed contract, or obtain an explicit transfe
 ## 6. Disposition of historical campaigns and preserved work
 
 No archive/delete/rebase/force-push or wholesale branch integration is authorized.
-The [snapshot](work/planning/2026-10-18-completion/branch-inventory.json) retains
+The [snapshot](https://github.com/aarusso-nyx/detran/blob/71d24465e539fe2755692c18c527793445b7cbba/work/planning/2026-10-18-completion/branch-inventory.json) retains
 all fetched origin refs and local-ref metadata. Ahead counts include stacked/shared
 history and are not estimates of remaining work.
 
@@ -601,7 +607,7 @@ local work. Main `b796e2e0` post-merge CI and trusted exact-tree verification pa
 no CI repair was required. M1 adoption/measurement closures remain bounded and its
 26 PASS / 12 REVIEW / 5 FAIL plus two NAs remain an overall FAIL.
 
-The [M2 start packet](work/rounds/R-0025/reports/M2-start-20261024/README.md)
+The [M2 start packet](https://github.com/aarusso-nyx/detran/blob/71d24465e539fe2755692c18c527793445b7cbba/work/rounds/R-0025/reports/M2-start-20261024/README.md)
 records source/capability discovery, preserved recovery approvals and later
 proposed annexes, archived reconciliation/index custody, current-main drift and
 the independent already approved smoke-diagnostic insertion. It supplies no new

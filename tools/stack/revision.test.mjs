@@ -168,8 +168,16 @@ exec ${JSON.stringify(process.execPath)} "$@"`,
         // The process may already have been cleaned up by the stack.
       }
     }
-    rmSync(stateDir, { recursive: true, force: true });
-    rmSync(bin, { recursive: true, force: true });
+    // A SIGTERMed process can still write into stateDir while it exits;
+    // retry ENOTEMPTY instead of failing the test on the cleanup race.
+    const cleanup = {
+      recursive: true,
+      force: true,
+      maxRetries: 10,
+      retryDelay: 50,
+    };
+    rmSync(stateDir, cleanup);
+    rmSync(bin, cleanup);
   }
 
   return { backendEnvironment, callsPath, dispose, invoke, startedPids };
@@ -646,6 +654,38 @@ test('C-01-07 dado variáveis sensíveis quando backend inicia então elas não 
     ]) {
       assert.doesNotMatch(backendEnvironment, new RegExp(`^${variable}=`, 'm'));
     }
+  } finally {
+    harness.dispose();
+  }
+});
+
+test('C-01-14 dado start quando backend inicia então app e reader usam o login não-owner membro de role_app_backend (ADR-0067)', () => {
+  const harness = createStackHarness({ curl: 'exit 22' });
+  try {
+    const result = harness.invoke(['start', '--no-mock'], {
+      DETRAN_STACK_HEALTH_TIMEOUT_SECONDS: '1',
+      PATH: '/intentionally-untrusted-path',
+    });
+    assert.notEqual(result.status, 0);
+    const backendEnvironment = readFileSync(harness.backendEnvironment, 'utf8');
+    const value = (name) =>
+      new RegExp(`^${name}=(.*)$`, 'm').exec(backendEnvironment)?.[1];
+    const owner = new URL(value('STYNX_OWNER_DATABASE_URL'));
+    assert.equal(owner.username, 'postgres');
+    assert.equal(owner.search, '');
+    for (const name of [
+      'STYNX_APP_DATABASE_URL',
+      'STYNX_READER_DATABASE_URL',
+    ]) {
+      const url = new URL(value(name));
+      assert.equal(url.username, 'detran_app_login');
+      assert.equal(url.searchParams.get('options'), '-c role=role_app_backend');
+      assert.equal(url.pathname, owner.pathname);
+    }
+    assert.match(
+      readFileSync(harness.callsPath, 'utf8'),
+      /^psql .*-v login=detran_app_login/m,
+    );
   } finally {
     harness.dispose();
   }

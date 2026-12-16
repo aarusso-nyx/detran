@@ -68,7 +68,6 @@ const config: Config = {
         {
           title: 'Authority',
           items: [
-            { label: 'Constitution binding', to: '/docs/reference/law' },
             { label: 'Architecture decisions', to: '/docs/meta/adr' },
             { label: 'Security', to: '/docs/meta/security' },
           ],
@@ -83,7 +82,7 @@ const config: Config = {
         },
       ],
       copyright:
-        'Built with Docusaurus. DETRAN inherits governance from DEVAI and platform substrate from STYNX.',
+        'Built with Docusaurus. DETRAN builds on the STYNX platform substrate.',
     },
     prism: {
       theme: prismThemes.github,

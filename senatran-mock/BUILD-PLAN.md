@@ -1,13 +1,12 @@
 # BUILD-PLAN.md — SENATRAN mock
 
-Phased implementation plan. Each phase ends at a DEVAI gate and emits an evidence
-record. Reference signals: `docs/framework/contracts/openapi.yaml` (read) +
+Phased implementation plan. Each phase ends at a green `pnpm check` and tier tests. Reference signals: `docs/framework/contracts/openapi.yaml` (read) +
 `openapi-transactional.yaml` (transactional).
 
 ## Status
 
 - **P0 (bootstrap): complete.** git + pnpm + deps; dir tree; config; NestJS
-  skeleton boots (`/health` db up); DEVAI tier3 adopter green (doctor 6/6). `EV-997185…`.
+  skeleton boots (`/health` db up).
 - **P1 (WSDenatran contract): complete.** `openapi.yaml` — 57 read endpoints,
   validated; `auth.md`, `scenarios.md`, `verify-openapi.ts`.
 - **P2 (design): complete.** data-model, contract-view catalog, mock-data spec,
@@ -32,7 +31,7 @@ record. Reference signals: `docs/framework/contracts/openapi.yaml` (read) +
 ## Locked decisions
 
 pnpm 9 + Node 24 · header-simulation auth (all endpoints) · data-driven + magic-key
-scenarios · full DEVAI tier3 bootstrap · standalone plain `pg` · thin controllers
+scenarios · standalone plain `pg` · thin controllers
 over `contract.*` views for reads · transactional RENACH/RENAINF unified under
 WSDenatran conventions (D-0009) · national-base extensions (RENAEST/SNE/CDT/DETRAN)
 under the same conventions and contract file (D-0011). See `DESIGN-DECISIONS.md`.
@@ -113,5 +112,5 @@ was reviewed and merged incrementally (RENAEST first, then SNE/CDT/DETRAN) in PR
 
 unit (services with `Database` stub) · integration/db (views return exact JSON,
 magic keys resolve, matview refresh) · api (supertest per endpoint + auth 401) ·
-e2e (full scenario matrix 200/401/402/404/500, pagination, envelope). Coverage per
-`.devai/config/thresholds.json`.
+e2e (full scenario matrix 200/401/402/404/500, pagination, envelope). Coverage
+thresholds live in `vitest.config.ts` (unit tier).

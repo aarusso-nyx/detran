@@ -1,4 +1,4 @@
-## Papel (Constituição Art. 6)
+## Papel
 
 <!-- Owner | Architect | Engineer | Inspector | Auditor -->
 
@@ -15,7 +15,6 @@
 - [ ] `pnpm check`
 - [ ] `pnpm backend:test:ci` (ou o tier aplicável)
 - [ ] `pnpm --filter @detran/rait-web test` (se frontend)
-- [ ] `pnpm exec devai evidence record …` (referência abaixo)
 - [ ] nenhum arquivo gerado editado à mão; blueprint e gerados no mesmo PR
 
 ## Questões abertas tocadas

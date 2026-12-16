@@ -1,6 +1,6 @@
 # Manual — Engineer-backend
 
-Papel: **Engineer** (Art. 7; autoridade por caminho: Art. 6). Implementa comandos com guarda de estado, motor de prazos, eventos,
+Papel: **Engineer**. Implementa comandos com guarda de estado, motor de prazos, eventos,
 SSE, política e integrações em `src/handwritten/` dos módulos gerados e em `backend/app`.
 
 ## Leitura obrigatória
@@ -53,4 +53,4 @@ pnpm verify:decorators && pnpm contracts:check && pnpm check
 ## Entrega
 
 PR por comando ou por grupo coeso (ex.: "triagem: admit + non-admission"), com a tabela
-"comando → pré-estado → pós-estado → erros → testes" no corpo, "Papel: Engineer" e evidência DEVAI.
+"comando → pré-estado → pós-estado → erros → testes" no corpo, "Papel: Engineer".

@@ -4,7 +4,7 @@
 // `EnvironmentProviders` e não é editado — serve só de modelo. Os módulos de produção de
 // `src/app/preview/**` ainda não existem (TASK-0003): falha de módulo é o estado esperado desta
 // entrega (`plan.md` M3). Nenhum valor inventado: URLs, papéis e ids vêm do inventário
-// (`work/rounds/R-0033/inventory-rait-web.md`) e de `rait-fixtures.json`, lidos do disco.
+// (`docs/framework/arch/rait-preview-inventory.md`) e de `rait-fixtures.json`, lidos do disco.
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideLocationMocks } from '@angular/common/testing';
 import {
@@ -39,7 +39,7 @@ export type PreviewProviders = Array<Provider | EnvironmentProviders>;
 
 export const INVENTORY_PATH = join(
   REPO_ROOT,
-  'work/rounds/R-0033/inventory-rait-web.md',
+  'docs/framework/arch/rait-preview-inventory.md',
 );
 export const PREVIEW_CONTRACT_PATH = join(
   REPO_ROOT,

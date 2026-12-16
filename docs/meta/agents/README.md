@@ -3,10 +3,10 @@
 Um manual por perfil de agente da orquestra descrita em
 `docs/framework/arch/rait-build-pack.md`. Cada manual diz **o que ler antes**, **o que pode e não
 pode tocar**, **como verificar** e **como entregar**. Os manuais não criam governança nova: aplicam
-`AGENTS.md` (Constituição DEVAI, Art. 6 papéis) ao trabalho do RAIT. As definições curtas em
+`AGENTS.md` (papéis humanos) ao trabalho do RAIT. As definições curtas em
 `.claude/agents/*.md` apenas apontam para cá e fixam o modelo sugerido.
 
-| Perfil              | Papel Art. 6                | Modelo sugerido | Pacotes de trabalho             | Manual                                             |
+| Perfil              | Papel                       | Modelo sugerido | Pacotes de trabalho             | Manual                                             |
 | ------------------- | --------------------------- | --------------- | ------------------------------- | -------------------------------------------------- |
 | Architect-blueprint | Architect                   | Opus / Terra    | WP-A, revisão de guardas WP-B   | [architect-blueprint.md](./architect-blueprint.md) |
 | Engineer-backend    | Engineer                    | Opus            | WP-B, WP-0 (parte backend)      | [engineer-backend.md](./engineer-backend.md)       |
@@ -16,9 +16,9 @@ pode tocar**, **como verificar** e **como entregar**. Os manuais não criam gove
 
 ## Orquestras de execução
 
-A execução do backlog por orquestras dedicadas (maestro grande, reviewer da outra família,
-workers da mesma família), com ondas, rodadas DEVAI e templates de prompt, está em
-[orchestra/README.md](./orchestra/README.md) (ADR-0022).
+O histórico de ondas, a escada de modelos e as ferramentas de ponte entre famílias estão em
+[orchestra/README.md](./orchestra/README.md) (ADR-0022; o protocolo de rodadas DEVAI saiu com a
+ADR-0063).
 
 ## Regras comuns a todos os perfis
 
@@ -28,8 +28,7 @@ workers da mesma família), com ondas, rodadas DEVAI e templates de prompt, est�
 3. **Nunca invente valor**: prazo, papel, estado, código de erro, rótulo ou parâmetro que não esteja
    em um documento canônico é uma pergunta em `docs/meta/knowledge-base/open-decisions-rait.md`,
    não uma constante no código. Use "pendente de fonte".
-4. **Uma mudança, um PR**, com `pnpm check` verde, testes do tier exigido, `pnpm exec devai
-evidence record`, sem tokens, com a mensagem de commit no formato de `CODESTYLE.md`.
+4. **Uma mudança, um PR**, com `pnpm check` verde, testes do tier exigido, sem tokens, com a mensagem de commit no formato de `CODESTYLE.md`.
 5. **Código gerado não se edita** (ADR-0007). Comportamento vai em `src/handwritten/`.
 6. **Fronteira nacional**: nada fala com SENATRAN fora de `packages/senatran-adapter` (ADR-0003).
 7. **Vocabulário**: tokens de estado, timer, papel e erro vêm dos catálogos; a UI só traduz rótulo

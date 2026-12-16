@@ -10,14 +10,14 @@ one unified NestJS modular-monolith backend organised domain-first around the na
 traffic systems (`inf`/RENAINF, `est`/RENAEST, `ch`/RENACH, `ops` cross-domain;
 `vam`/RENAVAM reserved), frontend apps only under `apps/` (TEAT, BOAT, RAIT, PORTAL,
 DASHBOARD), the `senatran-mock` national-API mock and the `senatran-adapter` sole
-integration boundary. DEVAI-governed (`@aarusso-nyx/devai@2.2.0`, Constitution
-1.0.2) on the STYNX 1.5.3 platform substrate (Angular 22, ADR-0015).
+integration boundary, built on the STYNX 3.2.0 platform substrate (Angular 22,
+ADR-0015).
 
 ## Status
 
-The implementation backlog of campaign C-0001 is merged into `main`: WP-0 and WP-T0 (pre-method
-round R-0001) and the governed rounds R-0003…R-0016, each closed with a DEVAI compliance closure
-(PC-0001…PC-0014), built the work packages of the RAIT, TEAT, PORTAL, BOAT and DASHBOARD build
-packs, within the scope each round recorded. Campaign C-0002 (consolidation, rounds R-0017…R-0032)
-is in progress. Work-package state: `BUILD-PLAN.md`; round state: `work/rounds/README.md` (both at
-the repository root). Binding architecture decisions: the [ADR index](../meta/adr/).
+The implementation backlog of campaign C-0001 is merged into `main`: the work packages of the
+RAIT, TEAT, PORTAL, BOAT and DASHBOARD build packs were delivered in rounds R-0001…R-0016, and
+campaign C-0002 (consolidation) followed. Work-package state: `BUILD-PLAN.md` (repository root).
+The DEVAI governance framework and its round records were removed by
+[ADR-0063](../meta/adr/ADR-0063-remove-devai.md); see git history for the removed records.
+Binding architecture decisions: the [ADR index](../meta/adr/).

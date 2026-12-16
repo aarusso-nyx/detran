@@ -57,8 +57,8 @@ export default defineConfig({
         '**/*.module.ts',
         '**/main.ts',
       ],
-      reportsDirectory: '.devai/state/coverage/tier-' + tier,
-      // Aligned with .devai/config/thresholds.json (unit tier only).
+      reportsDirectory: 'coverage/tier-' + tier,
+      // Coverage thresholds apply to the unit tier only.
       thresholds: enforceCoverageThresholds
         ? { lines: 70, branches: 60, functions: 70, statements: 70 }
         : { lines: 0, branches: 0, functions: 0, statements: 0 },
