@@ -26,6 +26,8 @@ group_end() {
 group_start "Apply unified backend DDL and canonical fixtures"
 pnpm backend:db:reset
 bash backend/database/seed.sh
+# STYNX 3.x refuses an app pool that logs in as the owner (ADR-0067 item 1).
+bash backend/database/tests/ensure-app-login.sh
 group_end
 
 group_start "Run deterministic backend sensors"
@@ -86,13 +88,14 @@ for attempt in $(seq 1 60); do
   sleep 1
 done
 
+app_login_base="postgresql://${DETRAN_APP_LOGIN:-detran_app_login}:${DETRAN_APP_LOGIN_PASSWORD:-detran_app_login}@${DB_HOST}:${DB_PORT}"
 backend_env=(
   DB_NAME=detran_r7_ctg1_a2
   DATABASE_URL="postgresql://${DB_USER}:${DB_PASSWORD:-}@${DB_HOST}:${DB_PORT}/detran_r7_ctg1_a2"
   DETRAN_TEST_DATABASE_URL="postgresql://${DB_USER}:${DB_PASSWORD:-}@${DB_HOST}:${DB_PORT}/detran_r7_ctg1_a2"
   STYNX_OWNER_DATABASE_URL="postgresql://${DB_USER}:${DB_PASSWORD:-}@${DB_HOST}:${DB_PORT}/detran_r7_ctg1_a2"
-  "STYNX_APP_DATABASE_URL=postgresql://${DB_USER}:${DB_PASSWORD:-}@${DB_HOST}:${DB_PORT}/detran_r7_ctg1_a2?options=-c%20role%3Drole_app_backend"
-  "STYNX_READER_DATABASE_URL=postgresql://${DB_USER}:${DB_PASSWORD:-}@${DB_HOST}:${DB_PORT}/detran_r7_ctg1_a2?options=-c%20role%3Drole_app_backend"
+  "STYNX_APP_DATABASE_URL=${app_login_base}/detran_r7_ctg1_a2?options=-c%20role%3Drole_app_backend"
+  "STYNX_READER_DATABASE_URL=${app_login_base}/detran_r7_ctg1_a2?options=-c%20role%3Drole_app_backend"
   SENATRAN_PROVIDER=mock
   "SENATRAN_MOCK_BASE_URL=http://127.0.0.1:${mock_port}"
 )

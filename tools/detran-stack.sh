@@ -270,6 +270,8 @@ seed_database() {
   database_env_array
   log "applying $SEED_PROFILE demonstration seed to $DB_NAME"
   env "${DATABASE_ENV[@]}" SEED_PROFILE="$SEED_PROFILE" bash "$ROOT_DIR/backend/database/seed.sh"
+  # STYNX 3.x refuses an app pool that logs in as the owner (ADR-0067 item 1).
+  env "${DATABASE_ENV[@]}" bash "$ROOT_DIR/backend/database/tests/ensure-app-login.sh"
 }
 
 init_database() {
@@ -454,6 +456,9 @@ start_backend() {
       "DETRAN_LOCAL_TENANT_ID=${DETRAN_LOCAL_TENANT_ID:-00000000-0000-7000-8000-00000000a001}"
       "DETRAN_LOCAL_ROLES=${DETRAN_LOCAL_ROLES:-technical-admin,agency-admin,field-agent,rait-coordinator,dash-operator}"
       "DATABASE_URL=postgresql://$DB_USER:$DB_PASSWORD@$DB_HOST:$DB_PORT/$DB_NAME"
+      "STYNX_OWNER_DATABASE_URL=postgresql://$DB_USER:$DB_PASSWORD@$DB_HOST:$DB_PORT/$DB_NAME"
+      "STYNX_APP_DATABASE_URL=postgresql://detran_app_login:detran_app_login@$DB_HOST:$DB_PORT/$DB_NAME?options=-c%20role%3Drole_app_backend"
+      "STYNX_READER_DATABASE_URL=postgresql://detran_app_login:detran_app_login@$DB_HOST:$DB_PORT/$DB_NAME?options=-c%20role%3Drole_app_backend"
       "SENATRAN_PROVIDER=${SENATRAN_PROVIDER:-mock}"
       "SENATRAN_MOCK_BASE_URL=${SENATRAN_MOCK_BASE_URL:-http://127.0.0.1:3000}"
       "PORT=$BACKEND_PORT"

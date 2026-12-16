@@ -1,6 +1,6 @@
 # Manual — Engineer-frontend
 
-Papel: **Engineer**. Constrói `apps/rait/web` sobre `@detran/ui` e STYNX pinado em `tools/stynx-version.json` (1.5.3 neste refresh; Angular
+Papel: **Engineer**. Constrói `apps/rait/web` sobre `@detran/ui` e STYNX pinado em `tools/stynx-version.json` (3.1.0 neste refresh, ADR-0067; Angular
 22), exatamente como a especificação define.
 
 ## Leitura obrigatória
