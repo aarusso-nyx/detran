@@ -19,7 +19,8 @@ no 1.6.x line (D1); DETRAN adopts first and its open upstream asks #317, #318,
 #319 and #320 are re-baselined on 3.x (D2, D3); the next STYNX release is 3.1.0
 (D6). This record amends the pin of ADR-0015 and ADR-0039. It does not
 authorize publication, integration into `main`, a CI workflow change or a
-change of any HTTP contract.
+change of any HTTP contract. The amendment of 2026-12-16 below closes items 1
+and 2 inside the same adoption, at the Owner's request to adopt STYNX >= 3.1.0.
 
 ## Decision
 
@@ -48,9 +49,8 @@ committed manifests never reference them.
    `prepare-rait-priority-upgraded-legacy.mjs` guard, which requires the app
    URL to use the owner's user name, do exactly that. They need a non-owner
    login role that is a member of `role_app_backend`, such as
-   `detran_app_login`. That change touches a workflow and a test guard, so it
-   is a separate Owner-authorized change. Non-local profiles already require
-   distinct owner, app and reader principals.
+   `detran_app_login`. Non-local profiles already require distinct owner, app
+   and reader principals. **Closed 2026-12-16:** see the amendment.
 2. **Mandatory `X-Request-Id` (STYNX 3.0.0 SM-15, D-014).** Every HTTP request
    except a `GET`/`HEAD` liveness or readiness probe must carry a client-minted
    UUIDv7 `X-Request-Id`. Without it the request gets 400
@@ -64,8 +64,9 @@ committed manifests never reference them.
    SEFAZ), the native `EventSource` of the TEAT web SSE client, and the mobile
    apps' HTTP layers. Whether DETRAN mints an id at its edge for named external
    routes, which deviates from SM-15, or requires the header from every caller
-   is an Owner/Architect decision that this record does not make. Production
-   rollout is blocked on it.
+   is an Owner/Architect decision that this record does not make. **Closed
+   2026-12-16:** STYNX 3.1.0 added `requestId.mintWhenAbsent` for exactly this
+   case; see the amendment.
 3. **Tenancy ordering shim removed.** Core initializes one request context
    before guards, and `TenantContextInterceptor` patches that context after
    membership validation in either interceptor order (tenancy-context-1.5
@@ -101,6 +102,52 @@ committed manifests never reference them.
 6. **ESM-only backend packages.** DETRAN backend packages are already
    `"type": "module"`. Typecheck, build and tests needed no import change.
 
+## Amendment 2026-12-16: items 1 and 2 closed, public readiness
+
+The Owner asked on 2026-12-16 to adopt STYNX >= 3.1.0 in this repository. The
+pin stays at exactly `3.1.0`: the `v3.1.0` tag exists on `stynx-nyx/stynx`
+(2026-12-15), while 3.2.0 is versioned on `main` but not yet tagged and only
+changes tooling (`@stynx-nyx/cli`, `@stynx-nyx/migration-linter`); its runtime
+packages are dependency-only bumps. Moving to 3.2.0 later is a pin change with
+no code impact.
+
+1. **Non-owner app login for tests and CI.**
+   `backend/database/tests/ensure-app-login.sh` creates, idempotently, the
+   disposable login `detran_app_login` (`LOGIN NOSUPERUSER NOBYPASSRLS
+NOINHERIT`, member of `role_app_backend`; overridable through
+   `DETRAN_APP_LOGIN` and `DETRAN_APP_LOGIN_PASSWORD`). `role_app_backend`
+   itself stays `NOLOGIN`, as the `apply.sh` role preflight requires. The CI
+   `invariant-producers` job runs it after the DDL, `run-backend-kernel.sh`
+   runs it after the reset, and every app and reader URL in `ci.yml`,
+   `run-backend-kernel.sh` and `run-backend-kernel-local.mjs` now logs in as
+   that login with `options=-c role=role_app_backend`. The guard in
+   `prepare-rait-priority-upgraded-legacy.mjs` now requires app and reader URLs
+   to log in as a principal other than the owner, still with exactly the
+   `role_app_backend` option. Existing tests that assert `current_user =
+role_app_backend` hold unchanged.
+2. **Server-minted request ids on three routes.** `detranRequestIdOptions()`
+   feeds `StynxCoreModule.forRoot({ requestId })` in `AppModule`. The server
+   mints a UUIDv7 (`requestIdServerMinted: true`) only when the header is
+   absent on:
+   - `POST /v1/ch/transmissions/callbacks/renach` and
+     `POST /v1/ch/transmissions/callbacks/toxicology` (external RENACH/PEC
+     webhooks, authenticated by `RenachWebhookGuard`);
+   - `GET /v1/ops/stream` (TEAT web, native `EventSource`).
+
+   A malformed header is still rejected there. Every other route keeps SM-15.
+   The portal, RAIT and dashboard SSE readers use the STYNX `HttpClient` and
+   send the header. The in-repo mobile apps bootstrap through
+   `provideDetranAuthenticatedApp`, which calls `provideStynxDefaults` and so
+   registers `requestIdInterceptor`. `POST /v1/ch/integrations/sefaz/payment/validate`
+   is called by DETRAN clients, not by SEFAZ, and stays strict. The separate
+   `teat-mobile-expo` client must send the header when it targets this backend.
+
+3. **Public readiness without causes.** STYNX 3.1.0 makes `/healthz` and
+   `/readyz` public under the global `StynxAuthGuard` (stynx#429).
+   `detranHealthOptions()` sets `readinessDetails: 'omit'` outside the
+   `local-sandbox` and `test` profiles, so a failing public `/readyz` answers
+   only `{ status: 'error' }`.
+
 ## Validation (local 3.1.0 candidate tarballs)
 
 The 63 workspace typechecks pass. All 47 backend unit commands, all 31
@@ -114,8 +161,8 @@ cannot run until 3.1.0 is published and a registry token is available.
 
 ## Consequences
 
-- Merge waits for 3.1.0 publication, a regenerated lockfile, and decisions on
-  item 1 (CI app login) and item 2 (`X-Request-Id` for external callers).
+- Merge waits for a lockfile regenerated from the published 3.1.0 packages
+  and for green required checks.
 - STYNX asks #317/#318/#320 (tracker #319) close on DETRAN acceptance on 3.x.
 - Outbox, offline-sync and signature adoption on 3.x remain separate work,
   with `codex/detran-r22-adoption-160` as salvage reference only.
