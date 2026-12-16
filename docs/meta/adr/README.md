@@ -75,6 +75,7 @@ decision; `—` means no partial-validity note is recorded.
 | [ADR-0060](ADR-0060-consolidated-completion-roadmap.md)                | Consolidated eight-milestone completion roadmap; original acceptance preserved          | Accepted | —                                                                                 |
 | [ADR-0061](ADR-0061-devai-270-measurement-adoption.md)                 | Governed DEVAI 2.7.0 measurement adoption and constitution review                       | Accepted | —                                                                                 |
 | [ADR-0062](ADR-0062-source-bound-governed-upgrade-compatibility.md)    | Exact governed-upgrade transition; historical seals retained                            | Accepted | —                                                                                 |
+| [ADR-0064](ADR-0064-configurable-integration-drivers.md)               | Configurable integration drivers, connections and routes                                | Proposed | —                                                                                 |
 
 ADR-0012 and ADR-0013 were taken by the PEC port while the infractions definition round was open on its branch; the infractions ADRs were renumbered 0014…0021 on merge (2026-09-13).
 
