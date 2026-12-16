@@ -1,6 +1,6 @@
 # AGENTS.md — rules for agents working in detran
 
-This repository is the DETRAN consolidation monorepo, built on the **STYNX** platform (`@stynx-nyx/*` **1.5.3** from GitHub Packages, Angular 22, per ADR-0015 — migrated to 1.3.1 in WP-0 on 2026-09-13, pinned to 1.4.0 in R-0021, updated to 1.5.3 under ADR-0039). There is no governance framework: the checks are plain repository scripts listed in the root `package.json` (DEVAI was removed by ADR-0063). The Owner decisions ledger lives in `docs/meta/decisions/<product>.md` (index: `docs/meta/decisions/README.md`) and the program plan in `docs/meta/knowledge-base/session-artifacts/orchestration-handoff.md`; both are **binding** — do not re-litigate Owner decisions recorded there.
+This repository is the DETRAN consolidation monorepo, built on the **STYNX** platform (`@stynx-nyx/*` **3.1.0** from GitHub Packages, Angular 22, per ADR-0015 — migrated to 1.3.1 in WP-0 on 2026-09-13, pinned to 1.4.0 in R-0021, updated to 1.5.3 under ADR-0039 and to 3.1.0 under ADR-0067). There is no governance framework: the checks are plain repository scripts listed in the root `package.json` (DEVAI was removed by ADR-0063). The Owner decisions ledger lives in `docs/meta/decisions/<product>.md` (index: `docs/meta/decisions/README.md`) and the program plan in `docs/meta/knowledge-base/session-artifacts/orchestration-handoff.md`; both are **binding** — do not re-litigate Owner decisions recorded there.
 
 ## Hard rules
 

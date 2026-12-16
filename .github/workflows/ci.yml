@@ -39,8 +39,8 @@ jobs:
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/detran_r7_ctg1_a2
       DETRAN_TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/detran_r7_ctg1_a2
       STYNX_OWNER_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/detran_r7_ctg1_a2
-      STYNX_APP_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/detran_r7_ctg1_a2?options=-c%20role%3Drole_app_backend
-      STYNX_READER_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/detran_r7_ctg1_a2?options=-c%20role%3Drole_app_backend
+      STYNX_APP_DATABASE_URL: postgresql://detran_app_login:detran_app_login@localhost:5432/detran_r7_ctg1_a2?options=-c%20role%3Drole_app_backend
+      STYNX_READER_DATABASE_URL: postgresql://detran_app_login:detran_app_login@localhost:5432/detran_r7_ctg1_a2?options=-c%20role%3Drole_app_backend
       DETRAN_PRIORITY_BASELINE_ADMIN_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
       DETRAN_SEED_ADMIN_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
       DETRAN_SEED_SCRATCH_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/detran_r7_ctg1_a2_seed_profiles
@@ -74,6 +74,8 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Apply isolated fixture DDL
         run: bash backend/database/apply.sh --full
+      - name: Provision non-owner app login (STYNX 3.x app role check, ADR-0067)
+        run: bash backend/database/tests/ensure-app-login.sh
       - name: Seed isolated fixture database
         run: bash backend/database/seed.sh
       - name: Prepare isolated legacy test fixtures
@@ -174,8 +176,8 @@ jobs:
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/detran_r7_ctg1_a2
       DETRAN_TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/detran_r7_ctg1_a2
       STYNX_OWNER_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/detran_r7_ctg1_a2
-      STYNX_APP_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/detran_r7_ctg1_a2?options=-c%20role%3Drole_app_backend
-      STYNX_READER_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/detran_r7_ctg1_a2?options=-c%20role%3Drole_app_backend
+      STYNX_APP_DATABASE_URL: postgresql://detran_app_login:detran_app_login@localhost:5432/detran_r7_ctg1_a2?options=-c%20role%3Drole_app_backend
+      STYNX_READER_DATABASE_URL: postgresql://detran_app_login:detran_app_login@localhost:5432/detran_r7_ctg1_a2?options=-c%20role%3Drole_app_backend
       DETRAN_PRIORITY_BASELINE_ADMIN_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
       DETRAN_SEED_ADMIN_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
       DETRAN_SEED_SCRATCH_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/detran_r7_ctg1_a2_seed_profiles

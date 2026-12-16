@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { randomUUID } from 'node:crypto';
+import { randomBytes, randomUUID } from 'node:crypto';
 import { existsSync, realpathSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -24,9 +24,29 @@ function evidenceRow(row) {
   return row;
 }
 
+// STYNX 3.x (SM-15) rejects any non-probe request without a client-minted
+// UUIDv7 X-Request-Id (ADR-0067). Native fetch bypasses the Angular
+// interceptor, so the smoke client mints one per request, as a browser would.
+function requestIdV7() {
+  const bytes = randomBytes(16);
+  const now = BigInt(Date.now());
+  for (let i = 0; i < 6; i++)
+    bytes[i] = Number((now >> BigInt(40 - 8 * i)) & 0xffn);
+  bytes[6] = (bytes[6] & 0x0f) | 0x70;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = bytes.toString('hex');
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+}
+
+function withRequestId(init) {
+  const headers = new Headers(init.headers);
+  if (!headers.has('x-request-id')) headers.set('x-request-id', requestIdV7());
+  return { ...init, headers: Object.fromEntries(headers.entries()) };
+}
+
 async function jsonRequest(fetchImpl, url, init = {}, expectJson = true) {
   try {
-    const response = await fetchImpl(url, init);
+    const response = await fetchImpl(url, withRequestId(init));
     if (!expectJson) return { response };
     const contentType = response.headers.get('content-type') ?? '';
     let body;

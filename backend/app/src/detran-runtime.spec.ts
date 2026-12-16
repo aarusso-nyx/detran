@@ -11,7 +11,9 @@ import {
   DetranPersistentPipelineStore,
   DetranPolicyEvaluator,
   detranDataOptions,
+  detranHealthOptions,
   detranPipelineOptions,
+  detranRequestIdOptions,
   detranRuntimeProfile,
   detranSessionsOptions,
   detranFullAuthOptions,
@@ -28,6 +30,7 @@ const keys = [
   'DETRAN_RUNTIME_PROFILE',
   'NODE_ENV',
   'STYNX_APP_DATABASE_URL',
+  'STYNX_APP_ROLE_NAME',
   'STYNX_COGNITO_ISSUER',
   'STYNX_COGNITO_JWKS_URI',
   'STYNX_OWNER_DATABASE_URL',
@@ -107,6 +110,57 @@ describe('DETRAN runtime hooks', () => {
     expect(() => detranDataOptions()).toThrow(
       'distinct owner/app/reader principals',
     );
+  });
+
+  it('declares role_app_backend as the STYNX application SQL role (ADR-0067)', () => {
+    process.env.DETRAN_RUNTIME_PROFILE = 'test';
+    delete process.env.STYNX_APP_ROLE_NAME;
+    expect(detranDataOptions().appRoleName).toBe('role_app_backend');
+    process.env.STYNX_APP_ROLE_NAME = ' detran_app ';
+    expect(detranDataOptions().appRoleName).toBe('detran_app');
+    process.env.STYNX_APP_ROLE_NAME = '';
+    expect(detranDataOptions().appRoleName).toBe('role_app_backend');
+  });
+
+  it('omits readiness causes from the public /readyz outside local profiles (ADR-0067)', () => {
+    const readiness = { check: vi.fn() } as never;
+    process.env.DETRAN_RUNTIME_PROFILE = 'test';
+    expect(detranHealthOptions(readiness).readinessDetails).toBe('expose');
+    process.env.DETRAN_RUNTIME_PROFILE = 'local-sandbox';
+    expect(detranHealthOptions(readiness).readinessDetails).toBe('expose');
+    process.env.DETRAN_RUNTIME_PROFILE = 'staging-like';
+    expect(detranHealthOptions(readiness).readinessDetails).toBe('omit');
+    process.env.DETRAN_RUNTIME_PROFILE = 'production';
+    expect(detranHealthOptions(readiness).readinessDetails).toBe('omit');
+  });
+
+  it('lets the server mint X-Request-Id only on the named external-caller routes (ADR-0067)', () => {
+    const rules = detranRequestIdOptions().mintWhenAbsent ?? [];
+    const matches = (method: string, path: string): boolean =>
+      rules.some((rule) =>
+        typeof rule === 'function'
+          ? rule({ method, path, headers: {} })
+          : (rule.method === undefined ||
+              [rule.method].flat().includes(method)) &&
+            (typeof rule.path === 'string'
+              ? rule.path === path
+              : rule.path.test(path)),
+      );
+    expect(rules).toHaveLength(3);
+    expect(matches('POST', '/v1/ch/transmissions/callbacks/renach')).toBe(true);
+    expect(matches('POST', '/v1/ch/transmissions/callbacks/toxicology')).toBe(
+      true,
+    );
+    expect(matches('GET', '/v1/ops/stream')).toBe(true);
+    // Everything else keeps the strict client-minted rule (SM-15).
+    expect(matches('GET', '/v1/ch/transmissions/callbacks/renach')).toBe(false);
+    expect(matches('POST', '/v1/ch/transmissions/dispatch')).toBe(false);
+    expect(matches('POST', '/v1/ch/integrations/sefaz/payment/validate')).toBe(
+      false,
+    );
+    expect(matches('GET', '/v1/portal/stream')).toBe(false);
+    expect(matches('GET', '/v1/inf/rait/stream')).toBe(false);
+    expect(matches('GET', '/v1/dashboard/stream')).toBe(false);
   });
 
   it('requires externally signed TLS-backed sessions outside local profiles', () => {
