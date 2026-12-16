@@ -4,7 +4,7 @@ title: Proprietário consulta e emite o CRLV-e do veículo
 status: reviewed
 apps: [portal]
 sources: [REF-CONTRAN-809-2020]
-updated: 2026-08-26
+updated: 2026-08-28
 ---
 
 ## Ator e objetivo
@@ -60,7 +60,8 @@ não deste UC).
 - **Dado** uma multa cuja exigibilidade está suspensa por recurso tempestivo
 - **Quando** a quitação é avaliada para emitir o CRLV-e
 - **Então** ela **não** bloqueia a emissão ([RN-PORTAL-116], [RN-RAIT-108]) — tratá-la como débito
-  transforma o CRLV-e em coação indireta ao pagamento e esvazia o efeito suspensivo (DT-027)
+  transforma o CRLV-e em coação indireta ao pagamento e esvazia o efeito suspensivo; confirmado
+  como política de produto pela Decisão do Owner (2026-08-28, `_meta/open-issues.md` DT-027)
 
 **AC-PORTAL-012-3 — a via impressa nunca é exigida**
 

@@ -53,8 +53,10 @@ regra de honestidade pesa mais que a disponibilidade aparente do painel nesse bl
 ## Latência aceitável — declarada por painel, não genérica
 
 Cada painel do DASHBOARD declara, na sua própria definição (não neste workflow, que é o mecanismo
-genérico), qual é a latência aceitável da sua fonte. Proposta de faixas por tipo de indicador
-(calibração do Owner, ver `_intake/bpo-notes.md`):
+genérico), qual é a latência aceitável da sua fonte. Faixas por tipo de indicador, adotadas como
+default (Decisão do Owner, `_meta/open-issues.md` DT-030, 2026-08-28 — ver `_intake/bpo-notes.md`
+item 5); o valor exato por painel individual segue dependente de levantamento de custo de
+integração real:
 
 | Tipo de indicador           | Proposta de latência aceitável | Justificativa                                                                                               |
 | --------------------------- | ------------------------------ | ----------------------------------------------------------------------------------------------------------- |
@@ -95,11 +97,22 @@ informação acionável por si só, distinta de "o indicador que essa fonte alim
 
 ## Decisões de modelagem pendentes
 
-- Latências aceitáveis exatas por painel (a tabela acima é proposta de faixa, não valor fechado)
-  — calibração do Owner, `_intake/bpo-notes.md` §Owner decisions.
+- ~~Faixas de latência aceitável por tipo de indicador~~ — **RESOLVIDO (2026-08-28, DT-030):**
+  adotadas como default (tabela acima). O valor exato por painel individual (ex. "IND-DASH-102 a
+  cada 15 minutos ou a cada hora?") segue dependente de levantamento de custo de integração real —
+  não fechado por esta decisão.
 - Estratégia padrão (ocultar vs. marcar) para os indicadores dos blocos B/C/D quando a
   indisponibilidade se prolonga além de um limiar (ex. dado marcado desatualizado há mais de X
-  dias passa a ser ocultado também) — não definido nesta rodada.
+  dias passa a ser ocultado também) — **sem proposta concreta de BPO** (DT-030, 2026-08-28): o
+  comportamento vigente (ocultar por padrão em `legal-ceiling`, marcar em B/C/D, sem timer
+  adicional de auto-ocultação) segue sendo o default; ponto aberto para desenho futuro, não
+  bloqueia o MVP.
 - Mecanismo de heartbeat por fonte (como o DASHBOARD sabe que uma fonte "parou de responder" em
   vez de simplesmente "não ter novidade para publicar") — depende do contrato de dado de cada app,
   ver `_intake/bpo-notes.md` §Contratos de dado.
+
+## Decisões
+
+- **2026-08-28** — Owner (`_meta/open-issues.md` DT-030): adotadas como default as faixas de
+  latência aceitável por tipo de indicador propostas pelo BPO; calibração fina por painel
+  individual segue aberta.

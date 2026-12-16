@@ -23,9 +23,9 @@ monitorar os quatro **separadamente** e exibir, por processo, **qual deles vence
 
 **Vocabulário — o RAIT é o dono das letras.** Os códigos A/B/C/D são os únicos aceitos pelo campo
 `clock_code` do modelo de dados (`rait_clock`, constraint `ck_inf_rait_clock_code` em
-`aarusso-nyx/detran`), e correspondem aos relógios de [WF-RAIT-002] §4. ⚠ **Divergência aberta**: o
-relógio D (prescrição quinquenal) já existe no código, mas a seção correspondente de
-[WF-RAIT-002] ainda não foi publicada neste repositório — ver `_meta/backlog.md` §Rodada DASHBOARD. Esta regra usava, até
+`aarusso-nyx/detran`), e correspondem aos relógios de [WF-RAIT-002] §4. A divergência registrada em
+2026-08-31 (relógio D no código sem seção em [WF-RAIT-002]) está fechada: o relógio D é [WF-RAIT-002]
+§4.4 desde 2026-12-15 — ver `_meta/backlog.md` §Rodada DASHBOARD. Esta regra usava, até
 2026-08-31, um esquema próprio (B1/B2/C1/C2) em que **C significava coisa diferente da que o RAIT
 chama de C** — um operador lendo "relógio C" no painel e "relógio C" no RAIT veria relógios
 distintos, e nenhum dos valores `B1/B2/C1/C2` poderia sequer ser gravado. A distinção 1ª/2ª

@@ -121,12 +121,37 @@ sem defesa prévia tempestiva — a trilha de 360 dias com defesa escala proporc
 | `ALERTA_N2` | 135d / 270d (75%)                 | notificação ao coordenador                                 |
 | `CRITICO`   | 162d / 324d (90%)                 | escalonamento à autoridade — decisão obrigatória na semana |
 
-### 4.4 SLA operacional local (meta, não teto legal)
+### 4.4 Relógio D — prescrição quinquenal (5 anos = 60 meses, Lei 9.873/1999 art.1º _caput_)
+
+**Decisão do Owner (2026-08-28, `_meta/open-issues.md` DT-030):** calibrada com a mesma
+disciplina 50/75/90% dos demais relógios (`_intake/bpo-notes.md` §3), preenchendo o gap
+identificado por [APP-DASHBOARD] (IND-DASH-105). Conta desde `data_pratica_ato`; diferente do
+Relógio C (§4.2), **não reinicia a cada movimentação** — só é interrompido pelas hipóteses do
+art.2º da Lei 9.873/1999 (notificação do indiciado, decisão condenatória recorrível), matéria
+que [RN-RAIT-113] mantém como controvérsia em aberto (ponto 3) e que esta escada não presume.
+
+| Nível                   | Marco                  | Ação                                                              |
+| ----------------------- | ---------------------- | ----------------------------------------------------------------- |
+| `ALERTA_N1`             | 30 meses (50% do teto) | notificação ao coordenador do pool — caso sinalizado no dashboard |
+| `ALERTA_N2`             | 45 meses (75%)         | escalonamento ao gestor RAIT                                      |
+| `CRITICO`               | 54 meses (90%)         | escalonamento ao presidente JARI/CETRAN; acompanhamento diário    |
+| `PRESCRITO_OPERACIONAL` | 60 meses               | falha de processo — mesmo protocolo de incidente do §4.1          |
+
+Este relógio é um **teto de fundo**: na prática corre em paralelo aos demais e raramente é o
+primeiro a vencer, mas existe como salvaguarda para casos em que os relógios B/C, por algum
+motivo, não capturam a inércia (ex. se a leitura de controvérsia (b) de [RN-RAIT-113] — se a NP
+interrompe o quinquênio a cada penalidade — vier a ser confirmada em sentido que amplie a janela
+do Relógio C).
+
+Desde 2026-09-13 (steering.md H.46, ver §Decisões), o `CRITICO` e o `PRESCRITO_OPERACIONAL` deste
+relógio são **alerta sem declaração de ofício**: a extinção depende de decisão do LEGAL caso a caso.
+
+### 4.5 SLA operacional local (meta, não teto legal)
 
 O DETRAN-AM anuncia publicamente "parecer em 30 dias" (defesa) e "processamento em 30 dias
 úteis" (JARI) — [REF-DETRANAM-SERVICOS]. Isso é uma **meta operacional interna**, muito abaixo
 dos tetos legais (180/360 dias; 24 meses) — ambos coexistem no desenho: a escada de alerta dos
-§4.1-4.3 protege o teto legal (nunca prescrever); esta meta de 30 dias é o padrão de qualidade
+§4.1-4.4 protege o teto legal (nunca prescrever); esta meta de 30 dias é o padrão de qualidade
 de atendimento ao cidadão, monitorado separadamente no dashboard (indicador "% dentro da meta
 de 30 dias", distinto de "% em risco de prescrição").
 
