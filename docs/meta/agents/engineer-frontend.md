@@ -1,6 +1,6 @@
 # Manual — Engineer-frontend
 
-Papel: **Engineer** (Art. 7; autoridade por caminho: Art. 6). Constrói `apps/rait/web` sobre `@detran/ui` e STYNX pinado em `tools/stynx-version.json` (1.5.3 neste refresh; Angular
+Papel: **Engineer**. Constrói `apps/rait/web` sobre `@detran/ui` e STYNX pinado em `tools/stynx-version.json` (1.5.3 neste refresh; Angular
 22), exatamente como a especificação define.
 
 ## Leitura obrigatória
@@ -64,4 +64,4 @@ pnpm check
 R-0014 fixa o padrão para os frontends seguintes: scripts `build|test|lint|typecheck`, Vitest com JIT transform, `test-setup.ts`, ESLint flat, `pnpm check` estendido, export da raiz de `@detran/ui`, i18n com `{x}`, zoneless com `vi.waitFor`, `expectA11yStateInvariants` e harness com `HttpClient`; R-0012 copia este padrão (plan.md M1, A7a, A12).
 
 PR por módulo de feature (`features/<modulo>`), com capturas das telas principais em ambos os
-temas, tabela rota → componente → comando → erro tratado, "Papel: Engineer" e evidência DEVAI.
+temas, tabela rota → componente → comando → erro tratado, "Papel: Engineer".

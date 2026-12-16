@@ -7,17 +7,6 @@ short; link to the authoritative doc. Newest at the top.
   type-based Nest injection silently yields `undefined` (no boot error). Always use
   explicit `@Inject(...)`. → `DESIGN-DECISIONS.md` D-0007.
 
-- **`devai evidence-emit` crashes with `--human`.** Omit `--human`; it prints the
-  `{id, manifest_hash}` JSON on success. Required flags: `--actor`, `--actor-role`
-  (owner|architect|engineer|inspector|auditor|harness), `--status`.
-
-- **Historical DEVAI 0.3 doctor behavior:** `devai doctor --adopter` tier3 required
-  a docs-site shape. It needed
-  `docs/site/{docusaurus.config.ts,sidebars.ts,package.json}` (non-placeholder
-  `url`/`organizationName`, curated sidebar with `label:`), `docs/start/index.md`
-  landing, `docs/framework/constitution.md` stub, and `CONSTITUTION.md` listed in
-  both agents-docs reading order and `docs/_ia/categories.json` root allowlist.
-
 - **Local Postgres is Postgres.app 18** on `localhost:5432`, trust auth. Both
   `postgres` and `aarusso` roles connect with no password. Dev DB: `senatran`.
 

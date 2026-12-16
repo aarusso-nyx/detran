@@ -46,8 +46,7 @@ reproducible integration target during development and testing.
 ## Stack
 
 TypeScript 6 (strict, ESM) · NestJS 11 · PostgreSQL (SQL-first) · plain `pg` ·
-Vitest (tiered) · pnpm 9 · Node 24. Governed by the **DEVAI** framework
-(see [`GOVERNANCE.md`](GOVERNANCE.md)).
+Vitest (tiered) · pnpm 9 · Node 24.
 
 ## Quick start
 
@@ -94,12 +93,12 @@ See [`CONTEXT.md`](CONTEXT.md) for the full map. In short: `apps/api/src` (boots
 
 - health), `domain/<group>/api/src` (feature modules), `domain/shared/api/src`
   (config, database), `database/` (DDL, seeds, runners), `docs/` (contract +
-  governance), `tests/` (unit/integration/e2e), `tools/scripts/` (generators).
+  decisions), `tests/` (unit/integration/e2e), `tools/scripts/` (generators).
 
 ## Documentation
 
 - [`CONTEXT.md`](CONTEXT.md) — architecture, layout, commands.
 - [`BUILD-PLAN.md`](BUILD-PLAN.md) — phased implementation plan and status.
 - [`DESIGN-DECISIONS.md`](DESIGN-DECISIONS.md) — decision log.
-- [`GOVERNANCE.md`](GOVERNANCE.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md) ·
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) ·
   [`CODESTYLE.md`](CODESTYLE.md) · [`AGENTS.md`](AGENTS.md) / [`CLAUDE.md`](CLAUDE.md).

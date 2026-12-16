@@ -2,7 +2,7 @@
 
 This file governs agentic sessions in this repository for tools that read
 `CLAUDE.md`. `AGENTS.md` is a terser parallel of this file; the two must be kept
-in sync (DEVAI Constitution, Article 23 tie-breaker ladder).
+in sync.
 
 ## What this project is
 
@@ -28,21 +28,6 @@ Two surfaces, **one convention** (all `/v1`, `x-cpf-usuario` auth,
 3. `BUILD-PLAN.md` — the phased implementation plan and current status.
 4. `docs/framework/contracts/openapi.yaml` — the API contract (source of truth).
 5. `DESIGN-DECISIONS.md` — why the design is what it is.
-6. `GOVERNANCE.md` — the evidence-based governance model.
-7. `CONSTITUTION.md` → pointer to the sibling DEVAI Constitution (immutable axioms).
-
-## Authority and roles (DEVAI five-role model)
-
-Owner, Architect, Inspector, Engineer, Auditor. The human declares one role at
-session start; it constrains which paths may be actuated (Constitution Article 6):
-
-- **Owner** → `docs/framework/product/`, `docs/framework/glossary/` (joint).
-- **Architect** → `docs/` (excl. product/), `README.md`, contracts, invariants, ADRs.
-- **Engineer** → `apps/`, `domain/`, `database/`, `tools/`, root build config.
-- **Inspector** → `**/*.spec.ts`, `tests/`, sensor/test config.
-- **Auditor** → read-only over everything.
-
-If the human has not declared a role, ask.
 
 ## Operating discipline
 
@@ -73,14 +58,13 @@ plain `pg` (no ORM, no `@stynx/*`) · Vitest (tiered) · pnpm 9 · Node 24. See
   dev. Always annotate injected constructor params with `@Inject(...)`. See
   `DESIGN-DECISIONS.md` D-0007.
 - **ESM import specifiers end in `.js`** even for `.ts` sources (NodeNext/Bundler).
-- **API field names stay Portuguese** (contract-faithful). Governance docs are in
-  English (DEVAI language policy); `docs/user/` may be Portuguese.
+- **API field names stay Portuguese** (contract-faithful). Engineering docs are in
+  English; `docs/user/` may be Portuguese.
 
 ## What not to do
 
 - Do not point this service at real SENATRAN endpoints or real personal data.
 - Do not add business logic to controllers/services beyond a single view read.
-- Do not modify `.devai/constitution.md` or `docs/framework/schemas/` outside an
-  Architect-led change.
+- Do not modify `docs/framework/schemas/` without a reviewed contract change.
 - Do not add dependencies without proposing them first.
 - Do not run DB-mutating operations without confirming the target database.

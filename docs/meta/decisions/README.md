@@ -40,4 +40,4 @@ for implementation versus integration state.
 
 ## Cross-domain governance
 
-- [scorecard.md](scorecard.md) — actual delegated governance decisions for bounded scorecard delivery; source/measurement custody and remaining gaps, without changing the six product ledgers above.
+- [scorecard.md](https://github.com/aarusso-nyx/detran/blob/71d24465e539fe2755692c18c527793445b7cbba/docs/meta/decisions/scorecard.md) — actual delegated governance decisions for bounded scorecard delivery; source/measurement custody and remaining gaps, without changing the six product ledgers above.

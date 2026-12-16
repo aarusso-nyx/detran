@@ -555,7 +555,7 @@ sem fonte única; o Owner decidiu ambos na Adenda B10 (2026-09-29).
 Architect, Art.7. Owner aprovou P4-01 contratual; PR #196 integrada em
 `1c25041e`. Aprovação não decide os itens abaixo nem autoriza implementação.
 Histórico de OD-R25-016/017 e OD-R12-054 preservado. Resultado, opções e autoridades:
-[matriz de fontes e decisões](../../../work/rounds/R-0025/reports/JW01-distribution-claim-sources.md#4-precise-decisions-returned-instead-of-a-falsely-executable-wiring-packet).
+[matriz de fontes e decisões](https://github.com/aarusso-nyx/detran/blob/71d24465e539fe2755692c18c527793445b7cbba/work/rounds/R-0025/reports/JW01-distribution-claim-sources.md#4-precise-decisions-returned-instead-of-a-falsely-executable-wiring-packet).
 
 | ID         | Pergunta de domínio/permissão ainda aberta                                                                                                                                    | Fonte / limite até decisão                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -599,7 +599,7 @@ As linhas abertas anteriores de OD016/017/018/019/020 são histórico preservado
 este registro resolve suas escolhas de produto/contrato, não certifica controles
 ainda não implementados. Fontes atuais: [ADR0045](../adr/ADR-0045-rait-claim-selector-contract.md),
 [ADR0046](../adr/ADR-0046-rait-case-scope-and-claim-replay.md) e
-[pacote P4-02](../../../work/rounds/R-0025/reports/P4-02-exact-wiring-packet.md).
+[pacote P4-02](https://github.com/aarusso-nyx/detran/blob/71d24465e539fe2755692c18c527793445b7cbba/work/rounds/R-0025/reports/P4-02-exact-wiring-packet.md).
 OD-R12-054 recebe decisão de descoberta nesta entrega, sem alegação de wiring
 executado. Prioridade/NULL (ADR0037), WIP45/60, C3/PEC-last e demais decisões
 permanecem. Runtime continua pausado até aprovação explícita de P4-02; nenhuma
@@ -621,7 +621,7 @@ Registro literal do Owner:
 Formalização: [ADR0047](../adr/ADR-0047-rait-role-purpose-and-staff-identity.md),
 [ADR0048](../adr/ADR-0048-rait-legacy-defense-claim-compatibility.md),
 [ADR0049](../adr/ADR-0049-rait-authoritative-risk-composition.md) e
-[emenda P4-02 A1](../../../work/rounds/R-0025/reports/P4-02-D8-D11-bounded-amendment.md).
+[emenda P4-02 A1](https://github.com/aarusso-nyx/detran/blob/71d24465e539fe2755692c18c527793445b7cbba/work/rounds/R-0025/reports/P4-02-D8-D11-bounded-amendment.md).
 Mapas T0 fecham classificações de rotas/pais/papéis e campos/classes necessários;
 controle runtime, testes reais e qualificação produtiva não estão executados.
 Os blockers de desenho registrados em PR199 ficam resolvidos por estas decisões;

@@ -97,7 +97,7 @@ PR217 integrated as `1c8488028cddc2c9526b8b9d06465e83987a1a3c` after all five
 required checks passed on reviewed head6f8b673a. The stale S2 stop instructions
 were corrected; their review conversation was resolved after independent checking.
 
-The [preparation report](../../../work/rounds/R-0025/reports/S3-preparation/README.md)
+The [preparation report](https://github.com/aarusso-nyx/detran/blob/71d24465e539fe2755692c18c527793445b7cbba/work/rounds/R-0025/reports/S3-preparation/README.md)
 records the exact S3 packet (34 proposed paths), A1 inventory and unapplied prose
 resolution patch, and separately proposed one-file smoke diagnostics. Post-merge
 A1 still finds three planning conflicts and the machine-only chain conflict;
