@@ -71,8 +71,8 @@ is convention that reviewers and agents enforce. Companion of `AGENTS.md` (gover
 - Branch: `<type>/<scope>-<short-desc>` (e.g. `feat/rait-case-admit`). Never push to `main`.
 - Commit message (Conventional Commits): `<type>(<scope>): <imperative summary>` — types `feat`,
   `fix`, `docs`, `chore`, `test`, `refactor`, `build`, `ci`; scopes `rait-case`, `rait-worklist`,
-  `rait-session`, `infraction`, `rait-web`, `ui`, `shared`, `ddl`, `kb`, `adr`, `devai`. Body
+  `rait-session`, `infraction`, `rait-web`, `ui`, `shared`, `ddl`, `kb`, `adr`, `repo`. Body
   explains what and why, cites `WF-`/`UC-`/`RN-`/`OD-` ids, ends with the attribution trailer
-  agreed for the session and the DEVAI evidence reference when applicable.
+  agreed for the session.
 - One logical change per PR; generated files committed together with their blueprint; PR body
   follows `.github/pull_request_template.md`.

@@ -31,7 +31,7 @@
   todos os workflows verdes; tratar o fluxo de tag/resumo antes de depender dele
   como evidência de release. Sem reparo de workflow/política neste pacote.
 
-Recibos e limites em [PR203 pós-merge](../../../work/rounds/R-0025/reports/PR203-post-merge/README.md).
+Recibos e limites em [PR203 pós-merge](https://github.com/aarusso-nyx/detran/blob/71d24465e539fe2755692c18c527793445b7cbba/work/rounds/R-0025/reports/PR203-post-merge/README.md).
 Scorecard/R-0036, limiares e trabalho local permanecem separados.
 
 ## Reconciliação em 2026-10-18 — fila de execução atual
@@ -186,7 +186,7 @@ Entradas repetidas referem a frente/DT/OD existente; não gerar outra tarefa par
 - [ ] R-0033 → R-0025/R-0027/R-0029: **divergências jornada × manifesto** da classe de OD-C3-007 — JW-02 passos 3–4 (`/gestao/radar*` só `rait-manager`), JW-05 passo 4 (`/gestao/incidentes` só `rait-manager`), JW-08 passo 8 (`/organizacao/jeton` sem `rait-chair`); OD proposta por TASK-0008 (`plan.md` R-0033 §Retomada) (added 2026-10-15)
 - [ ] R-0033 → R-0025: **comandos citados por jornada sem método M8** — `rait-archive:seal` (JW-04) e `rait-incident:open` (JW-09) não estão entre os 64 comandos de `command-gap-analysis.md`; ficha/contrato primeiro (added 2026-10-15)
 - [ ] R-0033 → R-0025: **estimativa revisada da fase J** — tabela por jornada (P/M/G) e por superfície em `work/rounds/R-0033/plan.md` §Retomada; JW-01 (M) como primeira vertical (M3) (added 2026-10-15)
-- [ ] R-0033 → follow-up: **`tools/devai/verify-round-tasks.mjs` ignora R > 20** — tarefas de R-0033 validadas só por `devai check --only schema` (M5) (added 2026-10-15)
+- [x] ~~R-0033 → follow-up: **`tools/devai/verify-round-tasks.mjs` ignora R > 20** — tarefas de R-0033 validadas só por `devai check --only schema` (M5) (added 2026-10-15)~~ — obsoleto: DEVAI removido (ADR-0063)
 - [ ] R-0033 → R-0026/R-0029: **`serve` de `apps/{dashboard,teat}/web/angular.json`** — conferir o defeito de `buildTarget` corrigido no `rait-web` (added 2026-10-15)
 - [ ] R-0033 → follow-up: **SVGs `ARCH-RAIT-WEB-j01-*.svg` divergentes** do Mermaid reescrito da JW-01 (OD-C3-007 a); não há gerador no repositório (added 2026-10-15)
 - [ ] R-0033 → follow-up: **13 datas herdadas só-data em `rait-fixtures.json`** × timestamp da seed (FIX-0001) — trocar exige alterar valor existente; candidata a OD (added 2026-10-15)

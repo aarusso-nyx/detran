@@ -59,11 +59,7 @@ function parseStubLine(text) {
   return { newId: m[1], linkTarget: m[2] };
 }
 
-const BUILTIN_HISTORICAL_PREFIXES = [
-  'record/',
-  '.devai/state/',
-  'docs/reference/',
-];
+const BUILTIN_HISTORICAL_PREFIXES = ['docs/reference/'];
 
 function idFromPath(relPath) {
   const base = path.posix.basename(relPath);

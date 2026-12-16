@@ -119,23 +119,17 @@ const workflows = fs
     name,
     text: fs.readFileSync(path.join(root, '.github/workflows', name), 'utf8'),
   }));
-const approvedArtifactUse = {
-  workflow: 'devai-local-rc-verify.yml',
-  reference: 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02',
-};
 const artifactUses = workflows.flatMap(({ name, text }) =>
   [...text.matchAll(/actions\/upload-artifact@[^\s#]+/gu)].map((match) => ({
     workflow: name,
     reference: match[0],
   })),
 );
-if (
-  artifactUses.length !== 1 ||
-  artifactUses[0]?.workflow !== approvedArtifactUse.workflow ||
-  artifactUses[0]?.reference !== approvedArtifactUse.reference
-) {
+if (artifactUses.length !== 0) {
   failures.push(
-    'PEC PR #35 is not superseded: expected exactly the immutable DEVAI verification-summary upload',
+    `PEC PR #35 is not superseded: DETRAN workflows must not upload artifacts (found ${artifactUses
+      .map(({ workflow, reference }) => `${workflow}: ${reference}`)
+      .join(', ')})`,
   );
 }
 

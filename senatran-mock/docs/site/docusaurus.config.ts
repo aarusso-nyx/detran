@@ -5,8 +5,8 @@ import type * as Preset from '@docusaurus/preset-classic';
  * Docusaurus configuration for the SENATRAN mock documentation site.
  *
  * The docs live under `docs/` at the repo root (one level up from this site
- * directory), so `docs/start/` is the content root. This site is the DEVAI
- * docs-governance publishing substrate; it is optional to build locally.
+ * directory), so `docs/start/` is the content root. It is optional to build
+ * locally.
  */
 const config: Config = {
   title: 'SENATRAN Mock',

@@ -15,7 +15,7 @@ O pin STYNX de `main` (1.4.0) não muda por causa da prévia (OD-C3-005). Este d
 e detalha o §Contrato de `work/rounds/R-0033/plan.md`, incorpora o layout fixo do módulo de
 prévia (decisões M1…M6 do maestro) sem renomear nada e fixa as decisões que o layout deixou em
 aberto (§9). O inventário rota × fixture × estado que ele rege está em
-`work/rounds/R-0033/inventory-rait-web.md`; o padrão de ligação que as rodadas J usam depois está
+`docs/framework/arch/rait-preview-inventory.md` (antes `work/rounds/R-0033/inventory-rait-web.md`); o padrão de ligação que as rodadas J usam depois está
 em `frontend-wiring-pattern.md`.
 
 Quem segue este contrato **literalmente**: o Inspector (TASK-0002 specs; TASK-0005 roteiro e

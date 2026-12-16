@@ -8,11 +8,6 @@ rules and `CODESTYLE.md` for style.
 - Node 24 (`.nvmrc`), pnpm 9 (`corepack enable` or install pnpm ≥9).
 - A local PostgreSQL. Dev default targets Postgres.app 18 on
   `localhost:5432` with trust auth (`postgres://postgres@localhost:5432/senatran`).
-- The DEVAI CLI, installed at the `detran` monorepo root (`@aarusso-nyx/devai` 1.4.5
-  from GitHub Packages) — governance commands run via `pnpm exec devai …` from
-  within this package (workspace-hoisted), or `pnpm --filter senatran-mock run
-devai:doctor` etc. from the monorepo root. Ported (W0.2) from a sibling
-  `../devai` checkout — see `DESIGN-DECISIONS.md` D-0012.
 
 ## Setup
 
@@ -37,7 +32,6 @@ pnpm start:dev
 | Contract check         | `pnpm openapi:check`                             |
 | Rebuild seed data      | `pnpm seed:generate` then `pnpm db:reset`        |
 | Local gate             | `pnpm check`                                     |
-| DEVAI health           | `pnpm devai:doctor`                              |
 
 ## Database changes
 
@@ -59,9 +53,9 @@ DDL set is canonical.
 ## Definition of done
 
 `pnpm check` passes, the new/changed behavior is covered at the right tiers,
-the applicable root DEVAI checks remain green, and an evidence record is emitted for the phase.
+and the applicable root checks remain green.
 
 ## Commits
 
-Conventional, imperative subject lines. Do not commit `.env`, `dist/`, or volatile
-`.devai/state/` artifacts (see `.gitignore`). Never commit real personal data.
+Conventional, imperative subject lines. Do not commit `.env`, `dist/` or
+`coverage/` (see `.gitignore`). Never commit real personal data.

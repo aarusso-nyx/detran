@@ -44,7 +44,7 @@ Prévia executável, honesta e baseada em fixtures do console (R-0033, campanha 
 para revisão UI/UX sem backend. Contrato normativo:
 [`frontend-preview-mode.md`](../../../docs/framework/arch/frontend-preview-mode.md); roteiro da
 jornada JW-01 (analista) em
-[`work/rounds/R-0033/preview/rait-web/roteiro-jw-01.md`](../../../work/rounds/R-0033/preview/rait-web/roteiro-jw-01.md).
+[`work/rounds/R-0033/preview/rait-web/roteiro-jw-01.md`](https://github.com/aarusso-nyx/detran/blob/71d24465e539fe2755692c18c527793445b7cbba/work/rounds/R-0033/preview/rait-web/roteiro-jw-01.md).
 
 **Dados fictícios; nenhuma chamada a `/v1`.** Tudo vem de
 `docs/framework/arch/fixtures/rait-fixtures.json` e `calendar-2026.json` (servidos em
