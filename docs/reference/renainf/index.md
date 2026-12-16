@@ -39,5 +39,6 @@ arquivo, com SHA-256, em
 ## Estado da implementação
 
 O pacote de origem não continha código. Os pacotes de trabalho `WP-01` a `WP-12`
-(`especificacao/11-plano-de-trabalho.md`) não foram iniciados; o simulador ainda não existe. A
-casa e a pilha da implementação são uma decisão pendente do Owner (ADR-0065 §Open decision).
+(`especificacao/11-plano-de-trabalho.md`) não foram iniciados; o simulador ainda não existe. Por
+decisão do Owner (2026-12-16, ADR-0065 opção C), ele será um módulo separado dentro do
+`senatran-mock`, na pilha do `senatran-mock`, sem importar nada de `domain/renainf`.

@@ -119,4 +119,4 @@ não uma citação, e não muda.
 
 ## RENAINF transactional corpus
 
-- [ADR-0065: Absorb the RENAINF-MOCK specification package](ADR-0065-renainf-transactional-mock-corpus.md) — **Proposed**, Architect 2026-12-16; corpus imported and hash-pinned, simulator home/stack awaits the Owner.
+- [ADR-0065: Absorb the RENAINF-MOCK specification package](ADR-0065-renainf-transactional-mock-corpus.md) — **Accepted** 2026-12-16; corpus imported and hash-pinned; simulator lives in `senatran-mock` (Owner option C).

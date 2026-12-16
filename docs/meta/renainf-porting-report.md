@@ -73,7 +73,8 @@ Acceptance criteria of `especificacao/01-brief-e-isencao.md`: 0 of 5 met.
 
 ## Open items
 
-1. Owner decision on the simulator's home and stack (ADR-0065 §Open decision).
+1. Decided 2026-12-16 (Owner, option C): the simulator is a separate module inside `senatran-mock`,
+   on its NestJS stack, isolated from `domain/renainf` (ADR-0065 §Implementation home).
 2. Retire the local origin folder after this PR merges (ADR-0004 freeze); the manifest digest
    identifies the snapshot.
 3. The package's own pending items stay open: official Infraction and Issuing-Agency tables

@@ -2,8 +2,8 @@
 
 ## Status
 
-Proposed (Architect, 2026-12-16). Decisions 1–5 are delivered by the absorption PR. The
-implementation home and stack (§Open decision) await the Owner.
+Accepted (Architect, 2026-12-16). Decisions 1–5 are delivered by the absorption PR. The
+implementation home was decided by the Owner on 2026-12-16: option C (§Implementation home).
 
 ## Context
 
@@ -57,7 +57,7 @@ batch files (PA, CO/CD/CE, MC, CS, BT, images).
    institutional material, in `docs/_ia/publication.json`, `docs/site/scripts/sync-docs.mjs` and the
    publication dry run.
 
-## Open decision (Owner)
+## Implementation home (Owner decision, 2026-12-16: option C)
 
 Where and on what stack the simulator is implemented. The package prescribes TypeScript + Next.js
 (App Router) + PostgreSQL in **one container**, with no external services
@@ -69,7 +69,18 @@ Where and on what stack the simulator is implemented. The package prescribes Typ
 - **B — same location, rebased on detran's stack (NestJS, no STYNX)**: one fewer framework in the
   monorepo, at the cost of amending the package's prescriptive document 06 by a recorded decision.
 - **C — RENAINF protocol inside `senatran-mock`**: smallest footprint, but mixes the independent
-  oracle with the REST approximation that the oracle is meant to test.
+  oracle with the REST approximation that the oracle is meant to test. **Chosen by the Owner.**
+
+Consequences of C, binding on the implementation:
+
+- The simulator is a separate module of `senatran-mock` (working name `domain/renainf-serpro`),
+  on `senatran-mock`'s stack (NestJS 11, plain `pg`, D-0001 standalone exception). Document 06 of
+  the package (Next.js, single container, panel) is amended by this decision; the protocol, the
+  control API, the data model invariants and the conformance criteria of documents 03–10 are not.
+- Decision 4 still holds inside `senatran-mock`: the module must not import from, or share tables
+  with, `domain/renainf` (the REST approximation). A boundary check enforces it before WP-03 merges.
+- The fixed-width transport (`/m/{mundo}/transacao`, `text/plain; charset=ISO-8859-1`) is served
+  on its own route prefix, distinct from the `/v1` WSDenatran convention.
 
 ## Consequences
 
