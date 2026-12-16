@@ -168,8 +168,16 @@ exec ${JSON.stringify(process.execPath)} "$@"`,
         // The process may already have been cleaned up by the stack.
       }
     }
-    rmSync(stateDir, { recursive: true, force: true });
-    rmSync(bin, { recursive: true, force: true });
+    // A SIGTERMed process can still write into stateDir while it exits;
+    // retry ENOTEMPTY instead of failing the test on the cleanup race.
+    const cleanup = {
+      recursive: true,
+      force: true,
+      maxRetries: 10,
+      retryDelay: 50,
+    };
+    rmSync(stateDir, cleanup);
+    rmSync(bin, cleanup);
   }
 
   return { backendEnvironment, callsPath, dispose, invoke, startedPids };

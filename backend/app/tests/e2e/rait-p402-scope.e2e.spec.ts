@@ -26,7 +26,7 @@ type MethodDisposition = {
 const manifest = JSON.parse(
   readFileSync(
     new URL(
-      '../../../../work/rounds/R-0025/reports/P4-02-S1-method-dispositions.json',
+      '../../../../docs/framework/arch/rait-p402-method-dispositions.json',
       import.meta.url,
     ),
     'utf8',

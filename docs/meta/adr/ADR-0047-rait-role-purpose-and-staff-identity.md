@@ -15,7 +15,7 @@ formalize the supplemental ADRs and bounded P4-02 amendment, finish the T0 mappi
 and open a PR for review. Preserve local and scorecard work.”
 
 The exact approved role matrix is materialized in
-[the T0 access map](../../../work/rounds/R-0025/contracts/P4-02-T0-access-map.md).
+[the T0 access map](https://github.com/aarusso-nyx/detran/blob/71d24465e539fe2755692c18c527793445b7cbba/work/rounds/R-0025/contracts/P4-02-T0-access-map.md).
 Every decision requires authenticated tenant context, actual role, action
 permission, one complete purpose, its authorized scope and no case impediment.
 Explicit permissions and administrative/wildcard status do not replace scope.
@@ -44,7 +44,7 @@ including source and target parents during reparenting; no parallel bypass route
 - HR/finance/BI/integration/administrative roles: existing contracted functional
   projections only. No blanket case merits from role/status/permission alone.
 
-The [closed triage field map](../../../work/rounds/R-0025/contracts/P4-02-T0-triage-fields.md)
+The [closed triage field map](https://github.com/aarusso-nyx/detran/blob/71d24465e539fe2755692c18c527793445b7cbba/work/rounds/R-0025/contracts/P4-02-T0-triage-fields.md)
 limits the projection even when the parent case is authorized. No attachment,
 binary/signed URL, new trust provider or unrelated command is activated.
 

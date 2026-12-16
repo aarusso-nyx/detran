@@ -155,7 +155,7 @@ function disposition(relative) {
     return [
       'placeholder',
       'superseded',
-      '.devai/pin/constitution.md; pnpm check',
+      'docs/meta/adr/ADR-0063-remove-devai.md; pnpm check',
       'it.todo-only generated DEVAI placeholder',
     ];
   }

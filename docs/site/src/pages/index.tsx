@@ -33,12 +33,11 @@ export default function Home(): JSX.Element {
             <Link to="/docs/framework">Explore the framework</Link>
           </section>
           <section className="col col--4">
-            <h2>Law</h2>
+            <h2>Decisions</h2>
             <p>
-              The exact DEVAI Constitution binding and DETRAN governance
-              records.
+              Architecture decision records and the DETRAN decision ledgers.
             </p>
-            <Link to="/docs/reference/law">Inspect the binding</Link>
+            <Link to="/docs/meta/adr">Read the decisions</Link>
           </section>
           <section className="col col--4">
             <h2>Operations</h2>

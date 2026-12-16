@@ -18,8 +18,8 @@ C-0003 §4/A-C2-16 determinam a execução atual para infrações. Port/merge de
 não certifica jornada produtiva. R-0033 integrou prévias RAIT/Portal e fechou PC-0021; R-0025 integrou admissibilidade por #193 e proteção de escopo/replay por #203;
 claim/risk/legado e a jornada integral continuam pendentes, com S2 aprovada e ainda não integrada;
 R-0020 permanece aberta, R-0022 parada; há contratos, testes e implementações
-parciais em R-0023/R-0025…0032 fora de main. Consulte o
-[estado por rodada](work/rounds/README.md) e a
+parciais em R-0023/R-0025…0032 fora de main. Os registros de rodada (`work/rounds/`) e de
+fechamento (`record/`) saíram com o DEVAI (ADR-0063) e estão no histórico do git. Consulte a
 [fila reconciliada](docs/meta/knowledge-base/backlog.md#reconciliação-em-2026-10-18--fila-de-execução-atual)
 antes de abrir ou recriar trabalho. R-0034/35 são planejadas, não executadas.
 
@@ -58,11 +58,11 @@ ADR-0021 (WP-A). Entry conditions and open decisions: `docs/meta/knowledge-base/
 ## Work-package state (R-0018, 2026-09-26)
 
 State of every work package of the five build packs in `docs/framework/arch/`, read from
-`docs/meta/agents/orchestra/waves.md` (wave plan and history) and the round closures in
-`record/proofs/compliance/closures/`. "Merged" means the round's pull requests are merged into
-`main`; the delivered scope, and what stayed out, is the one recorded in the build-pack section of
-each work package. Campaign C-0002 (R-0017…R-0032): `work/campaigns/C-0002-consolidacao.md`; round
-state: `work/rounds/README.md`.
+`docs/meta/agents/orchestra/waves.md` (wave plan and history) and the round closures that were
+recorded under `record/proofs/compliance/closures/` until DEVAI was removed (ADR-0063; see git
+history). "Merged" means the round's pull requests are merged into `main`; the delivered scope, and
+what stayed out, is the one recorded in the build-pack section of each work package. Campaign
+C-0002 (R-0017…R-0032) and the round state lived in `work/` (removed with DEVAI; see git history).
 
 | App       | Work packages          | Round               | Merge PRs               | Closure | State                                                    |
 | --------- | ---------------------- | ------------------- | ----------------------- | ------- | -------------------------------------------------------- |

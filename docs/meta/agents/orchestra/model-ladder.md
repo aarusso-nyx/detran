@@ -1,7 +1,6 @@
 # Escada de modelos e escolha por tarefa
 
-**Autoridade:** Architect. Heurística revisável a cada rodada (registrar ajustes em `waves.md`
-§Histórico); não é texto constitucional (Art. 23: famílias concretas são política F5).
+**Autoridade:** Architect. Heurística revisável (registrar ajustes em `waves.md` §Histórico).
 
 ## Famílias e níveis (OD-C2-003, decisão do Owner de 2026-09-26)
 
@@ -36,7 +35,7 @@ fase de planejamento.
 
 ## Escolha por tipo de tarefa
 
-| Tipo de tarefa                                                                | Papel Art. 7                                                     | Nível                                                | Esforço | Família                                                                                   |
+| Tipo de tarefa                                                                | Papel                                                            | Nível                                                | Esforço | Família                                                                                   |
 | ----------------------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------- | ------- | ----------------------------------------------------------------------------------------- |
 | Decompor a frente, escrever prompts, decidir modelagem em RGR                 | Architect                                                        | grande                                               | máximo  | a do maestro                                                                              |
 | Blueprint, DDL, guardas de transição, contrato de comando                     | Architect                                                        | médio                                                | alto    | mesma do maestro                                                                          |
@@ -46,9 +45,8 @@ fase de planejamento.
 | Fichas de tela, contratos de payload, i18n, glossários                        | Architect (`transcriber-docs`); Engineer para contrato em código | pequeno                                              | baixo   | mesma do maestro (Claude tende a render melhor em coerência com o corpus e documentação)  |
 | Frontend Angular 22 sobre `@detran/ui` e STYNX                                | Engineer                                                         | médio                                                | médio   | mesma do maestro                                                                          |
 | Revisão de prompts e de entregas                                              | Auditor (soft gate)                                              | médio; grande se a frente muda DDL/política/contrato | alto    | **outra** família                                                                         |
-| Auditoria pós-merge (`audit observe`)                                         | Auditor                                                          | rotina DEVAI                                         | —       | —                                                                                         |
 
-## Desempate (Art. 23, em nomes)
+## Desempate
 
 1. Mesma pergunta ao modelo da **outra família, mesmo nível** (Sol 6 ↔ Opus 5.5, Terra ↔ Opus 5.5, Luna ↔ Sonnet 5).
 2. Se persistir: **nível acima da mesma família** do maestro.

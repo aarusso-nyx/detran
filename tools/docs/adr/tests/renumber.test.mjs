@@ -215,7 +215,7 @@ test('C-01-33 dado um livePath sob um prefixo do §5.5 (historicalPrefixes/outOf
   await withRoot(
     (root) => {
       buildBaseTree(root, {
-        config: baseRenumberConfig({ livePaths: ['record/x.md'] }),
+        config: baseRenumberConfig({ livePaths: ['docs/reference/x.md'] }),
       });
     },
     async (root) => {

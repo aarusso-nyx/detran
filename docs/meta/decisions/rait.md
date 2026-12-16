@@ -75,7 +75,7 @@ issuance procedure). Do not build the outside-SNE document-issuance path yet.
 D1–D11 are recorded additively in the [RAIT decision register](../knowledge-base/open-decisions-rait.md).
 D8–D11 approve bounded role-purpose reads, canonical authenticated staff identity,
 provenance-qualified legacy defense compatibility and current-risk prerequisites.
-Supplemental ADR0047/48/49 and [P4-02 amendment A1](../../../work/rounds/R-0025/reports/P4-02-D8-D11-bounded-amendment.md)
+Supplemental ADR0047/48/49 and [P4-02 amendment A1](https://github.com/aarusso-nyx/detran/blob/71d24465e539fe2755692c18c527793445b7cbba/work/rounds/R-0025/reports/P4-02-D8-D11-bounded-amendment.md)
 close T0 design classification while leaving runtime implementation, production
 qualification and R-0025 closure unexecuted. Earlier decisions above retain their
 historical sources; no numeric deadline, threshold or institutional appointment is
