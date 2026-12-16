@@ -320,7 +320,8 @@ Um `InboundEndpoint` é a contraparte declarativa da conexão para quem chama o 
 ```ts
 export interface InboundEndpointSpec {
   readonly id: string; // 'renach-toxicology'
-  readonly path: `/integrations/inbound/${string}`;
+  readonly path: `/v1/integrations/inbound/${string}`; // caminho canônico de endpoints novos
+  readonly aliases?: readonly `/v1/${string}`[]; // caminhos públicos já publicados, preservados
   readonly verifier: {
     scheme: 'hmac-sha256';
     signedTemplate: string; // '{timestamp}.{tenant}.{eventId}.{body}'
@@ -343,7 +344,11 @@ da ADR-0067 com `detranRequestIdOptions()`: o servidor gera um `X-Request-Id` UU
 o cabeçalho falta em `POST …/callbacks/renach`, `POST …/callbacks/toxicology` e
 `GET /v1/ops/stream`, e mantém o SM-15 em todas as outras rotas. Esta ADR não muda essa
 política. Propõe apenas que, a partir da Fase 4, a lista de rotas de webhook dessa opção seja
-derivada dos `InboundEndpoint` declarados, em vez de mantida à mão.
+derivada dos `InboundEndpoint` declarados, em vez de mantida à mão. A derivação inclui `path`
+e todos os `aliases`. Os webhooks atuais migram com o caminho publicado como alias
+(`/v1/ch/transmissions/callbacks/renach` e `/v1/ch/transmissions/callbacks/toxicology`),
+de modo que o contrato HTTP público e a exceção de `X-Request-Id` não mudam. Retirar um
+alias é mudança de contrato público, com aviso aos chamadores.
 
 `requestId` representa essa política por endpoint:
 
