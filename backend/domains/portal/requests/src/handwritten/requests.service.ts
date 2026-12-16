@@ -17,6 +17,7 @@ import {
   SqlTeatEventOutbox,
   TEAT_EVENT_OUTBOX,
   assertIfMatch,
+  detranErrorBody,
   type TeatEventOutbox,
 } from '@detran/shared';
 import {
@@ -888,11 +889,7 @@ export class PortalRequestsService {
         context: { protocol: number, retryPolicy: 'pendencia_interna' },
         cause: error,
       });
-      await begun.record(502, {
-        code: failure.code,
-        message: failure.message,
-        context: failure.context,
-      });
+      await begun.record(502, detranErrorBody(failure));
       throw commitThenThrow(failure);
     }
     let version = await this.bump(
