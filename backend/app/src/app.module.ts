@@ -21,6 +21,7 @@ import {
   generateRequestId,
   RequestContext,
   RequestContextMutator,
+  StynxCoreModule,
 } from '@stynx-nyx/core';
 import { headerToString } from '@stynx-nyx/contracts';
 import { Database, StynxDataModule } from '@stynx-nyx/data';
@@ -37,6 +38,7 @@ import {
 } from '@stynx-nyx/auth';
 import { StynxSessionsModule } from '@stynx-nyx/sessions';
 import { defer, from, mergeMap, Observable } from 'rxjs';
+import { z } from 'zod';
 import { createSenatranAdapter } from '@detran/senatran-adapter';
 import { SefazHttpAdapter } from '@detran/sefaz-adapter';
 import { CognitoIdentityProviderClient } from '@aws-sdk/client-cognito-identity-provider';
@@ -110,6 +112,7 @@ import {
   detranFullAuthOptions,
   detranPipelineSqlExecutor,
   detranPipelineOptions,
+  detranRequestIdOptions,
   detranPersistentPipelineStore,
   detranTenantMembershipVerifier,
   detranStorageOptions,
@@ -805,6 +808,14 @@ export class AppModule {
     return {
       module: AppModule,
       imports: [
+        // Server-minted X-Request-Id only for the routes in
+        // detranRequestIdOptions() (ADR-0063 item 2); STYNX merges these
+        // rules with the strict default of every other core import.
+        StynxCoreModule.forRoot({
+          appName: 'detran-backend',
+          schema: z.object({}),
+          requestId: detranRequestIdOptions(),
+        }),
         StynxLoggingModule.forRoot({
           level: process.env.LOG_LEVEL ?? 'info',
           redactPaths: ['authorization', 'cookie', 'set-cookie'],

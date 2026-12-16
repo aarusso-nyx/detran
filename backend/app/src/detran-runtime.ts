@@ -21,6 +21,7 @@ import {
   generateRequestId,
   RequestContext,
   RequestContextMutator,
+  type StynxRequestIdOptions,
 } from '@stynx-nyx/core';
 import {
   Database,
@@ -1049,6 +1050,12 @@ export function detranHealthOptions(
 ): StynxHealthModuleOptions {
   return {
     appInfo: { name: 'detran-backend', stack: 'nestjs-postgresql-postgis' },
+    // STYNX 3.1.0 makes /healthz and /readyz public under the global
+    // StynxAuthGuard (stynx#429). Outside local profiles a failing /readyz
+    // answers only { status: 'error' }, without dependency causes (ADR-0063).
+    readinessDetails: isLocalRuntimeProfile(detranRuntimeProfile())
+      ? 'expose'
+      : 'omit',
     pgCheck: () => readiness.check(),
     ...(sessions
       ? {
@@ -1056,6 +1063,31 @@ export function detranHealthOptions(
           jwksCheck: () => sessions.checkJwks(),
         }
       : {}),
+  };
+}
+
+/**
+ * STYNX 3.x requires a client-minted UUIDv7 `X-Request-Id` on every non-probe
+ * request (SM-15, D-014). STYNX 3.1.0 `requestId.mintWhenAbsent` lets the
+ * server mint one, flagged `requestIdServerMinted`, only on routes whose
+ * callers cannot send it (ADR-0063 item 2):
+ *
+ * - the RENACH and PEC toxicology webhooks, posted by external systems and
+ *   authenticated by `RenachWebhookGuard`;
+ * - the TEAT web SSE stream, read by the browser's native `EventSource`,
+ *   which cannot set request headers.
+ *
+ * A present but malformed header is still rejected on these routes. Every
+ * other route, including the portal, RAIT and dashboard streams (read through
+ * the STYNX `HttpClient`), keeps the strict rule.
+ */
+export function detranRequestIdOptions(): StynxRequestIdOptions {
+  return {
+    mintWhenAbsent: [
+      { method: 'POST', path: '/v1/ch/transmissions/callbacks/renach' },
+      { method: 'POST', path: '/v1/ch/transmissions/callbacks/toxicology' },
+      { method: 'GET', path: '/v1/ops/stream' },
+    ],
   };
 }
 
