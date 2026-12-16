@@ -2,7 +2,7 @@
 
 Este diretório é a cópia canônica, no detran, do pacote **RENAINF-MOCK**: a especificação completa
 de um simulador do RENAINF construída a partir do _Manual RENAINF (Transacional), Usuário DETRAN,
-v11.5.0 (junho/2026)_ do SERPRO. Ele foi absorvido pela [ADR-0063](../../meta/adr/ADR-0063-renainf-transactional-mock-corpus.md);
+v11.5.0 (junho/2026)_ do SERPRO. Ele foi absorvido pela [ADR-0065](../../meta/adr/ADR-0065-renainf-transactional-mock-corpus.md);
 o inventário de paridade está em
 [renainf-porting-report.md](../../meta/renainf-porting-report.md) e a correspondência arquivo a
 arquivo, com SHA-256, em
@@ -23,7 +23,7 @@ arquivo, com SHA-256, em
 3. **Regra de isenção.** O simulador é implementado a partir do manual, não de código ou de
    simuladores existentes. Quem implementar o simulador não deve usar como referência
    `senatran-mock/domain/renainf`, `packages/senatran-adapter` nem os domínios `inf/*` do backend
-   (ver ADR-0063 §Decision 4).
+   (ver ADR-0065 §Decision 4).
 4. **Nada daqui é publicado no site de documentação.** O diretório está excluído em
    `docs/_ia/publication.json` e no sincronizador do site, como o material institucional.
 5. **Nenhum dado real de pessoa ou veículo** entra no simulador; a semente é sintética.
@@ -40,4 +40,4 @@ arquivo, com SHA-256, em
 
 O pacote de origem não continha código. Os pacotes de trabalho `WP-01` a `WP-12`
 (`especificacao/11-plano-de-trabalho.md`) não foram iniciados; o simulador ainda não existe. A
-casa e a pilha da implementação são uma decisão pendente do Owner (ADR-0063 §Open decision).
+casa e a pilha da implementação são uma decisão pendente do Owner (ADR-0065 §Open decision).

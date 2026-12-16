@@ -1,6 +1,6 @@
 # RENAINF-MOCK → detran porting report (parity inventory)
 
-Absorption date: 2026-12-16. Decision record: [ADR-0063](adr/ADR-0063-renainf-transactional-mock-corpus.md).
+Absorption date: 2026-12-16. Decision record: [ADR-0065](adr/ADR-0065-renainf-transactional-mock-corpus.md).
 File-level evidence: [renainf-import-manifest.json](knowledge-base/renainf-import-manifest.json).
 
 ## Source identity
@@ -73,7 +73,7 @@ Acceptance criteria of `especificacao/01-brief-e-isencao.md`: 0 of 5 met.
 
 ## Open items
 
-1. Owner decision on the simulator's home and stack (ADR-0063 §Open decision).
+1. Owner decision on the simulator's home and stack (ADR-0065 §Open decision).
 2. Retire the local origin folder after this PR merges (ADR-0004 freeze); the manifest digest
    identifies the snapshot.
 3. The package's own pending items stay open: official Infraction and Issuing-Agency tables

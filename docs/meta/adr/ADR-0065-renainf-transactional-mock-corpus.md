@@ -1,4 +1,4 @@
-# ADR-0063: Absorb the RENAINF-MOCK specification package as the canonical RENAINF transactional corpus
+# ADR-0065: Absorb the RENAINF-MOCK specification package as the canonical RENAINF transactional corpus
 
 ## Status
 
@@ -78,6 +78,6 @@ Where and on what stack the simulator is implemented. The package prescribes Typ
 - The repository grows by about 54 MB, all in a directory excluded from formatting and publication.
 - `RenainfPort` real mode currently assumes a REST transport. Reaching SERPRO requires a
   fixed-width message codec and an asynchronous transport adapter. This input goes to the
-  integration driver/adapter model under design in parallel.
+  integration driver/adapter model under design in parallel (ADR-0064).
 - The package's open questions to SERPRO (`especificacao/12-lacunas-e-pendencias.md`) remain open;
   absorbing the package does not settle any of them.

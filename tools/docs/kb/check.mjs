@@ -246,7 +246,7 @@ if (!existsSync(manifestPath)) {
   }
 }
 
-// RENAINF-MOCK absorption (ADR-0063): every source file is accounted for, and imported or
+// RENAINF-MOCK absorption (ADR-0065): every source file is accounted for, and imported or
 // deduplicated bytes stay identical to the source (the package's literal and effective layers
 // are consumed by hash-sensitive conformance vectors).
 const renainfManifestPath = path.join(

@@ -1,6 +1,6 @@
 # Localização canônica dos anexos já presentes no detran
 
-Ao absorver o pacote RENAINF-MOCK no detran (ADR-0063), os arquivos abaixo **não** foram copiados
+Ao absorver o pacote RENAINF-MOCK no detran (ADR-0065), os arquivos abaixo **não** foram copiados
 para esta pasta porque já existiam no repositório com o **mesmo conteúdo byte a byte** (SHA-256
 idêntico). A cópia canônica é a da coluna "Arquivo no detran"; a correspondência completa, com os
 hashes, está em `docs/meta/knowledge-base/renainf-import-manifest.json` (disposição `deduplicated`).
