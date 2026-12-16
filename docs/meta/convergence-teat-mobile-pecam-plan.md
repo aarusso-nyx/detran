@@ -100,11 +100,19 @@ O frontend React não entra como código: a Clínica no detran é Angular sobre 
 
 ### 2.3 teat-mobile-expo
 
-O app de campo real é `codexmark/teat-mobile-expo` (Expo/React Native, OTA servido pela retaguarda
-— `detran-teat` ADR-0010), referido em `detran-teat/README.md` e em várias decisões. **Esta sessão
-não tem acesso** a esse repositório (conta `codexmark`), e ele não está em
-`/Volumes/Development/projects/stech`. O que se sabe dele vem do contrato que a API do
-`detran-teat` serve (`/v1/mobile-*`, `/v1/offline-sync/*`, provisionamento, OTA).
+O app de campo real é `aarusso-nyx/teat-mobile-expo` (lido em `7ba7f53`, 2026-12-13): Expo 57,
+React Native 0.86, app `0.7.3`, ~90 mil linhas em `src/`, 24 ADRs próprios, 508 commits (97 % de
+Mark Mesquita), sem CI (o gate é local e versionado em `docs/testing/TEST-REPORT.md`). Recebe OTA
+servido pela retaguarda (`detran-teat` ADR-0010) e gera um APK por órgão e ambiente (ADR-017 do app).
+
+O app fala só com a API do TEAT (ADR-016/ADR-020 do app) e usa os caminhos do `detran-teat`:
+`/v1/offline-sync/*` (17 caminhos), `/v1/mobile-bootstrap`, `/v1/mobile-devices/*`,
+`/v1/mobile-device-activations`, `/v1/mobile-device-attestation`, `/v1/normative-catalog/*`,
+`/v1/evidence-custody/*`, `/v1/ait-lifecycle/*`, `/v1/geo/*`, `/v1/external-queries/*`. O
+`detran` publica essas capacidades sob `/v1/ops/*` e `/v1/inf/*`. Pela DT-135 o app segue como está,
+então o backend do `detran` precisa servir o contrato do app (camada de compatibilidade de rotas ou
+rotas com os mesmos caminhos), provado por teste de contrato contra o cliente
+`src/api/teat-backend-client.ts`.
 
 No `detran`, `apps/teat/mobile` é Angular/Capacitor, entregue como _build_ de homologação com dados
 sintéticos (ADR-0033); o caminho de produção está fechado (issues #108–#112).
@@ -145,7 +153,7 @@ retaguarda web vai para Central e só o app vai para Campo.
 | O2  | App de campo (TYX Campo): Expo/React Native atual ou Angular/Capacitor do detran                    | (a) manter o Expo e o detran servir o contrato dele; (b) evoluir o `apps/teat/mobile` Angular e aposentar o Expo                            | **Decidido (Owner, 2026-12-16, DT-135): (a).** O Expo segue como TYX Campo; o detran serve o contrato dele.                                                      |
 | O3  | Base de cada módulo duplicado (RAIT/Pauta, Portal, AIT, campo): qual implementação prevalece        | (a) a do detran, completando com a origem; (b) a da origem, adaptada ao kernel do detran; (c) decidir por módulo pela paridade com o corpus | _(c), com a regra-padrão "prevalece quem cobre mais UC/RN com teste"; pelos números, appeals, integrations, offline e mobile-operations tendem a vir da origem._ |
 | O4  | Topologia multi-órgão: um ambiente por órgão (teat ADR-0013) ou tenants num banco (detran ADR-0002) | (a) adotar ADR-0013 no detran (RLS continua como 2ª barreira); (b) manter multi-tenant compartilhado                                        | _(a) é compatível com ADR-0002 dentro do ambiente e só muda a implantação; precisa de ADR no detran._                                                            |
-| O5  | Acesso ao `codexmark/teat-mobile-expo`                                                              | conceder leitura à integração GitHub do projeto ou trazer o repo para `aarusso-nyx`                                                         | necessário antes da onda W4                                                                                                                                      |
+| O5  | Acesso ao `teat-mobile-expo`                                                                        | —                                                                                                                                           | **Resolvido (2026-12-16):** o repositório é `aarusso-nyx/teat-mobile-expo` e está acessível.                                                                     |
 
 ## 6. Plano em ondas
 
@@ -160,7 +168,7 @@ DDL, testes, decisões D-0xx absorvidas) em `docs/meta/convergence/<módulo>.md`
 | W2   | Fundação: `agency-context` (instalação, órgão em contexto, marca → tokens TYX), `auditgov`, `snapshots`, `shared` (tenant scope, idempotência D-050) | W1              |
 | W3   | Integrações: GETRAN-AM, RENAINF EV01, fichas de conexão e cofre como drivers do `senatran-adapter` (junto com frentes 2 e 3)                         | W2, frente 3    |
 | W4   | Núcleo de fiscalização: `normative`, `ait` (D-088…D-090), `alcohol`, `measures`, `evidence`                                                          | W2, W3          |
-| W5   | Campo: `ops-mobile-operations`, `offline-sync`, provisionamento KMS (D-084…D-087), OTA; contrato do TYX Campo                                        | W4, O2, O5      |
+| W5   | Campo: `ops-mobile-operations`, `offline-sync`, provisionamento KMS (D-084…D-087), OTA; contrato do TYX Campo                                        | W4              |
 | W6   | TYX Pauta e Portal: `appeals` (266 rotas) contra `inf/rait-*` e `portal/*`, por capacidade                                                           | W4, O3          |
 | W7   | `crash` → `est/crash` (TYX Informe), `reporting-bi` → dashboard/Atlas                                                                                | W4              |
 | W8   | Frentes web: retaguarda → TYX Central (`apps/teat/web`), console RAIT → TYX Pauta, Portal                                                            | W4–W6, frente 5 |
