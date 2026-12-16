@@ -22,9 +22,11 @@ const ALL: readonly TyxGroup[] = ['fiscalizacao', 'sinistros', 'habilitacao'];
 export const TYX_PRODUCTS: Readonly<Record<TyxApp, TyxProduct>> = {
   campo: {
     key: 'campo',
-    name: tokens.kit.produtos.campo.nome,
+    // Owner, 2026-12-16 (ADR-0066): TYX Campo is renamed TYX Talão. The vendored TYX kit 0.9.0
+    // still says "TYX Campo" and keys the product `campo`; the key follows the kit.
+    name: 'TYX Talão',
     groups: ['fiscalizacao'],
-    legacy: 'TEAT (aplicativo do agente)',
+    legacy: 'TEAT (aplicativo do agente); TYX Campo',
     workspace: '@detran/teat-mobile',
   },
   pauta: {

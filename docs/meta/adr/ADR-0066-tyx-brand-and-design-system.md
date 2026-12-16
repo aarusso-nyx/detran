@@ -38,20 +38,27 @@ yellow theme.
    plus the product name, accents preserved. Historical acronyms stay valid in manuals,
    integrations, code and legal/technical references.
 
-   | TYX product | Route key | Group                   | Historical name in detran       | detran workspace today        |
-   | ----------- | --------- | ----------------------- | ------------------------------- | ----------------------------- |
-   | TYX Campo   | `campo`   | TYX Fiscalização        | TEAT (agent app)                | `apps/teat/mobile`            |
-   | TYX Pauta   | `pauta`   | TYX Fiscalização        | RAIT                            | `apps/rait/web`               |
-   | TYX Clínica | `clinica` | TYX Habilitação         | PEC / PECAM                     | `backend/domains/ch` (no app) |
-   | TYX Portal  | `portal`  | transversal (all three) | Portal do Cidadão               | `apps/portal/web`             |
-   | TYX Central | `central` | transversal (all three) | TEAT retaguarda (staff console) | `apps/teat/web`               |
-   | TYX Informe | `informe` | TYX Sinistros           | BOAT                            | `apps/boat/mobile`            |
-   | TYX Atlas   | `atlas`   | TYX Sinistros           | REAT                            | none                          |
+   | TYX product | Route key | Group                   | Historical name in detran   | detran workspace today                |
+   | ----------- | --------- | ----------------------- | --------------------------- | ------------------------------------- |
+   | TYX Talão   | `campo`\* | TYX Fiscalização        | TEAT (agent app); TYX Campo | `apps/teat/mobile`†                   |
+   | TYX Pauta   | `pauta`   | TYX Fiscalização        | RAIT                        | `apps/rait/web`                       |
+   | TYX Clínica | `clinica` | TYX Habilitação         | PEC / PECAM                 | `backend/domains/ch` (no app)         |
+   | TYX Portal  | `portal`  | transversal (all three) | Portal do Cidadão           | `apps/portal/web`                     |
+   | TYX Central | `central` | transversal (all three) | TEAT retaguarda; DASHBOARD  | `apps/teat/web`, `apps/dashboard/web` |
+   | TYX Informe | `informe` | TYX Sinistros           | BOAT                        | `apps/boat/mobile`†                   |
+   | TYX Atlas   | `atlas`   | TYX Sinistros           | REAT                        | none                                  |
 
    Groups organise the portfolio only; they have no mark, licence or app of their own.
-   `apps/dashboard/web` (Monitoramento) has no settled TYX product yet: it renders under the
-   neutral TYX Central scope and keeps its "Monitoramento" label until the Owner maps it
-   (TYX Atlas covers the crash-statistics screen D-13; the radars and alerts are Central-like).
+
+   **Owner decisions of 2026-12-16** (after the TYX 0.9.0 kit was cut):
+   - `apps/dashboard/web` (Monitoramento) **is TYX Central**, alongside the TEAT staff console.
+   - **TYX Campo is renamed TYX Talão.** \*The vendored kit still says "TYX Campo" and keys the
+     product `campo` (tokens, `data-app`, TYX ADR 0006 route key); detran keeps that key until
+     TYX publishes the rename, and `TYX_PRODUCTS.campo.name` already reads "TYX Talão".
+   - **The TEAT field app is split into TYX Talão and TYX Informe.** †Today the production
+     field app is `teat-mobile-expo` ([ADR-0068](ADR-0068-tyx-campo-expo-field-app.md)), and
+     the homologation build `apps/teat/mobile` mounts the BOAT extension (`apps/boat/mobile`);
+     the split belongs to the convergence work.
 
 2. **Design system as a vendored, pinned dependency.** `@detran/ui` vendors the generated
    TYX tokens, base styles, Angular bridge (CSS and `TyxScopeDirective`, `tyx-grid`,
@@ -65,15 +72,14 @@ yellow theme.
 
 3. **Per-app opt-in scope.** Each frontend root carries the scope of its product:
    `pauta` (RAIT shell, theme bound to the existing theme signal), `central` (TEAT web and
-   the monitoring console), `campo` (TEAT mobile) and `portal` (citizen shell). Titles and
+   the monitoring console, both titled "TYX Central"), `campo` (TEAT mobile, titled "TYX Talão") and `portal` (citizen shell). Titles and
    brand labels of internal consoles use the TYX names. **The citizen Portal keeps the agency
    identity** (TYX rule: in citizen service the agency identity prevails); the bridge renders
    its header with the agency colours (`--tyx-org-*`) and the visible name stays the tenant's.
 
-4. **Product boundaries recorded, not yet enforced.** TYX defines TYX Campo and TYX Informe as
-   distinct mobile apps with separate licensing (Campo offers no crash registration). Today
-   `apps/teat/mobile` mounts the BOAT extension. Splitting Informe into its own app belongs to
-   the convergence work; this ADR records the target only.
+4. **Product boundaries recorded, not yet enforced.** TYX Talão and TYX Informe are distinct
+   mobile apps with separate licensing (Talão offers no crash registration). Splitting the
+   TEAT field app into the two belongs to the convergence work; this ADR records the target only.
 
 ## Consequences
 

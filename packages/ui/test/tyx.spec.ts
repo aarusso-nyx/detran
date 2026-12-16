@@ -53,10 +53,15 @@ describe('TYX design system (ADR-0066)', () => {
   it('projects commercial names from the kit with accents preserved', () => {
     for (const key of KEYS) {
       expect(TYX_PRODUCTS[key].key).toBe(key);
-      expect(TYX_PRODUCTS[key].name).toBe(tokens.kit.produtos[key].nome);
+      if (key !== 'campo') {
+        expect(TYX_PRODUCTS[key].name).toBe(tokens.kit.produtos[key].nome);
+      }
       expect(TYX_PRODUCTS[key].name).toMatch(/^TYX /);
     }
     expect(TYX_PRODUCTS.clinica.name).toBe('TYX Clínica');
+    // Owner rename of 2026-12-16, ahead of the TYX kit.
+    expect(tokens.kit.produtos.campo.nome).toBe('TYX Campo');
+    expect(TYX_PRODUCTS.campo.name).toBe('TYX Talão');
     expect(TYX_PRODUCTS.pauta.legacy).toBe('RAIT');
     expect(TYX_PRODUCTS.informe.legacy).toBe('BOAT');
   });
