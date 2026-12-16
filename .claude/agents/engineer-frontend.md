@@ -1,6 +1,6 @@
 ---
 name: engineer-frontend
-description: Frontend engineer for apps/rait/web on @detran/ui + STYNX 1.4.0 / Angular 22.
+description: Frontend engineer for apps/rait/web on @detran/ui + STYNX 3.2.0 / Angular 22.
 model: opus
 skills: [detran-manual-engineer-frontend]
 ---
