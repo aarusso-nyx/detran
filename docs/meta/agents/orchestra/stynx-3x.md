@@ -1,6 +1,7 @@
 # Orquestra `stynx-3x` — adoção do STYNX 3.2.0
 
-**Autoridade:** Architect (proposta). **Estado:** aguardando aprovação do Owner (2026-12-16).
+**Autoridade:** Architect. **Estado:** aprovado pelo Owner em 2026-12-16 ("plano aceito. Prossiga"),
+com Q1–Q7 nas recomendações da §6; execução iniciada na mesma data.
 **Precede:** as absorções do TEAT, do PECAM e do mock Renainf
 ([plano de convergência](../../convergence-teat-mobile-pecam-plan.md), §4.5 e onda W0). A tela
 do PECAM (F5) continua depois do STYNX e do TYX, como o Owner decidiu em 2026-12-16.
@@ -148,7 +149,7 @@ Linha no histórico de `waves.md`; libera as absorções.
 | Revisão da outra família (bridge)                  | todo WP; nível grande em S4, S9, S11, S12, S13 |
 | Modelo de ameaça (`docs/meta/security/`)           | S3, S5, S9, S11                                |
 
-## 6. Decisões do Owner antes de abrir
+## 6. Decisões do Owner (aceitas como recomendadas em 2026-12-16)
 
 | #   | Questão                                                                             | Recomendação (opinião)                                                                                                                              |
 | --- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
