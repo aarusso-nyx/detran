@@ -1,0 +1,61 @@
+                                                                                                          Dicionário de Dados
+
+
+Valores:      Conforme Tabela de Unidades de Medida.
+
+
+
+LOCAL-EXPEDIÇÃO-CH-CONDUTOR⠀⠀⠀⠀Tamanho: 2⠀⠀⠀⠀Formato: ALFANUMÉRICO
+Descrição:⠀ Local onde foi expedida a Carteira de Habilitação do condutor.
+
+Críticas:     Quando se tratar de modelo de Carteira de Habilitação 1 – PGU ou 2 – RENACH, deve ser informada a UF de
+              expedição da CNH, pertencente a Tabela de UFs.
+              Quando se tratar de modelo de Carteira de Habilitação 3 – Carteira Estrangeira, deve ser informado o
+              código do país da CH, pertencente a Tabela de Países.
+              Quando se tratar de condutor não habilitado, o local de expedição não deve ser informado.
+
+
+
+LOCAL-OCORRÊNCIA-INFRAÇÃO⠀⠀⠀⠀Tamanho: 80⠀⠀⠀⠀Formato: ALFANUMÉRICO
+Descrição:⠀                Local em que ocorreu a infração de trânsito.
+Críticas:                  Obrigatório. Não pode iniciar por brancos.
+
+
+
+LOCAL-EXPEDICAÇÃO-CH-INFRATOR⠀⠀⠀⠀Tamanho: 2⠀⠀⠀⠀Formato: ALFANUMÉRICO
+Descrição:⠀ Local em que foi expedida a carteira de habilitação do infrator. Se a carteira de habilitação for nacional,
+              deve ser informada a UF de expedição da CNH, se a carteira de habilitação for estrangeira, deve ser
+              informado o código do país de expedição, conforme Tabela de Países do DENATRAN.
+Críticas:     Para carteira de habilitação nacional, UF deve pertencer a Tabela de UFs do DENATRAN. Para carteiras de
+              habilitação estrangeira, código do país deve pertencer a Tabela de Países do DENATRAN.
+
+
+
+LOCAL-ORIGEM-VEÍCULO⠀⠀⠀⠀Tamanho: 2⠀⠀⠀⠀Formato: ALFANUMÉRICO
+Descrição:⠀ Código que identifica a origem do veículo autuado. Se veículo de placa nacional, deve ser informada a sigla
+
+              da UF de jurisdição. Se veículo de placa estrageira, deve ser informado o código do país de origem do
+              veículo.
+Críticas:     A UF deve pertencer a Tabela de Unidades da Federação, e o código do país deve pertencer a Tabela de
+              Países definida pelo Contran.
+
+
+
+M
+
+
+
+MEDIÇÃO-CONSIDERADA⠀⠀⠀⠀Tamanho: 9⠀⠀⠀⠀Formato: NUMÉRICO
+Descrição:⠀ Medição limite considerada para imposição da autuação de infração de trânsito.
+
+Críticas:     Numérico. Com 2 decimais. Obrigatória quando unidade de medida for km/h.
+Valores:      Conforme Tabela de Unidades de Medida.
+
+
+
+MEDIÇÃO-REAL⠀⠀⠀⠀Tamanho: 9⠀⠀⠀⠀Formato: NUMÉRICO
+Descrição:⠀ Medição realizada.
+
+
+
+                                                        - 186/250 -                                               serpro.gov.br

@@ -1,0 +1,44 @@
+                                                                  Transação 409 - Consulta Notificações de Penalidades Canceladas
+
+
+
+
+Transação 409 - Consulta Notificações de Penalidades Canceladas
+Objetivo
+
+ Consultar Notificações de Penalidades canceladas pelo Órgão Autuador
+
+
+Fluxo de dados
+
+
+
+
+ Para consultar as Notificações Canceladas de uma infração na BINIT, a UF origem da transação enviará um EV01 para
+ a BINIT que validará os dados.
+
+ Havendo inconsistências, a BINIT retornará à UF origem da transação um RT01 com o código de retorno de execução
+ correspondente.
+
+ Se a transação for aceita, a BINIT retornará um RT02 informando os dados das Notificações de Penalidades
+ canceladas.
+
+ Caso existam mais de 12 registros de NP canceladas para a infração consultada, a BINIT informará os 12 primeiros
+ cancelamentos por ordem de data de cancelamento no RT02 com o código 003 – Existem mais NP canceladas do que
+ o previsto para essa consulta.
+
+
+Consistências
+
+  • N/A
+
+
+Observações
+
+  • A transação 409 poderá ser enviada por qualquer Órgão Autuador, independentemente dele ser o Órgão Autuador da
+   infração.
+
+
+
+
+                                                    - 50/250 -                                                        serpro.gov.br

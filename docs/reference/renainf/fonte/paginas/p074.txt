@@ -1,0 +1,58 @@
+                                                                                                                          Lay-outs
+
+
+                                                                           Data-adesão-Infrator-Abordado/     Indicado-
+                                                                           SNE
+ 168            171        4        X                    N                 Hora-Adesão-Infrator-Abordado/Indicado-        7
+                                                                           SNE
+ 172            172        1        X           X        N                 Indicador-Adesão-OA-SNE                        5
+
+ Observações:
+
+ 3 – Retorna:
+
+  • 0 - Para documento SEM opção ao SNE
+
+  • 1 - Para documento COM opção ao SNE
+
+  • 2 – Para documento com CANCELAMENTO de opção ao SNE
+
+ 4 – Retorna:
+
+  • “00000000” documento SEM opção ao SNE
+
+  • Retorna data válida para documentos com opção ou cancelamento de opção ao SNE.
+
+ 5 – Informa se a adesão do Órgão Autuador ao SNE está ativa:
+
+  • 0 – Não
+
+  • 1 – Sim
+
+ 6 - Serão preenchidos com as informações do Principal Condutor, caso:
+
+  • Veículo possua Principal Condutor informado
+
+  • Inexistência de Condutor no AIT
+
+  • Infração seja de condutores
+
+  • Infração tenha sido cometida após ou na data do registro de Principal Condutor
+
+ 7 – Caso o Código da Infração seja 6831-0, Excesso de Peso, e o Embarcador/Transportador tenha sido informado/
+ indicado, será retornado a Adesão do Embarcador/Transportador.
+
+
+Retorno 412 (RT03)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados         Obs.
+ 1              37             37     X                   AN                 Parte-fixa-transação
+ 38             40             3      X          X        N                  Código-retorno-execução
+ 41             46             6      X          X        N                  Código-orgão-autuador
+ 47             56             10     X                   AN                 Número-auto-infração
+ 57             60             4      X          X        N                  Código-infração
+
+
+
+
+                                                         - 74/250 -                                                  serpro.gov.br

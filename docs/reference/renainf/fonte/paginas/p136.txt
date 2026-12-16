@@ -1,0 +1,55 @@
+                                                                             Transação 433 – Consulta Situação Veículo no Adesão ao SNE
+
+
+
+
+Transação 433 – Consulta Situação Veículo no Adesão ao SNE
+Objetivo
+
+ Consultar no sistema Renainf a Situação Atual e Histórico de Adesão do veículo ao Sistema de Notificação Eletrônica
+ –SNE
+
+
+Fluxo de Dados
+
+
+
+
+ Para consultar o histórico de adesão do veículo ao SNE, a UF origem da transação enviará um EV01 para a BINIT que
+ validará os dados.
+
+ Havendo inconsistências, a BINIT retornará à UF origem da transação um RT01 com o código de retorno de execução
+ correspondente.
+
+ Se a transação for aceita, a BINIT retornará um RT02 informando os dados de adesão do veículo ao SNE.
+
+ Caso existam mais de XX registros de histórico, a BINIT informará os XX registros mais atuais por ordem de data da
+ situação no RT02 com o código 003 – Existem mais informações do que o previsto para essa consulta.
+
+ Caso seja informada a Chave do Auto de Infração (Código-Órgão-Autuador, Número-auto-infação, Código-infração) o
+ RT03 trará a adesão dos envolvidos.
+
+
+Consistências
+
+ 1. N/A
+
+
+Observações
+
+  • A transação 433 poderá ser enviada por qualquer UF, independentemente dela ser a UF de Jurisdição do Veículo.
+
+
+Lay-outs
+
+Envio 433 (EV01)
+
+  Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados         Obs.
+  1             37           37        X                   AN                 Parte-fixa-transação
+  38            47           10        X                   AN                 Placa-Veiculo
+  38            51           14        X                   AN                 Número-documento          4
+  52            57           06        X          X        N                  Código-Órgão-Autuador 5
+
+
+
+                                                          - 136/250 -                                                       serpro.gov.br

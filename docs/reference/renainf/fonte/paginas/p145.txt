@@ -1,0 +1,59 @@
+                                                                                        Transação 436 – Consulta Complemento de Infração
+
+
+
+
+Transação 436 – Consulta Complemento de Infração
+
+       Nova Transação 436! - Versão 11.0 do Manual RENAINF
+
+
+  Criação da TR 436 - Consulta Transacional por Infração: mostrar somente os campos novos da 411 + campo endereço com tamanho 80
+
+
+
+
+Objetivo
+
+ Consultar dados complementares de uma infração cadastrada na BINIT.
+
+
+Fluxo de dados
+
+
+
+
+ Para consultar uma infração cadastrada na BINIT, a UF origem da transação enviará um EV01 para a BINIT que validará
+ os dados.
+
+ Havendo inconsistências, a BINIT retornará à UF origem da transação um RT01 com o código de retorno de execução
+ correspondente.
+
+ Se a transação for aceita, a BINIT retornará um RT02 informando os dados complementares da infração.
+
+
+Consistências
+
+ N/A
+
+
+Observações
+
+ Os dados refletem a posição da data do cadastramento.
+
+
+Layouts
+
+Envio 436 (EV01)
+
+  Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados          Obs.
+  1             37           37        X                      AN                Parte-fixa-transação
+  38            43           6         X           X          N                 Código-orgão-autuador 1
+  44            53           10        X                      AN                Número-auto-infração     1
+  54            57           4         X           X          N                 Código-infração          1
+  58            68           11        X                      N                 Código-RENAINF           1
+
+
+
+
+                                                             - 145/250 -                                                     serpro.gov.br

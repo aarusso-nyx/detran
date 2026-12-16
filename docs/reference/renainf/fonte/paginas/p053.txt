@@ -1,0 +1,52 @@
+                                                                                   Transação RENAVAM 959 - Consulta Principal Condutor
+
+
+
+
+Transação RENAVAM 959 - Consulta Principal Condutor
+Objetivo
+
+ Exibir os dados do Principal Condutor do veículo.
+
+
+Fluxo de dados
+
+
+
+
+ Para consultar os dados do principal condutor a UF deve encaminhar uma transação EV01.2
+
+ Havendo inconsistências, a BIN retornará o RT01.
+
+ Se houver apenas 1 registro encontrado, a BIN retornará o RT02 informando os dados do Principal Condutor.
+
+ Se houver mais de 1 registro encontrado, a BIN retornará o RT03 informando os dados encontrados.
+
+
+Consistências
+
+ N/A.
+
+
+Observações
+
+ N/A.
+
+
+Layouts
+
+Envio (EV01)
+
+  Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados                     Obs.
+  1             37           37       X                    AN                 parte-fixa-transação
+  38            44           7                             AN                 placa-única                           1
+  45            55           11                            N                  código-RENAVAM                        1
+  56            76           21                            AN                 código-identificação-veículo          1
+  77            86           11                            AN                 cpf-principal-condutor
+  87            88           2                             N                  estado-indicação-principal-condutor 2
+  89            96           8                             N                  data-vigência                         3
+
+
+
+
+                                                          - 53/250 -                                                       serpro.gov.br

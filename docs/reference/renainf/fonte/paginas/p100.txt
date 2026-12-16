@@ -1,0 +1,47 @@
+                                                                                           Transação 418 – Informa Real Infrator
+
+
+
+
+Transação 418 – Informa Real Infrator
+Objetivo
+
+ Informar o Real Infrator de uma infração de trânsito.
+
+
+Fluxo de dados
+
+Fluxo 1: Indicação via Órgão Autuador
+
+
+
+
+Fluxo 2: Indicação via CDT/Portal Denatran
+
+
+
+
+ A indicação de Real Infrator possui dois fluxos. Fluxo 1 quando a informação parte do órgão autuador e fluxo 2 quando
+ a informação é originada através da CDT/Portal Denatran.
+
+ Fluxo 1: Ao solicitar o registro do real infrator de uma Infração de Trânsito, a UF do órgão autuador enviará um EV01
+ para a BINIT que validará os dados.
+
+ Havendo inconsistências, a BINIT retornará à UF do órgão autuador um RT01 com o código de retorno de execução
+ correspondente.
+
+ Se a transação for aceita, a BINIT atualizará os dados do real infrator, retornará um RT02 com código de retorno 000 à
+ UF do órgão autuador e, enviará à UF de Jurisdição do veículo o EV02, que deverá responder como RT01/ RT02.
+
+ Fluxo 2: Quando o usuário da CDT/Portal Denatran fizer a indicação de Real Infrator, a BINIT será sensibilizada para
+ disparar a transação 418 para Órgão Autuador responsável pela infração.
+
+ O EV01 da transação 418 é gerado automaticamente quando o usuário realiza a indicação do Real Infrator via CDT/
+ Portal Denatran e encaminhado para a UF do Órgão Autuador e para a UF de Jurisdição do Veículo.
+
+ As UFs confirmarão a recepção da transação para a BINIT através do RT02.
+
+
+
+
+                                                         - 100/250 -                                                serpro.gov.br

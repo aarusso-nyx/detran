@@ -1,0 +1,54 @@
+                                                                                                         Dicionário de Dados
+
+
+              Nas infrações de excesso de Velocidade: este campo deverá conter a velocidade na qual o veículo foi
+              flagrado em KM/h;
+              Nas infrações de excesso de peso: este campo deverá conter o peso total registrado pela balança em Kg;
+              OBS: O peso excedido deverá ser calculado através da subtração do campo limite permitido do campo
+              medição real
+              Nas infrações de alcoolemia este campo deverá conter o valor indicado pelo etilômetro e, nesse caso, o
+              campo Unidade de Medida utilizada por esse aparelho (DG/l, g% ou Mg/l).
+              OBS: Nos casos em que o infrator seja conduzido para fazer o exame de sangue, esse campo poderá estar
+              zerado.
+Críticas:     Numérico. Com 2 decimais.
+Valores:      Conforme Tabela de Unidades de Medida.
+
+
+
+MÊS-COMPETÊNCIA⠀⠀⠀⠀Tamanho: 2⠀⠀⠀⠀Formato: NUMÉRICO
+Descrição:⠀             Mês controlado pelo órgão autuador.
+Críticas:               É obrigatório, numérico, > 0 e < 13.
+
+
+
+MODALIDADE-PAGAMENTO⠀⠀⠀⠀Tamanho: 2⠀⠀⠀⠀Formato: NUMÉRICO
+Descrição:⠀       Forma de pagamento utilizado pelo órgão autuador.
+Críticas:         É obrigatório e numérico,
+Valores:          01 – Boleto/GRU de 40%
+                  02 – Boleto/GRU de 20%
+                  03 – Código de Pagamento com 40%
+                  04 – Código de Pagamento com 20%
+                  05 – Boleto/GRU - Penalidade vencida
+
+
+
+MODELO-CH-CONDUTOR⠀⠀⠀⠀Tamanho: 1⠀⠀⠀⠀Formato: NUMÉRICO
+Descrição:⠀ Informa se a Carteira de Habilitação do condutor é de CNH com foto (Renach), CNH sem foto (PGU),
+
+              Carteira de Habilitação Estrangeira ou se o condutor não possui habilitação.
+Críticas:     Numérico.
+Valores:      1 = CNH sem foto (PGU)
+              2 = CNH com foto e assinatura (Renach)
+              3 = Carteira de Habilitação Estrangeira
+              4 = Condutor não habilitado
+
+
+
+MODELO-CH-INFRATOR⠀⠀⠀⠀Tamanho: 1⠀⠀⠀⠀Formato: NUMÉRICO
+Descrição:⠀ Informa se a Carteira de Habilitação do infrator é de CNH com foto (Renach), CNH sem foto (PGU) ou
+              Carteira de Habilitação Estrangeira.
+Críticas:     Numérico.
+Valores:      1 = Carteira Nacional de Habilitação Sem foto (PGU)
+
+
+                                                               - 187/250 -                                       serpro.gov.br

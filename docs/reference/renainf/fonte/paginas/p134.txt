@@ -1,0 +1,60 @@
+                                                                                                                     Lay-outs
+
+
+
+
+Lay-outs
+
+Envio 432(EV01)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados         Obs.
+ 1              37          37        X                   AN                 Parte-fixa-transação
+ 38             39          2         X          X        AN                 UF-DETRAN-Arrecadação
+ 40             41          2         X          X        AN                 UF-Órgão-Favorecido
+ 42             47          6         X          X        AN                 Código-Órgão-Favorecido
+ 48             57          10        X                   AN                 Identificação-repasse
+ 58             65          8         X                   N                  Data-repasse
+ 66             75          10        X                   N        2         Valor-repassado
+ 76             76          1         X                   N                  Tipo-lançamento           1
+
+
+Retorno 432 (RT01)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados         Obs.
+ 1              37          37       X                    AN                 Parte-fixa-transação
+ 38             40          3        X                    N                  Código-retorno-execução
+ 41             42          2        X           X        AN                 UF-DETRAN-Arrecadação
+ 43             44          2        X           X        AN                 UF-Órgão-Favorecido
+ 45             50          6        X           X        AN                 Código-Órgão-Favorecido
+ 51             60          10       X                    AN                 Identificação-repasse
+ 61             68          8        X                    N                  Data-repasse
+ 69             78          10       X                    N        2         Valor-repassado
+ 79             79          1        X                    N                  Tipo-lançamento           1
+
+
+Retorno 432 (RT02)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados         Obs.
+ 1              37          37       X                    AN                 Parte-fixa-transação
+ 38             40          3        X           X        N                  Código-retorno-execução
+ 41             42          2        X           X        AN                 UF-DETRAN-Arrecadação
+ 43             44          2        X           X        AN                 UF-Órgão-Favorecido
+ 45             50          6        X           X        AN                 Código-Órgão-Favorecido
+ 51             60          10       X                    AN                 Identificação-repasse
+
+
+Observações
+
+ 1. Tipo-lançamento:
+
+  • 1 – inclusão;
+
+  • 2 – exclusão. Para a exclusão da transação 432, o registro deve ser preenchido da posição 1 a 57 e posição 75.
+
+  • 3 – Informa sobre problema com o boleto para pagamento. Mesmo efeito do Tipo-lançamento 2, mas que informa
+     um problema. Não precisa haver um Tipo-lançamento 1. O sistema apenas registra esse evento.
+
+
+
+
+                                                         - 134/250 -                                            serpro.gov.br

@@ -1,0 +1,59 @@
+                                                                                                                      Lay-outs
+
+
+ 85            325          241                           AN                 Filler (brancos)
+ 326           328          3                    X        AN                 Código-Retorno-Execução
+
+
+Layout Registro – Dados do Bloqueto
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados              Obs.
+ 1             1            1         X          X        AN                 Tipo-Registro (Boleto= 1)
+ 2             33           32        X                   AN                 Identificação do Arquivo
+ 34            35           2         X          X        AN                 UF-Órgão-Favorecido
+ 36            41           6         X          X        AN                 Código-orgão-favorecido        1
+ 42            51           10        X                   AN                 Identificação-repasse
+ 52            52           1         X          X        N                  Tipo-lançamento                2
+ 53            54           2         X          X        AN                 UF-DETRAN-Arrecadação
+ 55            57           3         X          X        N                  Código-Banco-destino-repasse
+ 58            67           10        X                   N        2         Valor-Repasse
+ 68            75           8         X                   N                  Data-Vencimento (AAAAMMDD) 3
+ 76            92           17        X                   AN                 Nosso-Número
+ 93            136          44        X                   N                  Código-Barras
+ 137           141          5         X                   N                  Quantidade-infrações-repasse
+ 142           261          120                           AN                 Observações
+ 262           275          14        X                   AN                 CNPJ-Favorecido
+ 276           325          50                            AN                 Filler
+ 326           328          3                    X        AN                 Código-Retorno-Execução
+
+
+Layout Registro – Dados da GRU
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados              Obs.
+ 1             1            1         X          X        AN                 Tipo-Registro (GRU= 2)
+ 2             33           32        X          X        AN                 Identificação do Arquivo
+ 34            35           2         X          X        AN                 UF-órgão-autuador
+ 36            41           6         X          X        AN                 Código-órgão-autuador
+ 42            51           10        X                   AN                 Identificação-repasse
+ 52            52           1         X          X        N                  Tipo-lançamento                2
+ 53            54           2         X          X        AN                 UF-DETRAN-arrecadação
+ 55            68           14        X                   AN                 CNPJ-DETRAN-arrecadação
+ 69            112          44        X                   AN                 Nome-Unidade-Favorecida
+ 113           117          5         X                   N                  Código-Recolhimento
+ 118           118          1         X                   AN                 DV-Código-Recolhimento
+ 119           135          17        X                   N                  Número-Referência
+ 136           137          2         X                   N                  Mês-Competência
+ 138           141          4         X                   N                  Ano-Competência
+ 142           149          8                             N                  Data-Vencimento (AAAAMMDD)
+ 150           160          11        X                   N                  UG-Gestão
+ 161           170          10        X                   N        2         Valor-Principal
+ 171           180          10                            N        2         Valor-descontos-Abatimento
+ 181           190          10                            N        2         Valor-Outras-Deduções
+ 191           200          10        X                   N        2         Valor-Repasse
+ 201           205          5         X                   N                  Quantidade-infrações-repasse
+ 206           325          120                           AN                 Observações
+ 328           328          3                    X        AN                 Código-Retorno-Execução
+
+
+
+                                                         - 155/250 -                                               serpro.gov.br

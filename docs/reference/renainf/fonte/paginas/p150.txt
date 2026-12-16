@@ -1,0 +1,56 @@
+                                                                          Arquivo com Informações da Multa para Pontuação do Infrator - PA
+
+
+
+
+Arquivo com Informações da Multa para Pontuação do Infrator - PA
+Objetivo
+
+ Informar a existência de multa de trânsito à UF de habilitação do infrator para registro na base de dados estadual e
+ pontuação.
+
+
+Fluxo de dados
+
+
+
+
+ Os arquivos contêm as informações das multas RENAINF que se tornaram aptas para pontuação ou cancelamento da
+ pontuação,
+ Os arquivos serão transmitidos aos DETRANS de habilitação, diariamente, utilizando a ferramenta AutoSCP.
+
+
+Consistências
+
+  • A multa para constar neste arquivo não pode estar suspensa ou cancelada e deve ter decorrido o prazo de
+      vencimento da notificação de penalidade mais 30 dias.
+
+  • O registro de informação da infração para pontuação será gerado para os condutores cadastrados na BINCO
+      (modelo de habilitação com foto) e também para os condutores possuidores de PGU (modelo sem foto).
+
+
+Observações
+
+  • O arquivo tem formato Texto (txt).
+
+  • Padrão de nomes de arquivos
+      Homologação: K3249.K29822XX.HAAMMDD.PA
+      Produção: K3249.K29822XX.PAAMMDD.PA
+
+  • o processamento de Pontuação Automática de infração 7730-2 está suspenso a partir de abril/2026 pela
+      Deliberação FreeFlow 277/2026, mas manteremos o processamento para reanálise da pontuação
+
+
+Lay-outs
+
+Arquivo Informações da Infração
+
+
+Layout Registro HEADER
+
+  Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados
+  1              1           1         X          X        AN                 Tipo-Registro (0=Header)
+  2              33          32        X          X        AN                 Identificação-Arquivo
+
+
+                                                          - 150/250 -                                                          serpro.gov.br

@@ -1,0 +1,59 @@
+                                                                                Transação 412 – Registra Notificação da Autuação
+
+
+
+
+Transação 412 – Registra Notificação da Autuação
+
+       Versão 11.4 do Manual de Usuário DETRAN
+
+
+      • Deliberação FreeFlow 277/2026.
+
+
+
+
+Objetivo
+
+ Registrar os dados da Notificação de Autuação de uma Infração de Trânsito, e informar os dados desta Infração de
+ Trânsito e de sua Notificação de Autuação à UF de Jurisdição do Veículo.
+
+
+Fluxo de dados
+
+
+
+
+ Ao solicitar o registro da Notificação de Autuação de uma Infração de Trânsito, a UF do órgão autuador enviará um
+ EV01 para a BINIT que validará os dados.
+
+ Havendo inconsistências, a BINIT retornará à UF do órgão autuador um RT01 com o código de retorno de execução
+ correspondente.
+
+ Se a transação for aceita, a BINIT atualizará os dados da notificação da autuação no registro da infração e retornará
+ um RT02 com código de retorno 000 – Transação efetuada para a UF do órgão autuador e acionara o SNE para envio
+ de mensagem ao usuário sobre a Notificação de Autuaçao.
+
+ A BINIT informará os dados da infração e da notificação à UF de jurisdição do veículo através de um EV02. Por sua vez
+ a UF de jurisdição do veículo confirmará a recepção para a BINIT através de um RT03.
+
+ Não será gerado o EV02 quando a infração for estadual, ou seja, UF do Órgão Autuador for igual a UF de Jurisdição,
+ exceto quando o órgão autuador integrar-se diretamente ao Renainf mediante autorização do órgão máximo executivo
+ de trânsito.
+
+
+Consistências
+
+  • A UF de origem da transação deve ser a UF do órgão autuador.
+
+  • Todos os dados serão consistidos quanto à obrigatoriedade e existência em tabela, quando tabelados.
+
+  • Não é permitido o registro de uma notificação de autuação em duplicidade.
+
+  • A data limite da defesa da autuação deve ser maior ou igual à data de emissão da notificação de autuação mais 15
+   dias.
+
+
+
+
+                                                      - 70/250 -                                                     serpro.gov.br

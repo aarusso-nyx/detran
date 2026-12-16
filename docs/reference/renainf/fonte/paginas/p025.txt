@@ -1,0 +1,54 @@
+                                                                                    Transação 402 – Consulta Infrações por Placa
+
+
+
+
+Transação 402 – Consulta Infrações por Placa
+Objetivo
+
+ Consultar infrações para um veículo na BINIT.
+
+
+Fluxo de dados
+
+
+
+
+ Para consultar uma infração cadastrada na BINIT, a UF origem da transação enviará um EV01 para a BINIT que validará
+ os dados.
+
+ Havendo inconsistências, a BINIT retornará à UF origem da transação um RT01 com o código de retorno de execução
+ correspondente.
+
+ Se a transação for aceita e for encontrada apenas uma infração, a BINIT retornará um RT02 informando os dados da
+ infração e sua situação atual.
+
+ Se for encontrada mais de uma infração para a placa informada, a BINIT retornará um RT03, com a identificação das
+ infrações, em ordem decrescente de data de infração, ordenadas até o limite máximo de 17 ocorrências.
+
+ Caso existam mais de 17 ocorrências, a BINIT informará as 17 últimas infrações registradas para a placa consultada, e
+ formatará o código de retorno do RT03 com o código 003 – Existem mais registros/ocorrências do que o previsto para
+ essa consulta.
+
+
+Consistências
+
+  • N/A
+
+
+Observações
+
+ Serão informadas as infrações ativas registradas na BINIT para a placa consultada, por ordem decrescente de data da
+ autuação da infração. Caso haja apenas um registro de infração, serão retornados os mesmos dados da consulta 401
+ – Consulta Infração de Trânsito, com as mesmas informações e ressalvas (vide observações da transação 401).
+
+ Não serão informadas as infrações cujo registro tenha sido cancelado.
+
+ IMPORTANTE: As infrações com multas desvinculadas não são exigíveis de pagamento pela UF de jurisdição do
+ veículo para os serviços que venham a ser solicitados para o veículo (emissão de CRV, CRLV, ou outros), e, portanto,
+ não podem ser exigidas pela UF de jurisdição do veículo.
+
+
+
+
+                                                      - 25/250 -                                                     serpro.gov.br

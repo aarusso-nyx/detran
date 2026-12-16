@@ -1,0 +1,55 @@
+                                                                                    Transação 419 – Informa Novo Endereço do Possuidor
+
+
+
+
+Transação 419 – Informa Novo Endereço do Possuidor
+Objetivo
+
+ Informar à UF do Órgão Autuador os dados do novo endereço do possuidor registrado na infração RENAINF quando o
+ veículo for transferido de UF.
+
+
+Fluxo de dados
+
+
+
+
+ O EV01 da transação 419 é gerado automaticamente quando o veículo, com registro de infração no RENAINF, for
+ transferido para outra UF no sistema RENAVAM com o mesmo possuidor registrado na infração de trânsito.
+
+ É gerado um EV01 para cada infração registrada no RENAINF que não tenha recebido registro de notificação de
+ penalidade.
+
+ A UF do Órgão Autuador confirmará a recepção da transação para a BINIT através de um RT01.
+
+ Não se aplica para infração "SEMPLACA".
+
+
+Consistências
+
+  • N/A
+
+
+Observações
+
+  • N/A
+
+
+Lay-outs
+
+Envio 419 (EV01)
+
+  Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados                    Obs.
+  1             37           37       X                    AN                 Parte-fixa-transação
+  38            43           6        X           X        N                  Código-orgão-autuador
+  44            53           10       X                    AN                 Número-auto-infração
+  54            57           4        X           X        N                  Código-infração
+  58            68           11       X           X        N                  Código-RENAINF
+  69            78           10       X                    AN                 Placa-veículo                        2
+  79            80           2        X           X        AN                 UF-jurisdição-veículo
+  81            84           4        X           X        N                  Código-município-emplacamento
+
+
+
+                                                          - 104/250 -                                                      serpro.gov.br

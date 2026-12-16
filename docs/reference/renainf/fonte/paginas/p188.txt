@@ -1,0 +1,59 @@
+                                                                                                      Dicionário de Dados
+
+
+              2 = Carteira Nacional de Habilitação Com foto e assinatura (Renach)
+              3 = Carteira de Habilitação Estrangeira
+
+
+
+MODELO-CNH-POSSUIDOR⠀⠀⠀⠀Tamanho: 1⠀⠀⠀⠀Formato: NUMÉRICO
+Descrição:⠀ Informa se a CNH do proprietário/arrendatário é do modelo com foto (Renach) ou do modelo sem foto
+              (PGU).
+Críticas:     Numérico.
+Valores:      1 = Sem foto (PGU)
+              2 = Com foto e assinatura (Renach)
+
+
+
+MOTIVO-CANCELAMENTO⠀⠀⠀⠀Tamanho: 1⠀⠀⠀⠀Formato: ALFANUMÉRICO
+Descrição:⠀ Indica o motivo que originou a cancelamento.
+
+Críticas:
+
+Valores:      1 = Estorno
+              2 = Inconsistência
+              3 = Multa indevida
+              4 = Veículo transferida (esse motivo só poderá ser registrado pelo Sistema)
+              5 = Duplicidade de Infração
+
+
+
+MOTIVO-CANCELAMENTO-PENALIDADE⠀⠀⠀⠀Tamanho: 2⠀⠀⠀⠀Formato: NUMÉRICO
+Descrição:⠀ Motivo de cancelamento da Notificação de Penalidade
+Críticas: Quando o Tipo de Lançamento for igual a 2 – Cancelamento este campo será obrigatório, e deve ser informado
+
+uns dos valores da tabela abaixo:
+
+
+
+Código             Motivo Cancelamento
+   01       Decisão Judicial
+   02       Atraso no recebimento de processo
+   03       Duplicidade de cadastro
+   04       Reemissão de notificação
+
+
+
+
+MOTIVO-DESVINCULAÇÃO⠀⠀⠀⠀Tamanho: 1⠀⠀⠀⠀Formato: NUMÉRICO
+Descrição:⠀     Informa o motivo da desvinculação de multa da infração.
+Críticas:       Numérico.
+Valores:        1 = Leilão concluído no Sistema RENAVAM
+                2 = Destinação RFB registrada no Sistema RENAVAM
+                3 = Determinação judicial
+                4 = Auto registrado como desvinculado do veículo
+
+
+
+
+                                                        - 188/250 -                                           serpro.gov.br

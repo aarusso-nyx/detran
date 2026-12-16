@@ -1,0 +1,546 @@
+{
+ "fonte": "Manual de Sistema RENAVAM – Manual de Usuário DETRAN, versão de 31/05/2019 (cópia não oficial), seção 6.12, p. 345–350 do PDF",
+ "transacao": "912",
+ "nome": "Consulta base estadual por placa",
+ "versao": "1.0.0",
+ "objetivo": "Exibir os dados existentes na base estadual da UF de jurisdição do veículo consultado por placa.",
+ "fluxo": [
+  "O CPD estadual ou a BIN envia um EV01 para a base estadual da UF de jurisdição do veículo, que responde com RT01, RT02 ou RT03.",
+  "RT01: nenhum veículo com a placa informada, ou mais de 7 veículos com a mesma placa.",
+  "RT02: dados do veículo solicitado.",
+  "RT03: de 2 a 7 veículos com a mesma placa; o solicitante pode então usar a 911 (consulta à base estadual por chassi)."
+ ],
+ "consistencias": "N/A",
+ "observacoes": [
+  "Não será aceita a constante \"N/PLACA\" no campo placa."
+ ],
+ "layouts": {
+  "EV01": {
+   "tamanho_total": 44,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "formato": "AN",
+     "elemento": "parte-fixa-transação"
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 44,
+     "tamanho": 7,
+     "formato": "AN",
+     "elemento": "placa"
+    }
+   ]
+  },
+  "RT01": {
+   "tamanho_total": 40,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "formato": "AN",
+     "elemento": "parte-fixa-transação"
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "formato": "N",
+     "elemento": "código-retorno-execução"
+    }
+   ]
+  },
+  "RT02": {
+   "tamanho_total": 498,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "formato": "AN",
+     "elemento": "parte-fixa-transação"
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 39,
+     "tamanho": 2,
+     "formato": "A",
+     "elemento": "UF-jurisdição"
+    },
+    {
+     "pos_ini": 40,
+     "pos_fim": 60,
+     "tamanho": 21,
+     "formato": "AN",
+     "elemento": "código-identificação-veículo"
+    },
+    {
+     "pos_ini": 61,
+     "pos_fim": 67,
+     "tamanho": 7,
+     "formato": "AN",
+     "elemento": "placa"
+    },
+    {
+     "pos_ini": 68,
+     "pos_fim": 78,
+     "tamanho": 11,
+     "formato": "N",
+     "elemento": "código-RENAVAM"
+    },
+    {
+     "pos_ini": 79,
+     "pos_fim": 84,
+     "tamanho": 6,
+     "formato": "N",
+     "elemento": "código-marca-modelo"
+    },
+    {
+     "pos_ini": 85,
+     "pos_fim": 86,
+     "tamanho": 2,
+     "formato": "N",
+     "elemento": "código-cor"
+    },
+    {
+     "pos_ini": 87,
+     "pos_fim": 90,
+     "tamanho": 4,
+     "formato": "N",
+     "elemento": "ano-fabricação"
+    },
+    {
+     "pos_ini": 91,
+     "pos_fim": 94,
+     "tamanho": 4,
+     "formato": "N",
+     "elemento": "ano-modelo"
+    },
+    {
+     "pos_ini": 95,
+     "pos_fim": 96,
+     "tamanho": 2,
+     "formato": "N",
+     "elemento": "código-combustível"
+    },
+    {
+     "pos_ini": 97,
+     "pos_fim": 98,
+     "tamanho": 2,
+     "formato": "N",
+     "elemento": "código-tipo-veículo"
+    },
+    {
+     "pos_ini": 99,
+     "pos_fim": 99,
+     "tamanho": 1,
+     "formato": "N",
+     "elemento": "código-espécie-veículo"
+    },
+    {
+     "pos_ini": 100,
+     "pos_fim": 101,
+     "tamanho": 2,
+     "formato": "N",
+     "elemento": "código-categoria-veículo"
+    },
+    {
+     "pos_ini": 102,
+     "pos_fim": 104,
+     "tamanho": 3,
+     "formato": "N",
+     "elemento": "potência-veículo"
+    },
+    {
+     "pos_ini": 105,
+     "pos_fim": 108,
+     "tamanho": 4,
+     "formato": "N",
+     "elemento": "cilindradas"
+    },
+    {
+     "pos_ini": 109,
+     "pos_fim": 129,
+     "tamanho": 21,
+     "formato": "AN",
+     "elemento": "número-motor"
+    },
+    {
+     "pos_ini": 130,
+     "pos_fim": 150,
+     "tamanho": 21,
+     "formato": "AN",
+     "elemento": "número-caixa-câmbio"
+    },
+    {
+     "pos_ini": 151,
+     "pos_fim": 171,
+     "tamanho": 21,
+     "formato": "AN",
+     "elemento": "número-eixo-traseiro"
+    },
+    {
+     "pos_ini": 172,
+     "pos_fim": 192,
+     "tamanho": 21,
+     "formato": "AN",
+     "elemento": "número-eixo-auxiliar"
+    },
+    {
+     "pos_ini": 193,
+     "pos_fim": 213,
+     "tamanho": 21,
+     "formato": "AN",
+     "elemento": "número-carroceria"
+    },
+    {
+     "pos_ini": 214,
+     "pos_fim": 216,
+     "tamanho": 3,
+     "formato": "N",
+     "elemento": "código-tipo-carroceria"
+    },
+    {
+     "pos_ini": 217,
+     "pos_fim": 221,
+     "tamanho": 5,
+     "formato": "N",
+     "elemento": "CMT-veículo",
+     "decimais": 2
+    },
+    {
+     "pos_ini": 222,
+     "pos_fim": 226,
+     "tamanho": 5,
+     "formato": "N",
+     "elemento": "PBT-veículo",
+     "decimais": 2
+    },
+    {
+     "pos_ini": 227,
+     "pos_fim": 231,
+     "tamanho": 5,
+     "formato": "N",
+     "elemento": "capacidade-carga",
+     "decimais": 2
+    },
+    {
+     "pos_ini": 232,
+     "pos_fim": 234,
+     "tamanho": 3,
+     "formato": "N",
+     "elemento": "capacidade-passageiros"
+    },
+    {
+     "pos_ini": 235,
+     "pos_fim": 236,
+     "tamanho": 2,
+     "formato": "N",
+     "elemento": "número-eixos"
+    },
+    {
+     "pos_ini": 237,
+     "pos_fim": 237,
+     "tamanho": 1,
+     "formato": "N",
+     "elemento": "tipo-remarcação-chassi"
+    },
+    {
+     "pos_ini": 238,
+     "pos_fim": 238,
+     "tamanho": 1,
+     "formato": "N",
+     "elemento": "procedência-veículo"
+    },
+    {
+     "pos_ini": 239,
+     "pos_fim": 258,
+     "tamanho": 20,
+     "formato": "AN",
+     "elemento": "nome-restrição-1"
+    },
+    {
+     "pos_ini": 259,
+     "pos_fim": 278,
+     "tamanho": 20,
+     "formato": "AN",
+     "elemento": "nome-restrição-2"
+    },
+    {
+     "pos_ini": 279,
+     "pos_fim": 298,
+     "tamanho": 20,
+     "formato": "AN",
+     "elemento": "nome-restrição-3"
+    },
+    {
+     "pos_ini": 299,
+     "pos_fim": 318,
+     "tamanho": 20,
+     "formato": "AN",
+     "elemento": "nome-restrição-4"
+    },
+    {
+     "pos_ini": 319,
+     "pos_fim": 326,
+     "tamanho": 8,
+     "formato": "N",
+     "elemento": "data-limite-restrição-tributária"
+    },
+    {
+     "pos_ini": 327,
+     "pos_fim": 327,
+     "tamanho": 1,
+     "formato": "N",
+     "elemento": "tipo-documento-proprietário"
+    },
+    {
+     "pos_ini": 328,
+     "pos_fim": 341,
+     "tamanho": 14,
+     "formato": "AN",
+     "elemento": "número-identificação-proprietário"
+    },
+    {
+     "pos_ini": 342,
+     "pos_fim": 381,
+     "tamanho": 40,
+     "formato": "AN",
+     "elemento": "nome-proprietário"
+    },
+    {
+     "pos_ini": 382,
+     "pos_fim": 411,
+     "tamanho": 30,
+     "formato": "AN",
+     "elemento": "nome-logradouro-proprietário"
+    },
+    {
+     "pos_ini": 412,
+     "pos_fim": 416,
+     "tamanho": 5,
+     "formato": "AN",
+     "elemento": "número-imóvel-proprietário"
+    },
+    {
+     "pos_ini": 417,
+     "pos_fim": 436,
+     "tamanho": 20,
+     "formato": "AN",
+     "elemento": "complemento-imóvel-proprietário"
+    },
+    {
+     "pos_ini": 437,
+     "pos_fim": 444,
+     "tamanho": 8,
+     "formato": "AN",
+     "elemento": "CEP-imóvel-proprietário"
+    },
+    {
+     "pos_ini": 445,
+     "pos_fim": 446,
+     "tamanho": 2,
+     "formato": "A",
+     "elemento": "UF-imóvel-proprietário"
+    },
+    {
+     "pos_ini": 447,
+     "pos_fim": 447,
+     "tamanho": 1,
+     "formato": "A",
+     "elemento": "tipo-situação-veículo"
+    },
+    {
+     "pos_ini": 448,
+     "pos_fim": 448,
+     "tamanho": 1,
+     "formato": "N",
+     "elemento": "código-débito-IPVA-licenc"
+    },
+    {
+     "pos_ini": 449,
+     "pos_fim": 449,
+     "tamanho": 1,
+     "formato": "N",
+     "elemento": "código-débito-multas"
+    },
+    {
+     "pos_ini": 450,
+     "pos_fim": 453,
+     "tamanho": 4,
+     "formato": "N",
+     "elemento": "código-município-emplacamento"
+    },
+    {
+     "pos_ini": 454,
+     "pos_fim": 461,
+     "tamanho": 8,
+     "formato": "N",
+     "elemento": "data-última-atualização"
+    },
+    {
+     "pos_ini": 462,
+     "pos_fim": 469,
+     "tamanho": 8,
+     "formato": "N",
+     "elemento": "valor-debito-IPVA"
+    },
+    {
+     "pos_ini": 470,
+     "pos_fim": 477,
+     "tamanho": 8,
+     "formato": "N",
+     "elemento": "valor-debito-licenciamento"
+    },
+    {
+     "pos_ini": 478,
+     "pos_fim": 485,
+     "tamanho": 8,
+     "formato": "N",
+     "elemento": "valor-debito-multas"
+    },
+    {
+     "pos_ini": 486,
+     "pos_fim": 493,
+     "tamanho": 8,
+     "formato": "N",
+     "elemento": "valor-debito-DPVAT"
+    },
+    {
+     "pos_ini": 494,
+     "pos_fim": 494,
+     "tamanho": 1,
+     "formato": "N",
+     "elemento": "indicador-multa-RENAINF"
+    },
+    {
+     "pos_ini": 495,
+     "pos_fim": 495,
+     "tamanho": 1,
+     "formato": "N",
+     "elemento": "indicador-comunicação-venda"
+    },
+    {
+     "pos_ini": 496,
+     "pos_fim": 496,
+     "tamanho": 1,
+     "formato": "N",
+     "elemento": "indicador-restrição-RENAJUD"
+    },
+    {
+     "pos_ini": 497,
+     "pos_fim": 497,
+     "tamanho": 1,
+     "formato": "N",
+     "elemento": "indicador-emplacamento-eletrônico"
+    },
+    {
+     "pos_ini": 498,
+     "pos_fim": 498,
+     "tamanho": 1,
+     "formato": "N",
+     "elemento": "indicador-restrição-RFB"
+    }
+   ],
+   "nota": "Colunas \"Obriga.\"/\"Tabelado\" só marcadas nas posições 494–498 no manual; a extração de texto não permite distinguir com segurança qual das duas — conferir no PDF."
+  },
+  "RT03": {
+   "campos_fixos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "formato": "AN",
+     "elemento": "parte-fixa-transação"
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 39,
+     "tamanho": 2,
+     "formato": "A",
+     "elemento": "UF-jurisdição"
+    },
+    {
+     "pos_ini": 40,
+     "pos_fim": 46,
+     "tamanho": 7,
+     "formato": "AN",
+     "elemento": "placa"
+    },
+    {
+     "pos_ini": 47,
+     "pos_fim": 47,
+     "tamanho": 1,
+     "formato": "N",
+     "elemento": "quantidade-ocorrências-1-posições"
+    }
+   ],
+   "grupo_repetido": {
+    "vezes_max": 7,
+    "tamanho": 48,
+    "campos": [
+     {
+      "pos_ini": 48,
+      "pos_fim": 68,
+      "tamanho": 21,
+      "formato": "AN",
+      "elemento": "código-identificação-veículo"
+     },
+     {
+      "pos_ini": 69,
+      "pos_fim": 79,
+      "tamanho": 11,
+      "formato": "N",
+      "elemento": "código-RENAVAM"
+     },
+     {
+      "pos_ini": 80,
+      "pos_fim": 85,
+      "tamanho": 6,
+      "formato": "N",
+      "elemento": "código-marca-modelo"
+     },
+     {
+      "pos_ini": 86,
+      "pos_fim": 87,
+      "tamanho": 2,
+      "formato": "N",
+      "elemento": "código-cor"
+     },
+     {
+      "pos_ini": 88,
+      "pos_fim": 91,
+      "tamanho": 4,
+      "formato": "N",
+      "elemento": "ano-fabricação"
+     },
+     {
+      "pos_ini": 92,
+      "pos_fim": 95,
+      "tamanho": 4,
+      "formato": "N",
+      "elemento": "ano-modelo"
+     }
+    ]
+   },
+   "nota": "O manual diz que com dois veículos a mensagem tem 139 bytes e cresce 48 por veículo; pelas posições, 47 + 2×48 = 143. Divergência do próprio manual."
+  }
+ },
+ "codigos_retorno": [
+  {
+   "codigo": "001",
+   "mensagem": "Nenhum registro encontrado"
+  },
+  {
+   "codigo": "003",
+   "mensagem": "Existem mais registros/ocorrências do que o previsto para essa consulta"
+  },
+  {
+   "codigo": "056",
+   "mensagem": "Placa inválida"
+  }
+ ]
+}

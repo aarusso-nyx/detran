@@ -1,0 +1,44 @@
+                                                                              Transação 404 – Consulta Pagamentos de Infração
+
+
+
+
+Transação 404 – Consulta Pagamentos de Infração
+Objetivo
+
+ Consultar os dados de pagamento registrados para uma infração na BINIT.
+
+
+Fluxo de dados
+
+
+
+
+ Para consultar os pagamentos de uma infração cadastrada na BINIT, a UF origem da transação enviará um EV01 para
+ a BINIT que validará os dados.
+
+ Havendo inconsistências, a BINIT retornará à UF origem da transação um RT01 com o código de retorno de execução
+ correspondente.
+
+ Se a transação for aceita, a BINIT retornará um RT02 informando os dados dos registros de pagamento da infração
+ consultada.
+
+ Caso existam mais de 5 registros de pagamento para a infração consultada, a BINIT informará os 5 primeiros
+ pagamentos registrados e formatará o código de retorno do RT02 com o código 003 – Existem mais registros/
+ ocorrências do que o previsto para essa consulta.
+
+
+Consistências
+
+  • N/A
+
+
+Observações
+
+ Serão informados todos os pagamentos registrados na BINIT para a infração consultada, inclusive os que tiverem seu
+ registro cancelado, por ordem crescente de data de registro de pagamento.
+
+
+
+
+                                                     - 35/250 -                                                   serpro.gov.br

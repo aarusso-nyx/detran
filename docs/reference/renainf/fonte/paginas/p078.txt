@@ -1,0 +1,63 @@
+                                                                                                                 Observações
+
+
+          • As Informações de Possuidor serão compostas a partir da combinação de dados existentes no Cadastro de
+           Veiculos e de CRV
+
+          • Se o CRV tiver como Data de Emissão valores zerados (indicando que são originários do Batimento -
+           Inclusão inicial de CRV's ocorrida em 2006) ele será desconsiderado
+
+      • Para a situação em que o registro mais recente está no cadastro de CRLV (Licenciamento):
+
+          • Caso esteja indicado que o Detentor do Veículo é 1 (Proprietário) então ele será considerado o Possuidor do
+           Veículo;
+
+          • Caso contrário, se estiver indicado que o Detentor do Veículo é 2 (Arrendatário) então ele será considerado
+           o Possuidor do Veículo;
+
+          • Caso esteja indicado que o Detentor do Veículo é 1 (Proprietário) ou 2 (Arrendatário), então será verificado e
+           recuperado registro mais recente do Veículo no Cadastro de Endereços;
+
+          • Para a situação em que existe registro de Endereço para o Veículo mais recente que o registro de CRLV:
+
+          • Caso o Possuidor do Veículo seja o Proprietário serão recuperados os dados do Endereço do Proprietário
+           guardados no Cadastro de Endereços.
+
+          • Caso o Possuidor do Veículo seja o Arrendatário serão recuperados os dados do Endereço do Arrendatário
+           guardados no Cadastro de Endereços.
+
+          • As Informações de Possuidor serão compostas a partir da combinação de dados existentes no Cadastro de
+           Veiculos e de CRLV e, caso existam, com informações recuperadas do Cadastro Nacional de Habilitação
+           (CNH).
+
+
+Observações:
+
+• Caso não seja encontrado nenhuma informação de Possuidor/Responsável durante a execução da TR 413 –
+  Registra Notificação da Penalidade, será tomado como Possuidor do Veículo ou responsável pela infração as
+  informações recuperadas originalmente na TR 411 – Registra Infração de Trânsito.
+
+• Durante a execução da TR 413 – Registra Notificação da Penalidade, os dados do Possuidor do Veículo ou
+  responsável pela infração serão atualizados e enviados para a UF que gerou a TR 413.
+
+• Os campos de Indicador de Origem de Possuidor terão o seguinte domínio:
+
+Código                                                 Descrição
+  0      Sem identificação do possuidor (somente será informado se o veículo autuado for de placa estrangeira)
+  1      Proprietário da BIN Ampliada (CRV - CRLV)
+  2      Arrendatário da BIN Ampliada (CRV - CRLV)
+  3      Comprador da BIN Ampliada (Comunicação de Venda)
+  4      Possuidor Judicial (Licenciamento provisório – Lei Anti-Drogas)
+  5      Possuidor da Base Estadual (Transação 912) – Placa Amarela
+  6      Possuidor da Base Estadual (Transação 912) – Placa inexistente na BIN
+  7      Possuidor da Base Estadual (Transação 912) – Veículo sem Dados Ampliados
+  8      Restrição RFB
+  9      Condutor BINCO
+
+
+• A partir das alterações realizadas no Sistema RENAINF para adequação à Resolução n. 404/2012, a UF de
+  Jurisdição do veículo não receberá informação do registro de infração de trânsito até que seja realizada a
+
+
+
+                                                           - 78/250 -                                             serpro.gov.br

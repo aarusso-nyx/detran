@@ -1,0 +1,850 @@
+{
+ "fonte": "Manual de Sistema RENAVAM – Manual de Usuário DETRAN, versão de 31/05/2019 (cópia não oficial)",
+ "transacao": "913",
+ "titulo": "Transação 913 - Consulta veículo por código RENAVAM",
+ "texto": [
+  "Versão: 1.0.0",
+  "Objetivo",
+  "Exibir os dados de um veículo que foi consultado por código RENAVAM.",
+  "Fluxo de dados",
+  "O CPD estadual envia uma transação EV01 para a BIN e esta por sua vez responderá com uma transação RT01, RT02 ou RT03.",
+  "RT01 será utilizada quando não for localizado nenhum veículo com o código RENAVAM informado ou, quando houverem mais de 8",
+  "veículos cadastrados com o mesmo código RENAVAM.",
+  "RT03 será utilizado quando houver de 2 a 8 veículos com o mesmo código RENAVAM informado.",
+  "Neste caso o CPD estadual deverá selecionar o veículo desejado e enviar uma EV02 a BIN e esta retornará os dados do veículo a partir de",
+  "uma RT02.",
+  "RT02 será utilizado para informar os dados do veículo solicitado.",
+  "Consistências",
+  "N/A",
+  "Observações",
+  "N/A"
+ ],
+ "layouts": {
+  "EV01": {
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "marcas_x": 1,
+     "formato": "AN",
+     "elemento": "Parte-fixa-transação"
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 48,
+     "tamanho": 11,
+     "marcas_x": 1,
+     "formato": "N",
+     "elemento": "código-RENAVAM"
+    }
+   ],
+   "tamanho_ultimo": 48
+  },
+  "EV02": {
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "marcas_x": 1,
+     "formato": "AN",
+     "elemento": "parte-fixa-transação"
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 48,
+     "tamanho": 11,
+     "marcas_x": 1,
+     "formato": "N",
+     "elemento": "código-RENAVAM"
+    },
+    {
+     "pos_ini": 49,
+     "pos_fim": 69,
+     "tamanho": 21,
+     "marcas_x": 1,
+     "formato": "AN",
+     "elemento": "código-identificação-veículo"
+    },
+    {
+     "pos_ini": 70,
+     "pos_fim": 71,
+     "tamanho": 2,
+     "marcas_x": 1,
+     "formato": "A",
+     "elemento": "UF-jurisdição"
+    },
+    {
+     "pos_ini": 72,
+     "pos_fim": 78,
+     "tamanho": 7,
+     "marcas_x": 1,
+     "formato": "AN",
+     "elemento": "placa-única"
+    },
+    {
+     "pos_ini": 79,
+     "pos_fim": 84,
+     "tamanho": 6,
+     "marcas_x": 1,
+     "formato": "N",
+     "elemento": "código-marca-modelo"
+    },
+    {
+     "pos_ini": 85,
+     "pos_fim": 88,
+     "tamanho": 4,
+     "marcas_x": 1,
+     "formato": "N",
+     "elemento": "ano-fabricação"
+    }
+   ],
+   "tamanho_ultimo": 88
+  },
+  "RT01": {
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "marcas_x": 1,
+     "formato": "AN",
+     "elemento": "parte-fixa-transação"
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "marcas_x": 1,
+     "formato": "N",
+     "elemento": "código-retorno-execução",
+     "obs": [
+      "1"
+     ]
+    }
+   ],
+   "tamanho_ultimo": 40
+  },
+  "RT02": {
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "marcas_x": 1,
+     "formato": "AN",
+     "elemento": "parte-fixa-transação"
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "marcas_x": 1,
+     "formato": "N",
+     "elemento": "código-retorno-execução",
+     "obs": [
+      "2"
+     ]
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 61,
+     "tamanho": 21,
+     "marcas_x": 0,
+     "formato": "AN",
+     "elemento": "código-identificação-veículo"
+    },
+    {
+     "pos_ini": 62,
+     "pos_fim": 68,
+     "tamanho": 7,
+     "marcas_x": 0,
+     "formato": "AN",
+     "elemento": "placa-única"
+    },
+    {
+     "pos_ini": 69,
+     "pos_fim": 79,
+     "tamanho": 11,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "código-RENAVAM"
+    },
+    {
+     "pos_ini": 80,
+     "pos_fim": 89,
+     "tamanho": 10,
+     "marcas_x": 0,
+     "formato": "AN",
+     "elemento": "nome-situação-veículo"
+    },
+    {
+     "pos_ini": 90,
+     "pos_fim": 93,
+     "tamanho": 4,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "código-município-emplacamento"
+    },
+    {
+     "pos_ini": 94,
+     "pos_fim": 95,
+     "tamanho": 2,
+     "marcas_x": 0,
+     "formato": "A",
+     "elemento": "UF-jurisdição"
+    },
+    {
+     "pos_ini": 96,
+     "pos_fim": 96,
+     "tamanho": 1,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "tipo-remarcação-chassi"
+    },
+    {
+     "pos_ini": 97,
+     "pos_fim": 109,
+     "tamanho": 13,
+     "marcas_x": 0,
+     "formato": "A",
+     "elemento": "nome-tipo-montagem"
+    },
+    {
+     "pos_ini": 110,
+     "pos_fim": 111,
+     "tamanho": 2,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "código-tipo-veículo"
+    },
+    {
+     "pos_ini": 112,
+     "pos_fim": 117,
+     "tamanho": 6,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "código-marca-modelo"
+    },
+    {
+     "pos_ini": 118,
+     "pos_fim": 118,
+     "tamanho": 1,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "código-espécie-veículo"
+    },
+    {
+     "pos_ini": 119,
+     "pos_fim": 121,
+     "tamanho": 3,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "código-tipo-carroceria"
+    },
+    {
+     "pos_ini": 122,
+     "pos_fim": 123,
+     "tamanho": 2,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "código-cor"
+    },
+    {
+     "pos_ini": 124,
+     "pos_fim": 127,
+     "tamanho": 4,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "ano-modelo"
+    },
+    {
+     "pos_ini": 128,
+     "pos_fim": 131,
+     "tamanho": 4,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "ano-fabricação"
+    },
+    {
+     "pos_ini": 132,
+     "pos_fim": 134,
+     "tamanho": 3,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "potência-veículo"
+    },
+    {
+     "pos_ini": 135,
+     "pos_fim": 138,
+     "tamanho": 4,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "cilindradas"
+    },
+    {
+     "pos_ini": 139,
+     "pos_fim": 140,
+     "tamanho": 2,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "código-combustível"
+    },
+    {
+     "pos_ini": 141,
+     "pos_fim": 161,
+     "tamanho": 21,
+     "marcas_x": 0,
+     "formato": "AN",
+     "elemento": "número-motor"
+    },
+    {
+     "pos_ini": 162,
+     "pos_fim": 166,
+     "tamanho": 5,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "CMT-veículo",
+     "decimais": 2
+    },
+    {
+     "pos_ini": 167,
+     "pos_fim": 171,
+     "tamanho": 5,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "PBT-veículo",
+     "decimais": 2
+    },
+    {
+     "pos_ini": 172,
+     "pos_fim": 176,
+     "tamanho": 5,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "capacidade-carga",
+     "decimais": 2
+    },
+    {
+     "pos_ini": 177,
+     "pos_fim": 187,
+     "tamanho": 11,
+     "marcas_x": 0,
+     "formato": "A",
+     "elemento": "nome-procedência-veículo"
+    },
+    {
+     "pos_ini": 188,
+     "pos_fim": 208,
+     "tamanho": 21,
+     "marcas_x": 0,
+     "formato": "AN",
+     "elemento": "número-caixa-câmbio"
+    },
+    {
+     "pos_ini": 209,
+     "pos_fim": 209,
+     "tamanho": 1,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "tipo-documento-proprietário"
+    },
+    {
+     "pos_ini": 210,
+     "pos_fim": 223,
+     "tamanho": 14,
+     "marcas_x": 0,
+     "formato": "AN",
+     "elemento": "número-identificação-proprietário",
+     "obs": [
+      "4"
+     ]
+    },
+    {
+     "pos_ini": 224,
+     "pos_fim": 244,
+     "tamanho": 21,
+     "marcas_x": 0,
+     "formato": "AN",
+     "elemento": "número-carroceria",
+     "obs": [
+      "4"
+     ]
+    },
+    {
+     "pos_ini": 245,
+     "pos_fim": 247,
+     "tamanho": 3,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "capacidade-passageiros"
+    },
+    {
+     "pos_ini": 248,
+     "pos_fim": 249,
+     "tamanho": 2,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "código-restrição-1"
+    },
+    {
+     "pos_ini": 250,
+     "pos_fim": 251,
+     "tamanho": 2,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "código-restrição-2"
+    },
+    {
+     "pos_ini": 252,
+     "pos_fim": 253,
+     "tamanho": 2,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "código-restrição-3"
+    },
+    {
+     "pos_ini": 254,
+     "pos_fim": 255,
+     "tamanho": 2,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "código-restrição-4"
+    },
+    {
+     "pos_ini": 256,
+     "pos_fim": 257,
+     "tamanho": 2,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "número-eixos"
+    },
+    {
+     "pos_ini": 258,
+     "pos_fim": 278,
+     "tamanho": 21,
+     "marcas_x": 0,
+     "formato": "AN",
+     "elemento": "número-eixo-traseiro"
+    },
+    {
+     "pos_ini": 279,
+     "pos_fim": 299,
+     "tamanho": 21,
+     "marcas_x": 0,
+     "formato": "AN",
+     "elemento": "número-eixo-auxiliar"
+    },
+    {
+     "pos_ini": 300,
+     "pos_fim": 300,
+     "tamanho": 1,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "tipo-documento-importador"
+    },
+    {
+     "pos_ini": 301,
+     "pos_fim": 314,
+     "tamanho": 14,
+     "marcas_x": 0,
+     "formato": "AN",
+     "elemento": "número-identificação-importador"
+    },
+    {
+     "pos_ini": 315,
+     "pos_fim": 321,
+     "tamanho": 7,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "código-órgão-RFB"
+    },
+    {
+     "pos_ini": 322,
+     "pos_fim": 326,
+     "tamanho": 5,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "número-REDA"
+    },
+    {
+     "pos_ini": 327,
+     "pos_fim": 336,
+     "tamanho": 10,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "número-DI"
+    },
+    {
+     "pos_ini": 337,
+     "pos_fim": 344,
+     "tamanho": 8,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "data-registro-DI"
+    },
+    {
+     "pos_ini": 345,
+     "pos_fim": 345,
+     "tamanho": 1,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "tipo-documento-faturado"
+    },
+    {
+     "pos_ini": 346,
+     "pos_fim": 359,
+     "tamanho": 14,
+     "marcas_x": 0,
+     "formato": "AN",
+     "elemento": "número-identificação-faturado"
+    },
+    {
+     "pos_ini": 360,
+     "pos_fim": 361,
+     "tamanho": 2,
+     "marcas_x": 0,
+     "formato": "A",
+     "elemento": "UF-destino-faturamento"
+    },
+    {
+     "pos_ini": 362,
+     "pos_fim": 369,
+     "tamanho": 8,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "data-limite-restrição-tributária"
+    },
+    {
+     "pos_ini": 370,
+     "pos_fim": 377,
+     "tamanho": 8,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "data-última-atualização"
+    },
+    {
+     "pos_ini": 378,
+     "pos_fim": 379,
+     "tamanho": 2,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "tipo-operação-importação-veículo"
+    },
+    {
+     "pos_ini": 380,
+     "pos_fim": 394,
+     "tamanho": 15,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "número-processo-importação"
+    },
+    {
+     "pos_ini": 395,
+     "pos_fim": 402,
+     "tamanho": 8,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "data-baixa-transf-outro-país"
+    },
+    {
+     "pos_ini": 403,
+     "pos_fim": 407,
+     "tamanho": 5,
+     "marcas_x": 0,
+     "formato": "AN",
+     "elemento": "codigo-país-transf"
+    },
+    {
+     "pos_ini": 408,
+     "pos_fim": 408,
+     "tamanho": 1,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "indicador-multa-exigível-RENAINF"
+    },
+    {
+     "pos_ini": 409,
+     "pos_fim": 409,
+     "tamanho": 1,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "indicador-comunicação-venda"
+    },
+    {
+     "pos_ini": 410,
+     "pos_fim": 410,
+     "tamanho": 1,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "indicador-pendência-emissão"
+    },
+    {
+     "pos_ini": 411,
+     "pos_fim": 411,
+     "tamanho": 1,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "indicador-restrição-RENAJUD"
+    },
+    {
+     "pos_ini": 412,
+     "pos_fim": 413,
+     "tamanho": 2,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "indicador-ocorrência-recall-1"
+    },
+    {
+     "pos_ini": 414,
+     "pos_fim": 415,
+     "tamanho": 2,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "indicador-ocorrência-recall-2"
+    },
+    {
+     "pos_ini": 416,
+     "pos_fim": 417,
+     "tamanho": 2,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "indicador-ocorrência-recall-3"
+    },
+    {
+     "pos_ini": 418,
+     "pos_fim": 419,
+     "tamanho": 2,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "indicador-recall-montadora"
+    },
+    {
+     "pos_ini": 420,
+     "pos_fim": 421,
+     "tamanho": 2,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "código-categoria-veículo-MRE",
+     "obs": [
+      "4"
+     ]
+    },
+    {
+     "pos_ini": 422,
+     "pos_fim": 422,
+     "tamanho": 1,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "tipo-doc-proprietário-indicado",
+     "obs": [
+      "4"
+     ]
+    },
+    {
+     "pos_ini": 423,
+     "pos_fim": 436,
+     "tamanho": 14,
+     "marcas_x": 0,
+     "formato": "AN",
+     "elemento": "número-doc-proprietário-indicado",
+     "obs": [
+      "4"
+     ]
+    },
+    {
+     "pos_ini": 437,
+     "pos_fim": 444,
+     "tamanho": 8,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "data-última-atualização-MRE",
+     "obs": [
+      "4"
+     ]
+    },
+    {
+     "pos_ini": 445,
+     "pos_fim": 445,
+     "tamanho": 1,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "indicador-emplacamento-eletrônico"
+    },
+    {
+     "pos_ini": 446,
+     "pos_fim": 446,
+     "tamanho": 1,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "origem-indicação-propriedade",
+     "obs": [
+      "4"
+     ]
+    },
+    {
+     "pos_ini": 447,
+     "pos_fim": 447,
+     "tamanho": 1,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "indicador-restrição-RFB"
+    },
+    {
+     "pos_ini": 448,
+     "pos_fim": 448,
+     "tamanho": 1,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "indicador-placa-Veicular"
+    }
+   ],
+   "tamanho_ultimo": 448
+  },
+  "RT03": {
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "marcas_x": 1,
+     "formato": "AN",
+     "elemento": "parte-fixa-transação"
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "marcas_x": 1,
+     "formato": "N",
+     "elemento": "código-retorno-execução",
+     "obs": [
+      "2"
+     ]
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 42,
+     "tamanho": 2,
+     "marcas_x": 1,
+     "formato": "N",
+     "elemento": "quantidade-ocorrências-2-posições"
+    },
+    {
+     "pos_ini": 43,
+     "pos_fim": 53,
+     "tamanho": 11,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "código-RENAVAM"
+    },
+    {
+     "pos_ini": 54,
+     "pos_fim": 74,
+     "tamanho": 21,
+     "marcas_x": 0,
+     "formato": "AN",
+     "elemento": "código-identificação-veículo",
+     "obs": [
+      "3"
+     ]
+    },
+    {
+     "pos_ini": 75,
+     "pos_fim": 76,
+     "tamanho": 2,
+     "marcas_x": 0,
+     "formato": "A",
+     "elemento": "UF-jurisdição",
+     "obs": [
+      "3"
+     ]
+    },
+    {
+     "pos_ini": 77,
+     "pos_fim": 83,
+     "tamanho": 7,
+     "marcas_x": 0,
+     "formato": "AN",
+     "elemento": "placa-única",
+     "obs": [
+      "3"
+     ]
+    },
+    {
+     "pos_ini": 84,
+     "pos_fim": 89,
+     "tamanho": 6,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "código-marca-modelo",
+     "obs": [
+      "3"
+     ]
+    },
+    {
+     "pos_ini": 90,
+     "pos_fim": 93,
+     "tamanho": 4,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "ano-fabricação",
+     "obs": [
+      "3"
+     ]
+    }
+   ],
+   "tamanho_ultimo": 93
+  }
+ },
+ "codigos_retorno": [
+  {
+   "codigo": "000",
+   "mensagem": "Transação ou atualização efetuado",
+   "observacao": null
+  },
+  {
+   "codigo": "001",
+   "mensagem": "Nenhum registro encontrado",
+   "observacao": null
+  },
+  {
+   "codigo": "003",
+   "mensagem": "Existem mais registros/ocorrências do que o previsto para essa consulta",
+   "observacao": null
+  },
+  {
+   "codigo": "017",
+   "mensagem": "Veículo não cadastrado e com ocorrência de roubo/furto",
+   "observacao": null
+  },
+  {
+   "codigo": "018",
+   "mensagem": "Veículo não cadastrado e com sinalização de alarme",
+   "observacao": null
+  },
+  {
+   "codigo": "019",
+   "mensagem": "Veículo cadastrado e com sinalização de alarme",
+   "observacao": null
+  },
+  {
+   "codigo": "048",
+   "mensagem": "Veiculo cadastrado e com ocorrência de roubo/furto",
+   "observacao": null
+  },
+  {
+   "codigo": "065",
+   "mensagem": "Código RENAVAM inválido",
+   "observacao": null
+  }
+ ],
+ "nota": "Extração automática da camada de texto. \"marcas_x\" = quantas marcas X havia nas colunas Obriga./Tabelado (0, 1 ou 2); com 1 marca a extração não distingue a coluna — conferir no PDF. As observações numeradas foram agrupadas por capítulo (na extração, as notas de rodapé de todos os layouts saem juntas).",
+ "observacoes_de_layout": [
+  "1. Retorna códigos 001, 003 e 065. Se houve EV02 também 017 e 018. ↩",
+  "2. Retornam os códigos 000, 019 e 048 ↩",
+  "3. Campo do grupo que se repete até 8 vezes. O tamanho da transação RT03 varia de acordo com a quantidade de veículos recuperados. Uma transação que recupere dois veículos tem o tamanho de 131 bytes, para cada veículo recuperado a mais, é incrementado em 40 bytes. ↩",
+  "4. Somente para entidades autorizadas pelo DENATRAN ↩"
+ ]
+}

@@ -1,0 +1,68 @@
+                                                                                                                 Lay-outs
+
+
+106         106         1        X         X        N               Indicador-adesão-PC-SNE
+107         114         8        X                  N               Data-adesão-PC-SNE
+115         118         04       X                  N               Hora-Adesão-PC-SNE
+119         119         1        X         X        N               Indicador-adesão-Infrator-Abordado/          6
+                                                                    Indicado-SNE
+120         127         8        X                  N               Data-adesão-Infrator-Abordado/Indicado-      6
+                                                                    SNE
+128         131         04       X                  N               Hora-Adesão-Infrator-Abordado/Indicado-      6
+                                                                    SNE
+132         132         01       X         X        N               Indicador-Adesão-OA-SNE                      5
+
+Observações:
+
+1. Indicador-Pagamento-desconto-20%-40%
+
+   a. Quando a solicitação de linha digitável partir do SNE
+
+        • 2 – 20% de desconto
+
+        • 4 – 40% de desconto
+
+   b. Quando a solicitação de linha digitável partir da CDT
+
+        • 2 – 20% de desconto
+
+2. Indicador-adesão-SNE
+
+   a. Quando a solicitação de linha digitável partir do SNE
+
+        • 0 - Para veículo SEM opção ao SNE
+
+        • 1 - Para veículo COM opção ao SNE
+
+        • 2 – Para veículo com CANCELAMENTO de opção ao SNE
+
+   b. Quando a solicitação de linha digitável partir da CDT
+
+        • 0 - Para pedido de boleto através da CDT não ocorre a necessidade de se verificar a adesão do veículo ao
+         sistema.
+
+3. Data-adesão-SNE
+
+   a. Quando a solicitação de linha digitável partir do SNE
+
+        • “00000000” veículo SEM opção ao SNE
+
+        • Retorna data válida para veículos com opção ou cancelamento de opção ao SNE.
+
+   b. Quando a solicitação de linha digitável partir da CDT
+
+        • “00000000” - Para pedido de boleto através da CDT não ocorre a necessidade de se verificar a data de
+         adesão ou cancelamento de adesão do veículo ao sistema.
+
+4. Hora-adesão-SNE
+
+   a. Quando a solicitação de linha digitável partir do SNE
+
+        • “0000” - quando Indicador-adesão-sne for igual a “0”.
+
+        • Hora de adesão do veículo ao sistema – quando Indicador-adesão-sne for igual a “1”.
+
+        • Hora de cancelamento de adesão do veículo ao sistema – quando Indicador-adesão-sne for igual a “2”.
+
+
+                                                     - 118/250 -                                              serpro.gov.br

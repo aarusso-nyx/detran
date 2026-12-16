@@ -1,0 +1,58 @@
+                                                                                                          Dicionário de Dados
+
+
+Descrição:⠀ Número do documento apresentado pelo condutor não habilitado.
+
+Críticas:     Campo obrigatório quando o tipo de documento do condutor não habilitado for igual a 1, 2, 3, 4 ou 5, e não
+              pode ser informado quando tipo do documento for igual a 9.
+Valores:      Se for um CPF (TIPO-DOCUMENTO = 1),
+              deve ter o formato NNNNNNNNNNNCCC, sendo:
+              10a. Posição = digíto verificador módulo 11 das 9 primeiras posições
+              11a. posição = dígito verificador módulo 11 das 10 primeiras posições
+              Se for um CNPJ (TIPO-DOCUMENTO = 2),
+              deve ter o formato AAAAAAAAAAAAAA, sendo
+              13a. posição = dígito verificador módulo 11 das 12 primeiras posições
+              14a. posição = dígito verificador módulo 11 das 13 primeiras posições.
+
+
+
+NÚMERO-DOCUMENTO-REPASSE⠀⠀⠀⠀Tamanho: 20⠀⠀⠀⠀Formato: ALFANUMÉRICO
+Descrição:⠀ Número do documento utilizado para repasse ao órgão autuador do valor devido de multas arrecadadas
+              pela UF de jurisdição do veículo.
+Críticas:
+
+
+
+
+NÚMERO-IDENTIFICAÇÃO-POSSUIDOR⠀⠀⠀⠀Tamanho: 14⠀⠀⠀⠀Formato: ALFANUMÉRICO
+Descrição:⠀ Número da inscrição no CPF ou no CNPJ do proprietário/arrendatário do veículo.
+
+Críticas:     Se for um CPF (TIPO-DOCUMENTO-POSSUIDOR = 1),
+              deve ter o formato NNNNNNNNNNNCCC, sendo:
+              10a. Posição = dígito verificador módulo 11 das 9 primeiras posições
+              11a. posição = dígito verificador módulo 11 das 10 primeiras posições
+              Se for um CNPJ (TIPO-DOCUMENTO-POSSUIDOR = 2),
+              deve ter o formato AAAAAAAAAAAAAA, sendo
+              13a. posição = dígito verificador módulo 11 das 12 primeiras posições
+              14a. posição = dígito verificador módulo 11 das 13 primeiras posições.
+
+
+
+NÚMERO-IMÓVEL-POSSUIDOR⠀⠀⠀⠀Tamanho: 5⠀⠀⠀⠀Formato: ALFANUMÉRICO
+Descrição:⠀        Número do imóvel do possuidor do veículo, no logradouro.
+Críticas:
+
+
+
+
+NÚMERO-NOTIFICAÇÃO⠀⠀⠀⠀Tamanho: 10⠀⠀⠀⠀Formato: NUMÉRICO
+Descrição:⠀        Número da notificação de infração de trânsito.
+Críticas:          Numérico. Maior do que zero.
+
+
+
+NÚMERO-PROCESSO⠀⠀⠀⠀Tamanho: 20⠀⠀⠀⠀Formato: ALFANUMÉRICO
+Descrição:⠀          Número do processo que gerou a ocorrência.
+
+
+                                                        - 191/250 -                                               serpro.gov.br

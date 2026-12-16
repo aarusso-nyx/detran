@@ -1,0 +1,57 @@
+                                                                                                        Códigos de 200 a 299
+
+
+Consulta a Base Estadual por Placa para obter os dados do veículo e seu proprietário. Caso o retorno da transação
+912 não esteja consistente (placa correta e tamanho correto da mensagem de retorno), a BINIT formatará o código
+244.
+
+245 - Data início para consulta maior que data corrente
+Quando informada, a data início para consulta deve ser menor ou igual à data corrente.
+
+246 - Data fim para consulta maior que data corrente
+Quando informada, a data fim para consulta deve ser menor ou igual à data corrente.
+
+247 - Data início para consulta maior que data fim para consulta.
+A data início para consulta deve ser menor ou igual a data fim para consulta
+
+248 - Data início para consulta ou data fim para consulta não informada.
+Para consultas por período, quando a data início para consulta for informada, a data fim para consulta também deve
+ser informada, e vice-versa.
+
+249 - AIT registrado, sem indicação de candidato a infrator devido à existência de mais de um condutor para o
+mesmo CPF na BINCO.
+O registro do AIT foi efetuado com sucesso. Mas não foi possível indicar o candidato a infrator, devido a existência de
+mais de uma CNH para o CPF do proprietário/arrendatário informado.
+
+250 - Veículo transferido, recomece o processo caso o veículo não tenha sido transferido para o seu estado.
+Na notificação da autuação, caso o veículo tenha sido transferido da UF de jurisdição após o registro do AIT, a infração
+será cancelada e o órgão autuador deverá recomeçar o processo no RENAINF para enviar a notificação de penalidade
+para o novo proprietário, caso o veículo não tenha sido transferido para o seu estado.
+
+251 - Registro e Pontuação de Infrator efetuado. UF de habilitação atual diferente da UF de expedição da CNH.
+A transação foi efetuada com sucesso, mas a UF informada é diferente da UF atual da CNH (RENACH).
+
+252 - Motivo do cancelamento inválido/não informado.
+Campo obrigatório, de formato numérico, deve conter um dos seguintes valores:
+1 – Estorno
+2 – Inconsistência
+3 – Multa indevida
+4 – Veículo transferido (esse motivo só poderá ser registrado pelo Sistema)
+
+253 - Data do cancelamento inválida/não informada.
+Campo obrigatório, deve ser numérico no formato AAAAMMDD, menor ou igual a data corrente.
+
+254 - Cancelamento negado. Infração já notificada a penalidade.
+Para infrações com penalidade já notificada não é possível comandar essa transação.
+
+255 - Código RENAINF inválido/não informado.
+Deve estar registrado no Sistema RENAINF. Deve ser igual ao gerado pelo Sistema RENAINF no registro da infração de
+trânsito (transação 411).
+
+256 - Medição considerada é campo obrigatório quando a unidade de medida é km/h
+Campo obrigatório para as infrações por excesso de velocidade.
+
+
+
+
+                                                      - 213/250 -                                                serpro.gov.br

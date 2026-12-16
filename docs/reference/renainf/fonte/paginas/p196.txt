@@ -1,0 +1,59 @@
+                                                                                                          Dicionário de Dados
+
+
+              04 – Negado 40%
+              05 – Pagamento já registrado para a infração.
+              06 - O boleto será enviado dentro de 48 horas (esta mensagem será exibida ao cidadão), esta resposta só
+              deve ser usada pelos Órgãos Autuadores que não geram os boletos on-line e farão uso do processamento
+              Batch da transação 423.
+
+
+
+S
+
+
+
+SÉRIE-SEDEX⠀⠀⠀⠀Tamanho: 2⠀⠀⠀⠀Formato: ALFANUMÉRICO
+Descrição:⠀                Série do SEDEX gerado.
+Críticas:
+
+
+
+
+SITUAÇÃO-ENTREGA⠀⠀⠀⠀Tamanho: 2⠀⠀⠀⠀Formato: NUMÉRICO
+Descrição:⠀ Situação da entrega da notificação informada pelos Correios.
+
+Críticas:
+
+Valores:      01 = Notificação Entregue
+              05 = Notificação Entregue e AR extraviado
+              51 = Destinatário Mudou-se
+              52 = Destinatário Desconhecido
+              53 = Recusada
+              75 = Endereço Insuficiente
+              76 = Número não existe
+              77 = Destinatário Ausente
+              78 = Destinatário não procurou
+              79 = Destinatário Falecido
+              99 = Outros motivos ECT
+
+
+
+SITUAÇÃO-EXIGIBILIDADE⠀⠀⠀⠀Tamanho: 1⠀⠀⠀⠀Formato: NUMÉRICO
+Descrição:⠀ Define um critério da consulta 402, pode recuperar todas as infrações ou apenas as infrações exigíveis.
+
+Críticas:     Numérico.
+Valores:      0 = Recupera todas as infrações, independentes da exigibilidade ou não.
+              1 = Recupera somente infrações exigíveis
+
+
+
+STATUS-ANALISE-PONTUACAO⠀⠀⠀⠀Tamanho: 4⠀⠀⠀⠀Formato: ALFANUMÉRICO
+Descrição:⠀ Exibe para cada registro, o resultado ocorrido após o Processamento Batch de Pontuação Automática.
+
+Críticas:     Se existir, deve possuir um dos valores descritos abaixo:
+Valores:      R001 - Código da Infração não gera pontuação.
+              R002 - Notificação da Penalidade (413) com vencimento anterior a 01/06/2008.
+
+
+                                                          - 196/250 -                                             serpro.gov.br

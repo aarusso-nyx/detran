@@ -1,0 +1,57 @@
+                                                                                         Arquivo Repasse Financeiro – (CO/CD)
+
+
+
+
+Arquivo Repasse Financeiro – (CO/CD)
+Objetivo
+
+ Informar ao DETRAN de arrecadação das Infrações, os valores e códigos de barras dos boletos/GRUs gerados pelos
+ órgãos autuadores para repasse dos valores arrecadados.
+
+
+Fluxo de dados
+
+
+
+
+ Mensalmente, o DETRAN do órgão autuador (ou o DNIT ou a PRF) transmite para o SERPRO, usando a ferramenta
+ AutoSCP (SFG), o arquivo com os dados da cobrança dos repasses financeiros (ARQ.1).
+
+ O SERPRO verifica a consistência das informações, registrando no RENAINF apenas os conjuntos consistentes de
+ boletos/GRUs e informações das infrações utilizadas no seu computo.
+
+ O SERPRO devolve ao DETRAN do órgão autuador (ou ao DNIT ou a PRF) o arquivo cobrança de repasse financeiro
+ acrescentando o código de retorno da crítica de cada registro (ARQ.2). Acompanha um relatório sumário da operação.
+
+ O SERPRO agrupa os conjuntos consistentes de boletos/GRUs e informações das infrações, recebidos dos diversos
+ órgãos autuadores, em novos arquivos de cobrança de repasse financeiro e na data previamente determinada,
+ transmite esses arquivos (ARQ.3 e ARQ.4) aos DETRANs de arrecadação das multas, de modo que cada DETRAN de
+ arrecadação recebe apenas um arquivo de repasse financeiro por mês para cada tipo, .CD para infrações
+ interestaduais e .CE para infrações estaduais.
+
+
+Consistências
+
+ 1. A UF origem do arquivo deve ser a UF de jurisdição do órgão autuador.
+
+ 2. Todos os dados serão consistidos quanto ao formato, à obrigatoriedade e a existência em tabela, quando
+   tabelados.
+
+ 3. Não é permitido o registro de informação de repasse em duplicidade.
+
+ 4. Não é permitido o registro de repasse com quantidade de infrações repassadas igual a zero.
+
+ 5. O registro de pagamento da infração tem que ter sido feito pela UF de arrecadação.
+
+ 6. O rateio da infração tem que estar consistente. Os valores resultantes de cálculos devem ser truncados para ter
+   apenas duas (2) casas decimais.
+
+ 7. O valor do repasse tem que estar correto.
+
+ 8. O conjunto boleto/GRU e informações das infrações têm que estar completo.
+
+
+
+
+                                                      - 152/250 -                                                 serpro.gov.br

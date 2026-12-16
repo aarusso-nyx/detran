@@ -1,0 +1,59 @@
+                                                                                                               Dicionário de Dados
+
+
+CÓDIGO-BANCO⠀⠀⠀⠀Tamanho: 3⠀⠀⠀⠀Formato: NUMÉRICO
+Descrição:⠀ Código do banco do órgão autuador para crédito da arrecadação.
+
+Críticas:   Numérico.
+
+
+
+CÓDIGO-BANCO-DESTINO-REPASSE⠀⠀⠀⠀Tamanho: 3⠀⠀⠀⠀Formato: NUMÉRICO
+Descrição:⠀ Código do banco (sem dígito verificador) do órgão autuador no qual vai ser depositado o valor devido das
+            multas arrecadadas pela UF de jurisdição do veículo.
+Críticas:   Campo obrigatório, formato numérico, validado contra tabela de bancos do Renainf.
+
+
+
+CÓDIGO-BANCO-ORIGEM-REPASSE⠀⠀⠀⠀Tamanho: 3⠀⠀⠀⠀Formato: NUMÉRICO
+Descrição:⠀ Código do banco (sem dígito verificador) da UF de jurisdição do veículo que arrecadou multas a partir do
+            qual está sendo repassado o valor devido ao órgão autuador.
+Críticas:   Campo obrigatório, formato numérico.
+
+
+
+CODIGOS-BANCOS⠀⠀⠀⠀Tamanho: 45⠀⠀⠀⠀Formato: NUMÉRICO
+Descrição:⠀ Relação de bancos onde o boleto enviado pelo órgão autuador poderá ser pago, pode ser enviados até 15
+            bancos, a relação apresentada ao usuário SNE.
+Críticas:   Obrigatório, Numérico.
+
+
+
+CÓDIGO-BANCO-PAGAMENTO⠀⠀⠀⠀Tamanho: 3⠀⠀⠀⠀Formato: NUMÉRICO
+Descrição:⠀ Código do Banco no qual foi realizado o pagamento da infração.
+
+Críticas:   Numérico.
+
+
+
+CÓDIGO-BARRAS⠀⠀⠀⠀Tamanho: 44⠀⠀⠀⠀Formato: NUMÉRICO
+Descrição:⠀ Código de barras do boleto de cobrança do repasse financeiro.
+
+Críticas:   É obrigatório e numérico. O DV é calculado segundo a seguinte regra de negócio:
+            Calculo do Dígito Verificador do Código de Barras:
+            Utilizar o módulo 11, descrito abaixo, considerando os 43 dígitos que compõem o código de barras, já
+            excluída a 5ª posição (é o próprio DV):
+            a) Multiplicar cada um, iniciando-se da direita para a esquerda e pela sequência de 2 a 9, ou seja; 2, 3, 4, 5, 6,
+            7, 8, 9, 2, 3, 4, ... e assim por diante;
+            b) Somar o resultado de cada produto obtido na multiplicação do item anterior, obtendo-se um total “X”;
+            c) Dividir o total “X” por 11 (Y = X/11) e determinar o resto da divisão (R);
+            d) Calcular o DV (Dígito Verificador Geral) através da expressão DV = 11 – R.
+            Observação: Utilizar o dígito 1 para os restos: 0, 10 ou 1 (zero, dez, um).
+
+
+
+CÓDIGO-CARROCERIA-VEÍCULO⠀⠀⠀⠀Tamanho: 3⠀⠀⠀⠀Formato: NUMÉRICO
+
+
+
+                                                         - 172/250 -                                                   serpro.gov.br

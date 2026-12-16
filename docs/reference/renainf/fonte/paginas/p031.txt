@@ -1,0 +1,60 @@
+                                                                                                                         Lay-outs
+
+
+
+
+Lay-outs
+
+Envio 403 (EV01)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados                 Obs.
+ 1              37          37       X                    AN                 Parte-fixa-transação
+ 38             38          1        X           X        N                  Indicador-argumento               1
+ 39             52          14       X                    AN                 Argumento-pesquisa                2
+ 53             54          2                    X        AN                 UF-CNH-informada                  3
+ 55             62          8                             N                  Data-início-consulta (AAAAMMDD)
+ 63             70          8                             N                  Data-fim-consulta (AAAAMMDD)
+
+
+Retorno 403 (RT01)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados                 Obs.
+ 1              37          37       X                    AN                 Parte-fixa-transação
+ 38             40          3        X           X        N                  Código-retorno-execução
+ 41             41          1        X           X        N                  Indicador-argumento
+ 42             55          14       X                    AN                 Argumento-pesquisa
+ 56             57          2                    X        AN                 UF-CNH-informada
+ 58             65          8                             N                  Data-início-consulta (AAAAMMDD)
+ 66             73          8                             N                  Data-fim-consulta (AAAAMMDD)
+
+
+Retorno 403 (RT02)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados                          Obs.
+ 1              37          37        X                   AN                 Parte-fixa-transação
+ 38             40          3         X          X        N                  Código-retorno-execução
+ 41             51          11        X          X        N                  Código-RENAINF
+ 52             57          6         X                   N                  Data-cadastramento-infração-t6
+ Dados do AIT
+ 58             63          6         X          X        N                  Código-orgão-autuador
+ 64             73          10        X                   AN                 Número-auto-infração
+ 74             77          4         X          X        N                  Código-infração
+ 78             78          1         X          X        N                  Código-desdobramento-infração
+ 79             80          2         X          X        AN                 UF-órgão-autuador
+ 81             90          10        X                   AN                 Placa-veículo                              5
+ 91             92          2                    X        AN                 UF-emplacamento-informada
+ 93             94          2                    X        N                  Código-país
+ 95             95          1                    X        N                  Indicador-assinatura-auto
+ 96             96          1                    X        N                  Modelo-CH-condutor                         6
+ 97             107         11                            N                  Número-registro-CH-condutor                6
+ 108            109         2                    X        AN                 Local-expedição-CH-condutor                6
+ 110            139         30        X                   AN                 Local-ocorrência-infração
+ 140            145         6         X                   N                  Data-infração-t6
+ 146            149         4         X                   N                  Hora-infração (HHMM)
+ 150            153         4         X          X        N                  Código-município-infração
+ 154            154         1         X          X        N                  Tipo-auto-infração
+ 155            162         8                             N           2      Medição-real
+
+
+
+                                                         - 31/250 -                                                   serpro.gov.br

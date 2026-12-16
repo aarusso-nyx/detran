@@ -1,0 +1,53 @@
+                                                                                                          Dicionário de Dados
+
+
+              A variável “AAMMDD” é a data invertida de geração do arquivo.
+              pp – A variável “pp” identifica o processo. “PA” é o processo de pontuação automática. No processo de
+              repasse financeiro, “CO” significa arquivo de cobrança do órgão autuador e “CD” significa de cobrança para
+              o DETRAN de arrecadação. “BT” é o processo de Baixa de transações pendentes no restart. “MC” significa
+              arquivo de multas arrecadadas na UF de jurisdição e não cobradas pelo órgão autuador.
+
+
+
+IDENTIFICAÇÃO-REPASSE⠀⠀⠀⠀Tamanho: 10⠀⠀⠀⠀Formato: ALFANUMÉRICO
+Descrição:⠀ Código que identifica o repasse. É controlado pelo órgão favorecido. A identificação do repasse deve ser
+              único para cada boleto/GRU emitido pelo órgão favorecido, mas pode ser repetido para órgãos favorecidos
+              diferentes.
+Críticas:     Obrigatório. Código deve conter letras ou números.
+              Os seguintes caracteres especiais também são aceitos: - (traço ou sinal de menos), / (barra), . (ponto) e
+              : (dois pontos).
+              O campo dever ser informado/formatado em maiúsculo.
+              Alinhamento à esquerda (preenchimento da esquerda para a direita)
+              Não serão aceitos caracteres em branco:
+              -> iniciando o campo
+              -> entre caracteres significativos (brancos intermediários)
+              Só serão aceitos caracteres em branco no final do campo. Campo obrigatório e alfanumérico
+
+
+
+INDICADOR-ALTERAÇÃO-DATA-NA-NP-VA⠀⠀⠀⠀Tamanho: 1⠀⠀⠀⠀Formato: NUMÉRICO
+Descrição:⠀           Indica o prazo que está sendo alterado pela transação 421.
+Críticas:             Numérico e obrigatório.
+Valores:              1 = data limite da defesa
+                      2 = data vencimento da notificação de penalidade
+                      3 = Valor infração
+
+
+
+INDICADOR-ADESÃO-SNE⠀⠀⠀⠀Tamanho: 1⠀⠀⠀⠀Formato: NUMÉRICO
+Descrição:⠀           Indicador de adesão do veículo ao SNE
+Críticas:             É obrigatório e numérico,
+Valores:              0 – Veículo sem adesão ao SNE,
+                      1 – Veículo com adesão ao SNE ativa
+                      2 – Veículo com adesão ao SNE cancelada
+
+
+
+INDICADOR-ADESÃO-OA-SNE⠀⠀⠀⠀Tamanho: 1⠀⠀⠀⠀Formato: NUMÉRICO
+Descrição:⠀          Indicador de adesão do Órgão Autuador ao SNE
+Críticas:            É obrigatório e numérico,
+Valores:             0 – Órgão Autuador sem adesão ao SNE,
+                     1 – Órgão Autuador com adesão ao SNE ativa
+
+
+                                                          - 182/250 -                                             serpro.gov.br

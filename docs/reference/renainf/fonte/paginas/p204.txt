@@ -1,0 +1,61 @@
+                                                                                                          Dicionário de Dados
+
+
+Críticas:   É obrigatório e numérico.
+
+
+
+VALOR-OUTRAS-DEDUÇÕES⠀⠀⠀⠀Tamanho: 10⠀⠀⠀⠀Formato: NUMÉRICO
+Descrição:⠀ É soma do valor do denatran + o valor do detran (duas casas decimais).
+
+Críticas:   Se preenchido deve ser numérico.
+
+
+
+VALOR-PAGO⠀⠀⠀⠀Tamanho: 7⠀⠀⠀⠀Formato: NUMÉRICO
+Descrição:⠀ Valor real pago por uma infração.
+
+Críticas:   Numérico. Maior do que zero. Contém 2 decimais.
+
+
+
+VALOR-PRINCIPAL⠀⠀⠀⠀Tamanho: 10⠀⠀⠀⠀Formato: NUMÉRICO
+Descrição:⠀ É o valor da multa arrecadado pela instituição bancária (duas casas decimais).
+
+Críticas:   É obrigatório e numérico.
+
+
+
+VALOR-REPASSE⠀⠀⠀⠀Tamanho: 7⠀⠀⠀⠀Formato: NUMÉRICO
+Descrição:⠀ Valor que será repassado pelo DETRAN de jurisdição do veículo ao órgão autuador.
+
+Críticas:   Numérico. Contém 2 decimais.
+
+
+
+VALOR-REPASSADO⠀⠀⠀⠀Tamanho: 9⠀⠀⠀⠀Formato: NUMÉRICO
+Descrição:⠀ Valor que está sendo repassado pela UF de jurisdição do veículo ao órgão autuador.
+
+Críticas:   Campo obrigatório, formato numérico. Maior que zero. Contém 2 decimais.
+
+
+
+VALOR-TARIFA-REPASSE⠀⠀⠀⠀Tamanho: 9⠀⠀⠀⠀Formato: NUMÉRICO
+Descrição:⠀ Valor cobrado pelo banco para repasse do valor devido ao órgão autuador das multas arrecadadas pela UF
+            de jurisdição do veículo.
+Críticas:   Numérico. Contém 2 decimais.
+            ⠀
+            Cálculo do Dígito Verificador do CNPJ:
+            Utilizar o módulo 11, descrito abaixo, considerando as 12 primeiras posições que compõem o CNPJ-Detran-
+            arrecadação (composto de caracteres alfanuméricos), já que a 13ª posição é o primeiro DV e a 14ª é o
+            segundo:
+            α) Converter cada caractere alfanumérico em valor numérico utilizando seu valor decimal da tabela ASCII
+            subtraído de 48 (números de 0 a 9 mantêm seus valores correspondentes; letras A a Z assumem valores de
+            17 a 42);
+            β) Multiplicar cada um dos valores obtidos, iniciando-se da direita para a esquerda e pela sequência de
+            pesos de 2 a 9, ou seja: 2, 3, 4, 5, 6, 7, 8, 9, 2, 3, 4 e 5;
+            γ) Somar o resultado de cada produto obtido na multiplicação do item anterior, obtendo-se um total “X”;
+
+
+
+                                                              - 204/250 -                                         serpro.gov.br

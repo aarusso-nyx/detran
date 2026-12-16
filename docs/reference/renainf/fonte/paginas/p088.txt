@@ -1,0 +1,59 @@
+                                                                                                          Códigos de retorno de execução - 414
+
+
+Retorno 414 (RT03)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados                 Obs.
+ 1                37            37       X                     AN                  Parte-fixa-transação
+ 38               40            3        X           X         N                   Código-retorno-execução
+ 41               46            6        X           X         N                   Código-orgão-autuador
+ 47               56            10       X                     AN                  Número-auto-infração
+ 57               60            4        X           X         N                   Código-infração
+
+
+
+Códigos de retorno de execução - 414
+
+ Código Mensagem                                                                                 Obs
+     000   Transação ou atualização efetuada                                                         1
+     151   Órgão autuador inválido/não informado
+     152   Órgão autuador não cadastrado
+     153   Número do auto de infração não informado
+     154   Código de infração inválido/não informado
+     155   Código de infração não cadastrado
+     180   Infração não cadastrada
+     185   UF de pagamento inválida/não informada
+     186   UF de pagamento diferente da UF do órgão autuador e da UF de jurisdição do veículo
+     187   Tipo de lançamento inválido/não informado
+     188   Data de pagamento inválida/não informada
+     189   Valor pago não informado
+     190   Registro de pagamento em duplicidade                                                      2
+     213   Número da autenticação inválido
+     214   Data de crédito inválida
+     220   Cancelamento de registro de pagamento para pagamento inexistente
+     224   UF de cancelamento de registro deve ser igual à UF de registro normal
+     228   Número do documento de arrecadação inválido/não informado
+     242   Código do banco do pagamento inválido
+     243   Número do terminal financeiro inválido
+     259   Registro de pagamento para infração sem notificação da penalidade                         3
+     271   Cancelamento de registro não existente no RENAINF
+     272   Valor de pagamento diferente do informado no registro da infração                         5
+     283   Valor de repasse inválido
+     284   Valor de repasse maior que valor pago
+     286   Tipo de condicionalidade da transação inválido
+     287   Para tipo de lançamento igual a 2 é obrigatório informar condicionalidade igual a 1
+     308   Registro de pagamento para infração já registrada como paga                               4
+     355   Cancelamento indevido para pagamento em processo de REPASSE
+     360   Pagamento de valor com desconto, após a data de vencimento                                5
+     374   Infração sem notificação de autuação
+     413   Desconto de 40% indevido (multa sem a opção do desconto SNE)
+
+
+Observações:
+
+ 1. Código de retorno esperado da UF relacionada à infração.
+
+
+
+
+                                                              - 88/250 -                                                           serpro.gov.br

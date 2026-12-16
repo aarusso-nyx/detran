@@ -1,0 +1,57 @@
+                                                                       Transação 431 – Registra Infrações Repassadas ao Órgão Autuador
+
+
+
+
+Transação 431 – Registra Infrações Repassadas ao Órgão Autuador
+Objetivo
+
+ Registrar as infrações correspondentes ao valor repassado para o órgão autuador pela UF de jurisdição do veículo que
+ efetuou a cobrança da multa.
+
+
+Fluxo de dados
+
+
+
+
+ Ao solicitar o registro de infrações repassadas ao órgão autuador, a UF origem da transação (UF jurisdição do veículo)
+ enviará um EV01 para a BINIT que validará os dados.
+
+ Havendo inconsistências, a BINIT retornará à UF origem da transação um RT01 com o código de retorno de execução
+ correspondente.
+
+ Se a transação for aceita, a BINIT procederá ao registro das informações e retornará um RT02 com código de retorno
+ 000 – Transação efetuada.
+
+ A BINIT informará os dados das infrações repassadas à UF do órgão autuador através de um EV01. A UF do órgão
+ autuador deverá retornar um RT02, confirmando que recebeu a informação.
+
+
+Consistências
+
+ 1. A UF origem da transação deve ser a UF de jurisdição do veículo.
+
+ 2. Todos os dados serão consistidos quanto ao formato, à obrigatoriedade e a existência em tabela, quando
+   tabelados.
+
+ 3. Não é permitido o registro de infração repassada em um repasse não registrado pela UF de jurisdição do veículo, ou
+   seja, a UF de jurisdição deve registrar previamente o repasse (transação 430), antes de informar as infrações
+   repassadas (transação 431).
+
+ 4. Não é permitido o registro de infração repassada que não esteja cadastrada no RENAINF (código RENAINF não
+   registrado na BINIT).
+
+ 5. Não é permitido o registro de infração repassada que não conste como paga no RENAINF.
+
+ 6. Não é permitido o registro de repasse de infração em duplicidade.
+
+ 7. Não é permitido o registro de repasse de infração que já tenha sido registrada em outro repasse. Para essa situação
+   será exigida a condicionalidade 2 para aceite do registro.
+
+ 8. Devem ser informados os valores do FUNSET, do DETRAN, do DENATRAN e o valor de repasse ao órgão autuador.
+
+
+
+
+                                                       - 130/250 -                                                         serpro.gov.br

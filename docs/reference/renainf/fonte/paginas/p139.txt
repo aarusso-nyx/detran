@@ -1,0 +1,58 @@
+                                               Transação 434 – Atualiza Dados da Notificação de Autuação {.linha-azul} Pendencia de Homologação
+
+
+
+
+Transação 434 – Atualiza Dados da Notificação de Autuação {.linha-azul}
+Pendencia de Homologação
+
+      Nova transação 434! - Versão 10.7 do Manual RENAINF
+
+
+  TR 434 – Implementa nova transação 434 que atualiza dados da Notificação de Autuação (Atualiza TR 412).
+
+
+
+
+Objetivo
+
+ Possibilita ao Órgão Autuador atualizar dados de uma Notificação de Autuação já existente na BINIT.
+
+
+Fluxo de Dados
+
+
+
+
+ Ao solicitar atualização dos dados da Notificação de Autuação de uma Infração de Trânsito, a UF do órgão autuador
+ enviará um EV01 para a BINIT que validará os dados.
+
+ Havendo inconsistências, a BINIT retornará à UF do órgão autuador um RT01 com o código de retorno de execução
+ correspondente.
+
+ Se a transação for aceita, a BINIT atualizará os dados da notificação da autuação no registro da infração e retornará
+ um RT02 com código de retorno 000 – Transação efetuada para a UF do órgão autuador.
+
+ Após o envio da TR 434, a UF do órgão autuador deve encaminhar uma TR 421 informando os novos prazos.
+
+
+Consistências
+
+  • A UF de origem da transação deve ser a UF do órgão autuador.
+
+  • Deve existir uma TR 412 para a infração e não existir TR 413 para a mesma.
+
+  • Todos os dados serão consistidos quanto à obrigatoriedade e existência em tabela, quando tabelados.
+
+  • A data limite da defesa da autuação deve ser maior ou igual à data de emissão da notificação de autuação mais 15
+   dias.
+
+
+Observações
+
+  • N/C
+
+
+
+
+                                                             - 139/250 -                                                            serpro.gov.br

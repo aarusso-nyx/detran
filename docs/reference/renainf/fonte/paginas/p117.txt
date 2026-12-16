@@ -1,0 +1,54 @@
+                                                                                             Transação 423 – Solicita Código de Barras
+
+
+
+
+Transação 423 – Solicita Código de Barras
+Objetivo
+
+ Encaminhar ao Órgão Autuador solicitação de linha digitável realizada por usuário do SNE ou da CDT para pagamento
+ de infração.
+
+
+Fluxo de dados
+
+
+
+
+ Quando o usuário do SNE ou da CDT solicitar pagamento da multa com desconto ou solicitar a geração de um boleto,
+ a BINIT será sensibilizada para disparar a transação 423 para Órgão Autuador responsável pela infração.
+
+ O EV01 da transação 423 é gerado automaticamente quando o usuário solicita linha digitável para pagamento da
+ infração.
+
+ A UF do Órgão Autuador confirmará a recepção da transação para a BINIT através do RT01.
+
+
+Lay-outs
+
+Envio 423 (EV01)
+
+  Posição       Posição   Tamanho Obrigatório Tabelado Format   Decimais Elemento de Dados                                   Obs.
+  Inicial       Final                                  o
+  1             37        37       X                   AN                Parte-fixa-transação
+  38            43        06       X         X         N                 Código-Órgão-Autuador
+  44            53        10       X                   AN                Número-auto-infração
+  54            57        04       X                   N                 Código-infração
+  58            68        11       X         X         N                 Código-Renainf
+  69            70        02                           AN                UF-Órgão-Autuador
+  71            71        01       X         X         N                 Indicador-Pagamento-desconto-20%-40%                1
+  72            79        08       X                   N                 Data-opção-pagamento-desconto
+  80            80        01       X         X         N                 Indicador-adesão-SNE                                2
+  81            88        08       X                   N                 Data-adesão-SNE                                     3
+  89            92        04       X                   N                 Hora-adesão-SNE                                     4
+  Indicadores de Adesão ao SNE
+  80            80        1        X         X         N                 Indicador-adesão-Possuidor-SNE                      2
+  81            88        8        X                   N                 Data-adesão-Possuidor-SNE                           3
+  89            92        04       X                   N                 Hora-Adesão-Possuidor-SNE                           4
+  93            93        1        X         X         N                 Indicador-adesão-Possuidor-Epoca-SNE
+  94            101       8        X                   N                 Data-adesão-Possuidor-Epoca-SNE
+  102           105       04       X                   N                 Hora-Adesão-Possuidor-Epoca-SNE
+
+
+
+                                                       - 117/250 -                                                        serpro.gov.br

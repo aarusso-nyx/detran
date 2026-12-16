@@ -1,0 +1,64 @@
+                                                                                                                 Lay-outs
+
+
+  85           85         1           X          X   N               Indicador-adesão-PossuidorEpoca-SNE
+  86           93         8           X              N               Data-adesão-Possuidor-EpocaSNE
+  94           97         04          X              N               Hora-Adesão-Possuidor-EpocaSNE
+  98           98         1           X          X   N               Indicador-adesão-PC-SNE
+  99           106        8           X              N               Data-adesão-PC-SNE
+  107          110        04          X              N               Hora-Adesão-PC-SNE
+  111          111        1           X          X   N               Indicador-adesão-InfratorAbordado/Indicado- 7
+                                                                     SNE
+  112          119        8           X              N               Data-adesão-Infrator-Abordado/   Indicado- 7
+                                                                     SNE
+  120          123        04          X              N               Hora-Adesão-Infrator-Abordado/   Indicado- 7
+                                                                     SNE
+  124          124        01          X          X   N               Indicador-Adesão-OA-SNE                     4
+
+Observações
+
+
+ 1. Campo obrigatório quando o indicador-notificação-por-edital = 2 – Sim, e obrigatoriamente sem informação quando
+ o indicador-notificação-por-edital = 1 – Não.
+
+ 2. Retorna:
+
+  • 0 - Para veículo SEM opção ao SNE
+
+  • 1 - Para veículo COM opção ao SNE
+
+  • 2 – Para veículo com CANCELAMENTO de opção ao SNE
+
+ 3. Retorna:
+
+  • “00000000” veículo SEM opção ao SNE
+
+  • Retorna data válida para veículos com opção ou cancelamento de opção ao SNE.
+
+ 4. Informa se a adesão do Órgão Autuador ao SNE estar ativa:
+
+  • 0 – Não
+
+  • 1 – Sim
+
+ 5. Será acatado nas seguintes condições:
+
+  • Infração Ativa no Renainf (não cancelada) ;
+
+  • Valor coerente com a tabela de infrações;
+
+  • Infração sem pagamento ativo (não cancelado)
+
+ 6. Será criticado conforme regra a abaixo:
+
+  • Se valor igual a 1 o campo Novo-prazo-NA-NP será obrigatório e o valor será considerado para a Data Limite da
+   Defesa
+
+  • Se valor igual a 2 o campo Novo-prazo-NA-NP será obrigatório e o valor será considerado para a Data Vencimento
+   da Notificação de Penalidade
+
+  • Se o valor igual a 3 o Campo Novo-prazo-NA-NP deverá está preenchidos com zeros “00000000” e o campo novo
+   valor infração será obrigatório.
+
+
+                                                     - 111/250 -                                              serpro.gov.br

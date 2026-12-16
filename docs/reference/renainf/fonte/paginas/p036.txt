@@ -1,0 +1,60 @@
+                                                                                                                           Lay-outs
+
+
+
+
+Lay-outs
+
+Envio 404 (EV01)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados                   Obs.
+ 1             37           37       X                    AN                 Parte-fixa-transação
+ 38            43           6        X           X        N                  Código-orgão-autuador
+ 44            53           10       X                    AN                 Número-auto-infração
+ 54            57           4        X           X        N                  Código-infração
+ 58            65           8                             N                  Data-início-consulta (AAAAMMDD)
+ 66            73           8                             N                  Data-fim-consulta (AAAAMMDD)
+
+
+Retorno 404 (RT01)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados                   Obs.
+ 1             37           37       X                    AN                 Parte-fixa-transação
+ 38            40           3        X           X        N                  Código-retorno-execução
+ 41            46           6        X           X        N                  Código-orgão-autuador
+ 47            56           10       X                    AN                 Número-auto-infração
+ 57            60           4        X           X        N                  Código-infração
+ 61            68           8                             N                  Data-início-consulta (AAAAMMDD)
+ 69            76           8                             N                  Data-fim-consulta (AAAAMMDD)
+
+
+Retorno 404 (RT02)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados                            Obs.
+ 1             37           37       X                    AN                 Parte-fixa-transação
+ 38            40           3        X           X        N                  Código-retorno-execução
+ 41            42           2        X                    N                  Quantidade-ocorrências
+ 43            44           2        X           X        AN                 UF-pagamento                                 1
+ 45            60           16       X                    N                  Número-documento-arrecadação                 1
+ 61            66           6        X                    N                  Data-pagamento-infração-t6                   1
+ 67            73           7        X                    N           2      Valor-pago                                   1
+ 74            76           3                    X        N                  Código-banco-pagamento                       1
+ 77            81           5                    X        AN                 Código-agência-pagamento                     1
+ 82            87           6                             N                  Número-terminal-financeiro                   1
+ 88            93           6                             N                  Número-autenticação-Bancária                 1
+ 94            99           6                             N                  Data-crédito-órgão-autuador-t6               1
+ 100           106          7                             N           2      Valor-repasse                                1
+ 107           112          6        X                    N                  Data-registro-pagamento-t6                   1
+ 113           118          6                             N                  Data-aceite-registro-UF-relacionada-t6       1
+ 119           119          1                             N                  Indicador-registro-cancelado                 1
+ 120           125          6                             N                  Data-cancelamento-registro-t6                1
+ 126           131          6                             N                  Data-aceite-cancelamento-UF-relacionada-t6 1
+
+
+Observações
+
+ 1 – Campo do grupo que se repete até 5 vezes.
+ O tamanho do RT02 varia de acordo com a quantidade de infrações recuperadas. Uma transação que recupere 2
+
+
+                                                         - 36/250 -                                                     serpro.gov.br

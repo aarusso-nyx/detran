@@ -1,0 +1,60 @@
+                                                                                                                  Lay-outs
+
+
+ Observações
+
+ 1 – Obrigatório quando a placa do veículo for estrangeira
+
+ 2 – Obrigatório conforme Tabela de Infrações
+
+ 3 – Obrigatório quando Modelo-CNH-Condutor = 4 – Condutor não habilitado
+
+ 4 – Obrigatório quando o Tipo-documento-condutor-não-habilitado = 1, 2, 3, 4 ou 5, e não pode ser informado quando
+ Tipo-documento-condutor-não-habilitado = 9 – Não Apresentou Documento.
+
+ 5 – Obrigatório, para os Detrans que não usam este procedimento devem preencher o campo com o valor do campo
+ código-Órgão-Autuador.
+ O SNE avisará ao usuário que defesa, recurso e indicação de real infrator deverá ser enviado ao órgão informado neste
+ campo.
+
+ 6 – Em branco ou “S”, o veículo será vinculado a infração e o fluxo no sistema RENAINF será normal, caso seja
+ preenchido com “N” o veículo não estará vinculado a infração e:
+
+  • A infração não terá o status de exigível;
+
+  • A UF de Jurisdição na terá conhecimento da infração (as demais transações não serão enviadas a jurisdição, 412,
+     413 ...)
+
+ 7 – Valores: 1 = Manual, 2 = Eletrônico, 3 = Eletrônico Com Imagem (para este tipo de infração antes do envio da 412
+ será obrigatória a existência de imagens) e 4 = Equipamento Não Metrológico.
+
+ 8 – Será acatado um dos formatos permitidos no sistema RENAVAM, inclusive Placa Mercosul e "SEMPLACA" (apenas
+ para código de infração 7820-0), conforme dicionário de dados.
+
+ 9 - Obrigatório para infrações:
+ - de condutor abordado. Código incluídos inicialmente: 5169-1, 5169-2, 7579-0 e 7650-0.
+ Número-registro-CH-condutor e Local-expedição-CH-condutor não serão obrigatórios quando Modelo-CH-Condutor = 4
+ – Condutor não habilitado. - "SEMPLACA". Código incluídos inicialmente: 7820-0.
+
+ 10 – Será obrigatório quando o tipo-auto-infração = 3 (Eletrônico com Imagem).
+
+ 11 – Só será permitido o envio se o Código da Infração for 6831-0, Excesso de Peso.
+
+ 12 – Será obrigatória a informação do Código Renainf da infração que originou a NIC (Multa por Não Identificação do
+ Condutor Infrator, imposta a pessoa jurídica) quando Código-Infração for igual a 5002-0.
+
+
+Retorno 411 (RT01)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados                   Obs.
+ 1              37          37        X                   AN                 Parte-fixa-transação
+ 38             40          3         X          X        N                  Código-retorno-execução
+ 41             46          6         X          X        N                  Código-orgão-autuador
+ 47             56          10        X                   AN                 Número-auto-infração
+ 57             60          4         X          X        N                  Código-infração
+ 61             61          1         X          X        N                  Código-desdobramento-infração
+ 62             63          2         X          X        AN                 UF-órgão-autuador
+
+
+
+                                                         - 64/250 -                                            serpro.gov.br

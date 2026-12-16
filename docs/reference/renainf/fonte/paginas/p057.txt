@@ -1,0 +1,56 @@
+                                                                                                              Observações
+
+
+  • A UF de Destino da transação a ser reenviada, pode ser a UF origem da transação ou outra UF informada
+     (relacionada a infração).
+
+
+Observações
+
+  • Para as transações 412, 413, 414, 416, 418, 420, 421 e 422 será reenviado o EV02;
+
+  • Para a transação 419 e 432 será reenviado o EV01;
+
+  • Para a transação 415 serão reenviados o EV01 e EV02.
+
+  • Os campos dinâmicos apresentarão o valor atual:
+
+       • Indicador-Exigibilidade (todas as transações em que constar): Indicador de exigibiidade no momento da 410
+
+       • Data-Geração-Registro e Hora-Geração-Registro (transação 415): Data e hora atuais.
+
+       • Data-atualização-cadastral (transação 419) : Data atual
+
+  • Para as transações que possuem tipo de lançamento será reenviada a última situação registrada na BINIT.
+
+  • Para as transações 421 e 422 será reenviada a última posição para a transação solicitada.
+
+  • Caso a transação reenviada ainda não possua data de aceite na BINIT, a mesma será registrada quando o codigo de
+     retorno de execução da 410 for igual 000.
+
+
+Lay-outs
+
+Envio 410 (EV01)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados       Obs.
+ 1               37          37      X                    AN                 Parte-fixa-transação    2,3
+ 38              43          6       X           X        N                  Código-Órgão-Autuador   2
+ 44              53          10      X                    AN                 Número-Auto-Infração    2
+ 54              57          4       X           X        N                  Código-Infração         2
+ 58              59          2       X           X        AN                 UF-Destino-Transacao    2,3
+ 60              62          3       X           X        N                  Código- Transação       2,3
+ 63              64          2       X           X        N                  Ocorrência-Transação    1,2
+ 65              65          1       X           X        AN                 Ind-Alteracao-data-NA-NP 2
+ 66              71          6                   X        AN                 Código-Órgão-Favorecido 3
+ 72              81          10                           AN                 Identificação-repasse   3
+
+ Observação:
+ 1. Ocorrência-Transação a ser reenviada, para as transações 414 e 416
+ 2. Campos obrigatórios para reenvio das transações 412, 413, 414, 415, 416, 419, 420, 421 e 422
+ 3. Campos obrigatórios para reenvio da transação 432
+
+
+
+
+                                                         - 57/250 -                                            serpro.gov.br

@@ -1,0 +1,56 @@
+                                                                Transação 435 – Consulta Infrações Pontuadas* / Advertência por Escrito
+
+
+
+
+Transação 435 – Consulta Infrações Pontuadas* / Advertência por Escrito
+Objetivo
+
+ Consultar infrações pontuadas* para um CPF / CNPJ / CNH na BINIT ou Advertência por Escrito dos últimos 12
+ meses.
+
+
+Fluxo de dados
+
+
+
+
+ Para consultar uma infração cadastrada na BINIT, a UF origem da transação enviará um EV01 para a BINIT que validará
+ os dados.
+
+ Havendo inconsistências, a BINIT retornará à UF origem da transação um RT01 com o código de retorno de execução
+ correspondente.
+
+ Se for encontrada informação para o CPF/CNPJ/CNH informado, a BINIT retornará um RT02, com a identificação das
+ infrações, em ordem decrescente de data de infração, ordenadas até o limite máximo de 21 ocorrências.
+
+ Caso existam mais de 21 ocorrências, a BINIT informará as 21 últimas infrações registradas para o esse infrator e
+ formatará o código de retorno do RT02 com o código 003 – Existem mais registros/ocorrências do que o previsto para
+ essa consulta.
+
+
+Consistências
+
+ 1. O argumento de pesquisa poderá ser:
+   CPF -> argumento 1
+   CNPJ -> argumento 2
+   CNH -> argumento 3
+   PGU -> argumento 4
+   Carteira Habilitação Estrangeira -> argumento 5
+
+ 2. Para CPF o campo deverá estar preenchido com brancos a direita
+
+ 3. Para CNPJ o campo deverá estar totalmente preenchidos
+
+ 4. Para CNH o campo deverá estar preenchido com brancos a direita
+
+ 5. Para PGU (CNH sem foto) e
+
+ 6. Carteira de Habilitação Estrangeira, neste caso a UF da CNH é obrigatória
+
+ 7. Os argumentos de data inicial / final serão restritos a 1 ano da data do processamento e só trarão as infrações
+   pontuadas* nesse período.
+
+
+
+                                                      - 142/250 -                                                          serpro.gov.br

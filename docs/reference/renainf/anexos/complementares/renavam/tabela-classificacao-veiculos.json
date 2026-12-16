@@ -1,0 +1,2796 @@
+{
+ "tabela": "Tabela de Classificação de Veículos",
+ "fonte": {
+  "documento": "SERPRO — Manual de Sistema RENAVAM – Manual de Usuário DETRAN, versão de 31/05/2019 (cópia não oficial)",
+  "arquivo": "manual-renavam-usuario-detran-2019-05-31-copia-nao-oficial.pdf",
+  "ressalva": "Transcrição derivada de cópia não oficial de 2019; pode estar desatualizada. Em divergência com fonte oficial vigente, vale a oficial."
+ },
+ "paginas_pdf": [
+  33,
+  37
+ ],
+ "observacoes": [
+  "Coluna 'Marca' = primeiro dígito do código de marca/modelo admitido para o tipo.",
+  "Tipos ausentes da tabela nesta versão: 1, 9, 12, 15, 16, 24.",
+  "Tipos 18, 19 e 20 (tratores) vêm sem espécie na tabela.",
+  "Tipo 3-Motoneta, espécie 2-Carga: a célula 'Marca' está em branco no manual (assumir 0, como na linha anterior).",
+  "Tipo 23-Caminhonete: as descrições de 151, 154 (6-Especial) e 174 (2-Carga) estão truncadas em 'Cab' no manual; no tipo 14-Caminhão as mesmas carrocerias são 'Cab Suplementar' (151, 154) e 'Cab Estendida' (174).",
+  "Tipo 14-Caminhão: a célula de 242 repete o texto duas vezes; há uma célula vazia entre 246 e 251; grafias 'Suplementa' (210), 'Operacl' (250, 253) e 'Linear' sem 'Cab' (236) são do manual.",
+  "Tipo 11-Semireboque, 2-Carga: não traz 181 nem 193, presentes no 10-Reboque.",
+  "As descrições variam entre tipos para o mesmo código (ex.: 124 'Transp Presos' / 'Transporte Presos' / 'Transporte de Presos'); ver 'carrocerias' para todas as grafias.",
+  "Transcrição visual das páginas 33–37 (o texto extraído por pdftotext embaralha as células)."
+ ],
+ "tipos": [
+  {
+   "codigo_tipo": "2",
+   "tipo": "Ciclomotor",
+   "primeiro_digito_marca_modelo": "0",
+   "especies": [
+    {
+     "codigo_especie": "1",
+     "especie": "Passageiro",
+     "carrocerias_possiveis": [
+      {
+       "codigo": "999",
+       "descricao": "Nenhuma"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo_tipo": "3",
+   "tipo": "Motoneta",
+   "primeiro_digito_marca_modelo": "0",
+   "especies": [
+    {
+     "codigo_especie": "1",
+     "especie": "Passageiro",
+     "carrocerias_possiveis": [
+      {
+       "codigo": "999",
+       "descricao": "Nenhuma"
+      }
+     ]
+    },
+    {
+     "codigo_especie": "2",
+     "especie": "Carga",
+     "carrocerias_possiveis": [
+      {
+       "codigo": "999",
+       "descricao": "Nenhuma"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo_tipo": "4",
+   "tipo": "Motocicleta",
+   "primeiro_digito_marca_modelo": "0",
+   "especies": [
+    {
+     "codigo_especie": "1",
+     "especie": "Passageiro",
+     "carrocerias_possiveis": [
+      {
+       "codigo": "999",
+       "descricao": "Nenhuma"
+      },
+      {
+       "codigo": "119",
+       "descricao": "SideCar"
+      }
+     ]
+    },
+    {
+     "codigo_especie": "2",
+     "especie": "Carga",
+     "carrocerias_possiveis": [
+      {
+       "codigo": "999",
+       "descricao": "Nenhuma"
+      },
+      {
+       "codigo": "119",
+       "descricao": "SideCar"
+      }
+     ]
+    },
+    {
+     "codigo_especie": "6",
+     "especie": "Especial",
+     "carrocerias_possiveis": [
+      {
+       "codigo": "101",
+       "descricao": "Ambulância"
+      },
+      {
+       "codigo": "104",
+       "descricao": "Bombeiro"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo_tipo": "5",
+   "tipo": "Triciclo",
+   "primeiro_digito_marca_modelo": "0",
+   "especies": [
+    {
+     "codigo_especie": "1",
+     "especie": "Passageiro",
+     "carrocerias_possiveis": [
+      {
+       "codigo": "999",
+       "descricao": "Nenhuma"
+      },
+      {
+       "codigo": "108",
+       "descricao": "Carroc Fech"
+      }
+     ]
+    },
+    {
+     "codigo_especie": "2",
+     "especie": "Carga",
+     "carrocerias_possiveis": [
+      {
+       "codigo": "999",
+       "descricao": "Nenhuma"
+      },
+      {
+       "codigo": "102",
+       "descricao": "Basculante"
+      },
+      {
+       "codigo": "107",
+       "descricao": "Carroc Aber"
+      },
+      {
+       "codigo": "108",
+       "descricao": "Carroc Fech"
+      }
+     ]
+    },
+    {
+     "codigo_especie": "6",
+     "especie": "Especial",
+     "carrocerias_possiveis": [
+      {
+       "codigo": "101",
+       "descricao": "Ambulância"
+      },
+      {
+       "codigo": "104",
+       "descricao": "Bombeiro"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo_tipo": "6",
+   "tipo": "Automóvel",
+   "primeiro_digito_marca_modelo": "1",
+   "especies": [
+    {
+     "codigo_especie": "1",
+     "especie": "Passageiro",
+     "carrocerias_possiveis": [
+      {
+       "codigo": "999",
+       "descricao": "Nenhuma"
+      },
+      {
+       "codigo": "105",
+       "descricao": "Buggy"
+      },
+      {
+       "codigo": "110",
+       "descricao": "Conversível"
+      }
+     ]
+    },
+    {
+     "codigo_especie": "6",
+     "especie": "Especial",
+     "carrocerias_possiveis": [
+      {
+       "codigo": "101",
+       "descricao": "Ambulância"
+      },
+      {
+       "codigo": "104",
+       "descricao": "Bombeiro"
+      },
+      {
+       "codigo": "111",
+       "descricao": "Funeral"
+      },
+      {
+       "codigo": "115",
+       "descricao": "Limusine"
+      },
+      {
+       "codigo": "178",
+       "descricao": "Comércio"
+      },
+      {
+       "codigo": "124",
+       "descricao": "Transporte Presos"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo_tipo": "7",
+   "tipo": "Micro-Ônibus",
+   "primeiro_digito_marca_modelo": "4",
+   "especies": [
+    {
+     "codigo_especie": "1",
+     "especie": "Passageiro",
+     "carrocerias_possiveis": [
+      {
+       "codigo": "999",
+       "descricao": "Nenhuma"
+      },
+      {
+       "codigo": "190",
+       "descricao": "Transporte Escolar"
+      }
+     ]
+    },
+    {
+     "codigo_especie": "6",
+     "especie": "Especial",
+     "carrocerias_possiveis": [
+      {
+       "codigo": "101",
+       "descricao": "Ambulância"
+      },
+      {
+       "codigo": "104",
+       "descricao": "Bombeiro"
+      },
+      {
+       "codigo": "111",
+       "descricao": "Funeral"
+      },
+      {
+       "codigo": "124",
+       "descricao": "Transporte Presos"
+      },
+      {
+       "codigo": "125",
+       "descricao": "Transporte Recr"
+      },
+      {
+       "codigo": "126",
+       "descricao": "Transporte Trabalh"
+      },
+      {
+       "codigo": "178",
+       "descricao": "Comércio"
+      },
+      {
+       "codigo": "191",
+       "descricao": "Transporte de Valores"
+      },
+      {
+       "codigo": "192",
+       "descricao": "Transp De Valores/ Mec Operac"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo_tipo": "8",
+   "tipo": "Ônibus",
+   "primeiro_digito_marca_modelo": "4",
+   "especies": [
+    {
+     "codigo_especie": "1",
+     "especie": "Passageiro",
+     "carrocerias_possiveis": [
+      {
+       "codigo": "999",
+       "descricao": "Nenhuma"
+      },
+      {
+       "codigo": "190",
+       "descricao": "Transporte Escolar"
+      }
+     ]
+    },
+    {
+     "codigo_especie": "6",
+     "especie": "Especial",
+     "carrocerias_possiveis": [
+      {
+       "codigo": "101",
+       "descricao": "Ambulância"
+      },
+      {
+       "codigo": "104",
+       "descricao": "Bombeiro"
+      },
+      {
+       "codigo": "111",
+       "descricao": "Funeral"
+      },
+      {
+       "codigo": "124",
+       "descricao": "Transporte Presos"
+      },
+      {
+       "codigo": "125",
+       "descricao": "Transporte Recr"
+      },
+      {
+       "codigo": "126",
+       "descricao": "Transporte Trabalh"
+      },
+      {
+       "codigo": "178",
+       "descricao": "Comércio"
+      },
+      {
+       "codigo": "191",
+       "descricao": "Transporte de Valores"
+      },
+      {
+       "codigo": "192",
+       "descricao": "Transp De Valores/ Mec Operac"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo_tipo": "10",
+   "tipo": "Reboque",
+   "primeiro_digito_marca_modelo": "6 ou 7",
+   "especies": [
+    {
+     "codigo_especie": "1",
+     "especie": "Passageiro",
+     "carrocerias_possiveis": [
+      {
+       "codigo": "123",
+       "descricao": "Transporte de militar"
+      },
+      {
+       "codigo": "124",
+       "descricao": "Transp Presos"
+      },
+      {
+       "codigo": "125",
+       "descricao": "Transp Recr"
+      },
+      {
+       "codigo": "126",
+       "descricao": "Transp Trabalh"
+      }
+     ]
+    },
+    {
+     "codigo_especie": "2",
+     "especie": "Carga",
+     "carrocerias_possiveis": [
+      {
+       "codigo": "102",
+       "descricao": "Basculante"
+      },
+      {
+       "codigo": "107",
+       "descricao": "Carroc Aber"
+      },
+      {
+       "codigo": "108",
+       "descricao": "Carroc Fech"
+      },
+      {
+       "codigo": "109",
+       "descricao": "Chassi Contêiner"
+      },
+      {
+       "codigo": "116",
+       "descricao": "Mec Operac"
+      },
+      {
+       "codigo": "118",
+       "descricao": "Prancha"
+      },
+      {
+       "codigo": "120",
+       "descricao": "Silo"
+      },
+      {
+       "codigo": "121",
+       "descricao": "Tanque"
+      },
+      {
+       "codigo": "127",
+       "descricao": "Contêiner/ Carroc Aber"
+      },
+      {
+       "codigo": "128",
+       "descricao": "Prancha Contêiner"
+      },
+      {
+       "codigo": "132",
+       "descricao": "Intercambiável"
+      },
+      {
+       "codigo": "133",
+       "descricao": "Roll-on Roll-off"
+      },
+      {
+       "codigo": "143",
+       "descricao": "Transp Toras"
+      },
+      {
+       "codigo": "145",
+       "descricao": "Carroc Aber/ Mec Operac"
+      },
+      {
+       "codigo": "146",
+       "descricao": "Carroc Fech/ Mec Operac"
+      },
+      {
+       "codigo": "179",
+       "descricao": "Transp Granito"
+      },
+      {
+       "codigo": "180",
+       "descricao": "Silo/ Basculante"
+      },
+      {
+       "codigo": "181",
+       "descricao": "Basc/ Mec Operac"
+      },
+      {
+       "codigo": "193",
+       "descricao": "Tanque Produto Perigoso"
+      }
+     ]
+    },
+    {
+     "codigo_especie": "6",
+     "especie": "Especial",
+     "carrocerias_possiveis": [
+      {
+       "codigo": "101",
+       "descricao": "Ambulância"
+      },
+      {
+       "codigo": "104",
+       "descricao": "Bombeiro"
+      },
+      {
+       "codigo": "111",
+       "descricao": "Funeral"
+      },
+      {
+       "codigo": "122",
+       "descricao": "Trailler"
+      },
+      {
+       "codigo": "130",
+       "descricao": "Trio Elétrico"
+      },
+      {
+       "codigo": "131",
+       "descricao": "Dolly"
+      },
+      {
+       "codigo": "191",
+       "descricao": "Transporte de Valores"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo_tipo": "11",
+   "tipo": "Semireboque",
+   "primeiro_digito_marca_modelo": "6 ou 7",
+   "especies": [
+    {
+     "codigo_especie": "1",
+     "especie": "Passageiro",
+     "carrocerias_possiveis": [
+      {
+       "codigo": "123",
+       "descricao": "Transporte de militar"
+      },
+      {
+       "codigo": "124",
+       "descricao": "Transporte Presos"
+      },
+      {
+       "codigo": "125",
+       "descricao": "Transp Recr"
+      },
+      {
+       "codigo": "126",
+       "descricao": "Transporte Trabalh"
+      }
+     ]
+    },
+    {
+     "codigo_especie": "2",
+     "especie": "Carga",
+     "carrocerias_possiveis": [
+      {
+       "codigo": "102",
+       "descricao": "Basculante"
+      },
+      {
+       "codigo": "107",
+       "descricao": "Carroc Aber"
+      },
+      {
+       "codigo": "108",
+       "descricao": "Carroc Fech"
+      },
+      {
+       "codigo": "109",
+       "descricao": "Chassi Contêiner"
+      },
+      {
+       "codigo": "116",
+       "descricao": "Mec Operac"
+      },
+      {
+       "codigo": "118",
+       "descricao": "Prancha"
+      },
+      {
+       "codigo": "120",
+       "descricao": "Silo"
+      },
+      {
+       "codigo": "121",
+       "descricao": "Tanque"
+      },
+      {
+       "codigo": "127",
+       "descricao": "Contêiner/ Carroc Aber"
+      },
+      {
+       "codigo": "128",
+       "descricao": "Prancha Contêiner"
+      },
+      {
+       "codigo": "132",
+       "descricao": "Intercambiável"
+      },
+      {
+       "codigo": "133",
+       "descricao": "Roll-on Roll-off"
+      },
+      {
+       "codigo": "143",
+       "descricao": "Transp Toras"
+      },
+      {
+       "codigo": "145",
+       "descricao": "Carroc Aber/ Mec Operac"
+      },
+      {
+       "codigo": "146",
+       "descricao": "Carroc Fech/ Mec Operac"
+      },
+      {
+       "codigo": "179",
+       "descricao": "Transp Granito"
+      },
+      {
+       "codigo": "180",
+       "descricao": "Silo/ Basculante"
+      }
+     ]
+    },
+    {
+     "codigo_especie": "6",
+     "especie": "Especial",
+     "carrocerias_possiveis": [
+      {
+       "codigo": "101",
+       "descricao": "Ambulância"
+      },
+      {
+       "codigo": "104",
+       "descricao": "Bombeiro"
+      },
+      {
+       "codigo": "111",
+       "descricao": "Funeral"
+      },
+      {
+       "codigo": "122",
+       "descricao": "Trailler"
+      },
+      {
+       "codigo": "178",
+       "descricao": "Comércio"
+      },
+      {
+       "codigo": "124",
+       "descricao": "Transp Presos"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo_tipo": "13",
+   "tipo": "Camioneta",
+   "primeiro_digito_marca_modelo": "2",
+   "especies": [
+    {
+     "codigo_especie": "3",
+     "especie": "Misto",
+     "carrocerias_possiveis": [
+      {
+       "codigo": "999",
+       "descricao": "Nenhuma"
+      }
+     ]
+    },
+    {
+     "codigo_especie": "6",
+     "especie": "Especial",
+     "carrocerias_possiveis": [
+      {
+       "codigo": "101",
+       "descricao": "Ambulância"
+      },
+      {
+       "codigo": "104",
+       "descricao": "Bombeiro"
+      },
+      {
+       "codigo": "111",
+       "descricao": "Funeral"
+      },
+      {
+       "codigo": "115",
+       "descricao": "Limusine"
+      },
+      {
+       "codigo": "124",
+       "descricao": "Transporte de Presos"
+      },
+      {
+       "codigo": "178",
+       "descricao": "Comércio"
+      },
+      {
+       "codigo": "189",
+       "descricao": "Som"
+      },
+      {
+       "codigo": "190",
+       "descricao": "Transporte Escolar"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo_tipo": "14",
+   "tipo": "Caminhão",
+   "primeiro_digito_marca_modelo": "3",
+   "especies": [
+    {
+     "codigo_especie": "2",
+     "especie": "Carga",
+     "carrocerias_possiveis": [
+      {
+       "codigo": "102",
+       "descricao": "Basculante"
+      },
+      {
+       "codigo": "107",
+       "descricao": "Carroc Aber"
+      },
+      {
+       "codigo": "108",
+       "descricao": "Carroc Fech"
+      },
+      {
+       "codigo": "109",
+       "descricao": "Chassi Contêiner"
+      },
+      {
+       "codigo": "112",
+       "descricao": "Furgão"
+      },
+      {
+       "codigo": "116",
+       "descricao": "Mec Operac"
+      },
+      {
+       "codigo": "118",
+       "descricao": "Prancha"
+      },
+      {
+       "codigo": "120",
+       "descricao": "Silo"
+      },
+      {
+       "codigo": "121",
+       "descricao": "Tanque"
+      },
+      {
+       "codigo": "127",
+       "descricao": "Contêiner/Carroc Aberta"
+      },
+      {
+       "codigo": "128",
+       "descricao": "Prancha Contêiner"
+      },
+      {
+       "codigo": "133",
+       "descricao": "Roll-on Roll-off"
+      },
+      {
+       "codigo": "135",
+       "descricao": "Carroc Aber/ Cab Estendida"
+      },
+      {
+       "codigo": "138",
+       "descricao": "Carroc Fech/ Cab Estendida"
+      },
+      {
+       "codigo": "140",
+       "descricao": "Carroc Aber/ Intercambiável"
+      },
+      {
+       "codigo": "143",
+       "descricao": "Transp Toras"
+      },
+      {
+       "codigo": "144",
+       "descricao": "Inacabada/ Cab Estendida"
+      },
+      {
+       "codigo": "145",
+       "descricao": "Carroc Aber/ Mec Operac"
+      },
+      {
+       "codigo": "146",
+       "descricao": "Carroc Fech/ Mec Operac"
+      },
+      {
+       "codigo": "147",
+       "descricao": "Tanque/ Mec Operac"
+      },
+      {
+       "codigo": "148",
+       "descricao": "Prancha/ Mec Operac"
+      },
+      {
+       "codigo": "150",
+       "descricao": "Carroc Aber/ Mec Operac/ Cab Estendida"
+      },
+      {
+       "codigo": "153",
+       "descricao": "Carroc Fech/ Mec Operac/ Cab Estendida"
+      },
+      {
+       "codigo": "156",
+       "descricao": "Tanque/ Cab Estendida"
+      },
+      {
+       "codigo": "159",
+       "descricao": "Tanque/ Mec Operac/ Cab Estendida"
+      },
+      {
+       "codigo": "162",
+       "descricao": "Roll-on Roll-off/ Cab Estendida"
+      },
+      {
+       "codigo": "165",
+       "descricao": "Basculante/Cab Estendida"
+      },
+      {
+       "codigo": "168",
+       "descricao": "Prancha/ Cab Estendida"
+      },
+      {
+       "codigo": "171",
+       "descricao": "Prancha/ Mec Operac/ Cab Estendida"
+      },
+      {
+       "codigo": "174",
+       "descricao": "Carroc Aber/ Intercambiável/ Cab Estendida"
+      },
+      {
+       "codigo": "179",
+       "descricao": "Transp Granito"
+      },
+      {
+       "codigo": "180",
+       "descricao": "Silo/ Basculante"
+      },
+      {
+       "codigo": "181",
+       "descricao": "Basculante/ Mec Operac"
+      },
+      {
+       "codigo": "182",
+       "descricao": "Chassi Contêiner/ Cab Estendida"
+      },
+      {
+       "codigo": "183",
+       "descricao": "Mec Operac/ Cab Estendida"
+      },
+      {
+       "codigo": "184",
+       "descricao": "Silo/ Cab Estendida"
+      },
+      {
+       "codigo": "185",
+       "descricao": "Container/ Carroc Aber/ Cab Estendida"
+      },
+      {
+       "codigo": "186",
+       "descricao": "Prancha Contêiner/ Cab Estendida"
+      },
+      {
+       "codigo": "187",
+       "descricao": "Transp Toras/ Cab Estendida"
+      },
+      {
+       "codigo": "188",
+       "descricao": "Silo/ Basculante/ Cab Estendida"
+      },
+      {
+       "codigo": "193",
+       "descricao": "Tanque Produto Perigoso"
+      },
+      {
+       "codigo": "194",
+       "descricao": "Inacabada"
+      },
+      {
+       "codigo": "195",
+       "descricao": "Transp de Granito/ Cab Estendida"
+      },
+      {
+       "codigo": "196",
+       "descricao": "Basculante/ Mec Operac/ Cab Estendida"
+      },
+      {
+       "codigo": "241",
+       "descricao": "Tanque Produto Perigoso/ Cab Estendida"
+      },
+      {
+       "codigo": "246",
+       "descricao": "Tanque Produto Perigoso/ Mec Operac"
+      },
+      {
+       "codigo": "251",
+       "descricao": "Transporte Toras/ Mec Operac"
+      },
+      {
+       "codigo": "252",
+       "descricao": "Transporte Toras/ Mec Operac/ Cab Estendida"
+      },
+      {
+       "codigo": "256",
+       "descricao": "Comboio"
+      }
+     ]
+    },
+    {
+     "codigo_especie": "6",
+     "especie": "Especial",
+     "carrocerias_possiveis": [
+      {
+       "codigo": "101",
+       "descricao": "Ambulância"
+      },
+      {
+       "codigo": "104",
+       "descricao": "Bombeiro"
+      },
+      {
+       "codigo": "111",
+       "descricao": "Funeral"
+      },
+      {
+       "codigo": "115",
+       "descricao": "Limusine"
+      },
+      {
+       "codigo": "123",
+       "descricao": "Transporte de militar"
+      },
+      {
+       "codigo": "124",
+       "descricao": "Transp Presos"
+      },
+      {
+       "codigo": "125",
+       "descricao": "Transp Recr"
+      },
+      {
+       "codigo": "126",
+       "descricao": "Transp Trabalh"
+      },
+      {
+       "codigo": "130",
+       "descricao": "Trio Elétrico"
+      },
+      {
+       "codigo": "134",
+       "descricao": "Carroc Aber/ Cab Dupla"
+      },
+      {
+       "codigo": "136",
+       "descricao": "Carroc Aber/ Cab Suplementar"
+      },
+      {
+       "codigo": "137",
+       "descricao": "Carroc Fech/ Cab Dupla"
+      },
+      {
+       "codigo": "139",
+       "descricao": "Carroc Fech/ Cab Suplementar"
+      },
+      {
+       "codigo": "141",
+       "descricao": "Cab Dupla/ Inacabada"
+      },
+      {
+       "codigo": "142",
+       "descricao": "Mec Operac/ Cab Dupla"
+      },
+      {
+       "codigo": "149",
+       "descricao": "Carroc Aber/ Mec Operac/ Cab Dupla"
+      },
+      {
+       "codigo": "151",
+       "descricao": "Carroc Aber/ Mec Operac/ Cab Suplementar"
+      },
+      {
+       "codigo": "152",
+       "descricao": "Carroc Fech/ Mec Operac/ Cab Dupla"
+      },
+      {
+       "codigo": "154",
+       "descricao": "Carroc Fech/ Mec Operac/ Cab Suplementar"
+      },
+      {
+       "codigo": "155",
+       "descricao": "Tanque/ Cab Dupla"
+      },
+      {
+       "codigo": "157",
+       "descricao": "Tanque/ Cab Suplementar"
+      },
+      {
+       "codigo": "158",
+       "descricao": "Tanque/ Mec Operac/ Cab Dupla"
+      },
+      {
+       "codigo": "160",
+       "descricao": "Tanque/ Mec Operac/ Cab Suplementar"
+      },
+      {
+       "codigo": "161",
+       "descricao": "Roll-on Roll-off/ Cab Dupla"
+      },
+      {
+       "codigo": "163",
+       "descricao": "Roll-on Roll-off/ Cab Suplementar"
+      },
+      {
+       "codigo": "164",
+       "descricao": "Basculante/ Cab Dupla"
+      },
+      {
+       "codigo": "166",
+       "descricao": "Basculante/ Cab Suplementar"
+      },
+      {
+       "codigo": "167",
+       "descricao": "Prancha/ Cab Dupla"
+      },
+      {
+       "codigo": "169",
+       "descricao": "Prancha/ Cab Suplementar"
+      },
+      {
+       "codigo": "170",
+       "descricao": "Prancha/ Mec Operac/ Cab Dupla"
+      },
+      {
+       "codigo": "172",
+       "descricao": "Prancha/ Mec Operac/ Cab Suplementar"
+      },
+      {
+       "codigo": "173",
+       "descricao": "Carroc Aber/ Intercambiável/ Cab Dupla"
+      },
+      {
+       "codigo": "175",
+       "descricao": "Carroc Aber/ Intercambiável/ Cab Suplementar"
+      },
+      {
+       "codigo": "176",
+       "descricao": "Carroc Aber/ Cab Tripla"
+      },
+      {
+       "codigo": "177",
+       "descricao": "Carroc Fech/ Cab Tripla"
+      },
+      {
+       "codigo": "178",
+       "descricao": "Comércio"
+      },
+      {
+       "codigo": "191",
+       "descricao": "Transporte de Valores"
+      },
+      {
+       "codigo": "192",
+       "descricao": "Transp De Valores/ Mec Operac"
+      },
+      {
+       "codigo": "197",
+       "descricao": "Chassi Contêiner/ Cab Dupla"
+      },
+      {
+       "codigo": "198",
+       "descricao": "Silo/ Cab Dupla"
+      },
+      {
+       "codigo": "199",
+       "descricao": "Container/ Carroc Aber/ Cab Dupla"
+      },
+      {
+       "codigo": "200",
+       "descricao": "Prancha Contêiner/ Cab Dupla"
+      },
+      {
+       "codigo": "201",
+       "descricao": "Transp Toras/ Cab Dupla"
+      },
+      {
+       "codigo": "202",
+       "descricao": "Transp de Granito/ Cab Dupla"
+      },
+      {
+       "codigo": "203",
+       "descricao": "Silo/ Basculante/ Cab Dupla"
+      },
+      {
+       "codigo": "204",
+       "descricao": "Basculante/ Mec Operac / Cab Dupla"
+      },
+      {
+       "codigo": "206",
+       "descricao": "Chassi Contêiner/ Cab Suplementar"
+      },
+      {
+       "codigo": "207",
+       "descricao": "Mec Operac/ Cab Suplementar"
+      },
+      {
+       "codigo": "208",
+       "descricao": "Silo/ Cab Suplementar"
+      },
+      {
+       "codigo": "209",
+       "descricao": "Container/ Carroc Aber/ Cab Suplementar"
+      },
+      {
+       "codigo": "210",
+       "descricao": "Prancha Contêiner/ Cab Suplementa"
+      },
+      {
+       "codigo": "211",
+       "descricao": "Transp Toras/ Cab Suplementar"
+      },
+      {
+       "codigo": "212",
+       "descricao": "Transp de Granito/ Cab Suplementar"
+      },
+      {
+       "codigo": "213",
+       "descricao": "Silo/ Basculante/ Cab Suplementar"
+      },
+      {
+       "codigo": "214",
+       "descricao": "Basculante/ Mec Operac / Cab Suplementar"
+      },
+      {
+       "codigo": "215",
+       "descricao": "Inacabada/ Cab Suplementar"
+      },
+      {
+       "codigo": "217",
+       "descricao": "Basculante/ Cab Linear"
+      },
+      {
+       "codigo": "218",
+       "descricao": "Carroc Aberta/ Cab Linear"
+      },
+      {
+       "codigo": "219",
+       "descricao": "Carroc Fechada/ Cab Linear"
+      },
+      {
+       "codigo": "220",
+       "descricao": "Chassi Contêiner/ Cab Linear"
+      },
+      {
+       "codigo": "221",
+       "descricao": "Mec Operac/ Cab Linear"
+      },
+      {
+       "codigo": "222",
+       "descricao": "Prancha/ Cab Linear"
+      },
+      {
+       "codigo": "223",
+       "descricao": "Silo/ Cab Linear"
+      },
+      {
+       "codigo": "224",
+       "descricao": "Tanque/ Cab Linear"
+      },
+      {
+       "codigo": "225",
+       "descricao": "Contêiner/ Carroc Aber/ Cab Linear"
+      },
+      {
+       "codigo": "226",
+       "descricao": "Prancha Contêiner/ Cab Linear"
+      },
+      {
+       "codigo": "227",
+       "descricao": "Roll-on-Roll-off/ Cab Linear"
+      },
+      {
+       "codigo": "228",
+       "descricao": "Transp Toras/ Cab Linear"
+      },
+      {
+       "codigo": "229",
+       "descricao": "Aberta/ Intercambiável/ Cab Linear"
+      },
+      {
+       "codigo": "230",
+       "descricao": "Carroc Aberta/ Mec Operac/ Cab Linear"
+      },
+      {
+       "codigo": "231",
+       "descricao": "Carroc Fech/ Mec Operac/ Cab Linear"
+      },
+      {
+       "codigo": "232",
+       "descricao": "Tanque/ Mec Operac/ Cab Linear"
+      },
+      {
+       "codigo": "233",
+       "descricao": "Cab Linear/ Prancha/ Mec Operac"
+      },
+      {
+       "codigo": "234",
+       "descricao": "Transp de Granito/ Cab Linear"
+      },
+      {
+       "codigo": "235",
+       "descricao": "Silo/ Basculante/ Cab Linear"
+      },
+      {
+       "codigo": "236",
+       "descricao": "Basculante/ Mec Operac/ Linear"
+      },
+      {
+       "codigo": "237",
+       "descricao": "Inacabada/ Cab Linear"
+      },
+      {
+       "codigo": "239",
+       "descricao": "Mec operac/ Cab Tripla"
+      },
+      {
+       "codigo": "240",
+       "descricao": "Inacabada/ Cab Tripla"
+      },
+      {
+       "codigo": "242",
+       "descricao": "Tanque Produto Perigoso/ Cab Dupla"
+      },
+      {
+       "codigo": "243",
+       "descricao": "Tanque Produto Perigoso/ Cab Suplementar"
+      },
+      {
+       "codigo": "244",
+       "descricao": "Tanque Produto Perigoso/ Cab Linear"
+      },
+      {
+       "codigo": "248",
+       "descricao": "Tanque Produto Perigoso/ Mec Operac/ Cab Dupla"
+      },
+      {
+       "codigo": "249",
+       "descricao": "Tanque Produto Perigoso/ Mec Operac/ Cab Suplementar"
+      },
+      {
+       "codigo": "250",
+       "descricao": "Tanque Produto Perigoso/ Mec Operacl/ Cab Linear"
+      },
+      {
+       "codigo": "253",
+       "descricao": "Transporte Toras/ Mec Operacl/ Cab Dupla"
+      },
+      {
+       "codigo": "254",
+       "descricao": "Transporte Toras/ Mec Operac/ Cab Suplementar"
+      },
+      {
+       "codigo": "255",
+       "descricao": "Transporte Toras/ Mec Operac/ Cab Linear"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo_tipo": "17",
+   "tipo": "Caminhão Trator",
+   "primeiro_digito_marca_modelo": "3",
+   "especies": [
+    {
+     "codigo_especie": "5",
+     "especie": "Tração",
+     "carrocerias_possiveis": [
+      {
+       "codigo": "999",
+       "descricao": "Nenhuma"
+      },
+      {
+       "codigo": "116",
+       "descricao": "Mec Operac"
+      },
+      {
+       "codigo": "129",
+       "descricao": "Cab Estendida"
+      },
+      {
+       "codigo": "183",
+       "descricao": "Mec Operac/ Cab Estendida"
+      }
+     ]
+    },
+    {
+     "codigo_especie": "6",
+     "especie": "Especial",
+     "carrocerias_possiveis": [
+      {
+       "codigo": "104",
+       "descricao": "Bombeiro"
+      },
+      {
+       "codigo": "106",
+       "descricao": "Cab Dupla"
+      },
+      {
+       "codigo": "142",
+       "descricao": "Mec Operac/ Cab Dupla"
+      },
+      {
+       "codigo": "191",
+       "descricao": "Transporte de Valores"
+      },
+      {
+       "codigo": "205",
+       "descricao": "Cab Suplementar"
+      },
+      {
+       "codigo": "216",
+       "descricao": "Cab Linear"
+      },
+      {
+       "codigo": "221",
+       "descricao": "Mec Operac/ Cab Linear"
+      },
+      {
+       "codigo": "238",
+       "descricao": "Cab Tripla"
+      },
+      {
+       "codigo": "239",
+       "descricao": "Mec operac/ Cab Tripla"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo_tipo": "18",
+   "tipo": "Tr Rodas",
+   "primeiro_digito_marca_modelo": "5",
+   "especies": [
+    {
+     "codigo_especie": null,
+     "especie": null,
+     "carrocerias_possiveis": [
+      {
+       "codigo": "999",
+       "descricao": "Nenhuma"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo_tipo": "19",
+   "tipo": "Tr Esteiras",
+   "primeiro_digito_marca_modelo": "5",
+   "especies": [
+    {
+     "codigo_especie": null,
+     "especie": null,
+     "carrocerias_possiveis": [
+      {
+       "codigo": "999",
+       "descricao": "Nenhuma"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo_tipo": "20",
+   "tipo": "Tr Misto",
+   "primeiro_digito_marca_modelo": "5",
+   "especies": [
+    {
+     "codigo_especie": null,
+     "especie": null,
+     "carrocerias_possiveis": [
+      {
+       "codigo": "999",
+       "descricao": "Nenhuma"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo_tipo": "21",
+   "tipo": "Quadriciclo",
+   "primeiro_digito_marca_modelo": "0",
+   "especies": [
+    {
+     "codigo_especie": "1",
+     "especie": "Passageiro",
+     "carrocerias_possiveis": [
+      {
+       "codigo": "999",
+       "descricao": "Nenhuma"
+      }
+     ]
+    },
+    {
+     "codigo_especie": "2",
+     "especie": "Carga",
+     "carrocerias_possiveis": [
+      {
+       "codigo": "999",
+       "descricao": "Nenhuma"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo_tipo": "22",
+   "tipo": "Chassi Plataforma",
+   "primeiro_digito_marca_modelo": "9",
+   "especies": [
+    {
+     "codigo_especie": "1",
+     "especie": "Passageiro",
+     "carrocerias_possiveis": [
+      {
+       "codigo": null,
+       "descricao": "Não se aplica"
+      }
+     ]
+    },
+    {
+     "codigo_especie": "6",
+     "especie": "Especial",
+     "carrocerias_possiveis": [
+      {
+       "codigo": null,
+       "descricao": "Não se aplica"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo_tipo": "23",
+   "tipo": "Caminhonete",
+   "primeiro_digito_marca_modelo": "2",
+   "especies": [
+    {
+     "codigo_especie": "2",
+     "especie": "Carga",
+     "carrocerias_possiveis": [
+      {
+       "codigo": "102",
+       "descricao": "Basculante"
+      },
+      {
+       "codigo": "107",
+       "descricao": "Carroc Aber"
+      },
+      {
+       "codigo": "108",
+       "descricao": "Carroc Fech"
+      },
+      {
+       "codigo": "112",
+       "descricao": "Furgão"
+      },
+      {
+       "codigo": "116",
+       "descricao": "Mec Operac"
+      },
+      {
+       "codigo": "121",
+       "descricao": "Tanque"
+      },
+      {
+       "codigo": "132",
+       "descricao": "Intercambiável"
+      },
+      {
+       "codigo": "135",
+       "descricao": "Carroc Aber/ Cab Estendida"
+      },
+      {
+       "codigo": "138",
+       "descricao": "Carroc Fech/ Cab Estendida"
+      },
+      {
+       "codigo": "140",
+       "descricao": "Carroc Aber/ Intercambiável"
+      },
+      {
+       "codigo": "144",
+       "descricao": "Inacabada/ Cab Estendida"
+      },
+      {
+       "codigo": "145",
+       "descricao": "Carroc Aber/ Mec Operac"
+      },
+      {
+       "codigo": "146",
+       "descricao": "Carroc Fech/ Mec Operac"
+      },
+      {
+       "codigo": "150",
+       "descricao": "Carroc Aber/ Mec Operac/ Cab Estendida"
+      },
+      {
+       "codigo": "153",
+       "descricao": "Carroc Fech/ Mec Operac/ Cab Estendida"
+      },
+      {
+       "codigo": "156",
+       "descricao": "Tanque/ Cab Estendida"
+      },
+      {
+       "codigo": "165",
+       "descricao": "Basculante/Cab Estendida"
+      },
+      {
+       "codigo": "174",
+       "descricao": "Carroc Aber/ Intercambiável/ Cab"
+      },
+      {
+       "codigo": "181",
+       "descricao": "Basculante/ Mec Operac"
+      },
+      {
+       "codigo": "183",
+       "descricao": "Mec Operac/ Cab Estendida"
+      },
+      {
+       "codigo": "193",
+       "descricao": "Tanque Produto Perigoso"
+      },
+      {
+       "codigo": "194",
+       "descricao": "Inacabada"
+      },
+      {
+       "codigo": "196",
+       "descricao": "Basculante/ Mec Operac/ Cab Estendida"
+      },
+      {
+       "codigo": "256",
+       "descricao": "Comboio"
+      },
+      {
+       "codigo": "257",
+       "descricao": "VTAV"
+      },
+      {
+       "codigo": "258",
+       "descricao": "VTAV/Cabine Estendida"
+      },
+      {
+       "codigo": "262",
+       "descricao": "VTAV/Mecanismo Operacional"
+      },
+      {
+       "codigo": "263",
+       "descricao": "VTAV/Cab Estendida/Mec Operacional"
+      }
+     ]
+    },
+    {
+     "codigo_especie": "6",
+     "especie": "Especial",
+     "carrocerias_possiveis": [
+      {
+       "codigo": "101",
+       "descricao": "Ambulância"
+      },
+      {
+       "codigo": "104",
+       "descricao": "Bombeiro"
+      },
+      {
+       "codigo": "111",
+       "descricao": "Funeral"
+      },
+      {
+       "codigo": "115",
+       "descricao": "Limusine"
+      },
+      {
+       "codigo": "123",
+       "descricao": "Transporte de militar"
+      },
+      {
+       "codigo": "124",
+       "descricao": "Transp Presos"
+      },
+      {
+       "codigo": "125",
+       "descricao": "Transp Recr"
+      },
+      {
+       "codigo": "126",
+       "descricao": "Transp Trabalh"
+      },
+      {
+       "codigo": "130",
+       "descricao": "Trio Elétrico"
+      },
+      {
+       "codigo": "134",
+       "descricao": "Carroc Aber/ Cab Dupla"
+      },
+      {
+       "codigo": "136",
+       "descricao": "Carroc Aber/ Cab Suplementar"
+      },
+      {
+       "codigo": "137",
+       "descricao": "Carroc Fech/ Cab Dupla"
+      },
+      {
+       "codigo": "139",
+       "descricao": "Carroc Fech/ Cab Suplementar"
+      },
+      {
+       "codigo": "141",
+       "descricao": "Cab Dupla/ Inacabada"
+      },
+      {
+       "codigo": "142",
+       "descricao": "Mec Operac/ Cab Dupla"
+      },
+      {
+       "codigo": "149",
+       "descricao": "Carroc Aber/ Mec Operac/ Cab Dupla"
+      },
+      {
+       "codigo": "151",
+       "descricao": "Carroc Aber/ Mec Operac/ Cab"
+      },
+      {
+       "codigo": "152",
+       "descricao": "Carroc Fech/ Mec Operac/ Cab Dupla"
+      },
+      {
+       "codigo": "154",
+       "descricao": "Carroc Fech/ Mec Operac/ Cab"
+      },
+      {
+       "codigo": "155",
+       "descricao": "Tanque/ Cab Dupla"
+      },
+      {
+       "codigo": "164",
+       "descricao": "Basculante/ Cab Dupla"
+      },
+      {
+       "codigo": "173",
+       "descricao": "Carroc Aber/ Intercambiável/ Cab Dupla"
+      },
+      {
+       "codigo": "175",
+       "descricao": "Carroc Aber/ Intercambiável/ Cab Suplementar"
+      },
+      {
+       "codigo": "176",
+       "descricao": "Carroc Aber/ Cab Tripla"
+      },
+      {
+       "codigo": "177",
+       "descricao": "Carroc Fech/ Cab Tripla"
+      },
+      {
+       "codigo": "178",
+       "descricao": "Comércio"
+      },
+      {
+       "codigo": "189",
+       "descricao": "Som"
+      },
+      {
+       "codigo": "191",
+       "descricao": "Transporte de Valores"
+      },
+      {
+       "codigo": "207",
+       "descricao": "Mec Operac/ Cab Suplementar"
+      },
+      {
+       "codigo": "215",
+       "descricao": "Inacabada/ Cab Suplementar"
+      },
+      {
+       "codigo": "239",
+       "descricao": "Mec operac/ Cab Tripla"
+      },
+      {
+       "codigo": "240",
+       "descricao": "Inacabada/ Cab Tripla"
+      },
+      {
+       "codigo": "245",
+       "descricao": "Som/Cabine Dupla"
+      },
+      {
+       "codigo": "260",
+       "descricao": "VTAV/Cabine Dupla"
+      },
+      {
+       "codigo": "261",
+       "descricao": "VTAV/Cabine Tripla"
+      },
+      {
+       "codigo": "265",
+       "descricao": "VTAV/Cab Dupla/Mec Operacional"
+      },
+      {
+       "codigo": "270",
+       "descricao": "Comércio/Cabine Dupla"
+      },
+      {
+       "codigo": "271",
+       "descricao": "Comércio/Cabine Estendida"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo_tipo": "25",
+   "tipo": "Utilitário",
+   "primeiro_digito_marca_modelo": "2",
+   "especies": [
+    {
+     "codigo_especie": "3",
+     "especie": "Misto",
+     "carrocerias_possiveis": [
+      {
+       "codigo": "107",
+       "descricao": "Carroc Aber"
+      },
+      {
+       "codigo": "108",
+       "descricao": "Carroc Fech"
+      },
+      {
+       "codigo": "113",
+       "descricao": "Jipe"
+      },
+      {
+       "codigo": "999",
+       "descricao": "Nenhuma"
+      }
+     ]
+    },
+    {
+     "codigo_especie": "6",
+     "especie": "Especial",
+     "carrocerias_possiveis": [
+      {
+       "codigo": "101",
+       "descricao": "Ambulância"
+      },
+      {
+       "codigo": "104",
+       "descricao": "Bombeiro"
+      },
+      {
+       "codigo": "111",
+       "descricao": "Funeral"
+      },
+      {
+       "codigo": "115",
+       "descricao": "Limusine"
+      },
+      {
+       "codigo": "124",
+       "descricao": "Transporte de Presos"
+      },
+      {
+       "codigo": "178",
+       "descricao": "Comércio"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo_tipo": "26",
+   "tipo": "Motor-Casa",
+   "primeiro_digito_marca_modelo": "8",
+   "especies": [
+    {
+     "codigo_especie": "6",
+     "especie": "Especial",
+     "carrocerias_possiveis": [
+      {
+       "codigo": "108",
+       "descricao": "Carroc Fech"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "especies": [
+  {
+   "codigo": "1",
+   "descricao": "Passageiro"
+  },
+  {
+   "codigo": "2",
+   "descricao": "Carga"
+  },
+  {
+   "codigo": "3",
+   "descricao": "Misto"
+  },
+  {
+   "codigo": "5",
+   "descricao": "Tração"
+  },
+  {
+   "codigo": "6",
+   "descricao": "Especial"
+  }
+ ],
+ "carrocerias": [
+  {
+   "codigo": "101",
+   "descricoes": [
+    "Ambulância"
+   ]
+  },
+  {
+   "codigo": "102",
+   "descricoes": [
+    "Basculante"
+   ]
+  },
+  {
+   "codigo": "104",
+   "descricoes": [
+    "Bombeiro"
+   ]
+  },
+  {
+   "codigo": "105",
+   "descricoes": [
+    "Buggy"
+   ]
+  },
+  {
+   "codigo": "106",
+   "descricoes": [
+    "Cab Dupla"
+   ]
+  },
+  {
+   "codigo": "107",
+   "descricoes": [
+    "Carroc Aber"
+   ]
+  },
+  {
+   "codigo": "108",
+   "descricoes": [
+    "Carroc Fech"
+   ]
+  },
+  {
+   "codigo": "109",
+   "descricoes": [
+    "Chassi Contêiner"
+   ]
+  },
+  {
+   "codigo": "110",
+   "descricoes": [
+    "Conversível"
+   ]
+  },
+  {
+   "codigo": "111",
+   "descricoes": [
+    "Funeral"
+   ]
+  },
+  {
+   "codigo": "112",
+   "descricoes": [
+    "Furgão"
+   ]
+  },
+  {
+   "codigo": "113",
+   "descricoes": [
+    "Jipe"
+   ]
+  },
+  {
+   "codigo": "115",
+   "descricoes": [
+    "Limusine"
+   ]
+  },
+  {
+   "codigo": "116",
+   "descricoes": [
+    "Mec Operac"
+   ]
+  },
+  {
+   "codigo": "118",
+   "descricoes": [
+    "Prancha"
+   ]
+  },
+  {
+   "codigo": "119",
+   "descricoes": [
+    "SideCar"
+   ]
+  },
+  {
+   "codigo": "120",
+   "descricoes": [
+    "Silo"
+   ]
+  },
+  {
+   "codigo": "121",
+   "descricoes": [
+    "Tanque"
+   ]
+  },
+  {
+   "codigo": "122",
+   "descricoes": [
+    "Trailler"
+   ]
+  },
+  {
+   "codigo": "123",
+   "descricoes": [
+    "Transporte de militar"
+   ]
+  },
+  {
+   "codigo": "124",
+   "descricoes": [
+    "Transp Presos",
+    "Transporte Presos",
+    "Transporte de Presos"
+   ]
+  },
+  {
+   "codigo": "125",
+   "descricoes": [
+    "Transp Recr",
+    "Transporte Recr"
+   ]
+  },
+  {
+   "codigo": "126",
+   "descricoes": [
+    "Transp Trabalh",
+    "Transporte Trabalh"
+   ]
+  },
+  {
+   "codigo": "127",
+   "descricoes": [
+    "Contêiner/ Carroc Aber",
+    "Contêiner/Carroc Aberta"
+   ]
+  },
+  {
+   "codigo": "128",
+   "descricoes": [
+    "Prancha Contêiner"
+   ]
+  },
+  {
+   "codigo": "129",
+   "descricoes": [
+    "Cab Estendida"
+   ]
+  },
+  {
+   "codigo": "130",
+   "descricoes": [
+    "Trio Elétrico"
+   ]
+  },
+  {
+   "codigo": "131",
+   "descricoes": [
+    "Dolly"
+   ]
+  },
+  {
+   "codigo": "132",
+   "descricoes": [
+    "Intercambiável"
+   ]
+  },
+  {
+   "codigo": "133",
+   "descricoes": [
+    "Roll-on Roll-off"
+   ]
+  },
+  {
+   "codigo": "134",
+   "descricoes": [
+    "Carroc Aber/ Cab Dupla"
+   ]
+  },
+  {
+   "codigo": "135",
+   "descricoes": [
+    "Carroc Aber/ Cab Estendida"
+   ]
+  },
+  {
+   "codigo": "136",
+   "descricoes": [
+    "Carroc Aber/ Cab Suplementar"
+   ]
+  },
+  {
+   "codigo": "137",
+   "descricoes": [
+    "Carroc Fech/ Cab Dupla"
+   ]
+  },
+  {
+   "codigo": "138",
+   "descricoes": [
+    "Carroc Fech/ Cab Estendida"
+   ]
+  },
+  {
+   "codigo": "139",
+   "descricoes": [
+    "Carroc Fech/ Cab Suplementar"
+   ]
+  },
+  {
+   "codigo": "140",
+   "descricoes": [
+    "Carroc Aber/ Intercambiável"
+   ]
+  },
+  {
+   "codigo": "141",
+   "descricoes": [
+    "Cab Dupla/ Inacabada"
+   ]
+  },
+  {
+   "codigo": "142",
+   "descricoes": [
+    "Mec Operac/ Cab Dupla"
+   ]
+  },
+  {
+   "codigo": "143",
+   "descricoes": [
+    "Transp Toras"
+   ]
+  },
+  {
+   "codigo": "144",
+   "descricoes": [
+    "Inacabada/ Cab Estendida"
+   ]
+  },
+  {
+   "codigo": "145",
+   "descricoes": [
+    "Carroc Aber/ Mec Operac"
+   ]
+  },
+  {
+   "codigo": "146",
+   "descricoes": [
+    "Carroc Fech/ Mec Operac"
+   ]
+  },
+  {
+   "codigo": "147",
+   "descricoes": [
+    "Tanque/ Mec Operac"
+   ]
+  },
+  {
+   "codigo": "148",
+   "descricoes": [
+    "Prancha/ Mec Operac"
+   ]
+  },
+  {
+   "codigo": "149",
+   "descricoes": [
+    "Carroc Aber/ Mec Operac/ Cab Dupla"
+   ]
+  },
+  {
+   "codigo": "150",
+   "descricoes": [
+    "Carroc Aber/ Mec Operac/ Cab Estendida"
+   ]
+  },
+  {
+   "codigo": "151",
+   "descricoes": [
+    "Carroc Aber/ Mec Operac/ Cab",
+    "Carroc Aber/ Mec Operac/ Cab Suplementar"
+   ]
+  },
+  {
+   "codigo": "152",
+   "descricoes": [
+    "Carroc Fech/ Mec Operac/ Cab Dupla"
+   ]
+  },
+  {
+   "codigo": "153",
+   "descricoes": [
+    "Carroc Fech/ Mec Operac/ Cab Estendida"
+   ]
+  },
+  {
+   "codigo": "154",
+   "descricoes": [
+    "Carroc Fech/ Mec Operac/ Cab",
+    "Carroc Fech/ Mec Operac/ Cab Suplementar"
+   ]
+  },
+  {
+   "codigo": "155",
+   "descricoes": [
+    "Tanque/ Cab Dupla"
+   ]
+  },
+  {
+   "codigo": "156",
+   "descricoes": [
+    "Tanque/ Cab Estendida"
+   ]
+  },
+  {
+   "codigo": "157",
+   "descricoes": [
+    "Tanque/ Cab Suplementar"
+   ]
+  },
+  {
+   "codigo": "158",
+   "descricoes": [
+    "Tanque/ Mec Operac/ Cab Dupla"
+   ]
+  },
+  {
+   "codigo": "159",
+   "descricoes": [
+    "Tanque/ Mec Operac/ Cab Estendida"
+   ]
+  },
+  {
+   "codigo": "160",
+   "descricoes": [
+    "Tanque/ Mec Operac/ Cab Suplementar"
+   ]
+  },
+  {
+   "codigo": "161",
+   "descricoes": [
+    "Roll-on Roll-off/ Cab Dupla"
+   ]
+  },
+  {
+   "codigo": "162",
+   "descricoes": [
+    "Roll-on Roll-off/ Cab Estendida"
+   ]
+  },
+  {
+   "codigo": "163",
+   "descricoes": [
+    "Roll-on Roll-off/ Cab Suplementar"
+   ]
+  },
+  {
+   "codigo": "164",
+   "descricoes": [
+    "Basculante/ Cab Dupla"
+   ]
+  },
+  {
+   "codigo": "165",
+   "descricoes": [
+    "Basculante/Cab Estendida"
+   ]
+  },
+  {
+   "codigo": "166",
+   "descricoes": [
+    "Basculante/ Cab Suplementar"
+   ]
+  },
+  {
+   "codigo": "167",
+   "descricoes": [
+    "Prancha/ Cab Dupla"
+   ]
+  },
+  {
+   "codigo": "168",
+   "descricoes": [
+    "Prancha/ Cab Estendida"
+   ]
+  },
+  {
+   "codigo": "169",
+   "descricoes": [
+    "Prancha/ Cab Suplementar"
+   ]
+  },
+  {
+   "codigo": "170",
+   "descricoes": [
+    "Prancha/ Mec Operac/ Cab Dupla"
+   ]
+  },
+  {
+   "codigo": "171",
+   "descricoes": [
+    "Prancha/ Mec Operac/ Cab Estendida"
+   ]
+  },
+  {
+   "codigo": "172",
+   "descricoes": [
+    "Prancha/ Mec Operac/ Cab Suplementar"
+   ]
+  },
+  {
+   "codigo": "173",
+   "descricoes": [
+    "Carroc Aber/ Intercambiável/ Cab Dupla"
+   ]
+  },
+  {
+   "codigo": "174",
+   "descricoes": [
+    "Carroc Aber/ Intercambiável/ Cab",
+    "Carroc Aber/ Intercambiável/ Cab Estendida"
+   ]
+  },
+  {
+   "codigo": "175",
+   "descricoes": [
+    "Carroc Aber/ Intercambiável/ Cab Suplementar"
+   ]
+  },
+  {
+   "codigo": "176",
+   "descricoes": [
+    "Carroc Aber/ Cab Tripla"
+   ]
+  },
+  {
+   "codigo": "177",
+   "descricoes": [
+    "Carroc Fech/ Cab Tripla"
+   ]
+  },
+  {
+   "codigo": "178",
+   "descricoes": [
+    "Comércio"
+   ]
+  },
+  {
+   "codigo": "179",
+   "descricoes": [
+    "Transp Granito"
+   ]
+  },
+  {
+   "codigo": "180",
+   "descricoes": [
+    "Silo/ Basculante"
+   ]
+  },
+  {
+   "codigo": "181",
+   "descricoes": [
+    "Basc/ Mec Operac",
+    "Basculante/ Mec Operac"
+   ]
+  },
+  {
+   "codigo": "182",
+   "descricoes": [
+    "Chassi Contêiner/ Cab Estendida"
+   ]
+  },
+  {
+   "codigo": "183",
+   "descricoes": [
+    "Mec Operac/ Cab Estendida"
+   ]
+  },
+  {
+   "codigo": "184",
+   "descricoes": [
+    "Silo/ Cab Estendida"
+   ]
+  },
+  {
+   "codigo": "185",
+   "descricoes": [
+    "Container/ Carroc Aber/ Cab Estendida"
+   ]
+  },
+  {
+   "codigo": "186",
+   "descricoes": [
+    "Prancha Contêiner/ Cab Estendida"
+   ]
+  },
+  {
+   "codigo": "187",
+   "descricoes": [
+    "Transp Toras/ Cab Estendida"
+   ]
+  },
+  {
+   "codigo": "188",
+   "descricoes": [
+    "Silo/ Basculante/ Cab Estendida"
+   ]
+  },
+  {
+   "codigo": "189",
+   "descricoes": [
+    "Som"
+   ]
+  },
+  {
+   "codigo": "190",
+   "descricoes": [
+    "Transporte Escolar"
+   ]
+  },
+  {
+   "codigo": "191",
+   "descricoes": [
+    "Transporte de Valores"
+   ]
+  },
+  {
+   "codigo": "192",
+   "descricoes": [
+    "Transp De Valores/ Mec Operac"
+   ]
+  },
+  {
+   "codigo": "193",
+   "descricoes": [
+    "Tanque Produto Perigoso"
+   ]
+  },
+  {
+   "codigo": "194",
+   "descricoes": [
+    "Inacabada"
+   ]
+  },
+  {
+   "codigo": "195",
+   "descricoes": [
+    "Transp de Granito/ Cab Estendida"
+   ]
+  },
+  {
+   "codigo": "196",
+   "descricoes": [
+    "Basculante/ Mec Operac/ Cab Estendida"
+   ]
+  },
+  {
+   "codigo": "197",
+   "descricoes": [
+    "Chassi Contêiner/ Cab Dupla"
+   ]
+  },
+  {
+   "codigo": "198",
+   "descricoes": [
+    "Silo/ Cab Dupla"
+   ]
+  },
+  {
+   "codigo": "199",
+   "descricoes": [
+    "Container/ Carroc Aber/ Cab Dupla"
+   ]
+  },
+  {
+   "codigo": "200",
+   "descricoes": [
+    "Prancha Contêiner/ Cab Dupla"
+   ]
+  },
+  {
+   "codigo": "201",
+   "descricoes": [
+    "Transp Toras/ Cab Dupla"
+   ]
+  },
+  {
+   "codigo": "202",
+   "descricoes": [
+    "Transp de Granito/ Cab Dupla"
+   ]
+  },
+  {
+   "codigo": "203",
+   "descricoes": [
+    "Silo/ Basculante/ Cab Dupla"
+   ]
+  },
+  {
+   "codigo": "204",
+   "descricoes": [
+    "Basculante/ Mec Operac / Cab Dupla"
+   ]
+  },
+  {
+   "codigo": "205",
+   "descricoes": [
+    "Cab Suplementar"
+   ]
+  },
+  {
+   "codigo": "206",
+   "descricoes": [
+    "Chassi Contêiner/ Cab Suplementar"
+   ]
+  },
+  {
+   "codigo": "207",
+   "descricoes": [
+    "Mec Operac/ Cab Suplementar"
+   ]
+  },
+  {
+   "codigo": "208",
+   "descricoes": [
+    "Silo/ Cab Suplementar"
+   ]
+  },
+  {
+   "codigo": "209",
+   "descricoes": [
+    "Container/ Carroc Aber/ Cab Suplementar"
+   ]
+  },
+  {
+   "codigo": "210",
+   "descricoes": [
+    "Prancha Contêiner/ Cab Suplementa"
+   ]
+  },
+  {
+   "codigo": "211",
+   "descricoes": [
+    "Transp Toras/ Cab Suplementar"
+   ]
+  },
+  {
+   "codigo": "212",
+   "descricoes": [
+    "Transp de Granito/ Cab Suplementar"
+   ]
+  },
+  {
+   "codigo": "213",
+   "descricoes": [
+    "Silo/ Basculante/ Cab Suplementar"
+   ]
+  },
+  {
+   "codigo": "214",
+   "descricoes": [
+    "Basculante/ Mec Operac / Cab Suplementar"
+   ]
+  },
+  {
+   "codigo": "215",
+   "descricoes": [
+    "Inacabada/ Cab Suplementar"
+   ]
+  },
+  {
+   "codigo": "216",
+   "descricoes": [
+    "Cab Linear"
+   ]
+  },
+  {
+   "codigo": "217",
+   "descricoes": [
+    "Basculante/ Cab Linear"
+   ]
+  },
+  {
+   "codigo": "218",
+   "descricoes": [
+    "Carroc Aberta/ Cab Linear"
+   ]
+  },
+  {
+   "codigo": "219",
+   "descricoes": [
+    "Carroc Fechada/ Cab Linear"
+   ]
+  },
+  {
+   "codigo": "220",
+   "descricoes": [
+    "Chassi Contêiner/ Cab Linear"
+   ]
+  },
+  {
+   "codigo": "221",
+   "descricoes": [
+    "Mec Operac/ Cab Linear"
+   ]
+  },
+  {
+   "codigo": "222",
+   "descricoes": [
+    "Prancha/ Cab Linear"
+   ]
+  },
+  {
+   "codigo": "223",
+   "descricoes": [
+    "Silo/ Cab Linear"
+   ]
+  },
+  {
+   "codigo": "224",
+   "descricoes": [
+    "Tanque/ Cab Linear"
+   ]
+  },
+  {
+   "codigo": "225",
+   "descricoes": [
+    "Contêiner/ Carroc Aber/ Cab Linear"
+   ]
+  },
+  {
+   "codigo": "226",
+   "descricoes": [
+    "Prancha Contêiner/ Cab Linear"
+   ]
+  },
+  {
+   "codigo": "227",
+   "descricoes": [
+    "Roll-on-Roll-off/ Cab Linear"
+   ]
+  },
+  {
+   "codigo": "228",
+   "descricoes": [
+    "Transp Toras/ Cab Linear"
+   ]
+  },
+  {
+   "codigo": "229",
+   "descricoes": [
+    "Aberta/ Intercambiável/ Cab Linear"
+   ]
+  },
+  {
+   "codigo": "230",
+   "descricoes": [
+    "Carroc Aberta/ Mec Operac/ Cab Linear"
+   ]
+  },
+  {
+   "codigo": "231",
+   "descricoes": [
+    "Carroc Fech/ Mec Operac/ Cab Linear"
+   ]
+  },
+  {
+   "codigo": "232",
+   "descricoes": [
+    "Tanque/ Mec Operac/ Cab Linear"
+   ]
+  },
+  {
+   "codigo": "233",
+   "descricoes": [
+    "Cab Linear/ Prancha/ Mec Operac"
+   ]
+  },
+  {
+   "codigo": "234",
+   "descricoes": [
+    "Transp de Granito/ Cab Linear"
+   ]
+  },
+  {
+   "codigo": "235",
+   "descricoes": [
+    "Silo/ Basculante/ Cab Linear"
+   ]
+  },
+  {
+   "codigo": "236",
+   "descricoes": [
+    "Basculante/ Mec Operac/ Linear"
+   ]
+  },
+  {
+   "codigo": "237",
+   "descricoes": [
+    "Inacabada/ Cab Linear"
+   ]
+  },
+  {
+   "codigo": "238",
+   "descricoes": [
+    "Cab Tripla"
+   ]
+  },
+  {
+   "codigo": "239",
+   "descricoes": [
+    "Mec operac/ Cab Tripla"
+   ]
+  },
+  {
+   "codigo": "240",
+   "descricoes": [
+    "Inacabada/ Cab Tripla"
+   ]
+  },
+  {
+   "codigo": "241",
+   "descricoes": [
+    "Tanque Produto Perigoso/ Cab Estendida"
+   ]
+  },
+  {
+   "codigo": "242",
+   "descricoes": [
+    "Tanque Produto Perigoso/ Cab Dupla"
+   ]
+  },
+  {
+   "codigo": "243",
+   "descricoes": [
+    "Tanque Produto Perigoso/ Cab Suplementar"
+   ]
+  },
+  {
+   "codigo": "244",
+   "descricoes": [
+    "Tanque Produto Perigoso/ Cab Linear"
+   ]
+  },
+  {
+   "codigo": "245",
+   "descricoes": [
+    "Som/Cabine Dupla"
+   ]
+  },
+  {
+   "codigo": "246",
+   "descricoes": [
+    "Tanque Produto Perigoso/ Mec Operac"
+   ]
+  },
+  {
+   "codigo": "248",
+   "descricoes": [
+    "Tanque Produto Perigoso/ Mec Operac/ Cab Dupla"
+   ]
+  },
+  {
+   "codigo": "249",
+   "descricoes": [
+    "Tanque Produto Perigoso/ Mec Operac/ Cab Suplementar"
+   ]
+  },
+  {
+   "codigo": "250",
+   "descricoes": [
+    "Tanque Produto Perigoso/ Mec Operacl/ Cab Linear"
+   ]
+  },
+  {
+   "codigo": "251",
+   "descricoes": [
+    "Transporte Toras/ Mec Operac"
+   ]
+  },
+  {
+   "codigo": "252",
+   "descricoes": [
+    "Transporte Toras/ Mec Operac/ Cab Estendida"
+   ]
+  },
+  {
+   "codigo": "253",
+   "descricoes": [
+    "Transporte Toras/ Mec Operacl/ Cab Dupla"
+   ]
+  },
+  {
+   "codigo": "254",
+   "descricoes": [
+    "Transporte Toras/ Mec Operac/ Cab Suplementar"
+   ]
+  },
+  {
+   "codigo": "255",
+   "descricoes": [
+    "Transporte Toras/ Mec Operac/ Cab Linear"
+   ]
+  },
+  {
+   "codigo": "256",
+   "descricoes": [
+    "Comboio"
+   ]
+  },
+  {
+   "codigo": "257",
+   "descricoes": [
+    "VTAV"
+   ]
+  },
+  {
+   "codigo": "258",
+   "descricoes": [
+    "VTAV/Cabine Estendida"
+   ]
+  },
+  {
+   "codigo": "260",
+   "descricoes": [
+    "VTAV/Cabine Dupla"
+   ]
+  },
+  {
+   "codigo": "261",
+   "descricoes": [
+    "VTAV/Cabine Tripla"
+   ]
+  },
+  {
+   "codigo": "262",
+   "descricoes": [
+    "VTAV/Mecanismo Operacional"
+   ]
+  },
+  {
+   "codigo": "263",
+   "descricoes": [
+    "VTAV/Cab Estendida/Mec Operacional"
+   ]
+  },
+  {
+   "codigo": "265",
+   "descricoes": [
+    "VTAV/Cab Dupla/Mec Operacional"
+   ]
+  },
+  {
+   "codigo": "270",
+   "descricoes": [
+    "Comércio/Cabine Dupla"
+   ]
+  },
+  {
+   "codigo": "271",
+   "descricoes": [
+    "Comércio/Cabine Estendida"
+   ]
+  },
+  {
+   "codigo": "999",
+   "descricoes": [
+    "Nenhuma"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+                                                                                                Códigos de retorno de execução - 425
+
+
+        • Não ter mais de um branco consecutivo intermediário.
+
+16. Data Início Penalidade Bloqueios
+
+        • Formato AAAAMMDD.
+
+        • Se não estiver em cumprimento de penalidade, deverá estar preenchido com noves (indeterminado). Estando
+            em cumprimento de penalidade informar a data de início de cumprimento, referentes aos Bloqueios existentes.
+
+        • Data-Início-Penalidade-Bloqueios (DIPB): se informada data calendário, não poderá ser superior a data da
+            Transação.
+
+        • Se estiver apenas sendo informada ou alterada Data-Inicio-Penalidade-Bloqueios (DIPB), informar na transação,
+            além da Parte-Fixa da Identificação do Condutor/Candidato e do Tipo-Evento, somente os atributos: Tipo-
+            Atualização, UF-Detran-Bloqueio e Data-Inicio-Penalidade-Bloqueios. Todos os demais atributos do Bloqueio
+            deverão estar preenchidos com zeros.
+
+        • Se estiver sendo informada ou alterada Data-Inicio-Penalidade-Bloqueios (DIPB), e também se substituindo
+            atributos de um Bloqueio os atributos deverão estar de acordo com as regras de preenchimento da DIPB e da
+            Substituição de atributos do Bloqueio.
+
+
+
+
+Retorno 425 (RT01)
+
+  37 AN Parte-fixa-transação                     Obs
+  3    N     Código-retorno-execução-RENAINF
+  3    N     Código-retorno-execução-RENACH
+
+
+
+Códigos de retorno de execução - 425
+
+
+Códigos de retorno RENAINF
+
+  Código Mensagem                                                               Obs
+      000    Transação ou atualização efetuada
+      002    Erro de negócio RENACH
+      151    Órgão autuador inválido/não informado
+      152    Órgão autuador não cadastrado
+      154    Código de infração inválido/não informado
+      157    UF origem da transação diferente da UF do órgão autuador
+      180    Infração não cadastrada
+      255    Código RENAINF inválido/não informado
+      282    Registro de infrator para infração sem notificação da penalidade
+
+
+
+Códigos de retorno RENACH
+
+  Código Mensagem                                                                         Obs
+      000    Transação ou atualização efetuada
+      002    Campos Obrigatórios Ausentes.
+      016    Inexistência de Número de Registro na Base.
+      042    Liberação já Registrada – Confirme Alteração de Dados.
+
+
+
+                                                               - 124/250 -                                               serpro.gov.br

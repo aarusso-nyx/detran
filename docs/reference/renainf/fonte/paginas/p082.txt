@@ -1,0 +1,64 @@
+                                                                                                                   Lay-outs
+
+
+  222           223      2                  X       AN               Local-expedição-CH-condutor               9
+  Indicadores de Adesão ao SNE
+  224           224      1       X          X       N                Indicador-adesão-Possuidor-SNE            2
+  225           232      8       X                  N                Data-adesão-Possuidor-SNE                 3
+  233           236      04      X                  N                Hora-Adesão-Possuidor-SNE
+  237           237      1       X          X       N                Indicador-adesão-Possuidor- Epoca-SNE
+  238           245      8       X                  N                Data-adesão-Possuidor-Epoca- SNE
+  246           249      04      X                  N                Hora-Adesão-Possuidor-Epoca- SNE
+  250           250      1       X          X       N                Indicador-adesão-PC-SNE
+  251           258      8       X                  N                Data-adesão-PC-SNE
+  259           262      04      X                  N                Hora-Adesão-PC-SNE
+  263           263      1       X          X       N                Indicador-adesão-Infrator-       Abordado/ 10
+                                                                     Indicado-SNE
+  264           271      8       X                  N                Data-adesão-Infrator-Abordado/   Indicado- 10
+                                                                     SNE
+  272           275      04      X                  N                Hora-Adesão-Infrator-Abordado/ Indicado- 10
+                                                                     SNE
+  276           276      01      X          X       N                Indicador-Adesão-OA-SNE                   4
+
+Observações
+
+
+ 1 – Os dados do Possuidor atual são apenas para efeito de endereçamento da Notificação de Penalidade. Para a
+ indicação de pontuação são utilizadas as informações de possuidor originais registradas na Transação 411.
+
+ 2 - Retorna:
+
+  • 0 - Para documento SEM opção ao SNE
+
+  • 1 - Para documento COM opção ao SNE
+
+  • 2 – Para documento com CANCELAMENTO de opção ao SNE
+
+ 3 – Retorna:
+
+  • “00000000” documento SEM opção ao SNE
+
+  • Retorna data válida para documentos com opção ou cancelamento de opção ao SNE.
+
+ 4 – Informa se a adesão do Órgão Autuador ao SNE estar ativa:
+
+  • 0 – Não
+
+  • 1 – Sim
+
+ 5 – Tipo Lançamento
+
+  • 1 – Inclusão, 2 – Cancelamento;
+
+  • No RT02 quando o Tipo Lançamento for igual 2 – Cancelamento os Dados do Possuidor Atual no Sistema
+   RENAVAM não serão retornados.
+
+  • As Notificações de Penalidades canceladas serão registradas em histórico.
+
+  • As infrações com NP canceladas voltam ao status de NA.
+
+  • As Notificações de Penalidades poderão ser canceladas a qualquer momento.
+
+
+
+                                                     - 82/250 -                                                serpro.gov.br

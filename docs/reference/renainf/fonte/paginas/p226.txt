@@ -1,0 +1,56 @@
+                                                                                                          Códigos de A00 a A99
+
+
+A20 - CNPJ inválido/não informado
+CNPJ não alfanumérico ou não informado.
+
+A21 - DV do CNPJ inválido
+DV do CNPJ inválido, de acordo com a seguinte regra de negócio:
+Utilizar o módulo 11, descrito abaixo, considerando as 12 primeiras posições que compõem o CNPJ-Detran-
+arrecadação (composto de caracteres alfanuméricos), já que a 13ª posição é o primeiro DV e a 14ª é o segundo:
+α) Converter cada caractere alfanumérico em valor numérico utilizando seu valor decimal da tabela ASCII subtraído de
+48 (números de 0 a 9 mantêm seus valores correspondentes; letras A a Z assumem valores de 17 a 42);
+β) Multiplicar cada um dos valores obtidos, iniciando-se da direita para a esquerda e pela sequência de pesos de 2 a 9,
+ou seja: 2, 3, 4, 5, 6, 7, 8, 9, 2, 3, 4 e 5;
+γ) Somar o resultado de cada produto obtido na multiplicação do item anterior, obtendo-se um total “X”;
+δ) Dividir o total “X” por 11 (Y = X/11) e determinar o resto da divisão (R);
+ε) Calcular o DV (Dígito Verificador) através da expressão DV = 11 – R. Para os restos de divisão 0 ou 1, o dígito
+verificador considerado é 0;
+ζ) Acrescentar este DV na 13ª posição;
+η) Recalcular o segundo DV, considerando as 13 posições anteriores e aplicando os pesos da direita para a esquerda
+pela sequência: 2, 3, 4, 5, 6, 7, 8, 9, 2, 3, 4, 5 e 6.
+
+A22 - Nome da Unidade Favorecida não informado
+Nome da Unidade Favorecida não informado no registro.
+
+A23 - Código de recolhimento inválido/não informado
+Código de recolhimento não numérico ou não informado.
+
+A24 - DV do código de recolhimento não informado
+DV do código de recolhimento não informado no registro.
+
+A25 - Número de referência inválido/não informado
+Número de referência não numérico ou não informado no registro.
+
+A26 - Mês de competência inválido/não informado
+Mês de competência não numérico, mês inexistente ou não informado no registro.
+
+A27 - Ano de competência inválido/não informado
+Ano de competência não numérico ou não informado no registro.
+
+A28 - UG inválida/não informada
+UG não numérica ou não informada no registro.
+
+A29 - Código do banco destino do repasse inválido/não informado
+Código do banco destino do repasse não numérico, inexistente em tabela ou não informado no registro.
+
+A30 - Nosso Número não informado
+Nosso Número não informado.
+
+A31 - Código de barras inválido/não informado.
+Código de barras não numérico ou não informado no registro.
+
+
+
+
+                                                          - 226/250 -                                              serpro.gov.br

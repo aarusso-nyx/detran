@@ -1,0 +1,57 @@
+                                                                                                          Códigos de A00 a A99
+
+
+A32 - DV do código de barra inválido. DV do código de barra inválido, segundo a seguinte regra de negócio:
+Utilizar o módulo 11, descrito abaixo, considerando os 43 dígitos que compõem o código de barras, já excluída a 5ª
+posição (é o próprio DV):
+a) Multiplicar cada um, iniciando-se da direita para a esquerda e pela seqüência de 2 a 9, ou seja;
+2, 3, 4, 5, 6, 7, 8, 9, 2, 3, 4, ... e assim por diante;
+b) Somar o resultado de cada produto obtido na multiplicação do item anterior, obtendo-se um total “X”;
+c) Dividir o total “X” por 11 (Y = X/11) e determinar o resto da divisão (R);
+d) Calcular o DV (Dígito Verificador Geral) através da expressão DV = 11 – R.
+Observação: Utilizar o dígito 1 para os restos: 0 , 10 ou 1 (zero, dez, um).
+
+A33 - Data de vencimento inválida
+Data de vencimento, se for preenchida, deve ser numérica e uma data válida.
+
+A34 - Valor do repasse inválido/não informado
+Valor do repasse é não numérico ou não informado.
+
+A35 - Valor do repasse divergente do apurado nas infrações do conjunto
+O valor do repasse deve ser igual à soma dos valores de repasse das infrações (reg. tipo 3) do conjunto.
+
+A36 - Quantidade de infrações repassadas inválida/não informada
+Quantidade de infrações repassadas não numérica ou não informada.
+
+A37 - Bloqueto/GRU recusado – há inconsistência no conjunto de infrações
+Bloqueto/GRU recusado – há inconsistência no conjunto de infrações (reg. Tipo 3).
+
+A38 - Cancelamento de Bloqueto/GRU com repasse registrado
+Cancelamento de Bloqueto/GRU com repasse registrado no Renainf (via transação 432 para o repasse).
+
+A40 - UF do Órgão Autuador inválida/não informada
+UF do órgão autuador informada no header do arquivo inexiste na tabela de UF’s ou não foi informada.
+
+A41 - Órgão autuador/favorecido não pertence à UF indicada no nome do arquivo
+Órgão autuador/favorecido não pertence à UF indicada da identificação do arquivo.
+
+A43 - Órgão autuador diferente do órgão beneficiário e sem delegação
+Órgão autuador do reg. tipo 3 diferente do órgão beneficiário do bloqueto e sem delegação para o órgão beneficiário
+(tabela de delegação).
+
+A44 - Número do auto de infração não informado
+Número do auto de infração não informado.
+
+A45 - Código da infração inválido/não informado
+Código da infração não numérico, inexistente em tabela do Renainf ou não informado.
+
+A46 - Código RENAINF inválido/não informado
+Código RENAINF não numérico ou não informado.
+
+A47 - UF do DETRAN de Arrecadação diferente do Bloqueto/GRU
+UF do DETRAN de Arrecadação do reg. tipo 3 diferente da UF correspondente do Bloqueto/GRU.
+
+
+
+
+                                                           - 227/250 -                                             serpro.gov.br

@@ -1,0 +1,55 @@
+                                                                                                            Códigos de retorno de execução - 430
+
+
+ 133             141           9         X                       N        2         Valor-repassado
+ 142             150           9                                 N        2         Valor-tarifa-repasse
+ 151             154           4         X                       N                  Quantidade-infrações-repassadas
+ 155             274           120                               AN                 Observações-sobre-repasse
+ 275             275           1         X                       N                  Tipo-lançamento
+
+
+Retorno 430 (RT02)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados                   Obs.
+ 1               37            37        X                       AN                 Parte-fixa-transação
+ 38              40            3         X           X           N                  Código-retorno-execução
+ 41              42            2         X           X           AN                 UF-jurisdição-veículo
+ 43              52            10        X                       AN                 Identificação-repasse
+
+
+
+Códigos de retorno de execução - 430
+
+ Código Mensagem                                                              Obs
+     000   Transação ou atualização efetuada                                  1
+     156   UF do órgão autuador inválida/não informada
+     161   UF de jurisdição do veículo igual a UF do órgão autuador
+     187   Tipo de lançamento inválido/não informado
+     229   UF de jurisdição do veículo inválida/não informada
+     271   Cancelamento de registro não existente no RENAINF                  2
+     288   UF origem da transação diferente da UF de jurisdição do veículo
+     289   Identificação do repasse não informada
+     290   Identificação do repasse já registrada por essa UF                 2
+     291   Data do repasse inválida/não informada
+     292   Tipo de repasse inválido/não informado
+     293   Código do banco origem do repasse inválido/não informado
+     294   Código da agência origem do repasse não informado
+     295   Código do banco destino do repasse inválido/não informado
+     296   Código da agência destino do repasse não informado
+     297   Número da conta-corrente destino do repasse não informado
+     298   Valor repassado inválido/não informado
+     299   Quantidade de infrações repassadas inválida/não informada
+     325   Informações de Conta inválidas para órgão autuador federal
+
+
+Observações
+
+ 1. Código de retorno esperado da UF do órgão autuador.
+
+ 2. Se a UF do órgão autuador responder com este código de retorno da execução, a transação será finalizada e a data
+ de aceite na BINIT será atualizada.
+
+
+
+
+                                                                - 129/250 -                                                          serpro.gov.br

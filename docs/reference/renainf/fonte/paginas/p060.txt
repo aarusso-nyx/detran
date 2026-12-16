@@ -1,0 +1,45 @@
+                                                                                     Transação 411 – Registra Infração de Trânsito
+
+
+
+
+Transação 411 – Registra Infração de Trânsito
+
+      Versão 11.4 do Manual de Usuário DETRAN
+
+
+     • Novas críticas de placa na Tr.411 e Deliberação FreeFlow 277/2026.
+
+
+
+
+Objetivo
+
+ Registrar uma Infração de Trânsito no Sistema RENAINF, que obtém do Sistema RENAVAM a UF de jurisdição do
+ veículo autuado, os dados de identificação do veículo e seu possuidor, e obtém do Sistema RENACH os dados da
+ habilitação do possuidor, se necessário e possível.
+
+
+Fluxo de dados
+
+
+
+
+ Ao solicitar o registro da Infração de Trânsito, a UF do órgão autuador enviará um EV01, com os dados do AIT, para a
+ BINIT que validará os dados.
+
+ Havendo inconsistências, a BINIT retornará à UF do órgão autuador um RT01 com o código de retorno de execução
+ correspondente.
+
+ Se a transação for aceita, a BINIT obterá os dados do veículo e seu possuidor à época da infração, de acordo com os
+ dados cadastrados na BIN Ampliada do Sistema RENAVAM (vide requisitos de identificação do possuidor em
+ Observações da Transação 411, abaixo).
+
+ Identificado o possuidor pessoa física, caso se trate de uma infração de proprietário, ou de uma infração de condutor e
+ não houver condutor indicado no auto de infração, a BINIT obterá os dados de habilitação do possuidor no Sistema
+ RENACH, se houver.
+
+
+
+
+                                                               - 60/250 -                                             serpro.gov.br

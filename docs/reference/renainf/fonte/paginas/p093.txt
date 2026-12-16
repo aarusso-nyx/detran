@@ -1,0 +1,58 @@
+                                                                                                     Códigos de retorno de execução - 415
+
+
+
+
+Envio 415 (EV02)
+
+  Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados                         Obs.
+  1               37           37       X                  AN                 Parte-fixa-transação
+  38              43           6        X             X    N                  Código-orgão-autuador
+  44              53           10       X                  AN                 Número-auto-infração
+  54              57           4        X             X    N                  Código-infração
+  58              68           11       X             X    N                  Código-RENAINF
+  69              76           8        X                  N                  Data-Geração-Registro (AAAAMMDD)
+  77              84           8        X                  N                  Hora-Geração-Registro (HHMMSSSS)
+
+
+Retorno 415 (RT01)
+
+  Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados           Obs.
+  1               37           37       X                  AN                 Parte-fixa-transação
+  38              40           3        X             X    N                  Código-retorno-execução
+  41              46           6        X             X    N                  Código-orgão-autuador
+  47              56           10       X                  AN                 Número-auto-infração
+  57              60           4        X             X    N                  Código-infração
+  61              71           11       X             X    N                  Código-RENAINF
+
+
+Observações:
+
+ 3 - Serão preenchidos com as informações do Principal Condutor, caso:
+
+  • Veículo possua Principal Condutor informado
+
+  • Inexistência de Condutor no AIT
+
+  • Infração seja de condutores
+
+  • Infração tenha sido cometida após ou na data do registro de Principal Condutor
+
+
+Códigos de retorno de execução - 415
+
+  Código Mensagem                               Obs
+      000   Transação ou atualização efetuada   1
+
+
+Observações
+
+ 1 - Código de retorno esperado da UF relacionada à infração.
+
+ 2 - Será retornado um dos formatos permitidos no sistema RENAVAM, inclusive Placa Mercosul, conforme dicionário
+ de dados.
+
+
+
+
+                                                          - 93/250 -                                                           serpro.gov.br

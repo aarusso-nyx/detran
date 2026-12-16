@@ -1,0 +1,54 @@
+                                                                                                         Dicionário de Dados
+
+
+Descrição:⠀ Indica o tipo da ocorrência.
+
+Críticas:   Numérico.
+Valores:    01 = defesa da autuação em trânsito
+            02 = defesa da autuação em julgamento
+            03 = defesa da autuação deferida
+            04 = defesa da autuação indeferida
+            06 = suspensão de multa/pontuação
+            07 = cancelamento de multa/pontuação
+            08 = reativação de multa/pontuação
+            09 = recurso de multa em trânsito
+            10 = recurso de multa em julgamento
+            11 = recurso de multa deferido
+            12 = recurso de multa indeferido
+            13 = Solicitação de Penalidade de Advertência por Escrito em Trânsito
+            14 = Solicitação de Penalidade de Advertência por Escrito em Julgamento
+            15 = Solicitação de Penalidade de Advertência por Escrito deferida
+            16 = Solicitação de Penalidade de Advertência por Escrito indeferida
+
+
+
+TIPO-PENALIDADE⠀⠀⠀⠀Tamanho: 1⠀⠀⠀⠀Formato: NUMÉRICO
+Descrição:⠀ Indica o tipo de penalidade aplicado sobre a infração de trânsito.
+
+Críticas:   Numérico.
+Valores:    1 = Penalidade de Multa
+            2 = Penalidade de Advertência por Escrito
+
+
+
+TIPO-REGISTRO⠀⠀⠀⠀Tamanho: 1⠀⠀⠀⠀Formato: NUMÉRICO
+Descrição:⠀ Identifica o tipo de registro.
+
+Críticas:   Campo obrigatório e numérico.
+Valores:    1) No processo de repasse financeiro :
+            0 - Header, 1 - Bloqueto, 2 - GRU, 3 - Multa ou 9 - Trailer
+            2) No processo de pontuação automática:
+            0 – Header, primeiro registro do arquivo;
+            1 – Registro contendo informações da multa para o DETRAN de habilitação proceder a sua pontuação;
+            2 – Informa ao DETRAN de habilitação do infrator que o AIT foi cancelado ou suspenso, não cabendo
+            aplicação da pontuação informada anteriormente;
+            9 – Trailer, último registro do arquivo.
+
+
+
+TIPO-REPASSE⠀⠀⠀⠀Tamanho: 1⠀⠀⠀⠀Formato: NUMÉRICO
+Descrição:⠀ Tipo de repasse utilizado pela UF de jurisdição do veículo para o remessa do valor devido ao órgão autuador
+            de multas arrecadadas pela UF de jurisdição.
+Críticas:   Numérico.
+
+                                                          - 199/250 -                                            serpro.gov.br

@@ -1,0 +1,58 @@
+                                                                                                                       Lay-outs
+
+
+ 64            73              10     X                  AN                Placa-veiculo                              9
+ 74            75              2                X        AN                UF-emplacamento-informada
+ 76            77              2                X        N                 Código-país-veículo
+ 78            78              1                X        N                 Indicador-assinatura-auto
+ 79            79              1                X        N                 Modelo-CH-condutor
+ 80            90              11                        N                 Número-registro-CH-condutor
+ 91            92              2                X        AN                Local-expedição-CH-condutor
+ 93            172             80     X                  AN                Local-ocorrência-infração
+ 173           180             8      X                  N                 Data-infração (AAAAMMDD)
+ 181           184             4      X                  N                 Hora-infração (HHMM)
+ 185           188             4      X         X        N                 Código-município-infração
+ 189           189             1      X         X        N                 Tipo-auto-infração
+ 190           197             8                         N           2     Medição-real
+ 198           205             8                         N           2     Limite-permitido
+ 206           213             8                         N           2     Medição-considerada
+ 214           215             2                X        N                 Unidade-medida
+ 216           222             7      X                  N           2     Valor-integral-infração
+ 223           223             1                X        N                 Tipo-documento-condutor-não-habilitado
+ 224           237             14                        AN                Número-documento-condutor-não-habilitado
+ 238           243             6                X        N                 Código-orgão-autuador-competente
+ 244           245             2                X        AN                UF-jurisdição-veículo
+ 246           246             1                X        AN                Veículo-Vinculado-a-Infração               7
+ 247           266             20                        AN                Nº-Equipamento/instrumento de aferição
+ 267           281             15                        AN                Agente-fiscalizador-Matricula
+ 282           295             14                        AN                CPF-CNPJ-Embarcador/Transportador
+ 296           345             50                        AN                Nome-Transportador/Embarcador
+ 346           445             100                       AN                Observações
+ 446           456             11               X        N                 Cód-Renainf-Origem-NIC                     13
+
+
+Retorno 411 (RT02)
+
+ Posição      Posição      Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados                             Obs.
+ Inicial      Final
+ 1            37           37         X                 AN               Parte-fixa-transação
+ 38           40           3          X        X        N                Código-retorno-execução
+ Dados de Identificação da Infração
+ 41           46           6          X        X        N                Código-orgão-autuador
+ 47           56           10         X                 AN               Número-auto-infração
+ 57           60           4          X        X        N                Código-infração
+ 61           61           1          X        X        N                Código-desdobramento-infração
+ 62           71           10         X                 AN               Placa-veículo-autuado                         9
+ 72           82           11         X        X        N                Código-RENAINF
+ Dados do Veículo no Sistema RENAVAM
+ 83           84           2          X        X        AN               UF-jurisdição-veículo                         1
+ 85           88           4          X        X        N                Código-município-emplacamento                 1
+ 89           94           6          X        X        N                Código-marca-modelo                           1
+ 95           119          25                  X        AN               Descrição-marca-modelo                        1
+ 120          130          11         X                 N                Código-RENAVAM                                1
+ 131          132          2          X        X        N                Código-tipo-veículo                           1
+ 133          133          1          X        X        N                Código-espécie-veículo                        1
+
+
+
+                                                        - 65/250 -                                                  serpro.gov.br

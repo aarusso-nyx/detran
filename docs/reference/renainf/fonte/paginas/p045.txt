@@ -1,0 +1,54 @@
+                                                                                             Transação 408 – Consulta Repasse Financeiro
+
+
+
+
+Transação 408 – Consulta Repasse Financeiro
+Objetivo
+
+ Consultar Repasse Financeiro ou infrações repassadas pela UF de Jurisdição.
+
+
+Fluxo de dados
+
+
+
+
+ Para consultar repasses ou infrações repassadas a UF Relacionada enviará a BINIT um EV01.
+ Havendo inconsistências, a BINIT retornará à UF Relacionada um RT01 com o código de retorno de execução
+ correspondente.
+ Se a transação for aceita e a opção for para retorno de dados do repasse sem infrações a BINIT enviará o RT02.
+ Se a transação for aceita e a opção for para retorno de dados com infração a BINIT enviará o RT03.
+
+
+Consistências
+
+  • A UF de origem da transação deve está relacionada com a infração ou repasse informados.
+
+
+Lay-outs
+
+Envio 408 (EV01)
+
+  Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimal Elemento de Dados          Obs.
+  1             37           37        X                   AN                Parte-fixa-transação
+  38            38           1         X          X        N                 Tipo-Consulta              1
+  39            70           32                   X        AN                Identificação-Arquivo      2
+  71            80           10                            AN                Identificação-Repasse      2
+  81            91           11                            N                 Código-Renainf             2
+  92            97           6         X          X        N                 Código-órgão-autuador
+
+ Observação:
+ 1 – O tipo de consulta influencia nos demais campos:
+
+  • Para tipo de consulta 3 o campo IDENTIFICAÇÃO-ARQUIVO deve ser informado e os demais IDENTIFICAÇÃO-
+      REPASSE e RENAINF obrigatoriamente iguais a zero.
+
+  • Para tipo de consulta 4 o campo IDENTIFICAÇÃO-REPASSE deve ser diferente de ZERO; o campo IDENTIFICAÇÃO-
+      ARQUIVO em branco e CÓDIGO-RENAINF deve
+
+  • Para tipo de consulta 5 o campo CÓDIGO-RENAINF deve ser diferente de ZERO; o campo IDENTIFICAÇÃO-ARQUIVO
+      deve ser branco, mas o campo IDENTIFICAÇÃO-REPASSE pode ser igual a zero ou com valor diferente de zero para
+
+
+                                                          - 45/250 -                                                         serpro.gov.br

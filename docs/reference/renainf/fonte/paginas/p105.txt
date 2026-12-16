@@ -1,0 +1,62 @@
+                                                                                                     Códigos de retorno de execução - 419
+
+
+  85              90           6        X             X    N                  Código-marca-modelo
+  91              115          25                     X    AN                 Descrição-marca-modelo
+  116             126          11       X                  N                  Código-RENAVAM
+  127             128          2        X             X    N                  Código-tipo-veículo
+  129             129          1        X             X    N                  Código-espécie-veículo
+  130             132          3        X             X    N                  Código-carroceria-veículo
+  133             134          2        X             X    N                  Código-categoria-veículo
+  135             136          2                      X    N                  Código-cor-veículo
+  137             137          1        X                  N                  possuidor-do-veículo                    1
+  138             138          1        X             X    N                  Tipo-documento-possuidor
+  139             152          14       X                  AN                 Número-identificação-possuidor
+  153             192          40       X                  AN                 Nome-possuidor
+  193             222          30       X                  AN                 Nome-logradouro-possuidor
+  223             227          5                           AN                 Número-imóvel-possuidor
+  228             247          20                          AN                 Complemento-imóvel-possuidor
+  248             267          20                          AN                 Bairro-imóvel-possuidor
+  268             275          8        X             X    AN                 CEP-imóvel-possuidor
+  276             279          4        X             X    N                  Código-município-imóvel-possuidor
+  280             281          2        X             X    AN                 UF-imóvel-possuidor
+  282             282          1                      X    N                  Modelo-CNH-possuidor
+  283             293          11                          N                  Número-registro-CNH-possuidor
+  294             295          2                      X    AN                 UF-expedição-CNH-possuidor
+  296             303          8        X                                     Data-Atualização-Cadastral
+
+Observações:
+
+
+ Preenchido com 1 para o proprietário ou 2 para o arrendatário
+
+
+Retorno 419 (RT01)
+
+  Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados           Obs.
+  1               37           37       X                  AN                 Parte-fixa-transação
+  38              40           3        X             X    N                  Código-retorno-execução
+  41              46           6        X             X    N                  Código-orgão-autuador
+  47              56           10       X                  AN                 Número-auto-infração
+  57              60           4        X             X    N                  Código-infração
+  61              71           11       X             X    N                  Código-RENAINF
+
+
+
+Códigos de retorno de execução - 419
+
+  Código Mensagem                               Obs
+      000   Transação ou atualização efetuada   1
+
+
+Observações:
+
+ 1 - Código de retorno esperado da UF relacionada à infração.
+
+ 2 - Será retornado um dos formatos permitidos no sistema RENAVAM, inclusive Placa Mercosul, conforme dicionário
+ de dados.
+
+
+
+
+                                                          - 105/250 -                                                         serpro.gov.br

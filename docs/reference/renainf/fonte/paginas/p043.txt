@@ -1,0 +1,54 @@
+                                                                            Transação 407 - Consulta Extrator Infrações Condutor (RENACH)
+
+
+
+
+Transação 407 - Consulta Extrator Infrações Condutor (RENACH)
+Objetivo
+
+ Consultar no prontuário do Condutor no Sistema RENACH o quantitativo de infrações atribuídas ao condutor no
+ período informado.
+
+
+Fluxo de dados
+
+
+
+
+ Para consultar as infrações no prontuário do condutor (RENACH), a UF origem da transação enviará um EV01 para a
+ BNIT que validará os dados.
+
+ Havendo inconsistências, a BNIT retornará à UF origem da transação um RT01 com o código de retorno de execução
+ correspondente.
+
+ Se a transação for aceita e for encontrada até 50 infrações (códigos de infrações diferentes), a BNIT retornará o RT02
+ com código de retorno igual 000. Caso existam mais de 50 códigos de infrações distintos, a BINIT retornará o RT02
+ com o código de retorno: 003 - Existem mais registros/ocorrências do que o previsto para esta consulta. Refinar
+ critérios de pesquisa. A UF origem da transação poderá fazer consultas com outros critérios caso deseje consultar
+ todas as infrações.
+
+
+Lay-outs
+
+Envio 407 (EV01)
+
+  Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados                  Obs.
+  1             37           37       X                    AN                 Parte-fixa-transação
+  38            48           11       X                    N                  Número-Registro-CH-Condutor
+  49            56           8        X                    N                  Data-inicio-consulta
+  57            64           8        X                    N                  Data-fim-consulta
+
+
+Retorno 407 (RT01)
+
+  Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados                  Obs.
+  1             37           37       X                    AN                 Parte-fixa-transação
+  38            40           3        X                    N                  Código-retorno-execução
+  41            51           11       X                    N                  Número-Registro-CH-Condutor
+  52            59           8        X                    N                  Data-inicio-consulta
+  60            67           8        X                    N                  Data-fim-consulta
+
+
+
+
+                                                          - 43/250 -                                                          serpro.gov.br

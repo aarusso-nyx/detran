@@ -1,0 +1,890 @@
+{
+ "nota": "Quem envia o quê a quem, por transação. Montado à mão a partir do texto \"Fluxo de dados\" (itens TRnnn-FLX-nn) e das figuras em fonte/figuras/. Quando figura e texto divergem, vale o texto e a divergência fica registrada.",
+ "mensagens": {
+  "EV01": "envio da origem",
+  "RT01": "retorno com erro (crítica)",
+  "RT02": "retorno de sucesso à origem",
+  "EV02": "envio da base à UF relacionada (assíncrono)",
+  "RT03": "confirmação da UF relacionada à base"
+ },
+ "transacoes": [
+  {
+   "codigo": "401",
+   "nome": "Consulta Infração",
+   "classe": "consulta",
+   "situacao": "ativa",
+   "originadores": [
+    "UF origem da transação (o manual não restringe)"
+   ],
+   "sistema_destino": "BINIT",
+   "ciclo_sincrono": {
+    "envio": "EV01",
+    "erro": "RT01",
+    "sucesso": [
+     "RT02"
+    ]
+   },
+   "propagacao_assincrona": [],
+   "originada_pela_base": [],
+   "notas": [],
+   "divergencia_figura_texto": null
+  },
+  {
+   "codigo": "402",
+   "nome": "Consulta Infrações por Placa",
+   "classe": "consulta",
+   "situacao": "ativa",
+   "originadores": [
+    "UF origem da transação (o manual não restringe)"
+   ],
+   "sistema_destino": "BINIT",
+   "ciclo_sincrono": {
+    "envio": "EV01",
+    "erro": "RT01",
+    "sucesso": [
+     "RT02 (uma infração)",
+     "RT03 (mais de uma, até 17)"
+    ]
+   },
+   "propagacao_assincrona": [],
+   "originada_pela_base": [],
+   "notas": [],
+   "divergencia_figura_texto": null
+  },
+  {
+   "codigo": "403",
+   "nome": "Consulta Infrações por Condutor / Proprietário",
+   "classe": "consulta",
+   "situacao": "ativa",
+   "originadores": [
+    "UF origem da transação (o manual não restringe)"
+   ],
+   "sistema_destino": "BINIT",
+   "ciclo_sincrono": {
+    "envio": "EV01",
+    "erro": "RT01",
+    "sucesso": [
+     "RT02 (uma infração)",
+     "RT03 (mais de uma, até 17)"
+    ]
+   },
+   "propagacao_assincrona": [],
+   "originada_pela_base": [],
+   "notas": [],
+   "divergencia_figura_texto": null
+  },
+  {
+   "codigo": "404",
+   "nome": "Consulta Pagamentos de Infração",
+   "classe": "consulta",
+   "situacao": "ativa",
+   "originadores": [
+    "UF origem da transação (o manual não restringe)"
+   ],
+   "sistema_destino": "BINIT",
+   "ciclo_sincrono": {
+    "envio": "EV01",
+    "erro": "RT01",
+    "sucesso": [
+     "RT02"
+    ]
+   },
+   "propagacao_assincrona": [],
+   "originada_pela_base": [],
+   "notas": [
+    "A figura mostra RT01/RT02/RT03; só há layouts RT01 e RT02."
+   ],
+   "divergencia_figura_texto": null
+  },
+  {
+   "codigo": "405",
+   "nome": "Consulta Ocorrências de Infração",
+   "classe": "consulta",
+   "situacao": "ativa",
+   "originadores": [
+    "UF origem da transação (o manual não restringe)"
+   ],
+   "sistema_destino": "BINIT",
+   "ciclo_sincrono": {
+    "envio": "EV01",
+    "erro": "RT01",
+    "sucesso": [
+     "RT02"
+    ]
+   },
+   "propagacao_assincrona": [],
+   "originada_pela_base": [],
+   "notas": [],
+   "divergencia_figura_texto": "A figura (p. 38) mostra EV02 para a UF de jurisdição e RT03; o texto e os layouts descrevem consulta simples (EV01, RT01, RT02). Vale o texto."
+  },
+  {
+   "codigo": "406",
+   "nome": "Consulta Conta do Órgão Autuador",
+   "classe": "consulta",
+   "situacao": "somente legado",
+   "originadores": [
+    "UF origem da transação (o manual não restringe)"
+   ],
+   "sistema_destino": "BINIT",
+   "ciclo_sincrono": {
+    "envio": "EV01",
+    "erro": "RT01",
+    "sucesso": [
+     "RT02"
+    ]
+   },
+   "propagacao_assincrona": [],
+   "originada_pela_base": [],
+   "notas": [],
+   "divergencia_figura_texto": null
+  },
+  {
+   "codigo": "407",
+   "nome": "Consulta Extrator Infrações Condutor (RENACH)",
+   "classe": "consulta",
+   "situacao": "ativa",
+   "originadores": [
+    "UF origem da transação (o manual não restringe)"
+   ],
+   "sistema_destino": "BINIT (dados do RENACH)",
+   "ciclo_sincrono": {
+    "envio": "EV01",
+    "erro": "RT01",
+    "sucesso": [
+     "RT02"
+    ]
+   },
+   "propagacao_assincrona": [],
+   "originada_pela_base": [],
+   "notas": [],
+   "divergencia_figura_texto": null
+  },
+  {
+   "codigo": "408",
+   "nome": "Consulta Repasse Financeiro",
+   "classe": "consulta",
+   "situacao": "ativa",
+   "originadores": [
+    "UF relacionada ao repasse (órgão favorecido ou UF de arrecadação)"
+   ],
+   "sistema_destino": "BINIT",
+   "ciclo_sincrono": {
+    "envio": "EV01",
+    "erro": "RT01",
+    "sucesso": [
+     "RT02 (Tipo-Consulta 1)",
+     "RT03 (Tipo-Consulta 2)",
+     "RT04 (Tipo-Consulta 3)",
+     "RT05 (Tipo-Consulta 4)",
+     "RT06 (Tipo-Consulta 5)",
+     "RT07 (Tipo-Consulta 5, mais de um repasse)"
+    ]
+   },
+   "propagacao_assincrona": [],
+   "originada_pela_base": [],
+   "notas": [],
+   "divergencia_figura_texto": null
+  },
+  {
+   "codigo": "409",
+   "nome": "Consulta Notificações de Penalidades Canceladas",
+   "classe": "consulta",
+   "situacao": "ativa",
+   "originadores": [
+    "UF origem da transação (o manual não restringe)"
+   ],
+   "sistema_destino": "BINIT",
+   "ciclo_sincrono": {
+    "envio": "EV01",
+    "erro": "RT01",
+    "sucesso": [
+     "RT02"
+    ]
+   },
+   "propagacao_assincrona": [],
+   "originada_pela_base": [],
+   "notas": [],
+   "divergencia_figura_texto": null
+  },
+  {
+   "codigo": "433",
+   "nome": "Consulta Situação Veículo no Adesão ao SNE",
+   "classe": "consulta",
+   "situacao": "ativa",
+   "originadores": [
+    "UF origem da transação (o manual não restringe)"
+   ],
+   "sistema_destino": "BINIT (dados do SNE)",
+   "ciclo_sincrono": {
+    "envio": "EV01",
+    "erro": "RT01",
+    "sucesso": [
+     "RT02 (situação e histórico)",
+     "RT03 (adesão dos envolvidos, quando informada a chave do auto)"
+    ]
+   },
+   "propagacao_assincrona": [],
+   "originada_pela_base": [],
+   "notas": [],
+   "divergencia_figura_texto": null
+  },
+  {
+   "codigo": "435",
+   "nome": "Consulta Infrações Pontuadas / Advertência por Escrito",
+   "classe": "consulta",
+   "situacao": "ativa",
+   "originadores": [
+    "UF origem da transação (o manual não restringe)"
+   ],
+   "sistema_destino": "BINIT",
+   "ciclo_sincrono": {
+    "envio": "EV01",
+    "erro": "RT01",
+    "sucesso": [
+     "RT02"
+    ]
+   },
+   "propagacao_assincrona": [],
+   "originada_pela_base": [],
+   "notas": [],
+   "divergencia_figura_texto": null
+  },
+  {
+   "codigo": "436",
+   "nome": "Consulta Complemento de Infração",
+   "classe": "consulta",
+   "situacao": "ativa",
+   "originadores": [
+    "UF origem da transação (o manual não restringe)"
+   ],
+   "sistema_destino": "BINIT",
+   "ciclo_sincrono": {
+    "envio": "EV01",
+    "erro": "RT01",
+    "sucesso": [
+     "RT02"
+    ]
+   },
+   "propagacao_assincrona": [],
+   "originada_pela_base": [],
+   "notas": [],
+   "divergencia_figura_texto": null
+  },
+  {
+   "codigo": "437",
+   "nome": "Consulta Bloqueios RENACH",
+   "classe": "consulta",
+   "situacao": "ativa",
+   "originadores": [
+    "UF origem da transação (o manual não restringe)"
+   ],
+   "sistema_destino": "RENAINF (dados do RENACH)",
+   "ciclo_sincrono": {
+    "envio": "EV01",
+    "erro": "RT01",
+    "sucesso": [
+     "RT02"
+    ]
+   },
+   "propagacao_assincrona": [],
+   "originada_pela_base": [],
+   "notas": [
+    "Layouts sequenciais, sem posições."
+   ],
+   "divergencia_figura_texto": null
+  },
+  {
+   "codigo": "959",
+   "nome": "Consulta Principal Condutor (transação RENAVAM)",
+   "classe": "consulta",
+   "situacao": "ativa",
+   "originadores": [
+    "CPD estadual"
+   ],
+   "sistema_destino": "BIN",
+   "ciclo_sincrono": {
+    "envio": "EV01",
+    "erro": "RT01",
+    "sucesso": [
+     "RT02 (um registro)",
+     "RT03 (mais de um, até 7)"
+    ]
+   },
+   "propagacao_assincrona": [],
+   "originada_pela_base": [],
+   "notas": [],
+   "divergencia_figura_texto": null
+  },
+  {
+   "codigo": "410",
+   "nome": "Solicita Reenvio de Transação",
+   "classe": "operacional",
+   "situacao": "ativa",
+   "originadores": [
+    "UF origem da transação (o manual não restringe)"
+   ],
+   "sistema_destino": "BINIT",
+   "ciclo_sincrono": {
+    "envio": "EV01",
+    "erro": "RT01 (inclusive 085 se a UF destino não responder)",
+    "sucesso": [
+     "RT02 (com o retorno da UF destino)"
+    ]
+   },
+   "propagacao_assincrona": [
+    {
+     "mensagem": "a transação solicitada (EV02; EV01 para 419 e 432; ambos para 415)",
+     "destinatario": "UF Destino Transação",
+     "resposta": "o retorno próprio da transação reenviada",
+     "nota": "A BINIT espera a resposta da UF destino ANTES de devolver o RT02/RT01 da 410."
+    }
+   ],
+   "originada_pela_base": [],
+   "notas": [],
+   "divergencia_figura_texto": null
+  },
+  {
+   "codigo": "411",
+   "nome": "Registra Infração de Trânsito",
+   "classe": "atualização",
+   "situacao": "ativa",
+   "originadores": [
+    "UF do órgão autuador"
+   ],
+   "sistema_destino": "BINIT",
+   "ciclo_sincrono": {
+    "envio": "EV01",
+    "erro": "RT01",
+    "sucesso": [
+     "RT02"
+    ]
+   },
+   "propagacao_assincrona": [],
+   "originada_pela_base": [],
+   "notas": [
+    "Não gera EV02: a UF de jurisdição só é informada na 412."
+   ],
+   "divergencia_figura_texto": null
+  },
+  {
+   "codigo": "412",
+   "nome": "Registra Notificação da Autuação",
+   "classe": "atualização",
+   "situacao": "ativa",
+   "originadores": [
+    "UF do órgão autuador"
+   ],
+   "sistema_destino": "BINIT",
+   "ciclo_sincrono": {
+    "envio": "EV01",
+    "erro": "RT01",
+    "sucesso": [
+     "RT02"
+    ]
+   },
+   "propagacao_assincrona": [
+    {
+     "mensagem": "EV02",
+     "destinatario": "UF de jurisdição do veículo",
+     "resposta": "RT03",
+     "condicao": "não é gerado quando UF do órgão autuador = UF de jurisdição, salvo órgão integrado diretamente"
+    }
+   ],
+   "originada_pela_base": [],
+   "notas": [
+    "Ao aceitar, a base \"acionará o SNE para envio de mensagem ao usuário\" (TR412-FLX-03): no mock, apenas um registro de evento, sem mensagem."
+   ],
+   "divergencia_figura_texto": null
+  },
+  {
+   "codigo": "413",
+   "nome": "Registra Notificação da Penalidade",
+   "classe": "atualização",
+   "situacao": "ativa",
+   "originadores": [
+    "UF do órgão autuador"
+   ],
+   "sistema_destino": "BINIT",
+   "ciclo_sincrono": {
+    "envio": "EV01",
+    "erro": "RT01",
+    "sucesso": [
+     "RT02"
+    ]
+   },
+   "propagacao_assincrona": [
+    {
+     "mensagem": "EV02",
+     "destinatario": "UF de jurisdição do veículo",
+     "resposta": "RT03",
+     "condicao": "idem 412"
+    }
+   ],
+   "originada_pela_base": [],
+   "notas": [],
+   "divergencia_figura_texto": null
+  },
+  {
+   "codigo": "414",
+   "nome": "Registra Pagamento",
+   "classe": "atualização",
+   "situacao": "ativa",
+   "originadores": [
+    "UF do órgão autuador",
+    "UF de jurisdição do veículo"
+   ],
+   "sistema_destino": "BINIT",
+   "ciclo_sincrono": {
+    "envio": "EV01",
+    "erro": "RT01",
+    "sucesso": [
+     "RT02"
+    ]
+   },
+   "propagacao_assincrona": [
+    {
+     "mensagem": "EV02",
+     "destinatario": "UF de jurisdição do veículo",
+     "resposta": "RT03",
+     "condicao": "quando a origem é a UF do órgão autuador e a UF de jurisdição é integrada"
+    },
+    {
+     "mensagem": "EV02",
+     "destinatario": "UF do órgão autuador",
+     "resposta": "RT03",
+     "condicao": "quando a origem é a UF de jurisdição"
+    }
+   ],
+   "originada_pela_base": [],
+   "notas": [
+    "EV02 não é gerado quando a infração é estadual, salvo órgão integrado diretamente (TR414-CONS-12)."
+   ],
+   "divergencia_figura_texto": null
+  },
+  {
+   "codigo": "416",
+   "nome": "Registra Ocorrências",
+   "classe": "atualização",
+   "situacao": "ativa",
+   "originadores": [
+    "UF do órgão autuador",
+    "UF de protocolo da defesa/recurso (tipos 01, 09, 13)",
+    "SENATRAN (determinação judicial, origem 7, UF BR)"
+   ],
+   "sistema_destino": "BINIT",
+   "ciclo_sincrono": {
+    "envio": "EV01",
+    "erro": "RT01",
+    "sucesso": [
+     "RT02"
+    ]
+   },
+   "propagacao_assincrona": [
+    {
+     "mensagem": "EV02",
+     "destinatario": "UF de jurisdição do veículo",
+     "resposta": "RT03",
+     "condicao": "quando a origem é a UF do órgão autuador"
+    },
+    {
+     "mensagem": "EV02",
+     "destinatario": "UF do órgão autuador",
+     "resposta": "RT03",
+     "condicao": "quando a origem não é a UF do órgão autuador"
+    }
+   ],
+   "originada_pela_base": [],
+   "notas": [
+    "EV02 à UF de jurisdição só \"quando integrada\" (TR416-FLX-04); vale também a exceção de infração estadual do CAP-08.",
+    "Ocorrência registrada pela SENATRAN por determinação judicial é informada aos órgãos autuadores (TR416-CONS-26)."
+   ],
+   "divergencia_figura_texto": null
+  },
+  {
+   "codigo": "418",
+   "nome": "Informa Real Infrator",
+   "classe": "atualização",
+   "situacao": "ativa",
+   "originadores": [
+    "UF do órgão autuador"
+   ],
+   "sistema_destino": "BINIT",
+   "ciclo_sincrono": {
+    "envio": "EV01",
+    "erro": "RT01",
+    "sucesso": [
+     "RT02"
+    ]
+   },
+   "propagacao_assincrona": [
+    {
+     "mensagem": "EV02",
+     "destinatario": "UF de jurisdição do veículo",
+     "resposta": "RT01/RT02",
+     "condicao": "fluxo 1"
+    }
+   ],
+   "originada_pela_base": [
+    {
+     "gatilho": "indicação de Real Infrator pelo usuário na CDT / Portal",
+     "mensagem": "EV01",
+     "destinatarios": [
+      "UF do órgão autuador",
+      "UF de jurisdição do veículo"
+     ],
+     "resposta": "RT02 (texto) — RT01/RT02 (figura)"
+    }
+   ],
+   "notas": [
+    "Vale a regra geral do CAP-08: sem EV02 para infração estadual, salvo órgão integrado diretamente."
+   ],
+   "divergencia_figura_texto": null
+  },
+  {
+   "codigo": "420",
+   "nome": "Cancela Registro de Infração",
+   "classe": "atualização",
+   "situacao": "ativa",
+   "originadores": [
+    "UF do órgão autuador"
+   ],
+   "sistema_destino": "BINIT",
+   "ciclo_sincrono": {
+    "envio": "EV01",
+    "erro": "RT01",
+    "sucesso": [
+     "RT02"
+    ]
+   },
+   "propagacao_assincrona": [
+    {
+     "mensagem": "EV02",
+     "destinatario": "UF de jurisdição do veículo",
+     "resposta": "RT03",
+     "condicao": "quando integrada; não gerado para infração estadual"
+    }
+   ],
+   "originada_pela_base": [],
+   "notas": [],
+   "divergencia_figura_texto": null
+  },
+  {
+   "codigo": "421",
+   "nome": "Alteração de prazos e/ou Notificação por Edital",
+   "classe": "atualização",
+   "situacao": "ativa",
+   "originadores": [
+    "UF do órgão autuador"
+   ],
+   "sistema_destino": "BINIT",
+   "ciclo_sincrono": {
+    "envio": "EV01",
+    "erro": "RT01",
+    "sucesso": [
+     "RT02"
+    ]
+   },
+   "propagacao_assincrona": [
+    {
+     "mensagem": "EV02",
+     "destinatario": "UF de jurisdição do veículo",
+     "resposta": "RT03",
+     "condicao": "quando integrada"
+    }
+   ],
+   "originada_pela_base": [],
+   "notas": [
+    "Vale a regra geral do CAP-08: sem EV02 para infração estadual, salvo órgão integrado diretamente."
+   ],
+   "divergencia_figura_texto": null
+  },
+  {
+   "codigo": "422",
+   "nome": "Desvinculação de Multa",
+   "classe": "atualização",
+   "situacao": "ativa",
+   "originadores": [
+    "UF do órgão autuador",
+    "UF de jurisdição do veículo",
+    "SENATRAN (determinação judicial)"
+   ],
+   "sistema_destino": "BINIT",
+   "ciclo_sincrono": {
+    "envio": "EV01",
+    "erro": "RT01",
+    "sucesso": [
+     "RT02"
+    ]
+   },
+   "propagacao_assincrona": [
+    {
+     "mensagem": "EV02",
+     "destinatario": "UF de jurisdição do veículo",
+     "resposta": "RT03",
+     "condicao": "quando a origem é a UF do órgão autuador"
+    },
+    {
+     "mensagem": "EV02",
+     "destinatario": "UF do órgão autuador",
+     "resposta": "RT03",
+     "condicao": "quando a origem é a UF de jurisdição"
+    }
+   ],
+   "originada_pela_base": [],
+   "notas": [
+    "Não se aplica a infração \"SEMPLACA\" (TR422-FLX-07).",
+    "Vale a regra geral do CAP-08 para infração estadual.",
+    "SENATRAN como origem vem de TR422-CONS-07 (informada aos órgãos autuadores), não do \"Fluxo de dados\"."
+   ],
+   "divergencia_figura_texto": "A figura (p. 113) mostra apenas BINIT → UF do órgão autuador (EV01/RT01); o texto descreve origem no órgão autuador ou na jurisdição com EV02/RT03. Vale o texto."
+  },
+  {
+   "codigo": "434",
+   "nome": "Atualiza Dados da Notificação de Autuação (pendência de homologação)",
+   "classe": "atualização",
+   "situacao": "ativa",
+   "originadores": [
+    "UF do órgão autuador"
+   ],
+   "sistema_destino": "BINIT",
+   "ciclo_sincrono": {
+    "envio": "EV01",
+    "erro": "RT01",
+    "sucesso": [
+     "RT02"
+    ]
+   },
+   "propagacao_assincrona": [],
+   "originada_pela_base": [],
+   "notas": [
+    "Após a 434 o órgão autuador deve enviar uma 421 com os novos prazos."
+   ],
+   "divergencia_figura_texto": null
+  },
+  {
+   "codigo": "425",
+   "nome": "Indica Infração Auto Suspensiva RENACH",
+   "classe": "atualização",
+   "situacao": "ativa",
+   "originadores": [
+    "UF do órgão autuador"
+   ],
+   "sistema_destino": "RENAINF (bloqueio no RENACH)",
+   "ciclo_sincrono": {
+    "envio": "EV01",
+    "erro": "RT01",
+    "sucesso": [
+     "RT01 com código 000"
+    ]
+   },
+   "propagacao_assincrona": [],
+   "originada_pela_base": [],
+   "notas": [
+    "Layouts sequenciais, sem posições; só existem EV01 e RT01."
+   ],
+   "divergencia_figura_texto": null
+  },
+  {
+   "codigo": "415",
+   "nome": "Informa Infração de Veículo Transferido de UF",
+   "classe": "evento",
+   "situacao": "ativa",
+   "originadores": [],
+   "sistema_destino": "UF",
+   "ciclo_sincrono": null,
+   "propagacao_assincrona": [],
+   "originada_pela_base": [
+    {
+     "gatilho": "transferência do veículo para outra UF no RENAVAM",
+     "mensagem": "EV01",
+     "destinatarios": [
+      "nova UF de jurisdição"
+     ],
+     "resposta": "RT01",
+     "condicao": "um EV01 por infração não paga, não cancelada, não suspensa, não desvinculada e que não seja \"SEMPLACA\""
+    },
+    {
+     "gatilho": "idem",
+     "mensagem": "EV02",
+     "destinatarios": [
+      "antiga UF de jurisdição"
+     ],
+     "resposta": "RT01"
+    }
+   ],
+   "notas": [
+    "Também é gerada DEPOIS da transferência, quando um pagamento é estornado, uma suspensão/cancelamento é reativado ou uma desvinculação é cancelada, para veículo já transferido (TR415-OBS-01).",
+    "TR415-OBS-02 cita \"Transação 406 – Consulta Ocorrências\": erro do manual; a consulta de ocorrências é a 405."
+   ],
+   "divergencia_figura_texto": null
+  },
+  {
+   "codigo": "419",
+   "nome": "Informa Novo Endereço do Possuidor",
+   "classe": "evento",
+   "situacao": "ativa",
+   "originadores": [],
+   "sistema_destino": "UF",
+   "ciclo_sincrono": null,
+   "propagacao_assincrona": [],
+   "originada_pela_base": [
+    {
+     "gatilho": "transferência do veículo para outra UF no RENAVAM com o mesmo possuidor da infração",
+     "mensagem": "EV01",
+     "destinatarios": [
+      "UF do órgão autuador"
+     ],
+     "resposta": "RT01",
+     "condicao": "um EV01 por infração sem Notificação de Penalidade; não se aplica a \"SEMPLACA\""
+    }
+   ],
+   "notas": [],
+   "divergencia_figura_texto": null
+  },
+  {
+   "codigo": "423",
+   "nome": "Solicita Código de Barras",
+   "classe": "evento",
+   "situacao": "ativa",
+   "originadores": [],
+   "sistema_destino": "UF",
+   "ciclo_sincrono": null,
+   "propagacao_assincrona": [],
+   "originada_pela_base": [
+    {
+     "gatilho": "usuário do SNE ou da CDT solicita pagamento com desconto ou geração de boleto",
+     "mensagem": "EV01",
+     "destinatarios": [
+      "UF do órgão autuador"
+     ],
+     "resposta": "RT01 (com a linha digitável)"
+    }
+   ],
+   "notas": [],
+   "divergencia_figura_texto": null
+  },
+  {
+   "codigo": "432",
+   "nome": "Registra Repasse",
+   "classe": "financeira",
+   "situacao": "ativa",
+   "originadores": [
+    "UF que arrecadou a infração"
+   ],
+   "sistema_destino": "BINIT",
+   "ciclo_sincrono": {
+    "envio": "EV01",
+    "erro": "RT01",
+    "sucesso": [
+     "RT02"
+    ]
+   },
+   "propagacao_assincrona": [],
+   "originada_pela_base": [
+    {
+     "gatilho": "432 aceita",
+     "mensagem": "EV01",
+     "destinatarios": [
+      "UF do órgão favorecido (autuador ou DETRAN por delegação)"
+     ],
+     "resposta": "RT02"
+    }
+   ],
+   "notas": [
+    "Tipo-lançamento 3 (\"problema com o boleto\"; nota 1 do layout, p. 134; v. 10.7): mesmo efeito do 2, sem exigir registro anterior do tipo 1."
+   ],
+   "divergencia_figura_texto": "A figura (p. 133) rotula a propagação como EV02/RT03; o texto diz EV01/RT02 e a 410 lista a 432 entre as reenviadas como EV01. Vale o texto."
+  },
+  {
+   "codigo": "430",
+   "nome": "Registra Informações de Repasse ao Órgão Autuador",
+   "classe": "financeira",
+   "situacao": "DESATIVADA",
+   "originadores": [
+    "UF de jurisdição do veículo"
+   ],
+   "sistema_destino": "BINIT",
+   "ciclo_sincrono": {
+    "envio": "EV01",
+    "erro": "RT01",
+    "sucesso": [
+     "RT02"
+    ]
+   },
+   "propagacao_assincrona": [],
+   "originada_pela_base": [
+    {
+     "gatilho": "430 aceita",
+     "mensagem": "EV01",
+     "destinatarios": [
+      "UF do órgão autuador"
+     ],
+     "resposta": "RT02"
+    }
+   ],
+   "notas": [],
+   "divergencia_figura_texto": null
+  },
+  {
+   "codigo": "431",
+   "nome": "Registra Infrações Repassadas ao Órgão Autuador",
+   "classe": "financeira",
+   "situacao": "DESATIVADA",
+   "originadores": [
+    "UF de jurisdição do veículo"
+   ],
+   "sistema_destino": "BINIT",
+   "ciclo_sincrono": {
+    "envio": "EV01",
+    "erro": "RT01",
+    "sucesso": [
+     "RT02"
+    ]
+   },
+   "propagacao_assincrona": [],
+   "originada_pela_base": [
+    {
+     "gatilho": "431 aceita",
+     "mensagem": "EV01",
+     "destinatarios": [
+      "UF do órgão autuador"
+     ],
+     "resposta": "RT02"
+    }
+   ],
+   "notas": [],
+   "divergencia_figura_texto": null
+  },
+  {
+   "codigo": "417",
+   "nome": "Informa ocorrência à UF de habilitação do Real Infrator",
+   "classe": "evento",
+   "situacao": "CITADA SEM LAYOUT",
+   "originadores": [],
+   "sistema_destino": "UF de habilitação",
+   "ciclo_sincrono": null,
+   "propagacao_assincrona": [],
+   "originada_pela_base": [],
+   "notas": [
+    "Citada na matriz de pertinência (p. 250); não há capítulo nem layout neste manual. Fora do escopo implementável."
+   ],
+   "divergencia_figura_texto": null
+  },
+  {
+   "codigo": "912",
+   "nome": "Consulta à base estadual do veículo/possuidor (comandada pela BINIT)",
+   "classe": "evento",
+   "situacao": "CITADA SEM LAYOUT",
+   "originadores": [],
+   "sistema_destino": "UF de jurisdição",
+   "ciclo_sincrono": null,
+   "propagacao_assincrona": [],
+   "originada_pela_base": [],
+   "notas": [
+    "Citada nas p. 12, 78, 193, 212-213: a BINIT a comanda quando a UF de jurisdição não é integrada ou o veículo não está na BIN (placa amarela, placa inexistente, sem dados ampliados). Sem capítulo nem layout neste manual. Fora do escopo implementável; o mock a substitui por dados-semente.",
+    "Desde a v. 11.4 (p. 12, item 2.1) a 912 NÃO é mais acionada quando o veículo não é encontrado na BIN; resta o caso da UF de jurisdição não integrada (p. 212-213)."
+   ],
+   "divergencia_figura_texto": null
+  }
+ ]
+}

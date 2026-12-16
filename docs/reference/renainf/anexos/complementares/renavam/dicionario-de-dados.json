@@ -1,0 +1,5761 @@
+{
+ "titulo": "Dicionário de Dados do sistema RENAVAM",
+ "fonte": {
+  "documento": "SERPRO — Manual de Sistema RENAVAM – Manual de Usuário DETRAN, versão de 31/05/2019 (cópia não oficial)",
+  "arquivo": "manual-renavam-usuario-detran-2019-05-31-copia-nao-oficial.pdf",
+  "ressalva": "Transcrição derivada de cópia não oficial de 2019; pode estar desatualizada. Em divergência com fonte oficial vigente, vale a oficial."
+ },
+ "paginas_pdf": [
+  535,
+  585
+ ],
+ "introducao": "Importante Os sufixos CRV, CRLV, AE , CV e CSV qualificam os dados das novas transações quanto à sua referência na Base Ampliada da BIN: CRV – Certificado de Registro de Veículo CRLV – Certificado de Licenciamento e Registro de Veículo AE – Atualização de Endereço CV – Comunicação de Venda CSV - Certificado de Segurança Veicular Esses dados não se sobrepõem aos dados pré-existentes na BIN, e foram diferenciados para melhor entendimento das informações devolvidas nas novas consultas. Os novos dados possuem as mesmas características que os dados pré-existentes (tamanho, formato, descrição, críticas e valores), e, portanto, não foram listados no dicionário de dados.",
+ "observacoes": [
+  "Extração automática dos 365 verbetes (406 nomes; vários verbetes valem para mais de um nome). 'criticas' e 'valores' preservam as quebras de linha do manual, um item por linha.",
+  "'formato' é a normalização (N, AN, A) de 'formato_literal'; o manual grafa NUMÉRICO, Numérico, ALFANUMÉRICO, ALFA NUMÉRICO, ALFANUMERICO e ALFABÉTICO.",
+  "Três verbetes vêm com as células deslocadas no manual (INDICADOR-RESTRIÇÃO-PENHORA, NOME-COR, TIPO-DOCUMENTO-…); foram recompostos e marcados com 'erro_do_manual'.",
+  "Nomes repetidos em mais de um verbete: INDICADOR-CONSUMÍVEL-CRV, NÚMERO-IDENTIFICAÇÃO-RESPONSÁVEL.",
+  "Dicionário do RENAVAM: para elementos do RENAINF vale o dicionário do Manual RENAINF (dados/dicionario.json do pacote)."
+ ],
+ "verbetes": [
+  {
+   "nomes": [
+    "ANO-BOLETIM-OCORRÊNCIA"
+   ],
+   "pagina_pdf": 535,
+   "marcado_com_asterisco": true,
+   "tamanho": 4,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Ano que consta na identificação do BOLETIM DE OCORRÊNCIA DE ROUBO/FURTO",
+   "criticas": [
+    "Numérico. Maior do que zero e menor ou igual ao ano corrente. Igual ao ano da data da ocorrência; se o mês da data da",
+    "ocorrência for igual a 12, então o ANO-BOLETIM-OCORRÊNCIA poderá ser igual ao ano da data da ocorrência mais 1."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "ANO-FABRICAÇÃO"
+   ],
+   "pagina_pdf": 535,
+   "tamanho": 4,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Ano de fabricação de um veículo",
+   "criticas": [
+    "Numérico. Menor ou igual ao ano corrente."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "ANO-MODELO"
+   ],
+   "pagina_pdf": 535,
+   "tamanho": 4,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Ano do modelo de um veículo.",
+   "criticas": [
+    "Numérico. Igual ao ano de fabricação mais ou menos 1."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "ANO-LICENCIAMENTO"
+   ],
+   "pagina_pdf": 535,
+   "tamanho": 4,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Ano do licenciamento do veículo.",
+   "criticas": [
+    "Numérico. Formato AAAA."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "ANO-ÚLTIMO-LICENCIAMENTO"
+   ],
+   "pagina_pdf": 535,
+   "tamanho": 4,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Ano do último licenciamento do veículo.",
+   "criticas": [
+    "Numérico. Formato AAAA."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "BAIRRO-IMÓVEL-ARRENDATÁRIO",
+    "BAIRRO-IMÓVEL-COMPRADOR",
+    "BAIRRO-IMÓVEL-DESTINADO",
+    "BAIRRO-IMÓVEL-DETENTOR",
+    "BAIRRO-IMÓVEL-PROPRIETÁRIO"
+   ],
+   "pagina_pdf": 535,
+   "tamanho": 20,
+   "formato_literal": "ALFA NUMÉRICO",
+   "formato": "AN",
+   "descricao": "Bairro onde está localizado o imóvel do endereço informado.",
+   "criticas": [],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CAPACIDADE-CARGA"
+   ],
+   "pagina_pdf": 536,
+   "tamanho": 5,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Capacidade máxima de carga (em toneladas) que um veículo pode transportar.",
+   "criticas": [
+    "Numérico de 5 posições, sendo 3 inteiros e 2 casas decimais.",
+    "Informado apenas para veículos de carga."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CAPACIDADE-CARGA-AUTORIZACAO"
+   ],
+   "pagina_pdf": 536,
+   "tamanho": 5,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Valor da capacidade de carga do veículo autorizada a constar no CSV e na próxima emissão de CRV após o processo de inspeção de segurança veicular.",
+   "criticas": [
+    "Numérico. Obrigatoriamente Informado. Deve atender às criticas geradas a partir da tabela de alterações permitidas (vide anexo)."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CAPACIDADE-CARGA-BIN"
+   ],
+   "pagina_pdf": 536,
+   "tamanho": 5,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Valor da capacidade máxima de cargal do veículo, em toneladas, no momento do registro de autorização prévia.",
+   "criticas": [
+    "Numérico de 5 posições, sendo 3 inteiros e uma decimal."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CAPACIDADE-CARGA-CSV"
+   ],
+   "pagina_pdf": 536,
+   "tamanho": 5,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Valor inspecionado no CSV e autorizado a constar na próxima emissão de CRV",
+   "criticas": [
+    "Numérico de 5 posições, sendo 3 inteiros e duas posições decimais."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CATEGORIA-CNH"
+   ],
+   "pagina_pdf": 536,
+   "tamanho": 4,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Código que indica a categoria do condutor",
+   "criticas": [
+    "Pode conter até 4 caracteres alinhados à esquerda."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CEP-IMÓVEL-ARRENDATÁRIO",
+    "CEP-IMÓVEL-COMPRADOR",
+    "CEP-IMÓVEL-DESTINADO",
+    "CEP-IMÓVEL-DETENTOR",
+    "CEP-IMÓVEL-PROPRIETÁRIO"
+   ],
+   "pagina_pdf": 536,
+   "tamanho": 8,
+   "formato_literal": "ALFA NUMÉRICO",
+   "formato": "AN",
+   "descricao": "Código de Endereçamento Postal (CEP) do imóvel do endereço informado.",
+   "criticas": [
+    "Alfabético, no formato NNNNNCCC, sendo;",
+    "NNNNN - Código básico do CEP, numérico e maior do que zero.",
+    "CCC - complemento do CEP. Quando informado, deve ser numérico e quando não informado, deve estar em branco."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CIDADE-IMÓVEL-PROPRIETÁRIO"
+   ],
+   "pagina_pdf": 536,
+   "tamanho": 20,
+   "formato_literal": "ALFABÉTICO",
+   "formato": "A",
+   "descricao": "Nome da cidade do endereço do proprietário, informado pela Base Estadual.",
+   "criticas": [],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CILINDRADAS"
+   ],
+   "pagina_pdf": 537,
+   "tamanho": 4,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Capacidade voluntária do motor expressa em centímetros cúbicos.",
+   "criticas": [
+    "Numérico.",
+    "Maior do que 20.",
+    "Informado apenas para Motonetas, Ciclomotores e Motocicletas e afins."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CILINDRADAS-AUTORIZAÇÃO"
+   ],
+   "pagina_pdf": 537,
+   "tamanho": 4,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Valor da cilindrada do veículo autorizado a constar no CSV e na próxima emissão de CRV após o processo de inspeção de segurança veicular.",
+   "criticas": [
+    "Numérico. Obrigatoriamente Informado (exceto para reboque ou semi-reboque). Deve atender às criticas geradas a partir da",
+    "tabela de alterações permitidas (vide anexo)."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CILINDRADAS-BIN"
+   ],
+   "pagina_pdf": 537,
+   "tamanho": 4,
+   "formato_literal": "Numérico",
+   "formato": "N",
+   "descricao": "Valor da cilindrada do veículo no momento do registro de autorização prévia.",
+   "criticas": [
+    "Numérico. Valor informado deve ser igual ao cadastrado no registro do veículo na BIN (Ampliada se veiculo emplacado, Fabril",
+    "se veículo em pré-cadastro)."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CILINDRADAS-CSV"
+   ],
+   "pagina_pdf": 537,
+   "tamanho": 4,
+   "formato_literal": "Numérico",
+   "formato": "N",
+   "descricao": "Valor inspecionado no CSV e autorizado a constar na próxima emissão de CRV",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CMT-VEÍCULO"
+   ],
+   "pagina_pdf": 537,
+   "tamanho": 5,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Capacidade máxima de tração (em toneladas) de um veículo.",
+   "criticas": [
+    "Numérico de 5 posições, sendo 3 inteiros e 2 casas decimais.",
+    "Informado apenas para veículos de carga."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CMT-VEÍCULO-AUTORIZAÇÃO"
+   ],
+   "pagina_pdf": 537,
+   "tamanho": 5,
+   "formato_literal": "Numérico",
+   "formato": "N",
+   "descricao": "Valor da capacidade máxima de tração do veículo autorizada a constar no CSV e na próxima emissão de CRV após o processo de inspeção de segurança veicular.",
+   "criticas": [
+    "Numérico. Obrigatoriamente Informado (exceto para reboque ou semi-reboque). Deve atender às criticas geradas a partir da",
+    "tabela de alterações permitidas (vide anexo)."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CMT-VEÍCULO-BIN"
+   ],
+   "pagina_pdf": 537,
+   "tamanho": 5,
+   "formato_literal": "Numérico",
+   "formato": "N",
+   "descricao": "Valor da capacidade máxima de tração do veículo, em toneladas, no momento do registro de autorização prévia.",
+   "criticas": [
+    "Numérico de 5 posições, sendo 3 inteiros e dois decimais."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CMT-VEÍCULO-CSV"
+   ],
+   "pagina_pdf": 537,
+   "tamanho": 5,
+   "formato_literal": "Numérico",
+   "formato": "N",
+   "descricao": "Valor inspecionado no CSV e autorizado a constar na próxima emissão de CRV",
+   "criticas": [
+    "Nmérico de 5 posições, sendo 3 inteiros e duas posições decimais."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CÓDIGO-ATUALIZAÇÃO-TABELA"
+   ],
+   "pagina_pdf": 538,
+   "tamanho": 1,
+   "formato_literal": "ALFABÉTICO",
+   "formato": "A",
+   "descricao": "Código de atualização do código da Marca/Modelo.",
+   "criticas": [],
+   "valores": [
+    "I - Inclusão",
+    "A - Alteração",
+    "E - Exclusão"
+   ]
+  },
+  {
+   "nomes": [
+    "CÓDIGO-AUTORIZAÇÃO"
+   ],
+   "pagina_pdf": 538,
+   "tamanho": 2,
+   "formato_literal": "Numérico",
+   "formato": "N",
+   "descricao": "Código sequêncial para o tipo de autorização",
+   "criticas": [
+    "Numérico. Maior que zero. Em combinação com tipo-autorização deve estar cadastrado na tabela de alterações permitidas",
+    "obtidas a partir de portarias de modificações, transformações, fabricações e recuperação de sinistro do Renavam."
+   ],
+   "valores": [
+    "Sequêncial conforme anexos portarias Contran de Modificações e Transformação ou cadastrados para Fabrição ou Sinistros"
+   ]
+  },
+  {
+   "nomes": [
+    "CÓDIGO-CATEGORIA-VEÍCULO"
+   ],
+   "pagina_pdf": 538,
+   "tamanho": 2,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código para identificar a categoria de um veículo. Ex: Particular, Aluguel, Oficial...",
+   "criticas": [
+    "Numérico.",
+    "Pertencer à tabela de categorias de veículos do PROJETO RENAVAM preconizada pelo DENATRAN."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CÓDIGO-CATEGORIA-VEÍCULO-MRE"
+   ],
+   "pagina_pdf": 538,
+   "tamanho": 2,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código da categoria indicada pelo MRE para o veículo de representação diplomática.",
+   "criticas": [
+    "Numérico.",
+    "Pertencer à tabela de categorias de veículos do PROJETO RENAVAM preconizada pelo DENATRAN, dentre os códigos referentes à",
+    "representação diplomática (códigos 07 a 12)."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CÓDIGO-COMBUSTÍVEL"
+   ],
+   "pagina_pdf": 538,
+   "tamanho": 2,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código para identificar o combustível utilizado por um veículo. Ex: Álcool, gasolina...",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": [
+    "Pertencer à tabela de combustíveis de veículo do projeto RENAVAM, preconizada pelo DENATRAN."
+   ]
+  },
+  {
+   "nomes": [
+    "CÓDIGO-COMBUSTÍVEL-AUTORIZAÇÃO"
+   ],
+   "pagina_pdf": 538,
+   "tamanho": 2,
+   "formato_literal": "Numérico",
+   "formato": "N",
+   "descricao": "Código do combustível do veículo autorizado a constar no CSV e na próxima emissão de CRV após o processo de inspeção de segurança veicular.",
+   "criticas": [
+    "Numérico. Obrigatoriamente Informado (exceto para reboque ou semi-reboque). Deve Deve pertencer à tabela existente no",
+    "sistema Renavam e atender às criticas geradas a partir da tabela de alterações permitidas (vide anexo)."
+   ],
+   "valores": [
+    "Tabela de combustíveis do Renavam"
+   ]
+  },
+  {
+   "nomes": [
+    "CÓDIGO-COMBUSTÍVEL-BIN"
+   ],
+   "pagina_pdf": 538,
+   "tamanho": 2,
+   "formato_literal": "Numérico",
+   "formato": "N",
+   "descricao": "Código que identifica o combustível do veículo no momento do registro de autorização prévia.",
+   "criticas": [
+    "Numérico. Obrigatoriamente Informado se veículo existir na BIN. Quando informado deve pertencer à tabela existente no",
+    "sistema Renavam e ser igual ao cadastrado no registro do veículo na BIN (Ampliada se veiculo emplacado, Fabril se veículo em précadastro)."
+   ],
+   "valores": [
+    "Tabela de combustíveis do Renavam"
+   ]
+  },
+  {
+   "nomes": [
+    "CÓDIGO-COMBUSTÍVEL-CSV"
+   ],
+   "pagina_pdf": 539,
+   "tamanho": 2,
+   "formato_literal": "Numérico",
+   "formato": "N",
+   "descricao": "Código inspecionado no CSV e autorizado a constar na próxima emissão de CRV",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": [
+    "Tabela de combustíveis do Renavam"
+   ]
+  },
+  {
+   "nomes": [
+    "CÓDIGO-COR"
+   ],
+   "pagina_pdf": 539,
+   "tamanho": 2,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código para identificar a cor predominante de um veículo.",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": [
+    "Pertencer à tabela de cores de veículos do projeto RENAVAM, preconizada pelo DENATRAN."
+   ]
+  },
+  {
+   "nomes": [
+    "CÓDIGO-COR-AUTORIZACAO"
+   ],
+   "pagina_pdf": 539,
+   "tamanho": 2,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código da cor do veículo autorizado a constar no CSV e na próxima emissão de CRV após o processo de inspeção de segurança veicular.",
+   "criticas": [
+    "Numérico. Obrigatoriamente Informado (exceto para reboque ou semi-reboque). Deve Deve pertencer à tabela existente no",
+    "sistema Renavam e atender às criticas geradas a partir da tabela de alterações permitidas (vide anexo)."
+   ],
+   "valores": [
+    "Tabela de cores do Renavam"
+   ]
+  },
+  {
+   "nomes": [
+    "CÓDIGO-COR-BIN"
+   ],
+   "pagina_pdf": 539,
+   "tamanho": 2,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código que identifica a cor predominante do veículo no momento do registro de autorização prévia.",
+   "criticas": [
+    "Numérico. Obrigatoriamente Informado se veículo existir na BIN. Quando informado deve pertencer à tabela existente no",
+    "sistema Renavam e ser igual ao cadastrado no registro do veículo na BIN (Ampliada se veiculo emplacado, Fabril se veículo em précadastro)."
+   ],
+   "valores": [
+    "Tabela de cores do Renavam"
+   ]
+  },
+  {
+   "nomes": [
+    "CÓDIGO-COR-CSV"
+   ],
+   "pagina_pdf": 539,
+   "tamanho": 2,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código inspecionado no CSV e autorizado a constar na próxima emissão de CRV.",
+   "criticas": [
+    "Numérico"
+   ],
+   "valores": [
+    "Tabela de cores do Renavam"
+   ]
+  },
+  {
+   "nomes": [
+    "CÓDIGO-DÉBITO-IPVA-LICENC"
+   ],
+   "pagina_pdf": 539,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indica se existe algum débito de IPVA para o veículo ou débito de licenciamento, ou se a informação não está disponível.",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": [
+    "0- Não existe débito",
+    "1- Existe débito IPVA",
+    "2- Existe débito licenciamento",
+    "3- Existe débito IPVA e licenciamento",
+    "4- informação não disponível"
+   ]
+  },
+  {
+   "nomes": [
+    "CÓDIGO-DÉBITO-LICENCIAMENTO"
+   ],
+   "pagina_pdf": 540,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indica se existe algum débito de licenciamento para o veículo ou se a informação não está disponível.",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": [
+    "0- Não existe débito",
+    "1- Existe débito licenciamento",
+    "2- Informação não disponível"
+   ]
+  },
+  {
+   "nomes": [
+    "CÓDIGO-DÉBITO-MULTAS"
+   ],
+   "pagina_pdf": 540,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indica se existe algum débito de licenciamento para o veículo ou se a informação não está disponível.",
+   "criticas": [
+    "Numérico"
+   ],
+   "valores": [
+    "0- Não existe débito",
+    "1- Existe débito de multas",
+    "2- Informação não disponível"
+   ]
+  },
+  {
+   "nomes": [
+    "CÓDIGO-ESPÉCIE-VEÍCULO"
+   ],
+   "pagina_pdf": 540,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código para identificar a espécie de um veículo. Ex: passageiro, carga, corrida...",
+   "criticas": [
+    "Numérico. Pertencer à tabela de espécies de veículos do projeto RENAVAM, preconizada pelo DENATRAN."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CÓDIGO-ESPÉCIE-VEÍCULO-AUTORIZAÇÃO"
+   ],
+   "pagina_pdf": 540,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código da espécie do veículo autorizado a constar no CSV e na próxima emissão de CRV após o processo de inspeção de segurança veicular.",
+   "criticas": [
+    "Numérico. Obrigatoriamente Informado. Deve pertencer à tabela existente no sistema Renavam, estar de acordo com a tabela de",
+    "classificação e atender às criticas geradas a partir da tabela de alterações permitidas (vide anexo)."
+   ],
+   "valores": [
+    "Tabela de espécies de veículos do Renavam"
+   ]
+  },
+  {
+   "nomes": [
+    "CÓDIGO-ESPÉCIE-VEÍCULO-BIN"
+   ],
+   "pagina_pdf": 540,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código que identifica a espécie do veículo no momento do registro de autorização prévia",
+   "criticas": [
+    "Numérico. Obrigatoriamente Informado se veículo existir na BIN. Quando informado deve pertencer à tabela existente no",
+    "sistema Renavam e ser igual ao cadastrado no registro do veículo na BIN (Ampliada se veiculo emplacado, Fabril se veículo em précadastro)."
+   ],
+   "valores": [
+    "Tabela de espécies de veículos do Renavam"
+   ]
+  },
+  {
+   "nomes": [
+    "CÓDIGO-ESPÉCIE-VEÍCULO-CSV"
+   ],
+   "pagina_pdf": 540,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código inspecionado no CSV e autorizado a constar na próxima emissão de CRV",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": [
+    "Tabela de espécies de veículos do Renavam"
+   ]
+  },
+  {
+   "nomes": [
+    "CÓDIGO-IDENTIFICAÇÃO-CLIENTE"
+   ],
+   "pagina_pdf": 540,
+   "tamanho": 11,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código para identificação do cliente, fornecido pelo DENATRAN, para controle de acesso ao projeto RENAVAM.",
+   "criticas": [
+    "Numérico. Diferente de zero.",
+    "Pertencer a tabela de clientes do projeto RENAVAM, preconizada pelo DENATRAN."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CÓDIGO-IDENTIFICAÇÃO-VEÍCULO"
+   ],
+   "pagina_pdf": 541,
+   "tamanho": 21,
+   "formato_literal": "ALFA NUMÉRICO",
+   "formato": "AN",
+   "descricao": "Código de identificação único, atribuído pela montadora, gravado no chassi do veículo.",
+   "observacao": "a partir de 1986, as montadoras nacionais passaram a adotar a padronização internacional (VIN)",
+   "criticas": [
+    "Não pode conter caracteres especiais.",
+    "Não pode começar por branco ou conter brancos no código. No padrão VIN (17 posições) não pode conter as letras I, O ou Q."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CÓDIGO-INCONSISTÊNCIA-PIVE"
+   ],
+   "pagina_pdf": 541,
+   "tamanho": 30,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código que controla as inconsistências entre os dados ampliados do veículo no Sistema RENAVAM e a placa eletrônica gravada no SINIAV. Esse código possui informações em cada posição: Posição 1: indica que o veículo foi baixado Posição 2: indica que o emplacamento do veículo foi cancelado Posição 3: indica que a placa foi alterada Posição 4: indica que a procedência foi alterada Posição 5: indica que o ano de fabricação foi alterado Posição 6: indica que o código da marca/modelo foi alterado Posição 7: indica que o código do tipo do veículo foi alterado Posição 8: indica que o código da espécie foi alterado Posição 9: indica que o código do tipo de carroceria foi alterado Posição 10: indica que o código da categoria foi alterado Posição 11: indica que o código da cor foi alterado Posição 12: indica que o código do combustível foi alterado Posição 13: indica que a potência do veículo foi alterada Posição 14: indica que a quantidade de cilindradas foi alterada Posição 15: indica que a capacidade de carga foi alterada Posição 16: indica que a capacidade de passageiros foi alterada Posição 17: indica que a CMT foi alterada Posição 18: indica que o PBT foi alterado Posição 19: indica que o número de eixos foi alterado Posição 20 a 30: reservado para controles futuros",
+   "criticas": [
+    "Numérico"
+   ],
+   "valores": [
+    "0 – sem divergência com os dados ampliados do RENAVAM",
+    "1 – com divergência com os dados ampliados do RENAVAM (inconsistente)"
+   ]
+  },
+  {
+   "nomes": [
+    "CÓDIGO-MARCA-MODELO"
+   ],
+   "pagina_pdf": 541,
+   "tamanho": 6,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código que identifica a marca/modelo de um veículo.",
+   "criticas": [
+    "Numérico.",
+    "Pertencer à tabela de marca/modelo de veículos do projeto RENAVAM, preconizada pelo DENATRAN."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CÓDIGO-MARCA-MODELO-AUTORIZAÇÃO"
+   ],
+   "pagina_pdf": 541,
+   "tamanho": 6,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código da marca-modelo do veículo autorizada a constar no CSV e na próxima emissão de CRV após o processo de inspeção de segurança veicular.",
+   "criticas": [
+    "Numérico. Obrigatoriamente Informado. Se não existir na BIN deverá ser preenchido com zeros na AP. Quando informado deve",
+    "pertencer à tabela existente no sistema Renavam, estar de acordo com a tabela de classificação e atender às criticas geradas a partir da",
+    "tabela de alterações permitidas (vide anexo)."
+   ],
+   "valores": [
+    "Tabela de marca-modelo de veículos do Renavam"
+   ]
+  },
+  {
+   "nomes": [
+    "CÓDIGO-MARCA-MODELO-BIN"
+   ],
+   "pagina_pdf": 542,
+   "tamanho": 6,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código que identifica a marca-modelo do veículo no momento do registro de autorização prévia.",
+   "criticas": [
+    "Numérico. Obrigatoriamente Informado se veículo existir na BIN. Quando informado deve pertencer à tabela existente no",
+    "sistema Renavam e ser igual ao cadastrado no registro do veículo na BIN (Ampliada se veiculo emplacado, Fabril se veículo em précadastro)."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CÓDIGO-MARCA-MODELO-CSV"
+   ],
+   "pagina_pdf": 542,
+   "tamanho": 6,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código inspecionado no CSV e autorizado a constar na próxima emissão de CRV",
+   "criticas": [
+    "Numérico. Constar na Tabela do RENAVAM ou informado com zeros se o código de marca-modelo não existia na base",
+    "RENAVAM no momento da emissão do CSV."
+   ],
+   "valores": [
+    "Tabela de marca-modelo de veículos do Renavam"
+   ]
+  },
+  {
+   "nomes": [
+    "CÓDIGO-MODALIDADE-PROCESSAMENTO"
+   ],
+   "pagina_pdf": 542,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código identificador da modalidade de processamento informado pelo usuário que originou a transação.",
+   "criticas": [
+    "Numérico"
+   ],
+   "valores": [
+    "1- Vídeo ( para aqueles que tenham terminais ligados diretos à BIN)",
+    "2- Telex",
+    "3- CPU assíncrona (transações CPU x CPU que não exigem resposta imediata)",
+    "4- CPU síncrona (transações CPU x CPU que exigem resposta REAL-TIME)",
+    "5- LOTE (para processamento BATCH)"
+   ]
+  },
+  {
+   "nomes": [
+    "CÓDIGO-MOTIVO-CANCELAMENTO-PIVE"
+   ],
+   "pagina_pdf": 542,
+   "tamanho": 2,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código de motivo de cancelamento da placa eletrônica no SINIAV.",
+   "criticas": [
+    "Numérico"
+   ],
+   "valores": [
+    "Conforme Tabela de Motivos de Cancelamento de PIVE do SINIAV."
+   ]
+  },
+  {
+   "nomes": [
+    "CÓDIGO-MOTIVO-CANCELAMENTO-RESTRIÇÃO"
+   ],
+   "pagina_pdf": 542,
+   "tamanho": 2,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código de motivo de cancelamento da restrição",
+   "criticas": [
+    "Numérico"
+   ],
+   "valores": [
+    "Conforme Tabela de Motivos de Cancelamento de Restrições."
+   ]
+  },
+  {
+   "nomes": [
+    "CÓDIGO-MUNICÍPIO-DESTINO"
+   ],
+   "pagina_pdf": 542,
+   "tamanho": 4,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código que identifica o município para o qual o veículo foi ou será transferido.",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": [
+    "Pertencer à tabela de municípios do projeto RENAVAM, utilizada pelo DENATRAN."
+   ]
+  },
+  {
+   "nomes": [
+    "CÓDIGO-MUNICÍPIO-EMPLACAMENTO"
+   ],
+   "pagina_pdf": 542,
+   "tamanho": 4,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código que identifica o município onde o veículo está licenciado.",
+   "criticas": [
+    "Numérico. Pertencer à tabela de municípios do projeto RENAVAM, utilizada pelo DENATRAN."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CÓDIGO-MUNICÍPIO-IMÓVEL-ARRENDATÁRIO",
+    "CÓDIGO-MUNICÍPIO-IMÓVEL-COMPRADOR",
+    "CÓDIGO-MUNICÍPIO-IMÓVEL-DESTINADO",
+    "CÓDIGO-MUNICÍPIO-IMÓVEL-DETENTOR",
+    "CÓDIGO-MUNICÍPIO-IMÓVEL-PROPRIETÁRIO"
+   ],
+   "pagina_pdf": 543,
+   "tamanho": 4,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código que identifica o município do imóvel do endereço informado.",
+   "criticas": [
+    "Numérico. Pertencer à tabela de municípios do projeto RENAVAM, utilizada pelo DENATRAN."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CÓDIGO-MUNICÍPIO-LOCAL-VENDA-CV"
+   ],
+   "pagina_pdf": 543,
+   "tamanho": 4,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código que identifica o município onde foi realizada a venda do veículo, informado na comunicação de venda.",
+   "criticas": [
+    "Numérico. Pertencer à tabela de municípios do projeto RENAVAM, utilizada pelo DENATRAN."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CÓDIGO-MUNICÍPIO-ORIGEM"
+   ],
+   "pagina_pdf": 543,
+   "tamanho": 4,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código que identifica o município onde o veículo estava licenciado.",
+   "criticas": [
+    "Numérico. Pertencer à tabela de município do projeto RENAVAM, utilizada pelo DENATRAN."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CÓDIGO-ÓRGÃO-JUDICIÁRIO-RENAJUD"
+   ],
+   "pagina_pdf": 543,
+   "tamanho": 5,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código que identifica o órgão do judiciário no Tribunal que está registrando a restrição judicial RENAJUD.",
+   "criticas": [
+    "Numérico. Pertencer à tabela de órgãos judiciário RENAJUD do sistema RENAVAM."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CÓDIGO-ÓRGÃO-RFB"
+   ],
+   "pagina_pdf": 543,
+   "tamanho": 7,
+   "formato_literal": "NUMÉRICO.",
+   "formato": "N",
+   "descricao": "Código do órgão da Receita Federal do Brasil (RFB) que liberou a importação do veículo estrangeiro, ou que registrou a restrição RFB",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": [
+    "De acordo com a Tabela de Órgãos da RFB"
+   ]
+  },
+  {
+   "nomes": [
+    "CÓDIGO-ÓRGÃO-SEGURANÇA"
+   ],
+   "pagina_pdf": 543,
+   "tamanho": 4,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código do órgão de segurança, no qual se deu o registro da ocorrência policial de roubo/furto de um veículo",
+   "criticas": [
+    "Numérico. Maior do que zero."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CÓDIGO-PAÍS-TRANSF"
+   ],
+   "pagina_pdf": 543,
+   "tamanho": 5,
+   "formato_literal": "ALFA NUMÉRICO",
+   "formato": "AN",
+   "descricao": "Código do país para o qual o veículo está sendo transferido.",
+   "criticas": [
+    "Deverá ser preenchido somente se indicador-tipo-baixa = '1' – transferência para outro país.",
+    "Código do País deverá ser formatado com 'PNNNN' onde a letra 'P' é constante e 'NNNN' o código do País para o qual o veículo está",
+    "sendo transferido.",
+    "Pertencer à Tabela de Países do Sistema RENACH."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CÓDIGO-RENAVAM"
+   ],
+   "pagina_pdf": 543,
+   "tamanho": 11,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código que identifica a inscrição do veículo no Registro Nacional de Veículos Automotores.",
+   "criticas": [
+    "Numérico. Maior que zero.",
+    "11a. Posição: dígito verificador MOD.11 das 10 primeiras posições, peso 2 a 9, voltando a 2."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CÓDIGO-RENAVAM-estadual"
+   ],
+   "pagina_pdf": 544,
+   "tamanho": 11,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código que identifica a inscrição do veículo no Registro Nacional de Veículos Automotores na Base Estadual de origem do veículo.",
+   "criticas": [
+    "Numérico. Maior que zero.",
+    "11a. Posição: dígito verificador MOD.11 das 10 primeiras posições, peso 2 a 9, retornando a 2."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CÓDIGO-RESTRIÇÃO"
+   ],
+   "pagina_pdf": 544,
+   "tamanho": 2,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código que identifica o tipo de restrição a quem um veículo está sujeito (1 a 4) Ex: Alienação fiduciária, arrendamento.",
+   "criticas": [
+    "Numérico. Pertencer à tabela de natureza de restrições do projeto RENAVAM, preconizada pelo DENATRAN."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CÓDIGO-RESTRIÇÃO-ADMINISTRATIVA-ESTADUAL"
+   ],
+   "pagina_pdf": 544,
+   "tamanho": 2,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código que detalha a restrição administrativa estadual existente sobre o veículo.",
+   "criticas": [
+    "Numérico"
+   ],
+   "valores": [
+    "Conforme Tabela de Restrições Administrativas Estaduais."
+   ]
+  },
+  {
+   "nomes": [
+    "CÓDIGO-RETORNO-EXECUÇÃO"
+   ],
+   "pagina_pdf": 544,
+   "tamanho": 3,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Identifica o resultado da execução de uma transação do projeto RENAVAM.",
+   "criticas": [
+    "Numérico. Código válido de acordo com os códigos de retorno de execução definidos."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CÓDIGO-RETORNO-TRANSAÇÃO"
+   ],
+   "pagina_pdf": 544,
+   "tamanho": 2,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código que identifica o resultado da transmissão de uma transação.",
+   "observacao": "No caso de cancelamento na ampliação, o código de retorno poderá ser \"01\" ou \"06\".",
+   "criticas": [
+    "Numérico"
+   ],
+   "valores": [
+    "01 - cancelamento ocorrido no gerenciador",
+    "06 - cancelamento ocorrido no aplicativo",
+    "Demais códigos, conforme relacionados em \"CÓDIGO DE RETORNO\", item \"CÓDIGOS DE RETORNO DA COMUNICAÇÃO",
+    "DE DADOS\"."
+   ]
+  },
+  {
+   "nomes": [
+    "CÓDIGO-RNTRC"
+   ],
+   "pagina_pdf": 544,
+   "tamanho": 14,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Código de identificação no Registro Nacional de Transportadores Rodoviários de Carga fornecido pela Agência Nacional de Transportes Terrestres.",
+   "criticas": [
+    "Formato AAMMXX999999999D, onde:",
+    "AA – ano de validade",
+    "MM – mês de validade",
+    "XX – número da UF de cadastramento do transportador (01 a 27)",
+    "9999999 – seqüencial",
+    "D – dígito verificador módulo 11 peso 9 das posições 5 a 13"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CÓDIGO-SEGURANÇA"
+   ],
+   "pagina_pdf": 545,
+   "tamanho": 11,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código de segurança fornecido pelo Sistema RENAVAM para impressão no documento CRV ou CRLV.",
+   "criticas": [
+    "Numérico. Diferente de zeros."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CÓDIGO-SEGURANÇA-CANCELAR",
+    "CÓDIGO-SEGURANÇA-CANCELADO"
+   ],
+   "pagina_pdf": 545,
+   "tamanho": 11,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código de segurança do CRV ou CRLV que está sendo cancelado.",
+   "criticas": [
+    "Numérico. Diferente de zeros."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CÓDIGO-SEGURANÇA-REATIVAR-CRV",
+    "CÓDIGO-SEGURANÇA-REATIVADO-CRV"
+   ],
+   "pagina_pdf": 545,
+   "tamanho": 11,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código de segurança do CRV que está sendo reativado.",
+   "criticas": [
+    "Numérico. Deve ser o código de segurança do CRV anterior ao CRV que está sendo cancelado."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CÓDIGO-TIPO-CARROCERIA"
+   ],
+   "pagina_pdf": 545,
+   "tamanho": 3,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código que identifica o tipo de carroceria de um veículo. Ex: ambulância, basculante, betoneira...",
+   "criticas": [
+    "Numérico. Pertencer à tabela de tipos de carroceria do projeto RENAVAM, preconizada pelo DENATRAN."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CÓDIGO-TIPO-CARROCERIA-AUTORIZAÇÃO"
+   ],
+   "pagina_pdf": 545,
+   "tamanho": 3,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código do tipo de carroceria do veículo autorizado a constar no CSV e na próxima emissão de CRV após o processo de inspeção de segurança veicular.",
+   "criticas": [
+    "Numérico. Obrigatoriamente Informado. Deve pertencer à tabela existente no sistema Renavam, estar de acordo com a tabela de",
+    "classificação e atender às criticas geradas a partir da tabela de alterações permitidas (vide anexo)."
+   ],
+   "valores": [
+    "Tabela de tipos de carrocerias de veículos do Renavam"
+   ]
+  },
+  {
+   "nomes": [
+    "CÓDIGO-TIPO-CARROCERIA-BIN"
+   ],
+   "pagina_pdf": 545,
+   "tamanho": 3,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código que identifica a carroceria do veículo no momento do registro de autorização prévia.",
+   "criticas": [
+    "Numérico. Obrigatoriamente Informado se veículo existir na BIN. Quando informado deve pertencer à tabela existente no",
+    "sistema Renavam e ser igual ao cadastrado no registro do veículo na BIN (Ampliada se veiculo emplacado, Fabril se veículo em précadastro)."
+   ],
+   "valores": [
+    "Tabela de tipos de carrocerias de veículos do Renavam"
+   ]
+  },
+  {
+   "nomes": [
+    "CÓDIGO-TIPO-CARROCERIA-CSV"
+   ],
+   "pagina_pdf": 545,
+   "tamanho": 3,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código inspecionado no CSV e autorizado a constar na próxima emissão de CRV.",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": [
+    "Tabela de tipos de carrocerias de veículos do Renavam"
+   ]
+  },
+  {
+   "nomes": [
+    "CÓDIGO-TIPO-VEÍCULO"
+   ],
+   "pagina_pdf": 545,
+   "tamanho": 2,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código que identifica o tipo de veículo. Ex: Automóvel, ônibus, moto.",
+   "criticas": [
+    "Numérico. Pertencer à tabela de tipos de veículos do projeto RENAVAM, preconizada pelo DENATRAN."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CÓDIGO-TIPO-VEÍCULO-AUTORIZACAO"
+   ],
+   "pagina_pdf": 546,
+   "tamanho": 2,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código do tipo do veículo autorizado a constar no CSV e na próxima emissão de CRV após o processo de inspeção de segurança veicular",
+   "criticas": [
+    "Numérico. Obrigatoriamente Informado. Deve pertencer à tabela existente no sistema Renavam, estar de acordo com a tabela de",
+    "classificação e atender às criticas geradas a partir da tabela de alterações permitidas (vide anexo)."
+   ],
+   "valores": [
+    "Tabela de tipos de veículos do Renavam"
+   ]
+  },
+  {
+   "nomes": [
+    "CÓDIGO-TIPO-VEÍCULO-BIN"
+   ],
+   "pagina_pdf": 546,
+   "tamanho": 2,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código que identifica o tipo do veículo no momento do registro de autorização prévia.",
+   "criticas": [
+    "Numérico. Obrigatoriamente Informado se veículo existir na BIN.",
+    "Quando informado deve pertencer à tabela existente no sistema Renavam e ser igual ao cadastrado no registro do veículo na BIN",
+    "(Ampliada se veiculo emplacado, Fabril se veículo em pré-cadastro)."
+   ],
+   "valores": [
+    "Tabela de tipos de veículos do Renavam"
+   ]
+  },
+  {
+   "nomes": [
+    "CÓDIGO-TIPO-VEÍCULO-CSV"
+   ],
+   "pagina_pdf": 546,
+   "tamanho": 2,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código inspecionado no CSV e autorizado a constar na próxima emissão de CRV.",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": [
+    "Tabela de tipos de veículos do Renavam"
+   ]
+  },
+  {
+   "nomes": [
+    "CÓDIGO-TRANSAÇÃO"
+   ],
+   "pagina_pdf": 546,
+   "tamanho": 3,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código que identifica a transação no projeto RENAVAM.",
+   "criticas": [
+    "Numérico.",
+    "Pertencer ao conjunto de transações válidas."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CÓDIGO-TRIBUNAL-RENAJUD"
+   ],
+   "pagina_pdf": 546,
+   "tamanho": 5,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Código que identifica o Tribunal que está registrando a restrição judicial RENAJUD",
+   "criticas": [
+    "Alfanumérico. Pertencer à tabela de tribunais RENAJUD do sistema RENAVAM."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "COMPLEMENTO-IMÓVEL-ARRENDATÁRIO",
+    "COMPLEMENTO-IMÓVEL-COMPRADOR",
+    "COMPLEMENTO-IMÓVEL-DESTINADO",
+    "COMPLEMENTO-IMÓVEL-DETENTOR",
+    "COMPLEMENTO-IMÓVEL-PROPRIETÁRIO"
+   ],
+   "pagina_pdf": 546,
+   "tamanho": 20,
+   "formato_literal": "ALFA NUMÉRICO",
+   "formato": "AN",
+   "descricao": "Especifica o complemento do imóvel informado, como por exemplo, sala, apartamento, andar, etc.",
+   "criticas": [],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CONFIRMAÇÃO-DADOS-BASE-NACIONAL"
+   ],
+   "pagina_pdf": 546,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Confirmação dada pela Base Estadual do DETRAN de Jurisdição do veículo que confirma que os dados informados na Transação 914 pela Base Central do RENAVAM estão consistentes com os dados do veículo na Base Estadual. Caso os dados não estejam consistentes, o SINIAV não autorizará a gravação da placa eletrônica.",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": [
+    "1 - Não confirma a integridade entre a Base Estadual e a Base Central",
+    "2 - Confirma integridade entre a Base Estadual e a Base Central"
+   ]
+  },
+  {
+   "nomes": [
+    "CORREÇÃO-CHASSI-RENAVAM-CRV"
+   ],
+   "pagina_pdf": 547,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código que identifica correção de chassi e/ou RENAVAM",
+   "criticas": [
+    "Numérico.",
+    "Pertencer à tabela de correção de chassi/RENAVAM."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "CPF-PRINCIPAL-CONDUTOR"
+   ],
+   "pagina_pdf": 547,
+   "tamanho": 11,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Número do CPF do Principal Condutor do veículo",
+   "criticas": [
+    "CPF com dígito verificador válido.",
+    "10ª Posição = Dígito verificador Mod.11 das 09 primeiras posições.",
+    "11ª Posição = Dígito verificador Mod.11 das 10 primeiras posições."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-ALTERAÇÃO-DENATRAN"
+   ],
+   "pagina_pdf": 547,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data da transação DENATRAN que está originando a transação 233 – Informa alteração on-line DENATRAN.",
+   "criticas": [],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-APREENSÃO"
+   ],
+   "pagina_pdf": 547,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data em que o veículo foi apreendido.",
+   "criticas": [
+    "Numérico-Formato AAAAMMDD. Data válida."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-APREENSÃO-DESTINADO"
+   ],
+   "pagina_pdf": 547,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data em que o veículo que estava com a restrição RFB no estado de “destinado” foi novamente apreendido.",
+   "criticas": [
+    "Numérico-Formato AAAAMMDD. Data válida."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-ATUALIZAÇÃO-DADOS-AMPLIADOS"
+   ],
+   "pagina_pdf": 547,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "ata da atualização dos dados ampliados na BIN, de acordo com a origem dos dados ampliados. Se a origem for o Batimento de Cadastros, a data de atualização será a data do batimento. Se a origem for a Autorização de Emissão de CRV, a data da atualização será a data da autorização do CRLV.",
+   "criticas": [
+    "Numérico-Formato AAAAMMDD. Data válida."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-ATUALIZAÇÃO-ENDEREÇO",
+    "DATA-ATUALIZAÇÃO-ENDEREÇO-ARRENDATÁRIO",
+    "DATA-ATUALIZAÇÃO-ENDEREÇO-PROPRIETÁRIO"
+   ],
+   "pagina_pdf": 547,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data da atualização do endereço na BIN, de acordo com a origem do endereço. Se a origem for o Batimento de Cadastros, a data de atualização será a data do batimento. Se a origem for a Autorização de Emissão de CRV, a data da atualização será a data da autorização do CRLV. Se a origem for a Atualização de Endereço, a data da atualização será a data de registro da atualização de endereço.",
+   "criticas": [
+    "Numérico-Formato AAAAMMDD. Data válida."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-AUTORIZAÇÃO"
+   ],
+   "pagina_pdf": 548,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data da autorização prévia informada pelo Detran.",
+   "criticas": [
+    "Numérico-Formato AAAAMMDD. Data válida."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-AUTORIZAÇÃO-EMISSÃO"
+   ],
+   "pagina_pdf": 548,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data da autorização de emissão do documento do veículo. Deve ser utilizada e impressa como data de expedição do documento.",
+   "criticas": [
+    "Numérico-Formato AAAAMMDD. Data válida."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-BAIXA-TRANSF-OUTRO-PAÍS"
+   ],
+   "pagina_pdf": 548,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data da baixa ou transferência para outro país.",
+   "criticas": [
+    "Deverá ser preenchida na transação 202 somente se indicador-tipo-baixa = '1' – transferência para outro país. Nos demais tipos",
+    "de baixa, o sistema assume a data de registro da baixa no Sistema RENAVAM.",
+    "A data de baixa deverá ser uma data válida e no formato AAAAMMDD."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-CANCELAMENTO-AUTORIZAÇÃO"
+   ],
+   "pagina_pdf": 548,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data do cancelamento da autorização prévia",
+   "criticas": [
+    "Numérico-Formato AAAAMMDD. Data válida."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-CANCELAMENTO-CV"
+   ],
+   "pagina_pdf": 548,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data do cancelamento do registro de comunicação de venda.",
+   "criticas": [
+    "Numérico-Formato AAAAMMDD. Data válida menor ou igual ao dia atual e maior ou igual ao dia de registro da comunicação",
+    "de venda."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-CANCELAMENTO-EMISSÃO"
+   ],
+   "pagina_pdf": 548,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data do cancelamento da autorização de emissão do documento do veículo.",
+   "criticas": [
+    "Numérico-Formato AAAAMMDD. Data válida."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-CANCELAMENTO-RESTRIÇÃO"
+   ],
+   "pagina_pdf": 548,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data em que a restrição foi cancelada.",
+   "criticas": [
+    "Numérico-Formato AAAAMMDD. Data válida."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-DECISÃO-PERDIMENTO"
+   ],
+   "pagina_pdf": 548,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data em que foi decretada a decisão administrativa de perdimento do veículo apreendido para a União.",
+   "criticas": [
+    "Numérico-Formato AAAAMMDD. Data válida."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-EMISSÃO"
+   ],
+   "pagina_pdf": 548,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data da emissão impressa no documento. Deve ser a mesma data da autorização de emissão do documento – transação 227 (para emissão de CRV) ou 238 (para emissão de CRLV).",
+   "criticas": [
+    "Numérico-Formato DDMMAAAA. Data válida"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-ENTREGA-DESTINADO"
+   ],
+   "pagina_pdf": 549,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data em que o veículo com restrição RFB foi entregue ao destinado.",
+   "criticas": [
+    "Numérico-Formato AAAAMMDD. Data válida."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-EVENTO"
+   ],
+   "pagina_pdf": 549,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data do evento do acontecimento da restrição.",
+   "criticas": [
+    "Numérico.",
+    "Formato AAAAMMDD. Data válida, inferior a data corrente do registro da restrição"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-FIM-CONSULTA"
+   ],
+   "pagina_pdf": 549,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data final do período de consulta",
+   "criticas": [
+    "Numérico-Formato AAAAMMDD. Data válida, maior ou igual à data-início-consulta"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-FINAL-INCONSISTÊNCIA-PIVE"
+   ],
+   "pagina_pdf": 549,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data a partir da qual a placa eletrônica do SINIAV deixou de estar inconsistente com os dados do veículo registrados no RENAVAM.",
+   "criticas": [
+    "Numérico-Formato AAAAMMDD. Data válida."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-GERAÇÃO-ARQUIVO"
+   ],
+   "pagina_pdf": 549,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data em que o arquivo foi gerado.",
+   "criticas": [
+    "Numérico-Formato AAAAMMDD. Data válida."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-HORA-CANCELAMENTO-PIVE"
+   ],
+   "pagina_pdf": 549,
+   "tamanho": 14,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data-hora em que a placa eletrônica foi cancelada no SINIAV.",
+   "criticas": [
+    "Numérico-Formato AAAAMMDDHHMMSS. Data-hora válida."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-HORA-CANCELAMENTO-CSV"
+   ],
+   "pagina_pdf": 549,
+   "tamanho": 14,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data/hora do cancelamento do CSV recepcionado pelo RENAVAM.",
+   "criticas": [
+    "Numérico-Formato AAAAMMDDHHMMSS."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-HORA-INSPEÇÃO-CSV"
+   ],
+   "pagina_pdf": 549,
+   "tamanho": 14,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data da inspeção realizada pela ITL. Trecho HHMMSS vem zerado.",
+   "criticas": [
+    "Numérico-Formato AAAAMMDDHHMMSS."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-HORA-EXPEDIÇÃO"
+   ],
+   "pagina_pdf": 549,
+   "tamanho": 16,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data-hora em que a transação foi expedida pela BIN",
+   "criticas": [
+    "Numérico-Formato AAAAMMDDHHMMSSDD. Data-hora válida"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-HORA-GERAÇÃO-TRANSAÇÃO"
+   ],
+   "pagina_pdf": 550,
+   "tamanho": 16,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data-hora em que a transação foi gerada.",
+   "criticas": [
+    "Numérico-Formato AAAAMMDDHHMMSSMM. Data-hora válida"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-HORA-GERAÇÃO-TRANSAÇÃO-236"
+   ],
+   "pagina_pdf": 550,
+   "tamanho": 14,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data-hora em que a transação 236 foi gerada para envio à Base Estadual.",
+   "criticas": [
+    "Numérico-Formato AAAAMMDDHHMMSS."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-HORA-GRAVAÇÃO-PIVE"
+   ],
+   "pagina_pdf": 550,
+   "tamanho": 14,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data-hora em que a placa eletrônica foi gravada no SINIAV.",
+   "criticas": [
+    "Numérico-Formato AAAAMMDDHHMMSS.",
+    "Data-hora válida."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-HORA-PROCESSAMENTO"
+   ],
+   "pagina_pdf": 550,
+   "tamanho": 16,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data-hora em que a transação foi processada na BIN.",
+   "criticas": [
+    "Numérico-Formato AAAAMMDDHHMMSSDD. Data-hora válida"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-HORA-RECEPÇÃO"
+   ],
+   "pagina_pdf": 550,
+   "tamanho": 16,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data-hora em que a transação foi recebida pela BIN.",
+   "criticas": [
+    "Numérico-Formato AAAAMMDDHHMMSSDD. Data-hora válida"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-HORA-REGISTRO-INCONSISTÊNCIA"
+   ],
+   "pagina_pdf": 550,
+   "tamanho": 14,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data-hora em que foi registrada inconsistência para a restrição RFB.",
+   "criticas": [
+    "Numérico-Formato AAAAMMDDHHMMSS. Data-hora válida"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-HORA-SOLICITAÇÃO-BAIXA"
+   ],
+   "pagina_pdf": 550,
+   "tamanho": 14,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data-hora em que foi registrada a solicitação de baixa.",
+   "criticas": [
+    "Numérico-Formato AAAAMMDDHHMMSS. Data-hora válida"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-HORA-TRANSMISSÃO"
+   ],
+   "pagina_pdf": 550,
+   "tamanho": 16,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data-hora em que a transação foi transmitida pela BIN.",
+   "criticas": [
+    "Numérico-Formato AAAAMMDDHHMMSSDD. Data-hora válida"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-HORA-ÚLTIMA-ATUALIZAÇÃO-RESTRIÇÃO"
+   ],
+   "pagina_pdf": 550,
+   "tamanho": 14,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data-hora em que foi realizada a última atualização da restrição RFB.",
+   "criticas": [
+    "Numérico-Formato AAAAMMDDHHMMSS. Data-hora válida"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-HORA-VALIDAÇÃO"
+   ],
+   "pagina_pdf": 551,
+   "tamanho": 16,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data-hora em que a transação foi válida na BIN.",
+   "criticas": [
+    "Numérico-Formato AAAAMMDDHHMMSSDD. Data-hora válida"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-INCLUSÃO-RESTRIÇÃO-RENAJUD"
+   ],
+   "pagina_pdf": 551,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data da inclusão da restrição RENAJUD para o veículo.",
+   "criticas": [
+    "Numérico-Formato AAAAMMDD. Data válida."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-INICIAL-INCONSISTÊNCIA-PIVE"
+   ],
+   "pagina_pdf": 551,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data a partir da qual a placa eletrônica do SINIAV ficou inconsistente com os dados do veículo registrados no RENAVAM.",
+   "criticas": [
+    "Numérico-Formato AAAAMMDD. Data válida."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-INÍCIO-CONSULTA"
+   ],
+   "pagina_pdf": 551,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data inicial do período de consulta",
+   "criticas": [
+    "Numérico-Formato AAAAMMDD. Data válida."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-LIMITE-RESTRIÇÃO-TRIBUTÁRIA"
+   ],
+   "pagina_pdf": 551,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data na qual se encerra a restrição de benefício tributário do veículo.",
+   "criticas": [
+    "Numérico-Formato DDMMAAAA. Data válida."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-OCORRÊNCIA"
+   ],
+   "pagina_pdf": 551,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data do registro da ocorrência policial do roubo/furto",
+   "criticas": [
+    "Numérico-Formato DDMMAAAA. Data válida Menor ou igual à data corrente"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-PENDÊNCIA-EMISSÃO"
+   ],
+   "pagina_pdf": 551,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data a partir da qual o veículo se encontra com pendência de autorização de emissão de CRV, considerando-se as atualizações registradas na BIN pelo DETRAN através das transações 201 a 224.",
+   "criticas": [
+    "Numérico-Formato AAAAMMDD. Data válida."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-PROCESSO-BAIXA"
+   ],
+   "pagina_pdf": 551,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data em que foi realizado o processo físico de baixa do veículo.",
+   "criticas": [
+    "Numérico-Formato AAAAMMDD. Data válida."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-REALIZACAO"
+   ],
+   "pagina_pdf": 551,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data em que foi realizado o atendimento do serviço de Recall do veículo.",
+   "criticas": [
+    "Numérico-Formato AAAAMMDD."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-REGISTRO-AUTORIZAÇÃO"
+   ],
+   "pagina_pdf": 552,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data em que a autorização prévia foi registrada pelo sistema no Renavam.",
+   "criticas": [
+    "Numérico-Formato AAAAMMDD. Data válida."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-REGISTRO-ALARME"
+   ],
+   "pagina_pdf": 552,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data do registro da sinalização de alarme de roubo/furto de um veículo",
+   "criticas": [
+    "Numérico-Formato DDMMAAAA. Data válida Menor ou igual à data corrente."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-REGISTRO-COMUNICAÇÃO-VENDA"
+   ],
+   "pagina_pdf": 552,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data em que foi registrada a comunicação de venda para o veículo.",
+   "criticas": [
+    "Numérico-Formato AAAAMMDD. Data válida."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-REGISTRO-DI"
+   ],
+   "pagina_pdf": 552,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data em que foi feita a liberação aduaneira do veículo importado",
+   "criticas": [
+    "Numérico-Formato DDMMAAAA. Data válida Menor ou igual à data corrente"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-RETIRADA-RESTRIÇÃO-RENAJUD"
+   ],
+   "pagina_pdf": 552,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data da retirada da restrição RENAJUD para o veículo.",
+   "criticas": [
+    "Numérico-Formato AAAAMMDD. Data válida."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-TRANSFERÊNCIA-VEÍCULO"
+   ],
+   "pagina_pdf": 552,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data em que o veículo foi transferido para a UF de jurisdição, ainda não interligada ao RENAVAM.",
+   "criticas": [
+    "Numérico-Formato AAAAMMDD. Data válida Menor ou igual a data corrente"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-ÚLTIMA-ATUALIZAÇÃO"
+   ],
+   "pagina_pdf": 552,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data em que ocorreu a última atualização do veículo",
+   "criticas": [
+    "Numérico-Formato DDMMAAAA. Data válida."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-ÚLTIMA-ATUALIZAÇÃO-MRE"
+   ],
+   "pagina_pdf": 552,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data em que ocorreu a última atualização do veículo pelo MRE na BIN.",
+   "criticas": [
+    "Numérico-Formato AAAAMMDD. Data válida."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-VALIDADE-AUTORIZAÇÃO"
+   ],
+   "pagina_pdf": 552,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data de validade autorização.",
+   "criticas": [
+    "Numérico. Obrigatoriamente informada em transações 243 que não exigem confirmação ou em transações 244.",
+    "Não deve ser informada em transações 243 que exigem confirmação."
+   ],
+   "valores": [
+    "Formato AAAAMMDD, onde “AAAA” = ano, “MM” = mês e “DD” = dia."
+   ]
+  },
+  {
+   "nomes": [
+    "DATA-VENDA-CV"
+   ],
+   "pagina_pdf": 553,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data em que ocorreu a venda do veículo, informada na comunicação de venda.",
+   "criticas": [
+    "Numérico-Formato AAAAMMDD. Data válida menor ou igual à data corrente e maior ou igual ao ano de fabricação do",
+    "veículo."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DATA-VISTORIA"
+   ],
+   "pagina_pdf": 553,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Data em que foi realizada vistoria do veículo que comprova que a restrição RFB foi lançada equivocadamente sobre este veículo.",
+   "criticas": [
+    "Numérico - Formato AAAAMMDD. Data válida menor ou igual à data corrente e maior ou igual a data de inclusão da restrição",
+    "da RFB."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DESCRIÇÃO-MARCA-MODELO"
+   ],
+   "pagina_pdf": 553,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Descrição da marca/modelo associada ao código de marca/modelo.",
+   "criticas": [
+    "Código de marca/modelo deve existir na Tabela de Marca/Modelo do Sistema RENAVAM."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DDD-TELEFONE-CONTATO"
+   ],
+   "pagina_pdf": 553,
+   "tamanho": 4,
+   "formato_literal": "ALFA NUMÉRICO",
+   "formato": "AN",
+   "descricao": "Código DDD do telefone de contato do informante do veículo roubado/furtado",
+   "criticas": [],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "DIA-JULIANO"
+   ],
+   "pagina_pdf": 553,
+   "tamanho": 3,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Número que identifica um dia seqüencialmente dentro do ano, informado pelo CPD que originou a transação.",
+   "criticas": [
+    "Numérico. Maior do que zero e menor do que 367."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "ESTADO-ETAPA-TRANSAÇÃO"
+   ],
+   "pagina_pdf": 553,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indica em que estado da etapa se encontra a transação.",
+   "criticas": [
+    "Numérico"
+   ],
+   "valores": [
+    "Quando a ETAPA-TRANSAÇÃO é:",
+    "Recepção:1- Gravou arquivo de controle",
+    "2-Resposta da transmissão",
+    "Validação:1-Transação inválida",
+    "2- Transação valida",
+    "Processamento:1- Enviou para transmissão",
+    "2- Enviou para expedição",
+    "Transmissão:1- Enviou para expedição",
+    "Expedição:1- Expediu para APLIC 456"
+   ]
+  },
+  {
+   "nomes": [
+    "ESTADO-INDICAÇÃO-PRINCIPAL-CONDUTOR"
+   ],
+   "pagina_pdf": 553,
+   "tamanho": 2,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indica em que estado está a indicação do principal condutor Críticas: Numérico",
+   "criticas": [],
+   "valores": [
+    "1- Ativo",
+    "2- Excluído"
+   ]
+  },
+  {
+   "nomes": [
+    "ETAPA-TRANSAÇÃO"
+   ],
+   "pagina_pdf": 554,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indica em que etapa do ciclo de processamento a transação se encontra",
+   "criticas": [
+    "Numérico"
+   ],
+   "valores": [
+    "1- Recepção",
+    "2- Validação",
+    "3- Processamento",
+    "4- Transmissão",
+    "5- Expedição"
+   ]
+  },
+  {
+   "nomes": [
+    "EXERCÍCIO-LICENCIAMENTO"
+   ],
+   "pagina_pdf": 554,
+   "tamanho": 4,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Ano de exercício do último licenciamento do veículo.",
+   "criticas": [
+    "Numérico - formato AAAA."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "HORA-ATUALIZAÇÃO-DADOS-AMPLIADOS"
+   ],
+   "pagina_pdf": 554,
+   "tamanho": 6,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Hora da atualização dos dados ampliados na BIN, de acordo com a origem dos dados ampliados. Se a origem for o Batimento de Cadastros, a hora de atualização será a hora da extração da Base Estadual. Se a origem for a Autorização de Emissão de CRV, a hora da atualização será a hora da autorização do CRV.",
+   "criticas": [
+    "Numérico-Formato HHMMSS. Hora válida."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "HORA-AUTORIZAÇÃO-EMISSÃO"
+   ],
+   "pagina_pdf": 554,
+   "tamanho": 6,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Hora da autorização de emissão do documento do veículo.",
+   "criticas": [
+    "Numérico-Formato _HHMMSS. Hora válida."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "HORA-CANCELAMENTO-EMISSÃO"
+   ],
+   "pagina_pdf": 554,
+   "tamanho": 6,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Hora do cancelamento da autorização de emissão do documento do veículo.",
+   "criticas": [
+    "Numérico-Formato HHMMSS. Hora válida."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "HORA-EVENTO"
+   ],
+   "pagina_pdf": 554,
+   "tamanho": 6,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Hora do evento do acontecimento da restrição.",
+   "criticas": [
+    "Numérico. Formato HHMMSS."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "HORA-FIM-CONSULTA"
+   ],
+   "pagina_pdf": 554,
+   "tamanho": 6,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Hora final do período de consulta",
+   "criticas": [
+    "Numérico-Formato HHMMSS. Hora válida, de 000000 a 235959.",
+    "Maior ou igual à hora-início-consulta. Para transação 945 é obrigatória se data-inicio-consulta inforamda."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "HORA-GERAÇÃO-ARQUIVO"
+   ],
+   "pagina_pdf": 554,
+   "tamanho": 6,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Hora em que o arquivo foi gerado",
+   "criticas": [
+    "Numérico-Formato HHMMSS. Hora válida."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "HORA-INCLUSÃO-RESTRIÇÃO-RENAJUD"
+   ],
+   "pagina_pdf": 555,
+   "tamanho": 6,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Hora da inclusão da restrição RENAJUD para o veículo.",
+   "criticas": [
+    "Numérico-Formato HHMMSS. Hora válida, de 000000 à 235959."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "HORA-INÍCIO-CONSULTA"
+   ],
+   "pagina_pdf": 555,
+   "tamanho": 6,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Hora inicial do período de consulta",
+   "criticas": [
+    "Numérico-Formato HHMMSS. Hora válida, de 000000 à 235959."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "HORA-REGISTRO-ALARME"
+   ],
+   "pagina_pdf": 555,
+   "tamanho": 4,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Horário de registro da sinalização de alarme de roubo/furto de um veículo",
+   "criticas": [
+    "Numérico-Formato HHMM. Hora válida."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "HORA-REGISTRO-AUTORIZAÇÃO"
+   ],
+   "pagina_pdf": 555,
+   "tamanho": 6,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Hora em que a autorização prévia foi registrada pelo sistema no Renavam.",
+   "criticas": [
+    "Numérico-Formato HHMMSS. Hora válida."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "HORA-RETIRADA-RESTRIÇÃO-RENAJUD"
+   ],
+   "pagina_pdf": 555,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Hora da retirada da restrição RENAJUD para o veículo.",
+   "criticas": [
+    "Numérico-Formato HHMMSS. Hora válida, de 000000 à 235959."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "IDENTIFICAÇÃO-ARQUIVO"
+   ],
+   "pagina_pdf": 555,
+   "tamanho": 32,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Nome de identificação do arquivo, conforme previsto na Rotina.",
+   "criticas": [],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "IDENTIFICACAO-CONCESSIONARIA"
+   ],
+   "pagina_pdf": 555,
+   "tamanho": 14,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Número do CNPJ da concessionária responsável pelo atendimento do serviço de Recall veículo.",
+   "criticas": [
+    "CNPJ válido."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "IDENTIFICADOR-RECALL"
+   ],
+   "pagina_pdf": 555,
+   "tamanho": 10,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Código do Recall criado pela montadora/importador.",
+   "criticas": [
+    "Formato WWWAAAASSS onde:",
+    "WWW – WMI",
+    "AAAA – ano do recall",
+    "SSS – Sequencial do recall no ano"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "IDENTIFICAÇÃO-TID-PIVE"
+   ],
+   "pagina_pdf": 555,
+   "tamanho": 24,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Número de identificação da TID (Tag Identifier) da Placa Eletrônica. Esse número de identificação é gravado externamente na Placa Eletrônica e pode ser conferido pela fiscalização.",
+   "criticas": [
+    "Alfanumérico."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "INDICADOR-ALARME"
+   ],
+   "pagina_pdf": 556,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indicador de existência de alarme para o veículo.",
+   "criticas": [
+    "Numérico. Deve ser igual a 0 ou 1."
+   ],
+   "valores": [
+    "0 : Sem alarme",
+    "1 : Com alarm"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-APROVADO-CSV"
+   ],
+   "pagina_pdf": 556,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indica se o CSV está aprovado ou não.",
+   "criticas": [
+    "Numérico. Deve ser igual a 0 ou 1."
+   ],
+   "valores": [
+    "0 : aprovado",
+    "1 : não aprovado"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-AUTENTICIDADE-CÓDIGO-SEGURANÇA"
+   ],
+   "pagina_pdf": 556,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indicador da autenticidade do código de segurança informado.",
+   "criticas": [
+    "Numérico. Deve ser igual a 1 ou 2."
+   ],
+   "valores": [
+    "1 – Autêntico",
+    "2 – Não autêntico"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-APROVADO"
+   ],
+   "pagina_pdf": 556,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indica se o CSV é aprovado.",
+   "criticas": [
+    "Numérico. Deve ser igual a 0 ou 1."
+   ],
+   "valores": [
+    "0 – não aprovado (reprovado)",
+    "1 – aprovado"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-AUTORIZADO-DETRAN"
+   ],
+   "pagina_pdf": 556,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indica se o CSV contém Autorização Prévia (AP) emitida pelo DETRAN",
+   "criticas": [
+    "Numérico. Deve ser igual a 0 ou 1."
+   ],
+   "valores": [
+    "0 – não contém AP",
+    "1 – contém AP"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-CANCELADO-CSV"
+   ],
+   "pagina_pdf": 556,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indica se o CSV foi cancelado pelo SISCSV.",
+   "criticas": [
+    "Numérico. Deve ser igual a 0 ou 1."
+   ],
+   "valores": [
+    "0 – não cancelado",
+    "1 – cancelado"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-CATEGORIA-OCORRÊNCIA"
+   ],
+   "pagina_pdf": 556,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indica o tipo de ocorrência que será processada",
+   "criticas": [
+    "Numérico"
+   ],
+   "valores": [
+    "1 - Declaração",
+    "2 - Recuperação",
+    "3 - Devolução"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-COMUNICAÇÃO-VENDA"
+   ],
+   "pagina_pdf": 557,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indicador de existência de comunicação de venda ativa para o veículo.",
+   "criticas": [
+    "Numérico. Deve ser igual a 0 ou 1."
+   ],
+   "valores": [
+    "0 – Sem comunicação de venda ativa",
+    "1 – Com comunicação de venda ativa"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-CONSULTA-PIVE"
+   ],
+   "pagina_pdf": 557,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indicador do tipo de consulta à situação de emplacamento eletrônico do veículo.",
+   "criticas": [
+    "Numérico. Deve ser igual a 1 ou 2 ou 3."
+   ],
+   "valores": [
+    "1 – Consulta placa eletrônica atual",
+    "2 – Consulta placa eletrônica específica (deve ser informada a identificação TID)",
+    "3 – Consulta placas eletrônicas gravadas no período informado (caso não seja informado o período serão consultadas todas as placas",
+    "gravadas para o veículo)"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-CONSULTA-RESTRIÇÃO"
+   ],
+   "pagina_pdf": 557,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indicador do tipo de consulta às restrições RFB registradas sobre um determinado veículo.",
+   "criticas": [
+    "Numérico. Deve ser igual a 1 ou 2 ou 3."
+   ],
+   "valores": [
+    "1 – Consulta restrição ativa",
+    "2 – Consulta restrição pelo número identificador da restrição",
+    "3 – Consulta todas as restrições num determinado período"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-CONSUMÍVEL-CRV"
+   ],
+   "pagina_pdf": 557,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indica se o CSV é um CSV do tipo consumível pela emissão de CRV. Os CSVs considerados consumíveis são os do tipo NORMAL,PROTÓTIPO, ARTESANAL ou IMPORTAÇÃO",
+   "criticas": [
+    "Numérico. Deve ser igual a 0 ou 1."
+   ],
+   "valores": [
+    "0 – não consumível",
+    "1 – consumível"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-CRLV-ATUAL"
+   ],
+   "pagina_pdf": 557,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indicador de que o código de segurança do CRLV consultado é o último autorizado para o veículo.",
+   "criticas": [
+    "Numérico. Deve ser igual a 1 , 2 ou 3."
+   ],
+   "valores": [
+    "__1 - Código consultado é o da última 1a via ou de sua cópia (2a via) autorizado 2 – Código consultado é o da última",
+    "1a via ou de sua cópia (2a via) autorizado e CRV correspondente foi cancelado 3__ – Código consultado não é o da última 1a via ou",
+    "de sua cópia (2a via) autorizado"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-CRV-ATUAL"
+   ],
+   "pagina_pdf": 557,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indicador de que o código de segurança do CRV consultado é o último autorizado para o veículo.",
+   "criticas": [
+    "Numérico. Deve ser igual a 0 , 1 ou 2."
+   ],
+   "valores": [
+    "0 – Sem referência, pois código consultado não confere",
+    "1 – Código consultado é o último autorizado",
+    "2 – Código consulta não é o último autorizado"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-CONSUMÍVEL-CRV"
+   ],
+   "pagina_pdf": 558,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indica se o CSV é um CSV do tipo consumível pela emissão de CRV. Os CSVs considerados consumíveis são os do tipo NORMAL, PROTOTIPO, ARTESANAL ou IMPORTACAO",
+   "criticas": [
+    "Numérico. Deve ser igual a 0 ou 1."
+   ],
+   "valores": [
+    "0 – Não consumível",
+    "1 – Consumível"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-CSV-LEGADO"
+   ],
+   "pagina_pdf": 558,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indicador de que Número de CSV informado é do sistema legado",
+   "criticas": [
+    "Numérico. Deve ser igual a 0 ou 1."
+   ],
+   "valores": [
+    "0 – CSV atual",
+    "1 – CSV legado"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-DÉBITO-DPVAT"
+   ],
+   "pagina_pdf": 558,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indica se constam débitos de seguro obrigatório para o veículo ou se a informação não está disponível.",
+   "criticas": [
+    "Numérico"
+   ],
+   "valores": [
+    "0 - Informação não disponível",
+    "1 - Existe débito de DPVAT",
+    "2 - Não existe débito de DPVAT"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-DÉBITO-IPVA"
+   ],
+   "pagina_pdf": 558,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indica se existe algum débito de IPVA para o veículo, ou se a informação não está disponível.",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": [
+    "0 - Informação não disponível",
+    "1 - Existe débito IPVA",
+    "2 - Não existe débito IPVA"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-DÉBITO-LICENCIAMENTO"
+   ],
+   "pagina_pdf": 558,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indica se existe algum débito de licenciamento ou taxas para o veículo ou se a informação não está disponível.",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": [
+    "0-Informação não disponível",
+    "1-Existe débito licenciamento",
+    "2-Não existe débito licenciamento"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-DÉBITO-MULTAS"
+   ],
+   "pagina_pdf": 558,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indica se constam multas de trânsito para o veículo ou se a informação não está disponível.",
+   "criticas": [
+    "Numérico"
+   ],
+   "valores": [
+    "0-Informação não disponível",
+    "1-Existe débito de multas",
+    "2-Não existe débito de multas"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-DETENTOR-VEÍCULO"
+   ],
+   "pagina_pdf": 558,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indicador do detentor legal da posse do veículo.",
+   "criticas": [
+    "Numérico. Deve ser igual a 1 ou 2 ou 3."
+   ],
+   "valores": [
+    "1 – Proprietário",
+    "2 – Arrendatário",
+    "3 – Licenciamento Provisório"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-DIAGNÓSTICO-BATIMENTO"
+   ],
+   "pagina_pdf": 559,
+   "tamanho": 2,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código de diagnóstico do batimento, conforme Tabela de diagnóstico de batimento. Cada código de diagnóstico informa o resultado da atualização da Base Índice Nacional com os dados ampliados da Base Estadual.",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": [
+    "Conforme Tabela de códigos de diagnóstico de batimento."
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-EMPLACAMENTO-ELETRÔNICO"
+   ],
+   "pagina_pdf": 559,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indicador de existência de informação de emplacamento eletrônico realizado no SINIAV e registrado no RENAVAM.",
+   "criticas": [
+    "Numérico. Deve ser igual a 0 ou 1 ou 2."
+   ],
+   "valores": [
+    "0 – Sem informação de emplacamento eletrônico",
+    "1 – Com informação de emplacamento eletrônico"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-ESTADO-RESTRIÇÃO"
+   ],
+   "pagina_pdf": 559,
+   "tamanho": 2,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indicador do estado da restrição RFB.",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": [
+    "20 – Apreensão",
+    "21 – Perdimento para a União",
+    "22 – Destinação",
+    "23 – Apreensão de Destinado"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-EXIGÊNCIA-CONFIRMAÇÃO"
+   ],
+   "pagina_pdf": 559,
+   "tamanho": 1,
+   "formato_literal": "ALFANUMERICO",
+   "formato": "AN",
+   "descricao": "Indica se autorização prévia exige confirmação",
+   "criticas": [
+    "Alfabético. Dentro do escopo de valores esperados."
+   ],
+   "valores": [
+    "S – Exige confirmação ou N – Não exige confirmação"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-INCOMPATIBILIDADE-CRV"
+   ],
+   "pagina_pdf": 559,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Domínio: 0 - Compatível / 1 - Incompatível",
+   "criticas": [
+    "O indicador de incompatibilidade com o CRV sinaliza que a estampagem da placa do veículo está divergente com último CRV",
+    "ativo. São considerados para comparação os dados de tipo veículo, espécie e categoria."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "INDICADOR-INCOMPATIBILIDADE-EMPLACAMENTO"
+   ],
+   "pagina_pdf": 559,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Domínio: 0 - Compatível / 1 - Incompatível",
+   "criticas": [
+    "O que define que um veículo está incompatível com a sua placa é se o cadastro do veículo está divergente com a estampagem",
+    "atual com relação a: Placa / UF / Município / Tipo do veículo / Categoria do veículo / Espécie do veículo. Também está incompatível",
+    "veículo com Placa Veicular que não possua nenhuma estampagem ativa."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "INDICADOR-INCONSISTÊNCIA-PIVE"
+   ],
+   "pagina_pdf": 560,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indicador de existência de inconsistência (divergência de dados) entre os dados gravados na placa eletrônica no SINIAV e os dados registrados para o veículo no RENAVAM.",
+   "criticas": [
+    "Numérico. Deve ser igual a 0 ou 1 ou 2."
+   ],
+   "valores": [
+    "0 – Sem inconsistência",
+    "1 – Com inconsistência",
+    "2 – Com inconsistência finalizada por alteração no RENAVAM"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-MODIFICAÇÃO-TRANSFORMAÇÃO"
+   ],
+   "pagina_pdf": 560,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indicador de situação de modificação/transformação do veículo.",
+   "criticas": [
+    "Numérico. Dever ser igual a 0, 1, 2, 3 ou 4."
+   ],
+   "valores": [
+    "0 – Sem informação",
+    "1 – Veículo original",
+    "2 – Veículo modificado (Res. 262)",
+    "3 – Veículo transformado (Res. 261)",
+    "4 – Veículo modificado e transformado"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-MULTA-EXIGÍVEL-RENAINF"
+   ],
+   "pagina_pdf": 560,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indicador de existência de multa exigível registrada no RENAINF para o veículo (existência de infração registrada, notificada de penalidade de multa, não cancelada, não suspensa, não paga e com data para pagamento com desconto anterior a data atual).",
+   "criticas": [
+    "Numérico. Deve ser igual a 0 ou 1."
+   ],
+   "valores": [
+    "0 – Sem multa exigível RENAINF",
+    "1 – Com multa exigível RENAINF"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-MULTA-RENAINF"
+   ],
+   "pagina_pdf": 560,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indicador de existência de multa registrada no RENAINF para o veículo.",
+   "criticas": [
+    "Numérico. Deve ser igual a 0 ou 1."
+   ],
+   "valores": [
+    "0 – Sem multa RENAINF",
+    "1 – Com multa RENAINF"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-OCORRÊCIA-RECALL"
+   ],
+   "pagina_pdf": 560,
+   "tamanho": 2,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Informação de ocorrência de recall que gerou substituição na peça indicada. Podem ser registradas até 3 ocorrências por veículo (1 à 3).",
+   "criticas": [
+    "Numérico. Deve pertencer a Tabela de Ocorrências de Recall do Sistema RENAVAM."
+   ],
+   "valores": [
+    "01 – Recall de Chassi"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-PENDÊNCIA-CRV"
+   ],
+   "pagina_pdf": 560,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indicador de existência de pendência de emissão de CRV para o veículo consultado, por alterações realizadas pelo DETRAN nos dados do veículo, ou de inexistência de dados ampliados registrados para o veículo no Sistema RENAVAM.",
+   "criticas": [
+    "Numérico. Deve ser igual a 0 ou 1."
+   ],
+   "valores": [
+    "0 – Sem pendência de emissão de CRV por alteração DETRAN",
+    "1 – Com pendência de emissão de CRV por alteração DETRAN",
+    "2 – Sem dados ampliados registrados para o veículo"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-PENDÊNCIA-EMISSÃO"
+   ],
+   "pagina_pdf": 561,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indicador de existência de pendência de emissão de CRV para o veículo consultado, obtido a partir do rastreamento das transações de atualização dos dados do veículo que impliquem em emissão de CRV, registradas na BIN pelo DETRAN sobre o veículo consultado.",
+   "criticas": [
+    "Numérico. Deve ser igual a 0 ou 1."
+   ],
+   "valores": [
+    "0 – Sem pendência de autorização de emissão de CRV por alteração DETRAN",
+    "1 – Com pendência de autorização de emissão de CRV por alteração DETRAN"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-PENDÊNCIA-EMPLACAMENTO"
+   ],
+   "pagina_pdf": 561,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Domínio: 0 - Não há pendência / 1 - Há Pendência",
+   "criticas": [
+    "A pendência de emplacamento existe quando o veículo possuir autorização de estampagem nas seguintes situações: 01 - Criada /",
+    "02 - Em Estampagem / 03 - Aguardando Conclusão"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "INDICADOR-RECALL-MONTADORA"
+   ],
+   "pagina_pdf": 561,
+   "tamanho": 2,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indicador de existência de Recall Ativo para o veículo, informado pela montadora ou importadora.",
+   "criticas": [
+    "Numérico. Deve ser igual a 00 ou 01."
+   ],
+   "valores": [
+    "00 – Não há Recall Ativo para o Veículo",
+    "01 – Existe Recall Ativo para o Veículo"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-RESTRIÇÃO-CIRCULAÇÃO"
+   ],
+   "pagina_pdf": 561,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indicador de existência de restrição que impede a circulação do veículo.",
+   "criticas": [
+    "Numérico. Deve ser igual a 0 ou 1."
+   ],
+   "valores": [
+    "0 – Sem restrição",
+    "1 – Com restrição que impede a circulação"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-RESTRIÇÃO-CIRCULAÇÃO-LIMITADA"
+   ],
+   "pagina_pdf": 561,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indicador de existência de restrição que permite a circulação limitada do veículo em determinado raio de distância.",
+   "criticas": [
+    "Numérico. Deve ser igual a 0 ou 1."
+   ],
+   "valores": [
+    "0 – Sem restrição",
+    "1 – Com restrição que permite a circulação limitada"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-RESTRIÇÃO-CIRCULAÇÃO-RENAJUD"
+   ],
+   "pagina_pdf": 561,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indicador de existência de restrição RENAJUD de circulação ativa.",
+   "criticas": [
+    "Numérico. Deve ser igual a 0 ou 1."
+   ],
+   "valores": [
+    "0 – Sem restrição RENAJUD de circulação ativa",
+    "1 – Com restrição RENAJUD de circulação ativa"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-RESTRIÇÃO-ESTADUAL"
+   ],
+   "pagina_pdf": 561,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indica que o veículo possui restrição administrativa estadual. Esse indicador é apenas informativo e seu detalhamento é dado pelo código da restrição administrativa estadual. Por se tratar de dado informativo, o SINIAV não impedirá o emplacamento eletrônico baseado neste indicador.",
+   "criticas": [
+    "Numérico"
+   ],
+   "valores": [
+    "0 - Informação não disponível",
+    "1 - Existe restrição administrativa estadual",
+    "2 - Não existe restrição administrativa estadual"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-RESTRIÇÃO-LICENCIAMENTO"
+   ],
+   "pagina_pdf": 562,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indicador de existência de restrição que impede o licenciamento do veículo",
+   "criticas": [
+    "Numérico. Deve ser igual a 0 ou 1."
+   ],
+   "valores": [
+    "0 – Sem restrição",
+    "1 – Com restrição que impede o licenciamento"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-RESTRIÇÃO-PENHORA"
+   ],
+   "pagina_pdf": 562,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": null,
+   "erro_do_manual": "No manual o verbete está deslocado: 'Nome-Dado' vazio, nome em 'Tamanho', tamanho em 'Formato', formato em 'Descrição'; não há descrição.",
+   "criticas": [
+    "Numérico. Deve ser igual a 0 ou 1."
+   ],
+   "valores": [
+    "0 – Sem restrição",
+    "1 – Com restrição de penhora para o veículo"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-RESTRIÇÃO-RECUPERAÇÃO"
+   ],
+   "pagina_pdf": 562,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indicador de existência de restrição de recuperação de sinistro",
+   "criticas": [
+    "Numérico. Deve ser igual a 0 ou 1."
+   ],
+   "valores": [
+    "0 – Sem restrição",
+    "1 – Com restrição de recuperação de sinistro"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-RESTRIÇÃO-RENAJUD"
+   ],
+   "pagina_pdf": 562,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indicador de existência de restrição RENAJUD ativa.",
+   "criticas": [
+    "Numérico. Deve ser igual a 0 ou 1."
+   ],
+   "valores": [
+    "0 – Sem restrição RENAJUD ativa",
+    "1 – Com restrição RENAJUD ativa"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-RESTRIÇÃO-RFB"
+   ],
+   "pagina_pdf": 562,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indicador de restrição registrada pela RFB.",
+   "criticas": [
+    "Numérico. Deve ser igual a 0, 1, 2, 3, 4 ou 9."
+   ],
+   "valores": [
+    "0 – Sem registro de restrição RFB",
+    "1 – Com registro de restrição RFB de apreensão",
+    "2 – Com registro de restrição RFB de perdimento para a União",
+    "3 – Com registro de restrição RFB de destinação",
+    "4 – Com registro de restrição RFB de apreensão de destinado",
+    "9 – Com registro de restrição RFB, com inconsistência registadas pela UF de jurisdição do veículo."
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-RESTRIÇÃO-TRANSFERÊNCIA"
+   ],
+   "pagina_pdf": 562,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indicador de existência de restrição que impede a transferência do veículo",
+   "criticas": [
+    "Numérico. Deve ser igual a 0 ou 1."
+   ],
+   "valores": [
+    "0 – Sem restrição",
+    "1 – Com restrição que impede a transferência do veículo."
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-ROUBO-FURTO"
+   ],
+   "pagina_pdf": 563,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "NUMÉRICO",
+   "criticas": [
+    "Numérico. Deve ser igual a 0 ou 1."
+   ],
+   "valores": [
+    "0 – Sem restrição de roubo/furto 1 – Com restrição de roubo/furto"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-SITUAÇÃO"
+   ],
+   "pagina_pdf": 563,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indicador de situação do documento (CRV ou CRLV) do veículo.",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": [
+    "0 – Todos ou sem referência (para definição de pesquisa de histórico de documentos trará todos os documentos)",
+    "1 – Documento Autorizado e não Cancelado",
+    "2 – Documento Autorizado e Cancelado"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-SITUAÇÃO-AUTORIZACAO"
+   ],
+   "pagina_pdf": 563,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indica o estado da autorização prévia.",
+   "criticas": [
+    "Numérico. Valores possíveis 0, 1, 2 , 3 ou 9."
+   ],
+   "valores": [
+    "0 – gerada",
+    "1 – confirmada",
+    "2 – cancelada",
+    "3 – consumida",
+    "9 – para consultas que retornam todas as situações, informar este valor"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-SITUAÇÃO-RESTRIÇÃO"
+   ],
+   "pagina_pdf": 563,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indicador de situação da restrição.",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": [
+    "0 – Restrição finalizada (transferência de propriedade realizada) 1 – Restrição ativa 2 – Restrição cancelada"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-SITUAÇÃO-VEÍCULO"
+   ],
+   "pagina_pdf": 563,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indicador de situação do veículo destinado",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": [
+    "1 – Para circulação",
+    "2 – Sucata",
+    "3 – Destruído pela RFB"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-TIPO-BAIXA"
+   ],
+   "pagina_pdf": 563,
+   "tamanho": 1,
+   "formato_literal": "ALFA NUMÉRICO",
+   "formato": "AN",
+   "descricao": "Indicador do tipo de baixa do veículo.",
+   "criticas": [
+    "Obrigatório. Alfanumérico."
+   ],
+   "valores": [
+    "\"0\" - baixa normal",
+    "\"1\" - transferência para outro país",
+    "\"2\" - baixa por militarização",
+    "\"3\" - baixa por solicitação da RFB"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-TIPO-RETORNO"
+   ],
+   "pagina_pdf": 563,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indicador do tipo de retorno que está sendo formatado para a consulta realizada",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": [
+    "2 – RT02",
+    "3 – RT03"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-TRANSFERÊNCIA"
+   ],
+   "pagina_pdf": 564,
+   "tamanho": 1,
+   "formato_literal": "ALFA NUMÉRICO",
+   "formato": "AN",
+   "descricao": "Indicador de Transferência = \"0\" (zero), quando se tratar de baixa de veículo. Indicador de Transferência = \"1\" (um), quando se tratar de transferência de um veículo para outro país.",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "INDICADOR-VEÍCULO-BAIXADO"
+   ],
+   "pagina_pdf": 564,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indicador de situação baixado para o veículo.",
+   "criticas": [
+    "Numérico. Deve ser igual a 0 ou 1."
+   ],
+   "valores": [
+    "0 – Veículo sem registro de baixa",
+    "1 – Veículo baixado"
+   ]
+  },
+  {
+   "nomes": [
+    "INDICADOR-UTILIZADO-CRV"
+   ],
+   "pagina_pdf": 564,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indica se o CSV já foi utilizado em uma emissão de CRV",
+   "criticas": [
+    "Numérico. Deve ser igual a 0 ou 1."
+   ],
+   "valores": [
+    "0 – Não utilizado",
+    "1 – Utilizado"
+   ]
+  },
+  {
+   "nomes": [
+    "INÍCIO-LISTA-AUTORIZACOES-ESCOPOS"
+   ],
+   "pagina_pdf": 564,
+   "tamanho": 3,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Número a partir do qual iniciai a seqüência de autorizações/escopos listados para o CSV.",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "LIBERAÇÃO-ESTADUAL-PLACA-ELETRÔNICA"
+   ],
+   "pagina_pdf": 564,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Informa a liberação da Base Estadual do DETRAN de Jurisdição do veículo para o emplacamento eletrônico do veículo no SINIAV. A liberação estadual é imprescindível para o emplacamento eletrônico, e caso a Base Estadual não faça a liberação, o SINIAV não autorizará a gravação da placa eletrônica.",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": [
+    "1 - Não liberado pela Base Estadual para emplacamento eletrônico SINIAV",
+    "2 - Liberado pela Base Estadual para emplacamento eletrônico SINIAV"
+   ]
+  },
+  {
+   "nomes": [
+    "LOTAÇÃO"
+   ],
+   "pagina_pdf": 564,
+   "tamanho": 3,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Quantidade máxima de pessoas que um veículo pode transportar.",
+   "criticas": [
+    "Numérico"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "LOTAÇÃO-AUTORIZAÇÃO"
+   ],
+   "pagina_pdf": 564,
+   "tamanho": 3,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Valor da lotação do veículo autorizado a constar no CSV e na próxima emissão de CRV após o processo de inspeção de segurança veicular.",
+   "criticas": [
+    "Numérico. Obrigatoriamente Informado (exceto para reboque ou semi-reboque). Deve atender às criticas geradas a partir da",
+    "tabela de alterações permitidas (vide anexo)."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "LOTAÇÃO-BIN"
+   ],
+   "pagina_pdf": 565,
+   "tamanho": 3,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Quantidade de pessoas que o veículo consegue transportar, incluído nessa contagem o condutor.",
+   "criticas": [
+    "Numérico. Obrigatoriamente Informado se veículo existir na BIN. Quando informado deve ser igual ao cadastrado no registro do",
+    "veículo na BIN (Ampliada se veiculo emplacado, Fabril se veículo em pré-cadastro)."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "LOTAÇÃO-CSV"
+   ],
+   "pagina_pdf": 565,
+   "tamanho": 3,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Valor inspecionado no CSV e autorizado a constar na próxima emissão de CRV.",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "MOTIVO-CANCELAMENTO-CV"
+   ],
+   "pagina_pdf": 565,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código do motivo de cancelamento do registro de comunicação de venda.",
+   "criticas": [
+    "Numérico"
+   ],
+   "valores": [
+    "Deve pertencer a Tabela de Motivos de Cancelamento."
+   ]
+  },
+  {
+   "nomes": [
+    "MOTIVO-CORREÇÃO-RENAVAM"
+   ],
+   "pagina_pdf": 565,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código do motivo da alteração do código RENAVAM do veículo.",
+   "criticas": [
+    "Numérico. Deve pertencer a Tabela de Motivos de Correção do Código RENAVAM."
+   ],
+   "valores": [
+    "1 – Duplicado na BIN",
+    "2 – Duplicado na Base Estadual"
+   ]
+  },
+  {
+   "nomes": [
+    "MOTIVO-EMISSÃO-CRLV"
+   ],
+   "pagina_pdf": 565,
+   "tamanho": 2,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código do motivo de emissão do CRLV do veículo.",
+   "criticas": [
+    "Numérico. Deve pertencer a Tabela de Motivos de Emissão de CRLV."
+   ],
+   "valores": [
+    "1 – Licenciamento",
+    "2 – Licenciamento provisório (lei anti-drogas)",
+    "3 – 2a via",
+    "4 - Emissão de CRV"
+   ]
+  },
+  {
+   "nomes": [
+    "MOTIVO-EMISSÃO-CRV"
+   ],
+   "pagina_pdf": 565,
+   "tamanho": 2,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código do motivo de emissão do CRV do veículo.",
+   "criticas": [
+    "Numérico. Deve pertencer a Tabela de Motivos de Emissão de CRV."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "MOTIVO-EXCLUSÃO-PRINCIPAL-CONDUTOR"
+   ],
+   "pagina_pdf": 565,
+   "tamanho": 2,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código do motivo de exclusão do principal condutor. Críticas: Numérico. Deve pertencer a Tabela de Motivos de Exclusão de Principal Condutor.",
+   "criticas": [],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "MOTIVO-OPERAÇÃO"
+   ],
+   "pagina_pdf": 565,
+   "tamanho": 2,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código para identificar o motivo da realização da transação.",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": [
+    "01 – Erro de lançamento",
+    "02 – Dados incorretos",
+    "03 – Determinação judicial",
+    "04 – Processo Concluído"
+   ]
+  },
+  {
+   "nomes": [
+    "MOTIVO-PENDÊNCIA-EMISSÃO"
+   ],
+   "pagina_pdf": 566,
+   "tamanho": 2,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código do motivo de pendência de emissão de CRV, diagnosticado conforme atualizações registradas para o veículo , que impliquem em emissão de CRV, pelo DETRAN. No caso de atualização exclusiva pelo DENATRAN será informado o código 15 – Alteração exclusiva pelo DENATRAN.",
+   "criticas": [
+    "Numérico. Deve pertencer a Tabela de Motivos de Emissão de Documento."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "MOTIVO-RESTRIÇÃO"
+   ],
+   "pagina_pdf": 566,
+   "tamanho": 2,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código para identificar o motivo da restrição",
+   "criticas": [
+    "Numérico"
+   ],
+   "valores": [
+    "01 – Investigação Pagamento Tributo",
+    "02 – Estoque Revenda (motivo informado apenas pelo Renave)",
+    "03 – Consignação Revenda (motivo informado apenas pelo Renave)"
+   ]
+  },
+  {
+   "nomes": [
+    "NO-TIPO-CSV"
+   ],
+   "pagina_pdf": 566,
+   "tamanho": 15,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Nome do tipo de CSV",
+   "criticas": [
+    "Valor informado dentro dos valores esperados."
+   ],
+   "valores": [
+    "NORMAL",
+    "PROTOTIPO",
+    "ARTESANAL",
+    "IMPORTACAO",
+    "BASC_PERIODICO",
+    "SINISTRADO",
+    "ANTT",
+    "Veicular"
+   ]
+  },
+  {
+   "nomes": [
+    "NOME-ARRENDATÁRIO"
+   ],
+   "pagina_pdf": 566,
+   "tamanho": 40,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Nome do arrendatário do veículo.",
+   "criticas": [],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NOME-COMPRADOR"
+   ],
+   "pagina_pdf": 566,
+   "tamanho": 40,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Nome do comprador do veículo, informado na comunicação de venda.",
+   "criticas": [],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NOME-COR"
+   ],
+   "pagina_pdf": 566,
+   "tamanho": 10,
+   "formato_literal": null,
+   "formato": null,
+   "descricao": "Nome da cor predominante do veículo",
+   "erro_do_manual": "No manual falta o formato: a descrição está em 'Formato' e a crítica em 'Descrição'.",
+   "criticas": [
+    "Nas transações 301,302,303 e 305 tem que ser diferente de brancos"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NOME-DESTINADO"
+   ],
+   "pagina_pdf": 567,
+   "tamanho": 40,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Nome da entidade (física ou jurídica) para quem está sendo destinado o veículo com restrição RFB.",
+   "criticas": [],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NOME-DETENTOR"
+   ],
+   "pagina_pdf": 567,
+   "tamanho": 40,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Nome do detentor legal da posse do veículo (proprietário ou arrendatário).",
+   "criticas": [],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NOME-INFORMANTE"
+   ],
+   "pagina_pdf": 567,
+   "tamanho": 40,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Nome do informante do alarme ou da declaração de roubo/furto do veículo",
+   "criticas": [
+    "Diferentes de brancos"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NOME-LOGRADOURO-ARRENDATÁRIO",
+    "NOME-LOGRADOURO-COMPRADOR",
+    "NOME-LOGRADOURO-DESTINADO",
+    "NOME-LOGRADOURO-DETENTOR",
+    "NOME-LOGRADOURO-PROPRIETÁRIO"
+   ],
+   "pagina_pdf": 567,
+   "tamanho": 30,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Nome da rua, avenida, praça, etc. do endereço informado.",
+   "criticas": [],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NOME-MARCA-MODELO"
+   ],
+   "pagina_pdf": 567,
+   "tamanho": 25,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Nome da marca/modelo do veículo.",
+   "criticas": [
+    "Nas transações 301, 302, 303, e 305 tem que ser diferente de brancos."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NOME-MUNICÍPIO-EMPLACAMENTO"
+   ],
+   "pagina_pdf": 567,
+   "tamanho": 40,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Nome do município onde o veículo está emplacado.",
+   "criticas": [
+    "Nas transações 301, 302, 303, e 304 tem que ser diferente de brancos se a PLACA-ROUBO-FURTO e/ou UF-JURISDIÇÃO",
+    "forem informados."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NOME-MUNICÍPIO-OCORRÊNCIA"
+   ],
+   "pagina_pdf": 567,
+   "tamanho": 40,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Nome do município onde ocorreu o fato gerador do alarme.",
+   "criticas": [
+    "Diferentes de brancos"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NOME-ÓRGÃO-JUDICIÁRIO-RENAJUD"
+   ],
+   "pagina_pdf": 567,
+   "tamanho": 40,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Nome do órgão do judiciário que está registrando a restrição judicial RENAJUD.",
+   "criticas": [
+    "Alfanumérico. Pertencer à tabela de órgãos judiciário RENAJUD do sistema RENAVAM."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NOME-POSSUIDOR"
+   ],
+   "pagina_pdf": 567,
+   "tamanho": 40,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Nome do possuidor do veículo (que pode ser o proprietário ou arrendatário do veículo).",
+   "criticas": [],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NOME-PRINCIPAL-CONDUTOR"
+   ],
+   "pagina_pdf": 568,
+   "tamanho": 40,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Nome do principal condutor do veículo.",
+   "criticas": [],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NOME-PROCEDÊNCIA-VEÍCULO"
+   ],
+   "pagina_pdf": 568,
+   "tamanho": 11,
+   "formato_literal": "ALFABÉTICO",
+   "formato": "A",
+   "descricao": "Nome da procedência do veículo.",
+   "criticas": [],
+   "valores": [
+    "Nacional",
+    "Estrangeiro"
+   ]
+  },
+  {
+   "nomes": [
+    "NOME-PROPRIETÁRIO"
+   ],
+   "pagina_pdf": 568,
+   "tamanho": 40,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Nome do proprietário do veículo.",
+   "criticas": [],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NOME-RECALL"
+   ],
+   "pagina_pdf": 568,
+   "tamanho": 120,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Nome que identifica o Recall. Deverá ser informado a mesma descrição informada ao DPDC. Ao final deverá ser informado o número do protocolo do DPDC.",
+   "criticas": [],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NOME-RESPONSÁVEL-AUTORIZAÇÃO"
+   ],
+   "pagina_pdf": 568,
+   "tamanho": 40,
+   "formato_literal": "ALFANUMERICO",
+   "formato": "AN",
+   "descricao": "Nome do responsável pela autorização no Detran",
+   "criticas": [
+    "Obrigatoriamente informado com caracteres alfabéticos ou espaços."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NOME-RESTRIÇÃO-1"
+   ],
+   "pagina_pdf": 568,
+   "tamanho": 20,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Nome que identifica o tipo de restrição existente para um veículo (1ª restrição)",
+   "criticas": [],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NOME-RESTRIÇÃO-2"
+   ],
+   "pagina_pdf": 568,
+   "tamanho": 20,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Nome que identifica o tipo de restrição existente para um veículo (2ª restrição)",
+   "criticas": [],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NOME-RESTRIÇÃO-3"
+   ],
+   "pagina_pdf": 568,
+   "tamanho": 20,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Nome que identifica o tipo de restrição existente para um veículo (3ª restrição)",
+   "criticas": [],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NOME-RESTRIÇÃO-4"
+   ],
+   "pagina_pdf": 568,
+   "tamanho": 20,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Nome que identifica o tipo de restrição existente para um veículo (4ª restrição)",
+   "criticas": [],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NOME-SITUAÇÃO-VEÍCULO"
+   ],
+   "pagina_pdf": 569,
+   "tamanho": 10,
+   "formato_literal": "ALFABÉTICO",
+   "formato": "A",
+   "descricao": "Informa a situação do veículo na BIN.",
+   "criticas": [
+    "Alfabético."
+   ],
+   "valores": [
+    "BAIXADO",
+    "BX NORMAL (SOMENTE INFORMADO PARA ÓRGÃOS DE TRÂNSITO)",
+    "BX MILITAR (SOMENTE INFORMADO PARA ÓRGÃOS DE TRÂNSITO)",
+    "BX TRANSF (SOMENTE INFORMADO PARA ÓRGÃOS DE TRÂNSITO)",
+    "CIRCULACAO",
+    "S/1 EMPLAC"
+   ]
+  },
+  {
+   "nomes": [
+    "NOME-TIPO-MONTAGEM"
+   ],
+   "pagina_pdf": 569,
+   "tamanho": 13,
+   "formato_literal": "ALFABÉTICO",
+   "formato": "A",
+   "descricao": "Informa o tipo de montagem do veículo na BIN.",
+   "criticas": [
+    "Alfabético."
+   ],
+   "valores": [
+    "COMPLETA",
+    "INCOMPLETA",
+    "COMPLEMENTADA"
+   ]
+  },
+  {
+   "nomes": [
+    "NOVO-CÓDIGO-IDENTIFICAÇÃO-VEÍCULO"
+   ],
+   "pagina_pdf": 569,
+   "tamanho": 21,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Novo código que irá modificar um código de identificação de veículo cadastrado erroneamente.",
+   "criticas": [
+    "Não pode conter caracteres especiais.",
+    "Não pode começar por branco ou conter brancos no código.",
+    "O código de identificação dos veículos que possuem padrão internacional não pode conter as letras I, O ou Q."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NOVO-CÓDIGO-RENAVAM"
+   ],
+   "pagina_pdf": 569,
+   "tamanho": 9,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Novo código RENAVAM que irá identificar o veículo no Sistema RENAVAM (Base Índice Nacional e Base Estadual).",
+   "criticas": [
+    "Numérico. Maior que zero",
+    "9ª posição: Dígito verificador MOD 11 das 8 primeiras posições",
+    "Não pode existir no cadastro de veículos."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NÚMERO-AUTORIZAÇÃO"
+   ],
+   "pagina_pdf": 569,
+   "tamanho": 6,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Número da autorização disponibilizado pelo sistema Autoriza",
+   "criticas": [],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NÚMERO-AUTORIZAÇÃO-PRÉVIA"
+   ],
+   "pagina_pdf": 569,
+   "tamanho": 11,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Número da autorização prévia gerado automaticamente pelo Renavam",
+   "criticas": [
+    "Campo com 11 posições numéricas e digito verificador."
+   ],
+   "valores": [
+    "Campo com 11 posições no formado AANNNNNNNND onde AA = Ano, NNNNNNNN = Número sequencial base, D = Digito",
+    "verificador"
+   ]
+  },
+  {
+   "nomes": [
+    "NÚMERO-IDENTIFICAÇÃO-RESPONSÁVEL"
+   ],
+   "pagina_pdf": 570,
+   "tamanho": 11,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "CPF do responsável pela autorização no Detran",
+   "criticas": [
+    "Campo com 11 posições numéricas e digito verificador."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NUMÉRO-BOLETIM-OCORRÊNCIA"
+   ],
+   "pagina_pdf": 570,
+   "tamanho": 6,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Número atribuído a um boletim de ocorrência policial",
+   "criticas": [
+    "Numérico. Maior que zero."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NÚMERO-CAIXA-CÂMBIO"
+   ],
+   "pagina_pdf": 570,
+   "tamanho": 21,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Número da caixa de câmbio informado pelo fabricante",
+   "criticas": [
+    "Não pode começar por branco ou conter brancos no número"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NÚMERO-CARROCERIA"
+   ],
+   "pagina_pdf": 570,
+   "tamanho": 21,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Número da carroceria informado pelo fabricante",
+   "criticas": [
+    "Não pode começar por branco ou conter brancos no número"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NÚMERO-CENTRAL-ALARME"
+   ],
+   "pagina_pdf": 570,
+   "tamanho": 2,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Número de identificação da central de recepção de alarme nos órgãos de segurança",
+   "criticas": [
+    "Numérico. Maior do que zero"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NÚMERO-CNPJ-INSTITUIÇÃO-FINANCEIRA"
+   ],
+   "pagina_pdf": 570,
+   "tamanho": 14,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Número do CNPJ da Instituição Financeira, envolvida nas Comunicações de Venda Eletrônicas.",
+   "criticas": [
+    "Alfanumérico no formato NNNNNNNNNNNNNN, com informação dos zeros à esquerda, quando existirem. Ex.:",
+    "05148799000181.",
+    "Número de CNPJ válido com dígitos verificadores consistentes.",
+    "Cadastrado na Tabela de Instituições Financeiras do Sistema RENAVAM."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NÚMERO-CRV"
+   ],
+   "pagina_pdf": 570,
+   "tamanho": 12,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Número do Certificado de Registro de Veículo.",
+   "criticas": [
+    "Numérico.",
+    "12ª posição: Dígito verificador Módulo 11 das primeiras 11 posições, peso 2 a 9, retornando a 2."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NÚMERO-CSV"
+   ],
+   "pagina_pdf": 570,
+   "tamanho": 15,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Número do Certificado de Segurança Veicular",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": [
+    "Dígito verificado Módulo 11",
+    "Para o primeiro DV formatar AAAANNNNNNNNN, gerar o 1o dígito do DV.",
+    "Para o segundo DV formatar AAAANNNNNNNNND, gerar o 2o dígito do DV.",
+    "O resultado final ficará AAAANNNNNNNNNDV.",
+    "O formato deve ser: NNNNNNNNNDVAAAA"
+   ]
+  },
+  {
+   "nomes": [
+    "NÚMERO-DI"
+   ],
+   "pagina_pdf": 571,
+   "tamanho": 10,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Número da declaração de importação de um veículo",
+   "criticas": [
+    "Numérico",
+    "Maior do que zero, sendo a última posição à direita um dígito verificador."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NÚMERO-DOC-PROPRIETÁRIO-INDICADO",
+    "NÚMERO-DOCUMENTO-DESTINADO"
+   ],
+   "pagina_pdf": 571,
+   "tamanho": 14,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Número do CPF ou CNPJ do proprietário de veículo indicado pelo MRE ou pela RFB (para veículo com restrição RFB de destinação).",
+   "criticas": [
+    "Se for um CPF (TIPO-DOCUMENTO = 1)",
+    "10ª Posição = Dígito verificador Mod.11 das 09 primeiras posições.",
+    "11ª Posição = Dígito verificador Mod.11 das 10 primeiras posições.",
+    "Se for um CNPJ (TIPO-DOCUMENTO = 2)",
+    "13ª Posição = Dígito verificador Mod.11 das 12 primeiras posições.",
+    "14ª Posição = Dígito verificador Mod.11 das 13 primeiras posições."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NÚMERO-EIXO-AUXILIAR"
+   ],
+   "pagina_pdf": 571,
+   "tamanho": 21,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Número do eixo auxiliar informado pelo fabricante",
+   "criticas": [
+    "Não pode começar por branco ou conter brancos no número."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NÚMERO-EIXO-TRASEIRO"
+   ],
+   "pagina_pdf": 571,
+   "tamanho": 21,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Número do eixo traseiro informado pelo fabricante",
+   "criticas": [
+    "Não pode começar por branco ou conter brancos no número"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NÚMERO-EIXOS"
+   ],
+   "pagina_pdf": 571,
+   "tamanho": 2,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Quantidade de eixos do veículo",
+   "criticas": [
+    "Numérico",
+    "Maior do que zero, exceto para ciclomotores, motonetas, motocicletas."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NÚMERO-ESCOPO-ASSOCIADO"
+   ],
+   "pagina_pdf": 571,
+   "tamanho": 5,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Número de escopo de inspeção informado pela ITL que pode estar associado a uma autorização prévia. Este número vem impresso no Certificado de Segurança Veícular emitido pela ITL. Alguns escopos são associados a autorações prévias com ocorrem nos CSVs dos tipos NORMAL, ARTESANAL. Outros escopo não são associados a autorização prévias como escopos GNVPERIODICO ou ANTT.",
+   "criticas": [
+    "Numérico",
+    "_Valores: TABELA de escopo, tipo, código e descrição de autorizações"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NÚMERO-IDENTIFICAÇÃO-ARRENDATÁRIO",
+    "NÚMERO-IDENTIFICAÇÃO-COMPRADOR",
+    "NÚMERO-IDENTIFICAÇÃO-DETENTOR",
+    "NÚMERO-IDENTIFICAÇÃO-PROPRIETÁRIO",
+    "NÚMERO-IDENTIFICAÇÃO-POSSUIDOR"
+   ],
+   "pagina_pdf": 571,
+   "tamanho": 14,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Número da inscrição no CPF ou no CNPJ informado",
+   "criticas": [
+    "Se for um CPF (TIPO-DOCUMENTO = 1)",
+    "10ª Posição = Dígito verificador Mod.11 das 09 primeiras posições.",
+    "11ª Posição = Dígito verificador Mod.11 das 10 primeiras posições.",
+    "Se for um CNPJ (TIPO-DOCUMENTO = 2)",
+    "13ª Posição = Dígito verificador Mod.11 das 12 primeiras posições.",
+    "14ª Posição = Dígito verificador Mod.11 das 13 primeiras posições."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NÚMERO-IDENTIFICAÇÃO-FATURADO"
+   ],
+   "pagina_pdf": 572,
+   "tamanho": 14,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Número de inscrição no CPF ou no CNPJ para quem o veículo foi faturado",
+   "criticas": [
+    "Se for um CPF (TIPO-DOCUMENTAÇÃO-FATURADOS=1)",
+    "10ª Posição = Dígito verificador Mod.11 das 09 primeiras posições.",
+    "11ª Posição = Dígito verificador Mod.11 das 10 primeiras posições.",
+    "Se for um CNPJ(TIPO-DOCUMENTO-FATURADO-2)",
+    "13ªPosição=Dígito verificador Mod.11 das 12 primeiras posições.",
+    "14ªPosição=Dígito verificados Mod.11 das 13 Primeiras posições."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NÚMERO-IDENTIFICAÇÃO-IMPORTADOR"
+   ],
+   "pagina_pdf": 572,
+   "tamanho": 14,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Número de inscrição no CPF ou no CNPJ do importador do veículo",
+   "criticas": [
+    "Se for um CPF (TIPO-DOCUMENTAÇÃO-IMPORTADOR=1)",
+    "0ª Posição = Dígito verificador Mod.11 das 09 primeiras posições.",
+    "11ª Posição = Dígito verificador Mod.11 das 10 primeiras posições.",
+    "Se for um CNPJ(TIPO-DOCUMENTO-IMPORTADOR-2)",
+    "13ª Posição = Dígito verificador Mod.11 das 12 primeiras posições.",
+    "14ª Posição = Dígito verificador Mod.11 das 13 primeiras posições."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NÚMERO-IDENTIFICAÇÃO-INFORMANTE"
+   ],
+   "pagina_pdf": 572,
+   "tamanho": 14,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Número do documento fornecido pelo informante do alarme ou da ocorrência de roubo/furto",
+   "criticas": [
+    "Diferente de brancos"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NÚMERO-IDENTIFICAÇÃO-RESPONSÁVEL"
+   ],
+   "pagina_pdf": 572,
+   "tamanho": 11,
+   "formato_literal": "ALFABÉTICO",
+   "formato": "A",
+   "descricao": "CPF do responsável pela transação no Detran",
+   "criticas": [
+    "Numérico.",
+    "10ª Posição = Dígito verificador Mod.11 das 09 primeiras posições.",
+    "11ª Posição = Dígito verificador Mod.11 das 10 primeiras posições."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NÚMERO-IDENTIFICAÇÃO-RESPONSÁVEL-BAIXA"
+   ],
+   "pagina_pdf": 572,
+   "tamanho": 14,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Número do CPF ou CNPJ do responsável pela solicitação de baixa.",
+   "criticas": [
+    "Se for um CPF (11 dígitos informados, inclusive zeros à esquerda e 3 espaços em branco)",
+    "0ª Posição = Dígito verificador Mod.11 das 09 primeiras posições.",
+    "11ª Posição = Dígito verificador Mod.11 das 10 primeiras posições.",
+    "Se for um CNPJ (14 dígitos informados, inclusive zeros à esquerda)",
+    "13ª Posição = Dígito verificador Mod.11 das 12 primeiras posições.",
+    "14ª Posição = Dígito verificador Mod.11 das 13 primeiras posições."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NÚMERO-IDENTIFICADOR-RESTRIÇÃO"
+   ],
+   "pagina_pdf": 573,
+   "tamanho": 15,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Número que identifica a restrição no Sistema Restrições RFB.",
+   "criticas": [
+    "Número válido diferente de 0."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NÚMERO-IMÓVEL-ARRENDATÁRIO",
+    "NÚMERO-IMÓVEL-COMPRADOR",
+    "NÚMERO-IMÓVEL-DESTINADO",
+    "NÚMERO-IMÓVEL-DETENTOR",
+    "NÚMERO-IMÓVEL-PROPRIETÁRIO"
+   ],
+   "pagina_pdf": 573,
+   "tamanho": 5,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Número do imóvel do endereço informado, no logradouro.",
+   "criticas": [],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NÚMERO-MOTOR"
+   ],
+   "pagina_pdf": 573,
+   "tamanho": 21,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Número do motor informado pelo fabricante",
+   "criticas": [
+    "Não pode começar por branco ou conter brancos no número"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NÚMERO-PROCESSO"
+   ],
+   "pagina_pdf": 573,
+   "tamanho": 30,
+   "formato_literal": "ALFABÉTICO",
+   "formato": "A",
+   "descricao": "Código que identifica o processo originador da restrição. Ex: Para Sinistro, o número do BOAT.",
+   "criticas": [
+    "Alfabético"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NÚMERO-PROCESSO-BAIXA"
+   ],
+   "pagina_pdf": 573,
+   "tamanho": 20,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Número do processo de baixa de veículo realizada pelo órgão solicitante da baixa.",
+   "criticas": [
+    "Obrigatório. Não pode começar por branco."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NÚMERO-PROCESSO-IMPORTAÇÃO"
+   ],
+   "pagina_pdf": 573,
+   "tamanho": 15,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Número do processo de importação do veículo, quando houver.",
+   "criticas": [],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NÚMERO-PROCESSO-RENAJUD"
+   ],
+   "pagina_pdf": 573,
+   "tamanho": 20,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Número do processo no órgão judiciário que gerou a restrição RENAJUD.",
+   "criticas": [
+    "Obrigatório. Não pode começar por branco."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NÚMERO-PROCESSO-RFB"
+   ],
+   "pagina_pdf": 573,
+   "tamanho": 17,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Número que identifica o processo aberto para o registro da Restrição RFB, quando se tratar de restrição da RFB",
+   "criticas": [
+    "Obrigatório somente quando a restrição RFB evolui para o estado de perdimento para a União.",
+    "Dígito verificador válido."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NÚMERO-REDA"
+   ],
+   "pagina_pdf": 574,
+   "tamanho": 5,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Número de despacho aduaneiro que permitiu a importação de um veículo sob regime especial.",
+   "criticas": [
+    "Numérico"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NÚMERO-REGISTRO-CNH"
+   ],
+   "pagina_pdf": 574,
+   "tamanho": 11,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Número do registro da CNH registrada no Renach.",
+   "criticas": [],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NÚMERO-SEQUENCIAL-TRANSAÇÃO"
+   ],
+   "pagina_pdf": 574,
+   "tamanho": 4,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Número seqüencial, por código de transação, inicializado diariamente em 1(um), atribuído pelo órgão gerador da transação(CPD ou BIN)",
+   "criticas": [
+    "Numérico.",
+    "Maior do que zero"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NÚMERO-TELEFONE-CARTÓRIO"
+   ],
+   "pagina_pdf": 574,
+   "tamanho": 9,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Número do telefone do cartório que registrou a comunicação de venda eletrônica.",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NÚMERO-TIPOGRÁFICO-CRLV"
+   ],
+   "pagina_pdf": 574,
+   "tamanho": 12,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Número tipográfico do formulário do Certificado de Registro e Licenciamento do Veículo",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": [
+    "12ª posição: Dígito verificador MOD 11 das primeiras 11 posições, peso 2 a 9, retornando a 2.",
+    "Autorizado pelo DENATRAN para a UF de jurisdição do veículo."
+   ]
+  },
+  {
+   "nomes": [
+    "NÚMERO-VIA"
+   ],
+   "pagina_pdf": 574,
+   "tamanho": 2,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Número da via do documento a ser impresso (CRV ou CRLV).",
+   "criticas": [
+    "Numérico",
+    "Maior do que zero"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "NÚMERO-VISTORIA"
+   ],
+   "pagina_pdf": 574,
+   "tamanho": 20,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Número da vistoria que foi realizada pelo DETRAN que comprova que a restrição RFB foi lançada equivocadamente sobre o veículo.",
+   "criticas": [
+    "Diferente de brancos"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "OBSERVAÇÕES"
+   ],
+   "pagina_pdf": 574,
+   "tamanho": 120,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Observações da autorização prévia",
+   "criticas": [],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "OBSERVAÇÕES-1",
+    "OBSERVAÇÕES-2",
+    "OBSERVAÇÕES-3"
+   ],
+   "pagina_pdf": 574,
+   "tamanho": 32,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Observações impressas no documento (linhas 1 a 3).",
+   "criticas": [],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "ORIGEM-DADOS-AMPLIADOS"
+   ],
+   "pagina_pdf": 575,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Identificador de origem dos dados ampliados do veículo.",
+   "criticas": [
+    "Numérico",
+    "Maior do que zero"
+   ],
+   "valores": [
+    "1 – Autorização de Emissão de CRV – Transação 227",
+    "2 – Batimento de Cadastros"
+   ]
+  },
+  {
+   "nomes": [
+    "ORIGEM-ENDEREÇO",
+    "ORIGEM-ENDEREÇO-ARRENDATÁRIO",
+    "ORIGEM-ENDEREÇO-PROPRIETÁRIO"
+   ],
+   "pagina_pdf": 575,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Identificador de origem do endereço informado.",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": [
+    "0 – Sem atualização do endereço informado",
+    "1 – Autorização de Emissão de CRV – Transação 227",
+    "2 – Batimento de Cadastros",
+    "3 – Atualização de Endereço – Transação 230"
+   ]
+  },
+  {
+   "nomes": [
+    "ORIGEM-INDICACAO-PROPRIEDADE"
+   ],
+   "pagina_pdf": 575,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código que identifica a origem da indicação de propriedade registrada na BIN.",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": [
+    "1– MRE (veículo de representação diplomática)",
+    "2 – Restrição RFB",
+    "3 - Leilão de Veículo"
+   ]
+  },
+  {
+   "nomes": [
+    "ORIGEM-SOLICITAÇÃO-EMISSÃO-CRLV"
+   ],
+   "pagina_pdf": 575,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código que identifica a origem da solicitação de autorização de emissão de CRLV.",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": [
+    "1 – Interno (DETRAN)",
+    "2 – Externo (Não DETRAN)"
+   ]
+  },
+  {
+   "nomes": [
+    "OUTRAS-ALTERAÇÕES-CRV"
+   ],
+   "pagina_pdf": 575,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código que identifica a alteração de algum(ns) dos seguintes atributos do CRV: RNTRC, NOME ANTERIOR, PLACA ANT/UF, OBSERVAÇÕES",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": [
+    "1 – Sem alteração",
+    "2 – Com alteração"
+   ]
+  },
+  {
+   "nomes": [
+    "PARTE-FIXA-TRANSAÇÃO"
+   ],
+   "pagina_pdf": 575,
+   "tamanho": 37,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Conjunto de campos que formam o “protocolo” da transação (vide layout da parte-fixa no manual de informações gerais)",
+   "criticas": [
+    "Cada elemento de dado da parte-fixa tem a sua própria crítica."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "PBT-VEÍCULO"
+   ],
+   "pagina_pdf": 576,
+   "tamanho": 5,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Peso bruto total (em toneladas) de um veículo",
+   "criticas": [
+    "Numérico de 5 posições, sendo 3 inteiros e 2 decimais",
+    "Informado apenas para veículos de carga"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "PBT-VEÍCULO-AUTORIZAÇÃO"
+   ],
+   "pagina_pdf": 576,
+   "tamanho": 5,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Valor do peso bruto total do veículo autorizado a constar no CSV e na próxima emissão de CRV após o processo de inspeção de segurança veicular.",
+   "criticas": [
+    "Numérico. Obrigatoriamente Informado. Deve atender às criticas geradas a partir da tabela de alterações permitidas (vide anexo)."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "PBT-VEÍCULO-BIN"
+   ],
+   "pagina_pdf": 576,
+   "tamanho": 5,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Valor do peso bruto total do veículo, em toneladas, no momento do registro de autorização prévia.",
+   "criticas": [
+    "Numérico de 5 posições, sendo 3 inteiros e duas decimais."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "PBT-VEÍCULO-CSV"
+   ],
+   "pagina_pdf": 576,
+   "tamanho": 5,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Valor inspecionado no CSV e autorizado a constar na próxmia emissão de CRV.",
+   "criticas": [
+    "Numérico de 5 posições, sendo 3 inteiros e uma decimal."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "PLACA-ANTERIOR"
+   ],
+   "pagina_pdf": 576,
+   "tamanho": 7,
+   "formato_literal": "ALFABÉTICO",
+   "formato": "A",
+   "descricao": "Número da placa anterior do veículo.",
+   "criticas": [
+    "Obedecer a um dos formatos:",
+    "AANNN (motocicleta)",
+    "AANNNN (demais veículos)",
+    "AAANNNN (qualquer veículo)"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "PLACA-ANTIGA"
+   ],
+   "pagina_pdf": 576,
+   "tamanho": 6,
+   "formato_literal": "ALFABÉTICO",
+   "formato": "A",
+   "descricao": "Número que identifica externamente um veículo que ainda não recebeu PLACA ÚNICA e pode assumir os formatos: 2 letras e 3 números e 2 letras e 4 números",
+   "criticas": [
+    "Obedecer a um dos formatos:",
+    "AANNN (motocicleta)",
+    "AANNNN (demais veículos)"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "PLACA-ROUBO-FURTO"
+   ],
+   "pagina_pdf": 576,
+   "tamanho": 10,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Número que identifica um veículo roubado/furtado",
+   "criticas": [
+    "Deve satisfazer uma das condições, se NOME-MUNICÍPIO-EMPLACAMENTO e/ou UF-JURISDIÇÃO forem informados:",
+    "Se emplacado no Brasil, ter um dos formatos: AANNN, AANNNN,AAANNNN, AAA9A99 ou AAA99A9;",
+    "Se emplacado no exterior, a placa pode ter qualquer conteúdo."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "PLACA-ÚNICA"
+   ],
+   "pagina_pdf": 577,
+   "tamanho": 7,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Campo que identifica externamente um veículo (a nível nacional). Ele é composto de 3 (três) letras e 4 (quatro) números. Novo modelo de padronização da Placa Veicular : AAA9A99 Críticas: Diferentes de brancos Formato AAANNNN (Antigo) Formato AAA9A99 (Veicular)",
+   "criticas": [],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "POTÊNCIA-VEÍCULO"
+   ],
+   "pagina_pdf": 577,
+   "tamanho": 3,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Potência de um veículo expressa em CV (cavalos a vapor)",
+   "criticas": [
+    "Numérico"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "POTÊNCIA-VEÍCULO-AUTORIZAÇÃO"
+   ],
+   "pagina_pdf": 577,
+   "tamanho": 3,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Valor da potência do veículo autorizado a constar no CSV e na próxima emissão de CRV após o processo de inspeção de segurança veicular.",
+   "criticas": [
+    "Numérico. Obrigatoriamente Informado (exceto para reboque ou semi-reboque). Deve atender às criticas geradas a partir da",
+    "tabela de alterações permitidas (vide anexo)."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "POTÊNCIA-VEÍCULO-BIN"
+   ],
+   "pagina_pdf": 577,
+   "tamanho": 3,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Valor da potência do veículo no momento do registro de autorização prévia.",
+   "criticas": [
+    "Numérico. Valor informado deve ser igual ao cadastrado no registro do veículo na BIN (Ampliada se veiculo emplacado, Fabril",
+    "se veículo em pré-cadastro)."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "POTÊNCIA-VEÍCULO-CSV"
+   ],
+   "pagina_pdf": 577,
+   "tamanho": 3,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Valor inspecionado no CSV e autorizado a constar na próxmia emissão de CRV.",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "PROCEDÊNCIA-VEÍCULO"
+   ],
+   "pagina_pdf": 577,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indica a procedência de fabricação de um veículo (nacional ou estrangeiro)",
+   "criticas": [
+    "Numérico"
+   ],
+   "valores": [
+    "1 – Nacional",
+    "2 – Estrangeiro"
+   ]
+  },
+  {
+   "nomes": [
+    "QTD-AUTORIZAÇÕES-ESCOPOS"
+   ],
+   "pagina_pdf": 577,
+   "tamanho": 3,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Quantidade total de autorizações prévias / escopos associadas ao CSV.",
+   "criticas": [
+    "Numérico"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "QUANTIDADE-OCORRÊNCIAS"
+   ],
+   "pagina_pdf": 577,
+   "tamanho": 2,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Número de ocorrências retornadas na consulta",
+   "criticas": [
+    "Numérico"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "QUANTIDADE-OCORRÊNCIAS-1-POSIÇÃO"
+   ],
+   "pagina_pdf": 578,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Informa a quantidade de ocorrências que foram recuperadas em uma determinada consulta a veículo ou a roubo/furto",
+   "criticas": [
+    "Numérico"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "QUANTIDADE-OCORRÊNCIAS-2-POSIÇÕES"
+   ],
+   "pagina_pdf": 578,
+   "tamanho": 2,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Informa a quantidade de ocorrências que foram recuperadas em uma determinada consulta.",
+   "criticas": [
+    "Numérico"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "QUANTIDADE-RECALL"
+   ],
+   "pagina_pdf": 578,
+   "tamanho": 2,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Quantidade de registros de recall enviados pela montadora para o veículo.",
+   "criticas": [
+    "Máximo de 30"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "QUANTIDADE-REGISTROS"
+   ],
+   "pagina_pdf": 578,
+   "tamanho": 9,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Informa a quantidade total de registros do arquivo.",
+   "criticas": [
+    "Numérico"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "QUANTIDADE-RESTRIÇÕES-ATIVAS"
+   ],
+   "pagina_pdf": 578,
+   "tamanho": 2,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Quantidade de restrições RENAJUD ativas no processo judiciário informado.",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "QUANTIDADE-RESTRIÇÕES-INATIVAS"
+   ],
+   "pagina_pdf": 578,
+   "tamanho": 2,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Quantidade de restrições inativas no processo judiciário informado.",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "RAMAL-TELEFONE-CONTATO"
+   ],
+   "pagina_pdf": 578,
+   "tamanho": 5,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Ramal do telefone de contato do informante do veículo roubado/furtado",
+   "criticas": [],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "TAMANHO-TRANSAÇÃO"
+   ],
+   "pagina_pdf": 578,
+   "tamanho": 4,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indica o tamanho em bytes da transação que está sendo enviada pela UF de origem e/ou BIN",
+   "criticas": [
+    "Numérico",
+    "Maior do que zero"
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "SISTEMA-CONSUMIDOR"
+   ],
+   "pagina_pdf": 578,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indicador de sistema consumidor de autorização prévia",
+   "criticas": [
+    "Numérico"
+   ],
+   "valores": [
+    "1 - SISCSV",
+    "2 - SISLV"
+   ]
+  },
+  {
+   "nomes": [
+    "TELEFONE-CONTATO"
+   ],
+   "pagina_pdf": 579,
+   "tamanho": 9,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Número do telefone do contato referente a ocorrência de alarme ou roubo/furto.",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "TIPO-ATUALIZACAO-IDENTIF-RECALL"
+   ],
+   "pagina_pdf": 579,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Identifica o tipo atualização do recall.",
+   "criticas": [
+    "Numérico"
+   ],
+   "valores": [
+    "1 – Inclusão",
+    "2 – Alteração",
+    "3 – Exclusão"
+   ]
+  },
+  {
+   "nomes": [
+    "TIPO-AUTORIZAÇÃO"
+   ],
+   "pagina_pdf": 579,
+   "tamanho": 1,
+   "formato_literal": "ALFANUMERICO",
+   "formato": "AN",
+   "descricao": "Identificação do tipo de autorização de alteração ou fabricação de veículo",
+   "criticas": [
+    "Alfabético. Dentro do escopo de valores esperados."
+   ],
+   "valores": [
+    "M – Modificação,",
+    "T – Transformação,",
+    "F – Fabricação artesanal,",
+    "S – Recuperação de Sinistro"
+   ]
+  },
+  {
+   "nomes": [
+    "TIPO-CONDICIONALIDADE-TRANSAÇÃO"
+   ],
+   "pagina_pdf": 579,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indica a condição de execução da transação (informada pela UF geradora da transação) ou seja, se ela será ou não executada com restrições.",
+   "criticas": [
+    "Numérico"
+   ],
+   "valores": [
+    "1 - Executa sem restrição (transação que não contém nenhum tipo de restrição).",
+    "Para roubo/furto esta transação será tratada como uma consulta, se o veículo estiver cadastrado na BIN.",
+    "2 - Executa com restrição(executa a transação mesmo que ela tenha restrições)",
+    "3 - Realiza uma confirmação(transações que por ventura precisem de uma confirmação dos dados que foram solicitados). Este TIPO DE",
+    "CONDICIONALIDADE só é utilizado em transações de roubo/furto, quando a ocorrência não necessitar uma consulta prévia à BIN."
+   ]
+  },
+  {
+   "nomes": [
+    "TIPO-CRV"
+   ],
+   "pagina_pdf": 579,
+   "tamanho": 1,
+   "formato_literal": "ALFABÉTICO",
+   "formato": "A",
+   "descricao": "Tipo de Certificado de Registro do Veículo",
+   "criticas": [
+    "Deve ser igual a A, V ou em BRANCO."
+   ],
+   "valores": [
+    "A = Certificado azul",
+    "V = Certificado verde",
+    "BRANCO = Sem informação"
+   ]
+  },
+  {
+   "nomes": [
+    "TIPO-CVE"
+   ],
+   "pagina_pdf": 579,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Tipo de Comunicação de Venda Eletrônica.",
+   "criticas": [
+    "Numérico. Valor válido, conforme tabela abaixo."
+   ],
+   "valores": [
+    "1 – Cartório",
+    "2 – Baixa de Leasing – Comprador Arrendatário",
+    "3 – Baixa de Leasing – Comprador Terceiro",
+    "4 – Leilão de Instituição Financeira – Comprador Arrematante",
+    "5 – Contratação de Leasing – Comprador Instituição Financeira",
+    "6 – Outras Operações de Financiamento – Comprador Terceiro"
+   ]
+  },
+  {
+   "nomes": [
+    "TIPO-DECLARAÇÃO"
+   ],
+   "pagina_pdf": 580,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indica o tipo de declaração existente para um veículo.",
+   "criticas": [
+    "Numérico"
+   ],
+   "valores": [
+    "1 - Roubado",
+    "2 - Furtado"
+   ]
+  },
+  {
+   "nomes": [
+    "TIPO-DESTINAÇÃO"
+   ],
+   "pagina_pdf": 580,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indica o tipo de destinação existente para um veículo.",
+   "criticas": [
+    "Numérico"
+   ],
+   "valores": [
+    "1 - Leilão",
+    "2 - Incorporação",
+    "3 - Doação",
+    "4 - Destruição"
+   ]
+  },
+  {
+   "nomes": [
+    "TIPO-DOCUMENTO-ARRENDATÁRIO",
+    "TIPO-DOCUMENTO-COMPRADOR",
+    "TIPO-DOCUMENTO-DESTINADO",
+    "TIPO-DOCUMENTO-DETENTOR",
+    "TIPO-DOCUMENTO-PROPRIETÁRIO"
+   ],
+   "pagina_pdf": 580,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Qualifica o tipo de documento de identificação informado.",
+   "erro_do_manual": "No manual, nome e formato estão trocados ('Nome-Dado: NUMÉRICO'; os nomes vêm em 'Formato').",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": [
+    "1 - CPF",
+    "2 - CNPJ"
+   ]
+  },
+  {
+   "nomes": [
+    "TIPO-DOCUMENTO-FATURADO"
+   ],
+   "pagina_pdf": 580,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indica se o veículo foi futurado para uma pessoa física ou jurídica",
+   "criticas": [
+    "Numérico"
+   ],
+   "valores": [
+    "1 - Pessoa física",
+    "2 - Pessoa jurídica",
+    "3 - Outros"
+   ]
+  },
+  {
+   "nomes": [
+    "TIPO-DOCUMENTO-IMPORTADOR"
+   ],
+   "pagina_pdf": 580,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Qualifica o importador do veículo",
+   "criticas": [
+    "Numérico"
+   ],
+   "valores": [
+    "0 - Sem informação",
+    "1 - CPF",
+    "2 - CNPJ"
+   ]
+  },
+  {
+   "nomes": [
+    "TIPO-DOCUMENTO-INFORMANTE"
+   ],
+   "pagina_pdf": 581,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indicador do tipo de documento apresentado pelo informante do veículo roubado/furtado",
+   "criticas": [
+    "Numérico"
+   ],
+   "valores": [
+    "1 - CPF",
+    "2 - CNPJ",
+    "3 - Carteira de identidade",
+    "4 - Carteira de trabalho",
+    "5 - Passaporte",
+    "6 - Carteira de Habilitação",
+    "7 - Título de eleitor",
+    "9 - Outros"
+   ]
+  },
+  {
+   "nomes": [
+    "TIPO-DOCUMENTO-POSSUIDOR"
+   ],
+   "pagina_pdf": 581,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indicador do tipo de documento do possuidor do veículo Críticas: Numérico",
+   "criticas": [],
+   "valores": [
+    "1 - CPF",
+    "2 - CNPJ"
+   ]
+  },
+  {
+   "nomes": [
+    "TIPO-DOC-PROPRIETÁRIO-INDICADO"
+   ],
+   "pagina_pdf": 581,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Qualifica o tipo de documento de identificação do proprietário de veículo indicado pelo MRE, Restrição RFB ou Leilão de Veículo",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": [
+    "1 - CPF",
+    "2 - CNPJ"
+   ]
+  },
+  {
+   "nomes": [
+    "TIPO-EVENTO-CSV"
+   ],
+   "pagina_pdf": 581,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Tipo de Evento no sistema SISCSV que ocasionou a informação de CSV ao DETRAN.",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": [
+    "1 - Emissão de CSV",
+    "2 - Cancelamento de CSV"
+   ]
+  },
+  {
+   "nomes": [
+    "TIPO-LANÇAMENTO"
+   ],
+   "pagina_pdf": 581,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Indica o tipo de lançamento que se está realizando na transação.",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": [
+    "1 - Registro Normal",
+    "2 - Cancelamento de Registro"
+   ]
+  },
+  {
+   "nomes": [
+    "TIPO-OPERACAO"
+   ],
+   "pagina_pdf": 581,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Código que identifica o tipo da operação da transação.",
+   "criticas": [
+    "Numérico"
+   ],
+   "valores": [
+    "1 – Cancelamento",
+    "2 - Finalização"
+   ]
+  },
+  {
+   "nomes": [
+    "TIPO-OPERAÇÃO-IMPORTAÇÃO-VEÍCULO"
+   ],
+   "pagina_pdf": 582,
+   "tamanho": 2,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "",
+   "criticas": [],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "TIPO-REGISTRO"
+   ],
+   "pagina_pdf": 582,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Informa o tipo de registro do arquivo",
+   "criticas": [
+    "Numérico"
+   ],
+   "valores": [
+    "0 - INICIAL",
+    "1 - DETALHE",
+    "9 - FINAL"
+   ]
+  },
+  {
+   "nomes": [
+    "TIPO-REMARCAÇÃO-CHASSI"
+   ],
+   "pagina_pdf": 582,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Informa se o veículo tem chassi remarcado.",
+   "criticas": [
+    "Numérico"
+   ],
+   "valores": [
+    "1 - REGRAVADO",
+    "2 - NORMAL"
+   ]
+  },
+  {
+   "nomes": [
+    "TIPO-RESTRIÇÃO-RENAJUD"
+   ],
+   "pagina_pdf": 582,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Tipo de restrição judicial RENAJUD.",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": [
+    "Pertencer à tabela de tipos de restrição RENAJUD do sistema RENAVAM."
+   ]
+  },
+  {
+   "nomes": [
+    "TIPO-RETORNO"
+   ],
+   "pagina_pdf": 582,
+   "tamanho": 1,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Informa o tipo de retorno que se está sendo formatado.",
+   "criticas": [
+    "Numérico. Valor válido."
+   ],
+   "valores": [
+    "1 - RT01",
+    "2 - RT02",
+    "3 – RT03"
+   ]
+  },
+  {
+   "nomes": [
+    "TRANSAÇÃO"
+   ],
+   "pagina_pdf": 582,
+   "tamanho": 535,
+   "formato_literal": "ALFANUMÉRICO",
+   "formato": "AN",
+   "descricao": "Dados da transação que foi retirada do reenvio automático e foi gravada em arquivo para o destinatário da transação.",
+   "criticas": [],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "TIPO-SITUAÇÃO-VEÍCULO"
+   ],
+   "pagina_pdf": 582,
+   "tamanho": 1,
+   "formato_literal": "ALFABÉTICO",
+   "formato": "A",
+   "descricao": "Informa se o veículo está ou não em circulação.",
+   "criticas": [
+    "Alfabético. Deve ser igual a \"S\" ou \"N\"."
+   ],
+   "valores": [
+    "S - Em circulação",
+    "N - Baixado"
+   ]
+  },
+  {
+   "nomes": [
+    "UF-ATUALIZAÇÃO-DADOS-AMPLIADOS"
+   ],
+   "pagina_pdf": 583,
+   "tamanho": 2,
+   "formato_literal": "ALFABÉTICO",
+   "formato": "A",
+   "descricao": "Sigla da Unidade da Federação que originou a atualização dos dados ampliados. Se a origem dos dados ampliados for a Autorização de Emissão de CRV, será informada a UF que solicitou a emissão do CRV. Se a origem dos dados ampliados for o Batimento, será informada a UF de Jurisdição que atualizou os dados no batimento.",
+   "criticas": [
+    "Pertencer à tabela de Unidades da Federação."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "UF-ANTERIOR"
+   ],
+   "pagina_pdf": 583,
+   "tamanho": 2,
+   "formato_literal": "ALFABÉTICO",
+   "formato": "A",
+   "descricao": "Sigla da Unidade da Federação de jurisdição a qual pertencia o veículo antes da jurisdição atual.",
+   "criticas": [
+    "Pertencer à tabela de Unidades da Federação."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "UF-BOLETIM-OCORRÊNCIA"
+   ],
+   "pagina_pdf": 583,
+   "tamanho": 2,
+   "formato_literal": "ALFABÉTICO",
+   "formato": "A",
+   "descricao": "Sigla da Unidade da Federação do Órgão de Segurança onde foi registrada a ocorrência de Roubo/Furto.",
+   "criticas": [
+    "Pertencer à tabela de UFs."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "UF-CANCELAMENTO-PIVE"
+   ],
+   "pagina_pdf": 583,
+   "tamanho": 2,
+   "formato_literal": "ALFABÉTICO",
+   "formato": "A",
+   "descricao": "Sigla da Unidade da Federação que cancelou a PIVE.",
+   "criticas": [
+    "Pertencer à tabela de Unidades da Federação."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "UF-DESTINO"
+   ],
+   "pagina_pdf": 583,
+   "tamanho": 2,
+   "formato_literal": "ALFABÉTICO",
+   "formato": "A",
+   "descricao": "Sigla da Unidade da Federação de DESTINO do veículo (para a qual o veículo será transferido).",
+   "criticas": [
+    "Pertencer à tabela de UFs."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "UF-DESTINO-FATURAMENTO"
+   ],
+   "pagina_pdf": 583,
+   "tamanho": 2,
+   "formato_literal": "ALFABÉTICO",
+   "formato": "A",
+   "descricao": "Sigla da Unidade da Federação para onde o veículo foi faturado.",
+   "criticas": [
+    "Pertencer à tabela de UFs."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "UF-DESTINO-TRANSMISSÃO"
+   ],
+   "pagina_pdf": 583,
+   "tamanho": 2,
+   "formato_literal": "ALFABÉTICO",
+   "formato": "A",
+   "descricao": "Sigla da Unidade da Federação (da Base estadual) para a qual está sendo transmitida a transação. OBS.: Quando a transmissão for para a Base RENAVAM (BIN), utilizar a sigla BR.",
+   "criticas": [
+    "Pertencer à tabela de UFs."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "UF-EMISSÃO-CRV"
+   ],
+   "pagina_pdf": 583,
+   "tamanho": 2,
+   "formato_literal": "ALFABÉTICO",
+   "formato": "A",
+   "descricao": "Sigla da Unidade da Federação que expediu o CRV.",
+   "criticas": [
+    "Pertencer à tabela de Unidades da Federação."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "UF-GRAVAÇÃO-PIVE"
+   ],
+   "pagina_pdf": 583,
+   "tamanho": 2,
+   "formato_literal": "ALFABÉTICO",
+   "formato": "A",
+   "descricao": "Sigla da Unidade da Federação que gravou a PIVE.",
+   "criticas": [
+    "Pertencer à tabela de Unidades da Federação."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "UF-IMÓVEL-ARRENDATÁRIO",
+    "UF-IMÓVEL-COMPRADOR",
+    "UF-IMÓVEL-DESTINADO",
+    "UF-IMÓVEL-DETENTOR",
+    "UF-IMÓVEL-PROPRIETÁRIO"
+   ],
+   "pagina_pdf": 584,
+   "tamanho": 2,
+   "formato_literal": "ALFABÉTICO",
+   "formato": "A",
+   "descricao": "Sigla da Unidade da Federação onde está localizado o imóvel do endereço informado.",
+   "criticas": [
+    "Pertencer à tabela de Unidades da Federação."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "UF-JURISDIÇÃO"
+   ],
+   "pagina_pdf": 584,
+   "tamanho": 2,
+   "formato_literal": "ALFABÉTICO",
+   "formato": "A",
+   "descricao": "Sigla da Unidade da Federação onde o veículo está registrado.",
+   "criticas": [
+    "Pertencer à tabela da UFs."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "UF-JURISDIÇÃO-DESTINO"
+   ],
+   "pagina_pdf": 584,
+   "tamanho": 2,
+   "formato_literal": "ALFABÉTICO",
+   "formato": "A",
+   "descricao": "Sigla da Unidade da Federação para onde o veículo será transferido.",
+   "criticas": [
+    "Pertencer à tabela de UFs."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "UF-JURISDIÇÃO-ORIGEM"
+   ],
+   "pagina_pdf": 584,
+   "tamanho": 2,
+   "formato_literal": "ALFABÉTICO",
+   "formato": "A",
+   "descricao": "Sigla da Unidade da Federação de onde o veículo será transferido (UF de jurisdição atual).",
+   "criticas": [
+    "Pertencer à tabela da UFs."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "UF-ORIGEM-TRANSAÇÃO"
+   ],
+   "pagina_pdf": 584,
+   "tamanho": 2,
+   "formato_literal": "ALFABÉTICO",
+   "formato": "A",
+   "descricao": "Sigla da Unidade da Federação (da Base Estadual) que iniciou a transação (não se altera nunca). OBS.: Quando a ORIGEM-TRANSAÇÃO for à Base RENAVAM (BIN), a Sigla será BR.",
+   "criticas": [
+    "Pertencer à tabela de UFs."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "UF-ORIGEM-TRANSMISSÃO"
+   ],
+   "pagina_pdf": 584,
+   "tamanho": 2,
+   "formato_literal": "ALFABÉTICO",
+   "formato": "A",
+   "descricao": "Sigla da Unidade da Federação (da Base Estadual) que está enviando a transação em um determinado momento. OBS.: Quando a ORIGEM-TRANSMISSÃO for a Base RENAVAM (BIN), a Sigla será BR",
+   "criticas": [
+    "Pertencer à tabela de UFs."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "VALIDADE-LICENCIAMENTO"
+   ],
+   "pagina_pdf": 584,
+   "tamanho": 6,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Mês de validade do CRLV, segundo a tabela de licenciamento da UF de jurisdição.",
+   "criticas": [
+    "Numérico."
+   ],
+   "valores": [
+    "Formato MMAAAA."
+   ]
+  },
+  {
+   "nomes": [
+    "VALOR-DÉBITO-DPVAT"
+   ],
+   "pagina_pdf": 584,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Valor do débito de DPVAT existente sobre o veículo na Base Estadual.",
+   "criticas": [
+    "Numérico.",
+    "Considerar 2 decimais."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "VALOR-DÉBITO-IPVA"
+   ],
+   "pagina_pdf": 585,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Valor do débito de IPVA existente sobre o veículo na Base Estadual.",
+   "criticas": [
+    "Numérico.",
+    "Considerar 2 decimais."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "VALOR-DÉBITO-LICENCIAMENTO"
+   ],
+   "pagina_pdf": 585,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Valor do débito de licenciamento existente sobre o veículo na Base Estadual.",
+   "criticas": [
+    "Numérico.",
+    "Considerar 2 decimais."
+   ],
+   "valores": []
+  },
+  {
+   "nomes": [
+    "VALOR-DÉBITO-MULTAS"
+   ],
+   "pagina_pdf": 585,
+   "tamanho": 8,
+   "formato_literal": "NUMÉRICO",
+   "formato": "N",
+   "descricao": "Valor do débito de multas existente sobre o veículo na Base Estadual.",
+   "criticas": [
+    "Numérico.",
+    "Considerar 2 decimais."
+   ],
+   "valores": []
+  }
+ ],
+ "comparacao_com_dicionario_renainf": {
+  "elementos_renainf": 209,
+  "nomes_em_comum": 34,
+  "divergencias_de_tamanho_ou_formato": [
+   {
+    "elemento": "NÚMERO-PROCESSO",
+    "renainf": {
+     "tamanho": "20",
+     "formato": "ALFANUMÉRICO",
+     "pagina": 191
+    },
+    "renavam": {
+     "tamanho": 30,
+     "formato": "ALFABÉTICO",
+     "pagina_pdf": 573
+    }
+   },
+   {
+    "elemento": "NÚMERO-SEQUENCIAL-TRANSAÇÃO",
+    "renainf": {
+     "tamanho": "6",
+     "formato": "NUMÉRICO",
+     "pagina": 192
+    },
+    "renavam": {
+     "tamanho": 4,
+     "formato": "NUMÉRICO",
+     "pagina_pdf": 574
+    }
+   },
+   {
+    "elemento": "UF-DESTINO-TRANSMISSÃO",
+    "renainf": {
+     "tamanho": "2",
+     "formato": "ALFANUMÉRICO",
+     "pagina": 200
+    },
+    "renavam": {
+     "tamanho": 2,
+     "formato": "ALFABÉTICO",
+     "pagina_pdf": 583
+    }
+   },
+   {
+    "elemento": "UF-ORIGEM-TRANSAÇÃO",
+    "renainf": {
+     "tamanho": "2",
+     "formato": "ALFANUMÉRICO",
+     "pagina": 202
+    },
+    "renavam": {
+     "tamanho": 2,
+     "formato": "ALFABÉTICO",
+     "pagina_pdf": 584
+    }
+   },
+   {
+    "elemento": "UF-ORIGEM-TRANSMISSÃO",
+    "renainf": {
+     "tamanho": "2",
+     "formato": "ALFANUMÉRICO",
+     "pagina": 202
+    },
+    "renavam": {
+     "tamanho": 2,
+     "formato": "ALFABÉTICO",
+     "pagina_pdf": 584
+    }
+   }
+  ],
+  "nota": "Comparação por nome normalizado (sem acentos/caixa). Para o mock vale sempre o dicionário do Manual RENAINF."
+ }
+}

@@ -1,0 +1,477 @@
+{
+ "fonte": "Manual de Sistema RENAVAM – Manual de Usuário DETRAN, versão de 31/05/2019 (cópia não oficial)",
+ "transacao": "959",
+ "titulo": "Transação 959 - Consulta Principal Condutor",
+ "texto": [
+  "Versão: 1.0.0 - Em discussão: Grupo de trabalho Veicular",
+  "Objetivo",
+  "Exibir os dados do Principal Condutor do Veículo.",
+  "Fluxo de dados",
+  "Para consultar os dados do principal condutor a UF deve encaminhar uma transação EV01.2",
+  "Havendo inconsistências, a BIN retornará o RT01.",
+  "Se houver apenas 1 registro encontrado, a BIN retornará o RT02 informando os dados do Principal Condutor.",
+  "Se houver mais de 1 registro encontrado, a BIN retornará o RT03 informando os dados encontrados.",
+  "Consistências",
+  "N/A.",
+  "Observações",
+  "N/A"
+ ],
+ "layouts": {
+  "EV01": {
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "marcas_x": 1,
+     "formato": "AN",
+     "elemento": "parte-fixa-transação"
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 44,
+     "tamanho": 7,
+     "marcas_x": 0,
+     "formato": "AN",
+     "elemento": "placa-única",
+     "obs": [
+      "1"
+     ]
+    },
+    {
+     "pos_ini": 45,
+     "pos_fim": 55,
+     "tamanho": 11,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "código-RENAVAM",
+     "obs": [
+      "1"
+     ]
+    },
+    {
+     "pos_ini": 56,
+     "pos_fim": 76,
+     "tamanho": 21,
+     "marcas_x": 0,
+     "formato": "AN",
+     "elemento": "código-identificação-veículo",
+     "obs": [
+      "1"
+     ]
+    },
+    {
+     "pos_ini": 77,
+     "pos_fim": 86,
+     "tamanho": 11,
+     "marcas_x": 0,
+     "formato": "AN",
+     "elemento": "cpf-principal-condutor",
+     "erro_do_manual": "posições 77–86 somam 10, mas o tamanho declarado é 11; os campos seguintes começam em 87. O manual do RENAINF (p. 53) repete o mesmo erro."
+    },
+    {
+     "pos_ini": 87,
+     "pos_fim": 88,
+     "tamanho": 2,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "estado-indicação-principal-condutor",
+     "obs": [
+      "2"
+     ]
+    },
+    {
+     "pos_ini": 89,
+     "pos_fim": 96,
+     "tamanho": 8,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "data-vigência",
+     "obs": [
+      "3"
+     ]
+    }
+   ],
+   "tamanho_ultimo": 96
+  },
+  "RT01": {
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "marcas_x": 1,
+     "formato": "AN",
+     "elemento": "parte-fixa-transação"
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "marcas_x": 1,
+     "formato": "N",
+     "elemento": "código-retorno-execução"
+    }
+   ],
+   "tamanho_ultimo": 40
+  },
+  "RT02": {
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "marcas_x": 1,
+     "formato": "AN",
+     "elemento": "parte-fixa-transação"
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "marcas_x": 1,
+     "formato": "N",
+     "elemento": "código-retorno-execução"
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 47,
+     "tamanho": 7,
+     "marcas_x": 1,
+     "formato": "AN",
+     "elemento": "placa-única"
+    },
+    {
+     "pos_ini": 48,
+     "pos_fim": 58,
+     "tamanho": 11,
+     "marcas_x": 1,
+     "formato": "N",
+     "elemento": "código-renavam"
+    },
+    {
+     "pos_ini": 59,
+     "pos_fim": 79,
+     "tamanho": 21,
+     "marcas_x": 1,
+     "formato": "AN",
+     "elemento": "código-identificação-veículo"
+    },
+    {
+     "pos_ini": 80,
+     "pos_fim": 80,
+     "tamanho": 1,
+     "marcas_x": 2,
+     "formato": "N",
+     "elemento": "tipo-documento-possuidor",
+     "obs": [
+      "4"
+     ]
+    },
+    {
+     "pos_ini": 81,
+     "pos_fim": 94,
+     "tamanho": 14,
+     "marcas_x": 1,
+     "formato": "AN",
+     "elemento": "número-identificação-possuidor"
+    },
+    {
+     "pos_ini": 95,
+     "pos_fim": 134,
+     "tamanho": 40,
+     "marcas_x": 1,
+     "formato": "AN",
+     "elemento": "nome-possuidor"
+    },
+    {
+     "pos_ini": 135,
+     "pos_fim": 145,
+     "tamanho": 11,
+     "marcas_x": 1,
+     "formato": "AN",
+     "elemento": "cpf-principal-condutor"
+    },
+    {
+     "pos_ini": 146,
+     "pos_fim": 156,
+     "tamanho": 11,
+     "marcas_x": 1,
+     "formato": "AN",
+     "elemento": "número-registro-CNH"
+    },
+    {
+     "pos_ini": 157,
+     "pos_fim": 160,
+     "tamanho": 4,
+     "marcas_x": 1,
+     "formato": "AN",
+     "elemento": "categoria-CNH"
+    },
+    {
+     "pos_ini": 161,
+     "pos_fim": 200,
+     "tamanho": 40,
+     "marcas_x": 1,
+     "formato": "AN",
+     "elemento": "nome-principal-condutor"
+    },
+    {
+     "pos_ini": 201,
+     "pos_fim": 206,
+     "tamanho": 6,
+     "marcas_x": 1,
+     "formato": "AN",
+     "elemento": "número-autorização"
+    },
+    {
+     "pos_ini": 207,
+     "pos_fim": 208,
+     "tamanho": 2,
+     "marcas_x": 1,
+     "formato": "N",
+     "elemento": "estado-indicação-principal-condutor",
+     "obs": [
+      "5"
+     ]
+    },
+    {
+     "pos_ini": 209,
+     "pos_fim": 222,
+     "tamanho": 14,
+     "marcas_x": 1,
+     "formato": "N",
+     "elemento": "data-hora-ativação",
+     "obs": [
+      "6"
+     ]
+    },
+    {
+     "pos_ini": 223,
+     "pos_fim": 236,
+     "tamanho": 14,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "data-hora-exclusão",
+     "obs": [
+      "6",
+      "7"
+     ]
+    },
+    {
+     "pos_ini": 237,
+     "pos_fim": 238,
+     "tamanho": 2,
+     "marcas_x": 1,
+     "formato": "N",
+     "elemento": "motivo-exclusão-principal-condutor",
+     "obs": [
+      "7",
+      "8"
+     ]
+    }
+   ],
+   "grupos": [
+    "Dados Veículo",
+    "Dados do Principal Condutor"
+   ],
+   "tamanho_ultimo": 238
+  },
+  "RT03": {
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "marcas_x": 1,
+     "formato": "AN",
+     "elemento": "parte-fixa-transação"
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "marcas_x": 2,
+     "formato": "N",
+     "elemento": "código-retorno-execução"
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 42,
+     "tamanho": 2,
+     "marcas_x": 1,
+     "formato": "N",
+     "elemento": "quantidade-de-ocorrências"
+    },
+    {
+     "pos_ini": 43,
+     "pos_fim": 49,
+     "tamanho": 7,
+     "marcas_x": 1,
+     "formato": "AN",
+     "elemento": "placa-única"
+    },
+    {
+     "pos_ini": 50,
+     "pos_fim": 60,
+     "tamanho": 11,
+     "marcas_x": 1,
+     "formato": "N",
+     "elemento": "código-renavam"
+    },
+    {
+     "pos_ini": 61,
+     "pos_fim": 81,
+     "tamanho": 21,
+     "marcas_x": 1,
+     "formato": "AN",
+     "elemento": "código-identificação-veículo"
+    },
+    {
+     "pos_ini": 82,
+     "pos_fim": 82,
+     "tamanho": 1,
+     "marcas_x": 2,
+     "formato": "N",
+     "elemento": "tipo-documento-possuidor",
+     "obs": [
+      "6"
+     ]
+    },
+    {
+     "pos_ini": 83,
+     "pos_fim": 96,
+     "tamanho": 14,
+     "marcas_x": 1,
+     "formato": "AN",
+     "elemento": "número-identificação-possuidor"
+    },
+    {
+     "pos_ini": 97,
+     "pos_fim": 107,
+     "tamanho": 11,
+     "marcas_x": 0,
+     "formato": "AN",
+     "elemento": "cpf-principal-condutor",
+     "obs": [
+      "9"
+     ]
+    },
+    {
+     "pos_ini": 108,
+     "pos_fim": 109,
+     "tamanho": 2,
+     "marcas_x": 1,
+     "formato": "N",
+     "elemento": "estado-indicação",
+     "obs": [
+      "5",
+      "9"
+     ]
+    },
+    {
+     "pos_ini": 110,
+     "pos_fim": 123,
+     "tamanho": 14,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "data-hora-ativação",
+     "obs": [
+      "6",
+      "9"
+     ]
+    },
+    {
+     "pos_ini": 124,
+     "pos_fim": 137,
+     "tamanho": 14,
+     "marcas_x": 0,
+     "formato": "N",
+     "elemento": "data-hora-exclusão",
+     "obs": [
+      "6",
+      "7",
+      "9"
+     ]
+    },
+    {
+     "pos_ini": 138,
+     "pos_fim": 139,
+     "tamanho": 2,
+     "marcas_x": 1,
+     "formato": "N",
+     "elemento": "motivo-exclusão",
+     "obs": [
+      "7",
+      "8",
+      "9"
+     ]
+    }
+   ],
+   "grupos": [
+    "Dados Veículo",
+    "Dados do Principal Condutor"
+   ],
+   "tamanho_ultimo": 139
+  }
+ },
+ "codigos_retorno": [
+  {
+   "codigo": "000",
+   "mensagem": "Transação ou atualização efetuada",
+   "observacao": null
+  },
+  {
+   "codigo": "001",
+   "mensagem": "Nenhum registro encontrado",
+   "observacao": null
+  },
+  {
+   "codigo": "003",
+   "mensagem": "Existem mais registros/ocorrências do que o previsto para essa consulta",
+   "observacao": null
+  },
+  {
+   "codigo": "023",
+   "mensagem": "Estado Indicação Principal Condutor Inválido",
+   "observacao": null
+  },
+  {
+   "codigo": "056",
+   "mensagem": "Placa inválida",
+   "observacao": null
+  },
+  {
+   "codigo": "065",
+   "mensagem": "Código RENAVAM inválido",
+   "observacao": null
+  },
+  {
+   "codigo": "077",
+   "mensagem": "Chassi (VIN) inválido",
+   "observacao": null
+  },
+  {
+   "codigo": "209",
+   "mensagem": "Data para consulta inválida",
+   "observacao": null
+  },
+  {
+   "codigo": "223",
+   "mensagem": "Argumento de pesquisa inválido ou não informado",
+   "observacao": null
+  }
+ ],
+ "nota": "Extração automática da camada de texto. \"marcas_x\" = quantas marcas X havia nas colunas Obriga./Tabelado (0, 1 ou 2); com 1 marca a extração não distingue a coluna — conferir no PDF. As observações numeradas foram agrupadas por capítulo (na extração, as notas de rodapé de todos os layouts saem juntas).",
+ "observacoes_de_layout": [
+  "1. É obrigatória a informação de ao menos um dos 3 campos (chassi / placa / renavam). ↩",
+  "2. Estado Indicação do Principal Condutor para busca informar: ↩ 0 : Pesquisar todos os registros 1 : Pesquisar Somente os registros Ativos",
+  "3. Caso preenchido, o formato obrigatório deve ser igual AAAAMMDD. ↩",
+  "4. Qualifica o tipo de documento de identificação informado. Somente são permitidos 1-CPF ou 2-CNPJ. ↩",
+  "5. Estado-indicado do principal condutor, conforme dicionário de dados ↩",
+  "6. Data-Hora no formato AAAAMMDDHHMMSS. ↩",
+  "7. Campos preenchidos somente se o principal condutor estiver com o Estado-indicado 2 : Excluido. ↩",
+  "8. Motivo de exclusão do principal condutor, conforme Tabela de Motivos de Exclusão de Principal Condutor ↩",
+  "9. RT03 - Grupo dos dados do Principal Condutor, repete até 7 vezes ↩ Caso Retorne 2 registros, o tamanho da RT03 será 189. Para cada registro adicional há um aumento de 46 bytes."
+ ]
+}

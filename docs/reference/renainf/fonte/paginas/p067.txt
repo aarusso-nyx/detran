@@ -1,0 +1,62 @@
+                                                                                                     Códigos de retorno de execução - 411
+
+
+                                                                             Data-adesão-Infrator-Abordado/         Indicado-
+                                                                             SNE
+ 493            496        04        X                    N                  Hora-Adesão-Infrator-      Abordado/Indicado- 7
+                                                                             SNE
+ 497            497        01        X           X        N                  Indicador-Adesão-OA-SNE                             6
+ Indicador-Exigibilidade
+ 498            498        1         X           X        N                  Indicador-exigibilidade
+
+ Observações
+
+ 1 – Serão informados os dados atuais do veículo existentes no Sistema RENAVAM.
+
+ 2 – Serão informados os dados atuais do possuidor do veículo no Sistema RENAVAM.
+
+ 3 – Serão informados os dados da CNH do possuidor, caso a infração seja de condutor e o possuidor tenha
+ habilitação registrada no Sistema RENACH.
+
+ 4 – Retorna:
+
+  • 0 - Para documento SEM opção ao SNE
+
+  • 1 - Para documento COM opção ao SNE
+
+  • 2 – Para documento com CANCELAMENTO de opção ao SNE
+
+ 5 – Retorna:
+
+  • “00000000” documento SEM opção ao SNE
+
+  • Retorna data válida para documentos com opção ou cancelamento de opção ao SNE.
+
+ 6 – Informa se a adesão do Órgão Autuador ao SNE está ativa:
+
+  • 0 – Não
+
+  • 1 – Sim
+
+ 7 – Caso o Código da Infração seja 6831-0, Excesso de Peso, e o Embarcador/Transportador tenha sido informado/
+ indicado, será retornado a Adesão do Embarcador/Transportador.
+
+ 8 - Caso Código de Infração for 7820-0, deverá informar 0.
+
+
+Códigos de retorno de execução - 411
+
+ Código Mensagem                                                                                                                  Obs
+   000   Transação ou atualização efetuada
+   003   Existem mais registros/ocorrências do que previsto para esta consulta
+   041   Veículo não cadastrado na BIN                                                                                               1
+   151   Órgão autuador inválido/não informado
+   152   Órgão autuador não cadastrado
+   153   Número do auto de infração não informado
+   154   Código de infração inválido/não informado
+   155   Código de infração não cadastrado
+   156   UF do órgão autuador inválida/não informada
+
+
+
+                                                          - 67/250 -                                                          serpro.gov.br

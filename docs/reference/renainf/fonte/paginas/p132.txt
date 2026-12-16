@@ -1,0 +1,58 @@
+                                                                                                        Códigos de retorno de execução - 431
+
+
+ 116             235           120                              AN              Observações-sobre-repasse
+ 236             236           1         X                      N               Tipo-lançamento
+
+
+Retorno 431 (RT02)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados               Obs.
+ 1               37            37        X                      AN              Parte-fixa-transação
+ 38              40            3         X                      N               Código-retorno-execução
+ 41              42            2         X           X          AN              UF-jurisdição-veículo
+ 43              52            10        X                      AN              Identificação-repasse
+ 53              63            11        X                      N               Código-RENAINF
+
+
+
+Códigos de retorno de execução - 431
+
+ Código Mensagem                                                                    Obs
+     000   Transação ou atualização efetuada                                        1
+     151   Órgão autuador inválido/não informado
+     152   Órgão autuador não cadastrado
+     187   Tipo de lançamento inválido/não informado
+     208   Indicador da tabela de contas do órgão autuador inválido/não informado
+     229   UF de jurisdição do veículo inválida/não informada
+     255   Código RENAINF inválido/não informado
+     271   Cancelamento registro não existente no RENAINF
+     288   UF origem da transação diferente da UF de jurisdição do veículo
+     289   Identificação do repasse não informada
+     291   Data do repasse inválida/não informada
+     298   Valor repassado inválido/não informado
+     300   Identificação de repasse não registrada
+     301   Infração não registrada como paga
+     302   Registro de infração repassada em duplicidade                            3
+     303   Infração já registrada em outro repasse                                  2
+     304   Valor recolhido para o FUNSET inválido/não informado
+     305   Valor recolhido para o DETRAN inválido/não informado
+     306   Valor recolhido para o DENATRAN inválido/não informado
+     307   Data de repasse da infração diferente da data do repasse total
+     325   Informações de Conta inválidas para órgão autuador federal
+     357   Data Pagamento da infração fora do limite para uso desta transação
+
+
+Observações
+
+ 1. Código de retorno esperado da UF do órgão autuador.
+
+ 2. Não será criticado nas transações com condicionalidade ‘2’.
+
+ 3. Se a UF do órgão autuador responder com este código de retorno da execução, a transação será finalizada e a data
+     de aceite na BINIT será atualizada.
+
+
+
+
+                                                             - 132/250 -                                                         serpro.gov.br

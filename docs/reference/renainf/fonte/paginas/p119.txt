@@ -1,0 +1,61 @@
+                                                                                                                             Lay-outs
+
+
+      b. Quando a solicitação de linha digitável partir da CDT
+
+            • “0000” - Para pedido de boleto através da CDT não ocorre a necessidade de se verificar a hora de adesão ou
+             cancelamento de adesão do veículo ao sistema.
+
+
+
+ 5 – Informa se a adesão do Órgão Autuador ao SNE estar ativa:
+
+     • 0 – Não
+
+     • 1 – Sim
+
+ 6 – Caso o Código da Infração seja 6831-0, Excesso de Peso, e o Embarcador/Transportador tenha sido
+ informado/indicado, será retornado a Adesão do Embarcador/Transportador.
+
+
+Retorno 423 (RT01)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados                Obs.
+ 1               37              37     X                   AN                 Parte-fixa-transação
+ 38              40              3      X                   N                  Código-Retorno-Execução
+ 41              46              6      X          X        N                  Código-Órgão-Autuador
+ 47              56              10     X                   AN                 Número-auto-infração
+ 57              60              4      X                   N                  Código-infração
+ 61              71              11     X          X        N                  Código-Renainf
+ 72              73              2                          AN                 UF-Órgão-Autuador
+ 74              75              2      X          X        N                  Resposta-OA                    1
+ 76              77              2      X          X        N                  Modalidade-Pagamento           2
+ 78              127             50                         AN                 Código-Barra-linha-digitavel
+ 128             135             8                          N                  Data-Vencimento-boleto
+ 136             142             7                          N         2        Valor-infracao
+ 143             149             7                          N         2        Valor-a-pagar                  3
+ 150             194             45                         N                  Codigos-Bancos                 4
+
+ Observações:
+
+ 1 - Resposta-OA
+
+ Valor                                                           Descrição
+  00     Sem restrição, neste caso os campos código-Barra e data vencimento, valor infração, Valor-a-pagar e Modalidade
+         pagamento são obrigatórios.
+  01     Infração com recurso:
+         1. Se a penalidade não estiver vencida o OA deverá enviar o boleto/informação para pagametno com desconto de 20% e os
+         campos código-Barra e data-vencimento, valor-infração, Valor-a-pagar e Modalidade- pagamento são obrigatórios.
+         2. Se a penalidade estiver vencida o OA deverá enviar o boleto/informação para pagamento com os juros calculados. e os
+         campos código-Barra e data-vencimento, valor-infração, Valor-a-pagar e Modalidade- pagamento são obrigatórios.
+  02     Boleto já emitido e ainda dentro do prazo de validade: neste caso os campos código-Barra e data vencimento, valor
+         infração, Valor-a-pagar e Modalidade pagamento SÃO obrigatórios.
+  03     Infraçao com pendências Administrativas: neste caso os campos código-Barra e data vencimento, valor infração, Valor-a-
+         pagar e Modalidade-pagamento NÃO são obrigatórios.
+  04     Negado 40%:
+         - Se a penalidade não estiver vencida o OA deverá enviar o boleto/informação para pagamento com desconto de 20% e os
+         campos código-Barra e data-vencimento, valor-infração, Valor-a-pagar e Modalidade-pagamento são obrigatórios.
+
+
+
+                                                           - 119/250 -                                                    serpro.gov.br

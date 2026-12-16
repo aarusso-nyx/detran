@@ -1,0 +1,62 @@
+                                                                                                    Códigos de retorno de execução - 413
+
+
+  • Caso a pontuação já tenha sido gerada, no próximo processamento do arquivo de pontuação a mesma será retirada.
+
+ 6 – Motivo Cancelamento Penalidade
+ Quando o Tipo de Lançamento for igual a 2 – Cancelamento este campo será obrigatório, e deve ser informado uns
+ dos valores da tabela abaixo:
+
+ Código           Motivo Cancelamento
+     01    Decisão Judicial
+     02    Atraso no recebimento de processo
+     03    Duplicidade de cadastro
+     04    Reemissão de notificação
+
+ 7 – Campos não serão consistidos/enviados quando tipo de lançamento for 2-Cancelamento.
+
+ 8 - Será retornado um dos formatos permitidos no sistema RENAVAM, inclusive Placa Mercosul e "SEMPLACA"
+ (apenas para código de infração 7820-0), conforme dicionário de dados.
+
+ 9 - Serão preenchidos com as informações do Principal Condutor, caso:
+
+  • Veículo possua Principal Condutor informado
+
+  • Inexistência de Condutor no AIT
+
+  • Infração seja de condutores
+
+  • Infração tenha sido cometida após o registro de Principal Condutor
+
+ 10 – Caso o Código da Infração seja 6831-0, Excesso de Peso, e o Embarcador/Transportador tenha sido informado/
+ indicado, será retornado a Adesão do Embarcador/Transportador.
+
+ 11- Caso Código de Infração for 7820-0 deverá ser informado 0.
+
+
+Retorno 413 (RT03)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados           Obs.
+ 1               37           37        X                 AN                 Parte-fixa-transação
+ 38              40           3         X          X      N                  Código-retorno-execução
+ 41              46           6         X          X      N                  Código-orgão-autuador
+ 47              56           10        X                 AN                 Número-auto-infração
+ 57              60           4         X          X      N                  Código-infração
+ 61              70           10        X                 N                  Número-notificação
+ 71              71           1         X          X      N                  Tipo-Lancamento             5
+ 72              73           2                    X      N                  Motivo-Cancelamento         6
+
+
+
+Códigos de retorno de execução - 413
+
+ Código Mensagem                                                                                                                 Obs
+     000   Transação ou atualização efetuada                                                                                      1
+     151   Órgão autuador inválido/não informado
+     152   Órgão autuador não cadastrado
+     153   Número do auto de infração não informado
+     154   Código de infração inválido/não informado
+     155   Código de infração não cadastrado
+
+
+                                                         - 83/250 -                                                          serpro.gov.br

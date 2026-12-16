@@ -1,0 +1,32 @@
+                                                                                                           Leiaute de envio do arquivo
+
+
+
+
+Layout Registro TRAILER
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados
+ 1             1            1         X                   AN                 Tipo-Registro (9 = Trailer)
+ 2             33           32        X                   AN                 Identificação-arquivo
+ 34            41           8         X                   N                  Total-registros-tipo 1
+ 42            51           10        X                   AN                 Filler (brancos)
+
+
+Layout Registro – Dados Registros Cobrança
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decim. Elemento de Dados
+ 1             1            1         X          X        N                Tipo-Registro
+ 2             3            2         X          X        AN               UF-órgão-autuador
+ 4             9            6         X          X        N                Código-órgão-autuador
+ 10            19           10        X                   AN               Número-auto-infração
+ 20            23           4         X          X        N                Código-infração
+ 24            31           8         X                   N                Data-pagamento-infração (AAAAMMDD)
+ 32            39           8         X                   N                Data-lançamento (AAAAMMDD)
+ 40            41           2         X          X        AN               UF-pagamento
+ 42            48           7         X                   N                Valor-multa-pago (9999999)
+ 49            51           3         X                   N                Seqüencial-Pagamento
+
+
+
+
+                                                         - 160/250 -                                                      serpro.gov.br

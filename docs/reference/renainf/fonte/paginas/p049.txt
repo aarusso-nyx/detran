@@ -1,0 +1,39 @@
+                                                                                                       Códigos de retorno de execução - 408
+
+
+Retorno 408 (RT07) Tipo-Consulta: 5 (mais de um repasse para infração)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimal Elemento de Dados                Obs.
+ 1               37            37        X                     AN              Parte-fixa-transação
+ 38              40            3         X            X        N               Código-retorno-execução
+ 41              42            2         X                     N               Quantidade-ocorrências
+ 43              53            11        X                     N               Código-RENAINF
+ Dados de Repasse
+ 54              85            32        X                     AN              Identificação-Arquivo         1
+ 86              95            10        X                     AN              Identificação-Repasse         1
+ 96              96            1         X                     N               Tipo-Lançamento-Repasse 1
+ 97              104           8         X                     N               Data-Repasse                  1
+
+ Observações:
+ 1 - Campo do grupo que se repete até 17 vezes.
+ O tamanho da transação RT07 varia de acordo com a quantidade de infrações recuperadas. Uma transação que
+ recupere mais de uma infração tem o tamanho de 53 bytes somados a 51 bytes para cada registro de infração
+ recuperado.
+
+
+Códigos de retorno de execução - 408
+
+ Código Mensagem                                                                     Obs
+     000   Transação ou atualização efetuada
+     001   Nenhum registro encontrado
+     003   Existem mais registros/ocorrências do que o previsto para esta consulta
+     255   Código Renainf inválido ou não informado
+     300   Identificação de repasse não registrada
+     407   Identificação repasse e código Renainf informados
+     408   Identificação Repasse e Código Renainf não foram informados
+     409   UF origem da transação não relacionada com a infração ou repasse
+
+
+
+
+                                                               - 49/250 -                                                       serpro.gov.br

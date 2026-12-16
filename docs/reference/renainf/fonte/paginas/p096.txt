@@ -1,0 +1,46 @@
+                                                                                                            Observações
+
+
+  • Ocorrências tipo 7 e tipo 8 de origem SENATRAN, incluídas a partir de Determinação Judicial, disparam o envio de
+   EV02 com os campos Origem-Ocorrência = 7 (SENATRAN) e UF-Ocorrência = BR, para os Órgãos Autuadores para
+   atualização dos AITs alterados, em suas bases.
+
+
+Observações
+
+ 1. Para indicar o registro normal de ocorrência ou o cancelamento de registro indevido deverá ser formatado o campo
+   Tipo de Lançamento (1 – registro normal, 2 – cancelamento de registro indevido).
+
+ 2. Os registros de cancelamento e suspensão de multa/pontuação, geram o comando de cancelamento da pontuação
+   para o DETRAN de habilitação do infrator caso ele já tenha sido pontuado.
+
+ 3. O registro de reativação de multa/pontuação gera o comando de pontuação para o DETRAN de habilitação do
+   infrator caso ele ainda não tenha sido pontuado.
+
+                              Tipo Ocorrência                            UF Origem    COM     COM     SEM     SEM
+                                                                         Transação    NA       NP     NA       NP
+ 02 – Defesa da atuação em julgamento                                     UF OA        S       N       N        S
+ 03 – Defesa da autuação deferida e autuação cancelada                    UF OA        S       N       N        S
+ 04 – Defesa da autuação indeferida                                       UF OA        S       N       N        S
+ 06 – suspensação de multa/pontuação                                      UF OA        S       S       N        N
+ 07 – Cancelamento de multa/pontuação                                     UF OA        S       S       N        N
+ 08 – Reativação de multa/pontuação                                       UF OA        S       S       N        N
+ 10 – Recurso de multa em julgamento                                      UF OA        S       S       N        N
+ 11 – Recurso de multa deferido                                           UF OA        S       S       N        N
+ 12 – Recurso de multa indeferido                                         UF OA        S       S       N        N
+ 14 – solicitação de penalidade de advertência por escrito em             UF OA        S       N       N        S
+ julgamento
+ 15 – Solicitação de penalidade de advertência por escrito deferida       UF OA        S       S       N        N
+ 16 – Solicitação de penalidade de advertência por escrito indeferida     UF OA        S       S       N        N
+ 01 – Defesa da autuação em trânsito                                     UF dif. OA    S       S       N        S
+ 09 – Recurso de multa em trânsito                                       UF dif. OA    S       S       N        N
+ 13 - Solicitação de penalidade de advertência por escrito em trânsito   UF dif. OA    S       S       N        S
+ 17 – Dívida Ativa                                                        UF OA        S       S       S        S
+ 18 – Regularização da Dívida Ativa                                       UF OA        S       S       S        S
+ 20 – Cancelamento da Autuação/Infração                                   UF OA        S       N       N        S
+ 21 – Reativação da Autuação/Infração                                     UF OA        S       N       N        S
+
+
+
+
+                                                            - 96/250 -                                       serpro.gov.br

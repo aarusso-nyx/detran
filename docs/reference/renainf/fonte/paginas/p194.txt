@@ -1,0 +1,59 @@
+                                                                                                                     Dicionário de Dados
+
+
+P
+
+
+
+PARTE-FIXA-TRANSAÇÃO⠀⠀⠀⠀Tamanho: 37⠀⠀⠀⠀Formato: ALFANUMÉRICO
+Descrição:⠀ Conjunto de campos que formam o “protocolo” da transação RENAVAM.
+
+
+    Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados
+    1              6            6        X                    N                  Numero-sequencial-transação
+    7              9            3        X          X         N                  Código-transação
+    10             10           1        X          X         N                  Código-modalidade-processamento
+    11             21           11       X                    N                  Código-identificação-cliente
+    22             23           2        X          X         AN                 UF-origem-transação
+    24             25           2        X          X         AN                 UF-origem-transmissão
+    26             27           2        X          X         AN                 UF-destino-transmissão
+    28             28           1        X          X         N                  Tipo-condicionalidade-transação
+    29             32           4        X                    N                  Tamanho-transação
+    33             34           2        X          X         N                  Código-retorno-execução
+    35             37           3        X                    N                  Dia-juliano
+
+Críticas: Cada elemento de dado da parte-fixa tem a sua própria crítica.
+
+
+
+
+PLACA-VEÍCULO⠀⠀⠀⠀Tamanho: 10⠀⠀⠀⠀Formato: ALFANUMÉRICO
+Descrição:⠀        Número que identifica externamente um veículo.
+Críticas:          Obedecer a um dos formatos:
+                   AAANNNN (PLACA NACIONAL)
+                   AANNNN (PLACA AMARELA)
+                   AANNN (PLACA AMARELA MOTOCICLETA)
+                   AAANANN (PLACA-MERCOSUL)
+                   Ou diferente para placa estrangeira.
+
+Obs: placa de formato amarela não serão mais aceitas no cadastro da infração.
+
+1. Regras de Conversão da Placa Mercosul
+
+    • I. A conversão será simples através de uma tabela ordenada de números e letras correspondentes.
+
+              Tabela de Conversão
+                0↔A         5↔F
+                1↔B        6↔G
+                2↔C        7↔H
+                3↔D         8↔I
+                4↔E         9↔J
+
+    • II. Inicia-se pela letra “A”, equivalente ao zero (0), primeira letra do alfabeto, e finaliza-se com letra “J”, equivalente ao
+        nove (9), décima letra do alfabeto. Exemplos:
+        ABC1234 → ABC1C34 (conversão direta)
+        DZY4G16 → DZY4616 (conversão inversa)
+
+
+
+                                                             - 194/250 -                                                     serpro.gov.br

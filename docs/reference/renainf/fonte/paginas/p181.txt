@@ -1,0 +1,58 @@
+                                                                                                              Dicionário de Dados
+
+
+    Críticas:     Numérico. Maior que zero e menor que 367.
+
+
+
+    DV-CÓDIGO-RECOLHIMENTO⠀⠀⠀⠀Tamanho: 1⠀⠀⠀⠀Formato: ALFANUMÉRICO
+    Descrição:⠀                     DV do código de recolhimento.
+    Críticas:                       Obrigatório.
+
+
+
+H
+
+
+
+    HORA-ADESÃO-SNE⠀⠀⠀⠀Tamanho: 4⠀⠀⠀⠀Formato: NUMÉRICO
+    Descrição:⠀ Hora de adesão do veículo ao SNE
+
+    Críticas:     É obrigatório e numérico,
+    Valores:      - “0000” – Veículo sem adesão ou adesão cancelada no SNE.
+                  Hora válida no formato (HHMM) indica veículo com adesão ativa.
+
+
+
+    HORA-GERAÇÃO-REGISTRO⠀⠀⠀⠀Tamanho: 6⠀⠀⠀⠀Formato: NUMÉRICO
+    Descrição:⠀          Hora em que a transação 415 foi gerada.
+    Críticas:            Numérico. Hora válida no formato HHMMSS.
+
+
+
+    HORA-INFRAÇÃO (HHMM)⠀⠀⠀⠀Tamanho: 4⠀⠀⠀⠀Formato: NUMÉRICO
+    Descrição:⠀          Hora em que ocorreu a infração de trânsito.
+    Críticas:            Numérico. Hora válida no formato HHMM.
+
+
+
+I
+
+
+
+    IDENTIFICAÇÃO-ARQUIVO⠀⠀⠀⠀Tamanho: 32⠀⠀⠀⠀Formato: ALFANUMÉRICO
+    Descrição:⠀ É   o nome externo do arquivo, usado para sua identificação pela ferramenta AutoSCP (SFG) nos
+                  procedimentos de remessa e recepção entre o SERPRO e os DETRANs. Obedece o seguinte padrão:
+                  Knnnn.K29822xx.aAAMMDD.pp
+    Críticas:     Campo obrigatório e alfanumérico
+    Valores:      Knnnn – A constante “K” identifica o ambiente operacional Q-Ware.
+                  A variável “nnnn” identifica a origem do arquivo. “3244” significa origem DETRAN e “3249” significa origem
+                  SERPRO.
+                  K29822xx – A constante “K29822” identifica o sistema RENAINF.
+                  A variável “xx” é a sigla da UF do DETRAN ou do órgão federal.
+                  aAAMMDD – A variável “a” identifica o ambiente operacional no SERPRO. “H” é homologação e “P” é
+                  produção.
+
+
+
+                                                            - 181/250 -                                               serpro.gov.br

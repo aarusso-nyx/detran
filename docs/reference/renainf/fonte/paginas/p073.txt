@@ -1,0 +1,61 @@
+                                                                                                                      Lay-outs
+
+
+ 2. Serão preenchidos com as informações do Principal Condutor, caso:
+
+  • Veículo possua Principal Condutor informado
+
+  • Inexistência de Condutor no AIT
+
+  • Infração seja de condutores
+
+  • Infração tenha sido cometida após ou na data do registro de Principal Condutor
+
+ 3. Caso código de infração for 7820-0 deverá ser informado 0.
+
+
+Retorno 412 (RT01)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados              Obs.
+ 1             37              37     X                   AN                 Parte-fixa-transação
+ 38            40              3      X          X        N                  Código-retorno-execução
+ 41            46              6      X          X        N                  Código-orgão-autuador
+ 47            56              10     X                   AN                 Número-auto-infração
+ 57            60              4      X          X        N                  Código-infração
+ 61            62              2      X          X        AN                 UF-órgão-autuador
+ 63            73              11     X          X        N                  Código-RENAINF
+ 74            81              8      X                   N                  Data-emissão-notificação-412
+ 82            89              8      X                   N                  Data-limite-defesa-autuação
+
+
+Retorno 412 (RT02)
+
+ Posição      Posição      Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados                            Obs.
+ Inicial      Final
+ 1            37           37       X                    AN                Parte-fixa-transação
+ 38           40           3        X           X        N                 Código-retorno-execução
+ 41           46           6        X           X        N                 Código-orgão-autuador
+ 47           56           10       X                    AN                Número-auto-infração
+ 57           60           4        X           X        N                 Código-infração
+ 61           61           1        X           X        N                 Indicador-exigibilidade
+ 62           62           1                    X        N                 Modelo-CH-condutor                         6
+ 63           73           11                            N                 Número-registro-CH-condutor                6
+ 74           75           2                    X        AN                Local-expedição-CH-condutor                6
+ 76           119          44                            AN                Nome-CH-Condutor                           6
+ Indicadores de Adesão ao SNE
+ 120          120          1        X           X        N                 Indicador-adesão-Possuidor-SNE             3
+ 121          128          8        X                    N                 Data-adesão-Possuidor-SNE                  4
+ 129          132          4        X                    N                 Hora-Adesão-Possuidor-SNE
+ 133          133          1        X           X        N                 Indicador-adesão-Possuidor-Epoca-SNE
+ 134          141          8        X                    N                 Data-adesão-Possuidor-Epoca-SNE
+ 142          145          4        X                    N                 Hora-Adesão-Possuidor-Epoca-SNE
+ 146          146          1        X           X        N                 Indicador-adesão-PC-SNE
+ 147          154          8        X                    N                 Data-adesão-PC-SNE
+ 155          158          4        X                    N                 Hora-Adesão-PC-SNE
+ 159          159          1        X           X        N                 Indicador-adesão-Infrator-Abordado/        7
+                                                                           Indicado-SNE
+ 160          167          8        X                    N                                                            7
+
+
+
+                                                         - 73/250 -                                                serpro.gov.br

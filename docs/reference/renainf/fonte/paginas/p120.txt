@@ -1,0 +1,59 @@
+                                                                                                    Códigos de retorno de execução - 423
+
+
+         - Se a penalidade estiver vencida o OA deverá enviar o boleto/informação para pagamento com os juros calculados, e os
+         campos código-Barra e data-vencimento, valor-infração, Valor-a-pagar e Modalidade-pagamento são obrigatórios.
+  05     Infração já paga
+  06     O boleto será enviado dentro de 72 horas (esta mensagem será exibida ao cidadão), esta resposta só deve ser usada pelos
+         Órgãos Autuadores que não geram os boletos on-line e farão uso do processamento Batch da transação 423.
+  07     Desconto negado. Notificações enviadas pelo correio.
+  08     Infração cancelada no Órgão Autuador. Neste caso os campos código-Barra, data-vencimento, valor-infração e Valor-a-
+         pagar NÃO são obrigatórios e Modalidade- pagamento deve ser preenchido com 00.
+
+ 2 - Modalidade-Pagamento
+
+ Valor                       Mensagem                                                   Descrição
+  00     Infração sem Necessidade de Pagamento         Mostrar mensagem ao usuário informando que a infração está cancelada
+                                                       no Órgão Autuador.
+  01     Boleto/GRU de 40%                             Mostrar boleto/GRU de 40%
+  02     Boleto/GRU de 20%                             Mostrar boleto/GRU de 20%
+  03     Código de Pagamento com 40%                   Mostrar mensagem ao usuário para procurar o Banco para pagamento da
+                                                       infração com 40%
+  04     Código de Pagamento com 20%                   Mostrar mensagem ao usuário para procurar o Banco para pagamento da
+                                                       infração com 20%
+  05     Boleto/GRU - Penalidade Vencida               Mostrar boleto/GRU com valor igual ou acima do valor integral da infração.
+  06     Código de Pagamento - Penalidade Vencida      Mostrar mensagem ao usuário para procurar o Banco para pagamento da
+                                                       infração com juros
+  07     Codigo de Pagamento CPF/CNPJ com 40%          Mostrar mensagem a usuário para procurar o Banco para pagameto da
+                                                       infração com 40%
+  08     Codigo de Pagamento CPF/CNPJ com 20%          Mostrar mensagem a usuário para procurar o Banco para pagameto da
+                                                       infração com 20%
+  09     Código    de       Pagamento   CPF/CNPJ    – Mostrar mensagem ao usuário para procurar o banco para pagamento da
+         Penalidade Vencida                            infração com juros.
+
+ 3 – Valor-a-pagar
+
+  • Quando o usuário fizer a opção no SNE para pagamento com desconto de 40% este campo deve ser preenchido
+   com: Valor-infração – 40%
+
+  • Quando o usuário não fizer a opção no SNE pelo pagamento com desconto de 40% e a penalidade não estiver
+   vencida este campo deve ser preenchido com: Valor-infração – 20%
+
+  • Quando a penalidade estiver vencida o campo de ser preenchido com o valor da multa mais os juros estipulados na
+   resolução 619.
+
+ 4 – Codigos-Bancos
+
+ Os códigos dos bancos conveniados do Órgão Autuador, onde os boletos poderão ser pagos, deverão ser informados
+ de acordo com a tabela de bancos da FEBRABAN.
+ Formato: 3 posições para cada banco, completando as demais posições vazias do campo com zeros a direita. Quando
+ não houver informação de banco conveniado, todas as posições deverão ser preenchidas com zeros. Ex.: CO-BANCOS:
+ 001104070000000000000000000000000000000000000.
+
+
+Códigos de retorno de execução - 423
+
+ Código Mensagem                                        Obs
+
+
+                                                           - 120/250 -                                                       serpro.gov.br

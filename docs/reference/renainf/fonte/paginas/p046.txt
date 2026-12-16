@@ -1,0 +1,60 @@
+                                                                                                                           Lay-outs
+
+
+     especificar determinado registro de repasse considerando que uma infração pode ser objeto de mais de um
+     repasse.
+
+
+Retorno 408 (RT01)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimal Elemento de Dados         Obs.
+ 1              37          37        X                   AN                Parte-fixa-transação
+ 38             40          3                                               Código-Retorno-Execução 1
+ 41             50          10        X          X        AN                Identificação-Repasse
+ 51             61          11        X                   N                 Código-Renainf
+ 62             67          6         X          X        N                 Código-órgão-autuador
+
+ Observação: 1 - Diferente de 000
+
+
+Retorno 408 (RT02) Tipo-Consulta: 1
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimal Elemento de Dados                       Obs.
+ 1              37          37        X                   AN                Parte-fixa-transação
+ 38             40          3         X                   N                 Código-retorno-execução
+ Dados 430
+ 41             50          10        X                   AN                Identificação-repasse
+ 51             58          8         X                   N                 Data-repasse
+ 59             59          1         X          X        N                 Tipo-repasse
+ 60             79          20                            AN                Número-documento-repasse
+ 80             82          3         X                   N                 Código-banco-origem-repasse
+ 83             87          5         X                   AN                Código-agência-origem-repasse
+ 88             89          2         X          X        AN                UF-órgão-autuador
+ 90             92          3         X                   N                 Código-banco-destino-repasse
+ 93             97          5         X                   AN                Código-agência-destino-repasse
+ 98             110         13        X                   AN                Número-conta-corrente-destino-repasse
+ 111            130         20                            AN                Código-identificação-depósito
+ 131            139         9         X                   N           2     Valor-repassado
+ 140            148         9                             N           2     Valor-tarifa-repasse
+ 149            154         6         X                   N                 Quantidade-infrações-repassadas
+ 155            274         120                           AN                Observações-sobre-repasse
+ 275            275         1         X                   N                 Tipo-lançamento
+ 276            281         6         X          X        N                 Código-órgão-autuador
+
+
+Retorno 408 (RT03) Tipo-Consulta: 2
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimal Elemento de Dados                       Obs.
+ 1              37          37        X                   AN                Parte-fixa-transação
+ 38             40          3         X                   N                 Código-retorno-execução
+ Dados 430
+ 41             50          10        X                   AN                Identificação-repasse
+ 52             58          8         X                   N                 Data-repasse
+ 59             59          1         X          X        N                 Tipo-repasse
+ 60             79          20                            AN                Número-documento-repasse
+ 80             82          3         X                   N                 Código-banco-origem-repasse
+ 83             87          5         X                   AN                Código-agência-origem-repasse
+
+
+
+                                                         - 46/250 -                                                    serpro.gov.br

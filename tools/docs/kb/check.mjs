@@ -246,6 +246,73 @@ if (!existsSync(manifestPath)) {
   }
 }
 
+// RENAINF-MOCK absorption (ADR-0063): every source file is accounted for, and imported or
+// deduplicated bytes stay identical to the source (the package's literal and effective layers
+// are consumed by hash-sensitive conformance vectors).
+const renainfManifestPath = path.join(
+  docsRoot,
+  'meta/knowledge-base/renainf-import-manifest.json',
+);
+const renainfRoot = 'docs/reference/renainf/';
+const renainfAuthored = new Set([
+  'docs/reference/renainf/index.md',
+  'docs/reference/renainf/anexos/complementares/LOCALIZACAO-CANONICA.md',
+]);
+if (!existsSync(renainfManifestPath)) {
+  findings.push('missing RENAINF import manifest');
+} else {
+  const manifest = JSON.parse(readFileSync(renainfManifestPath, 'utf8'));
+  const counts = { imported: 0, deduplicated: 0, excluded: 0 };
+  const destinations = new Set();
+  for (const entry of manifest.entries) {
+    if (!(entry.disposition in counts)) {
+      findings.push(
+        `renainf manifest unknown disposition: ${entry.sourcePath}`,
+      );
+      continue;
+    }
+    counts[entry.disposition] += 1;
+    if (!/^[a-f0-9]{64}$/.test(entry.sourceSha256 ?? '')) {
+      findings.push(
+        `renainf manifest invalid source hash: ${entry.sourcePath}`,
+      );
+    }
+    if (entry.disposition === 'excluded') {
+      if (!entry.reason)
+        findings.push(
+          `renainf manifest unexplained exclusion: ${entry.sourcePath}`,
+        );
+      continue;
+    }
+    const destination = path.join(root, entry.destinationPath ?? '');
+    if (!entry.destinationPath || !existsSync(destination)) {
+      findings.push(
+        `renainf manifest destination is missing: ${entry.destinationPath}`,
+      );
+      continue;
+    }
+    if (entry.disposition === 'imported')
+      destinations.add(entry.destinationPath);
+    if (sha256(destination) !== entry.importedDestinationSha256) {
+      findings.push(`renainf hash drift: ${entry.destinationPath}`);
+    }
+  }
+  if (manifest.entries.length !== manifest.baselines.sourceFileCount) {
+    findings.push('renainf manifest does not account for every source file');
+  }
+  for (const [disposition, count] of Object.entries(counts)) {
+    if (manifest.baselines[`${disposition}Count`] !== count) {
+      findings.push(`renainf manifest ${disposition} count drift`);
+    }
+  }
+  for (const file of walk(path.join(root, renainfRoot))) {
+    const rel = relative(file);
+    if (!destinations.has(rel) && !renainfAuthored.has(rel)) {
+      findings.push(`${rel}: not declared by the RENAINF import manifest`);
+    }
+  }
+}
+
 if (!existsSync(publicationPath)) {
   findings.push('missing publication registry');
 } else {

@@ -1,0 +1,45 @@
+                                                                                 Arquivo com Transações Pendentes no Restart - BT
+
+
+
+
+Arquivo com Transações Pendentes no Restart - BT
+Objetivo
+
+ Enviar arquivo contendo as transações pendentes no restart aos DETRANs de destino dessas transações.
+
+
+Fluxo de dados
+
+
+
+
+ O arquivo contém as transações RENAINF pendentes de aceite pelo DETRAN de destino.
+
+ O arquivo será gerado no dia 10 de cada mês e transmitido ao DETRAN pela ferramenta AutoSCP (SFG).
+
+ A data de aceite na BINIT, das transações contidas no arquivo, será atualizada com a data de processamento deste
+ procedimento.
+
+ As transações gravadas no arquivo serão automaticamente retiradas do restart.
+
+
+Consistências
+
+  • N/A.
+
+
+Observações
+
+ 1. O arquivo tem formato Texto (txt).
+
+ 2. Padrão de nomes de arquivos:
+   Homologação: K3249.K29822XX.HAAMMDD.BT
+   Produção: K3249.K29822XX.PAAMMDD.BT
+   onde:
+   XX: UF de destino
+
+
+
+
+                                                    - 163/250 -                                                       serpro.gov.br

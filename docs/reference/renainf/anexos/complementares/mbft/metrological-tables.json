@@ -1,0 +1,111 @@
+{
+  "tables": [
+    {
+      "table_id": "anexo-i-res-contran-432-2013-etilometro",
+      "version": "2013.1",
+      "instrument_type": "etilometro",
+      "unit": "mg/L",
+      "decimal_places": 2,
+      "rounding": "floor",
+      "legal_basis": "Res. CONTRAN 432/2013, art. 4º, parágrafo único, c/c Anexo I (Tabela de Valores Referenciais para Etilômetro): \"Do resultado do etilômetro (medição realizada) deverá ser descontada margem de tolerância, que será o erro máximo admissível, conforme legislação metrológica\". Valor considerado = medição realizada − erro máximo admissível, com duas casas decimais e sem arredondamento (\"desprezando-se as demais, sem arredondamento\"), conforme os itens 4.1.2 e 5.3.1 do Regulamento Técnico Metrológico que o próprio Anexo I cita — Portaria INMETRO nº 06/2002, sucedida pela Portaria INMETRO nº 369/2021, que a consolidou. O Anexo I publica DUAS coisas: 196 pares medição realizada → valor considerado, de 0,05 a 2,00 mg/L, e três regras de erro máximo admissível (1. \"MR inferior a 0,40mg/L: 0,032 mg/L\"; 2. \"MR acima de 0,40mg/L até 2,00mg/L: 8%\"; 3. \"MR acima de 2,00mg/L: 30%\"). NENHUMA faixa desta tabela está impressa como faixa: as 15 são DERIVADAS — derivação exata, não transcrição, porque não há faixa a transcrever. A 1ª faixa (0 a 0,04 mg/L) é a regra 1 aplicada ao único trecho abaixo de 0,40 mg/L que os pares não cobrem: o Anexo começa em 0,05 mg/L, que é onde a infração começa, e o item 1 do \"Quando NÃO Autuar\" da ficha 516-91 fecha o ponto — medição realizada \"igual ou inferior a 0,04 mg/L de ar alveolar\" não é infração. Com o truncamento em duas casas, 0,04 − 0,032 = 0,00, e abaixo disso a subtração é negativa; em toda a faixa o valor considerado fica abaixo do piso de 0,05 mg/L, de modo que cobri-la não concede tolerância nenhuma — evita apenas que o aparelho responda que a escala não está coberta. As 13 faixas seguintes, de 0,05 a 2,00 mg/L, são o agrupamento dos 196 pares publicados, conferido par a par: reproduzem os 196 valores considerados do Anexo I, um a um, sem nenhuma divergência. A 15ª faixa é a regra 3, a única parte da escala que o Anexo I não tabela.",
+      "status": "active",
+      "rows_json": [
+        {
+          "range_min": 0,
+          "range_max": 0.04,
+          "max_admissible_error": 0.032
+        },
+        {
+          "range_min": 0.05,
+          "range_max": 0.5,
+          "max_admissible_error": 0.04
+        },
+        {
+          "range_min": 0.51,
+          "range_max": 0.63,
+          "max_admissible_error": 0.05
+        },
+        {
+          "range_min": 0.64,
+          "range_max": 0.75,
+          "max_admissible_error": 0.06
+        },
+        {
+          "range_min": 0.76,
+          "range_max": 0.88,
+          "max_admissible_error": 0.07
+        },
+        {
+          "range_min": 0.89,
+          "range_max": 1,
+          "max_admissible_error": 0.08
+        },
+        {
+          "range_min": 1.01,
+          "range_max": 1.13,
+          "max_admissible_error": 0.09
+        },
+        {
+          "range_min": 1.14,
+          "range_max": 1.25,
+          "max_admissible_error": 0.1
+        },
+        {
+          "range_min": 1.26,
+          "range_max": 1.38,
+          "max_admissible_error": 0.11
+        },
+        {
+          "range_min": 1.39,
+          "range_max": 1.5,
+          "max_admissible_error": 0.12
+        },
+        {
+          "range_min": 1.51,
+          "range_max": 1.63,
+          "max_admissible_error": 0.13
+        },
+        {
+          "range_min": 1.64,
+          "range_max": 1.75,
+          "max_admissible_error": 0.14
+        },
+        {
+          "range_min": 1.76,
+          "range_max": 1.88,
+          "max_admissible_error": 0.15
+        },
+        {
+          "range_min": 1.89,
+          "range_max": 2,
+          "max_admissible_error": 0.16
+        },
+        {
+          "range_min": 2.01,
+          "max_admissible_error_rate": 0.3
+        }
+      ]
+    },
+    {
+      "table_id": "anexo-iii-res-contran-798-2020-radar",
+      "version": "2020.1",
+      "instrument_type": "radar",
+      "unit": "km/h",
+      "decimal_places": 0,
+      "rounding": "half-up",
+      "legal_basis": "Res. CONTRAN 798/2020, art. 8º (\"a velocidade considerada é o resultado da subtração da velocidade medida pelo erro máximo admitido\") c/c ANEXO III, nota 2 (\"acima dos valores da tabela, o erro máximo admissível é de 7% do valor medido, com arredondamento matemático\"); até 100 km/h o erro máximo admissível do RTM do Inmetro para medidores de velocidade é de 7 km/h.",
+      "status": "active",
+      "rows_json": [
+        {
+          "range_min": 0,
+          "range_max": 100,
+          "max_admissible_error": 7
+        },
+        {
+          "range_min": 100.01,
+          "max_admissible_error_rate": 0.07
+        }
+      ]
+    }
+  ]
+}

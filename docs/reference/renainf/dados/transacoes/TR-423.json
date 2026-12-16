@@ -1,0 +1,1297 @@
+{
+ "tipo": "TR",
+ "codigo": "423",
+ "titulo": "Transação 423 – Solicita Código de Barras",
+ "pagina_inicial": 117,
+ "secoes": [
+  {
+   "titulo": "Objetivo",
+   "pagina": 117,
+   "itens": [
+    {
+     "texto": "Encaminhar ao Órgão Autuador solicitação de linha digitável realizada por usuário do SNE ou da CDT para pagamento de infração.",
+     "pagina": 117,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR423-OBJ-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Fluxo de dados",
+   "pagina": 117,
+   "itens": [
+    {
+     "texto": "Quando o usuário do SNE ou da CDT solicitar pagamento da multa com desconto ou solicitar a geração de um boleto, a BINIT será sensibilizada para disparar a transação 423 para Órgão Autuador responsável pela infração.",
+     "pagina": 117,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR423-FLX-01"
+    },
+    {
+     "texto": "O EV01 da transação 423 é gerado automaticamente quando o usuário solicita linha digitável para pagamento da infração.",
+     "pagina": 117,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR423-FLX-02"
+    },
+    {
+     "texto": "A UF do Órgão Autuador confirmará a recepção da transação para a BINIT através do RT01.",
+     "pagina": 117,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR423-FLX-03"
+    }
+   ]
+  },
+  {
+   "titulo": "Lay-outs",
+   "pagina": 117,
+   "itens": [
+    {
+     "subtitulo": "Envio 423 (EV01)",
+     "pagina": 117
+    },
+    {
+     "texto": "Observações:",
+     "pagina": 118,
+     "nivel_x": 31,
+     "marcador": false
+    },
+    {
+     "texto": "1. Indicador-Pagamento-desconto-20%-40%",
+     "pagina": 118,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR423-NLAY-01"
+    },
+    {
+     "texto": "a. Quando a solicitação de linha digitável partir do SNE",
+     "pagina": 118,
+     "nivel_x": 50,
+     "marcador": true,
+     "id": "TR423-NLAY-02"
+    },
+    {
+     "texto": "• 2 – 20% de desconto",
+     "pagina": 118,
+     "nivel_x": 74,
+     "marcador": true,
+     "id": "TR423-NLAY-03"
+    },
+    {
+     "texto": "• 4 – 40% de desconto",
+     "pagina": 118,
+     "nivel_x": 74,
+     "marcador": true,
+     "id": "TR423-NLAY-04"
+    },
+    {
+     "texto": "b. Quando a solicitação de linha digitável partir da CDT",
+     "pagina": 118,
+     "nivel_x": 50,
+     "marcador": true,
+     "id": "TR423-NLAY-05"
+    },
+    {
+     "texto": "• 2 – 20% de desconto",
+     "pagina": 118,
+     "nivel_x": 74,
+     "marcador": true,
+     "id": "TR423-NLAY-06"
+    },
+    {
+     "texto": "2. Indicador-adesão-SNE",
+     "pagina": 118,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR423-NLAY-07"
+    },
+    {
+     "texto": "a. Quando a solicitação de linha digitável partir do SNE",
+     "pagina": 118,
+     "nivel_x": 50,
+     "marcador": true,
+     "id": "TR423-NLAY-08"
+    },
+    {
+     "texto": "• 0 - Para veículo SEM opção ao SNE",
+     "pagina": 118,
+     "nivel_x": 74,
+     "marcador": true,
+     "id": "TR423-NLAY-09"
+    },
+    {
+     "texto": "• 1 - Para veículo COM opção ao SNE",
+     "pagina": 118,
+     "nivel_x": 74,
+     "marcador": true,
+     "id": "TR423-NLAY-10"
+    },
+    {
+     "texto": "• 2 – Para veículo com CANCELAMENTO de opção ao SNE",
+     "pagina": 118,
+     "nivel_x": 74,
+     "marcador": true,
+     "id": "TR423-NLAY-11"
+    },
+    {
+     "texto": "b. Quando a solicitação de linha digitável partir da CDT",
+     "pagina": 118,
+     "nivel_x": 50,
+     "marcador": true,
+     "id": "TR423-NLAY-12"
+    },
+    {
+     "texto": "• 0 - Para pedido de boleto através da CDT não ocorre a necessidade de se verificar a adesão do veículo ao sistema.",
+     "pagina": 118,
+     "nivel_x": 74,
+     "marcador": true,
+     "id": "TR423-NLAY-13"
+    },
+    {
+     "texto": "3. Data-adesão-SNE",
+     "pagina": 118,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR423-NLAY-14"
+    },
+    {
+     "texto": "a. Quando a solicitação de linha digitável partir do SNE",
+     "pagina": 118,
+     "nivel_x": 50,
+     "marcador": true,
+     "id": "TR423-NLAY-15"
+    },
+    {
+     "texto": "• “00000000” veículo SEM opção ao SNE",
+     "pagina": 118,
+     "nivel_x": 74,
+     "marcador": true,
+     "id": "TR423-NLAY-16"
+    },
+    {
+     "texto": "• Retorna data válida para veículos com opção ou cancelamento de opção ao SNE.",
+     "pagina": 118,
+     "nivel_x": 74,
+     "marcador": true,
+     "id": "TR423-NLAY-17"
+    },
+    {
+     "texto": "b. Quando a solicitação de linha digitável partir da CDT",
+     "pagina": 118,
+     "nivel_x": 50,
+     "marcador": true,
+     "id": "TR423-NLAY-18"
+    },
+    {
+     "texto": "• “00000000” - Para pedido de boleto através da CDT não ocorre a necessidade de se verificar a data de adesão ou cancelamento de adesão do veículo ao sistema.",
+     "pagina": 118,
+     "nivel_x": 74,
+     "marcador": true,
+     "id": "TR423-NLAY-19"
+    },
+    {
+     "texto": "4. Hora-adesão-SNE",
+     "pagina": 118,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR423-NLAY-20"
+    },
+    {
+     "texto": "a. Quando a solicitação de linha digitável partir do SNE",
+     "pagina": 118,
+     "nivel_x": 50,
+     "marcador": true,
+     "id": "TR423-NLAY-21"
+    },
+    {
+     "texto": "• “0000” - quando Indicador-adesão-sne for igual a “0”.",
+     "pagina": 118,
+     "nivel_x": 74,
+     "marcador": true,
+     "id": "TR423-NLAY-22"
+    },
+    {
+     "texto": "• Hora de adesão do veículo ao sistema – quando Indicador-adesão-sne for igual a “1”.",
+     "pagina": 118,
+     "nivel_x": 74,
+     "marcador": true,
+     "id": "TR423-NLAY-23"
+    },
+    {
+     "texto": "• Hora de cancelamento de adesão do veículo ao sistema – quando Indicador-adesão-sne for igual a “2”.",
+     "pagina": 118,
+     "nivel_x": 74,
+     "marcador": true,
+     "id": "TR423-NLAY-24"
+    },
+    {
+     "texto": "b. Quando a solicitação de linha digitável partir da CDT",
+     "pagina": 119,
+     "nivel_x": 50,
+     "marcador": true,
+     "id": "TR423-NLAY-25"
+    },
+    {
+     "texto": "• “0000” - Para pedido de boleto através da CDT não ocorre a necessidade de se verificar a hora de adesão ou cancelamento de adesão do veículo ao sistema.",
+     "pagina": 119,
+     "nivel_x": 74,
+     "marcador": true,
+     "id": "TR423-NLAY-26"
+    },
+    {
+     "texto": "5 – Informa se a adesão do Órgão Autuador ao SNE estar ativa:",
+     "pagina": 119,
+     "nivel_x": 32,
+     "marcador": true,
+     "id": "TR423-NLAY-27"
+    },
+    {
+     "texto": "• 0 – Não",
+     "pagina": 119,
+     "nivel_x": 45,
+     "marcador": true,
+     "id": "TR423-NLAY-28"
+    },
+    {
+     "texto": "• 1 – Sim",
+     "pagina": 119,
+     "nivel_x": 45,
+     "marcador": true,
+     "id": "TR423-NLAY-29"
+    },
+    {
+     "texto": "6 – Caso o Código da Infração seja 6831-0, Excesso de Peso, e o Embarcador/Transportador tenha sido informado/indicado, será retornado a Adesão do Embarcador/Transportador.",
+     "pagina": 119,
+     "nivel_x": 32,
+     "marcador": true,
+     "id": "TR423-NLAY-30"
+    },
+    {
+     "subtitulo": "Retorno 423 (RT01)",
+     "pagina": 119
+    },
+    {
+     "texto": "Observações:",
+     "pagina": 119,
+     "nivel_x": 31,
+     "marcador": false
+    },
+    {
+     "texto": "1 - Resposta-OA",
+     "pagina": 119,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR423-NLAY-31"
+    },
+    {
+     "tabela": {
+      "cabecalho": [
+       "Valor",
+       "Descrição"
+      ],
+      "linhas": [
+       [
+        "00 Sem restrição, neste caso os campos código-Barra",
+        "e data vencimento, valor infração, Valor-a-pagar e Modalidade",
+        119
+       ],
+       [
+        "pagamento são obrigatórios.",
+        "",
+        119
+       ],
+       [
+        "01 Infração com recurso:",
+        "",
+        119
+       ],
+       [
+        "1. Se a penalidade não estiver vencida o OA deverá enviar",
+        "o boleto/informação para pagametno com desconto de 20% e os",
+        119
+       ],
+       [
+        "campos código-Barra e data-vencimento, valor-infração,",
+        "Valor-a-pagar e Modalidade- pagamento são obrigatórios.",
+        119
+       ],
+       [
+        "2. Se a penalidade estiver vencida o OA deverá enviar o",
+        "boleto/informação para pagamento com os juros calculados. e os",
+        119
+       ],
+       [
+        "campos código-Barra e data-vencimento, valor-infração,",
+        "Valor-a-pagar e Modalidade- pagamento são obrigatórios.",
+        119
+       ],
+       [
+        "02 Boleto já emitido e ainda dentro do prazo de validade:",
+        "neste caso os campos código-Barra e data vencimento, valor",
+        119
+       ],
+       [
+        "infração, Valor-a-pagar e Modalidade pagamento SÃO obrigatórios.",
+        "",
+        119
+       ],
+       [
+        "03 Infraçao com pendências Administrativas: neste caso",
+        "os campos código-Barra e data vencimento, valor infração, Valor-a-",
+        119
+       ],
+       [
+        "pagar e Modalidade-pagamento NÃO são obrigatórios.",
+        "",
+        119
+       ],
+       [
+        "04 Negado 40%:",
+        "",
+        119
+       ],
+       [
+        "- Se a penalidade não estiver vencida o OA deverá enviar",
+        "o boleto/informação para pagamento com desconto de 20% e os",
+        119
+       ],
+       [
+        "campos código-Barra e data-vencimento, valor-infração,",
+        "Valor-a-pagar e Modalidade-pagamento são obrigatórios.",
+        119
+       ],
+       [
+        "- Se a penalidade estiver vencida o OA deverá enviar o",
+        "boleto/informação para pagamento com os juros calculados, e os",
+        120
+       ],
+       [
+        "campos código-Barra e data-vencimento, valor-infração,",
+        "Valor-a-pagar e Modalidade-pagamento são obrigatórios.",
+        120
+       ],
+       [
+        "05 Infração já paga",
+        "",
+        120
+       ],
+       [
+        "06 O boleto será enviado dentro de 72 horas (esta mensagem",
+        "será exibida ao cidadão), esta resposta só deve ser usada pelos",
+        120
+       ],
+       [
+        "Órgãos Autuadores que não geram os boletos on-line e",
+        "farão uso do processamento Batch da transação 423.",
+        120
+       ],
+       [
+        "07 Desconto negado. Notificações enviadas pelo correio.",
+        "",
+        120
+       ],
+       [
+        "08 Infração cancelada no Órgão Autuador. Neste caso os",
+        "campos código-Barra, data-vencimento, valor-infração e Valor-a-",
+        120
+       ],
+       [
+        "pagar NÃO são obrigatórios e Modalidade- pagamento",
+        "deve ser preenchido com 00.",
+        120
+       ]
+      ],
+      "pagina": 119,
+      "subtitulo": null
+     }
+    },
+    {
+     "texto": "2 - Modalidade-Pagamento",
+     "pagina": 120,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR423-NLAY-32"
+    },
+    {
+     "tabela": {
+      "cabecalho": [
+       "Valor",
+       "Mensagem",
+       "Descrição"
+      ],
+      "linhas": [
+       [
+        "00 Infração sem Necessidade",
+        "de Pagamento Mostrar mensagem ao usuário",
+        "informando que a infração está cancelada",
+        120
+       ],
+       [
+        "",
+        "no Órgão Autuador.",
+        "",
+        120
+       ],
+       [
+        "01 Boleto/GRU de 40%",
+        "Mostrar boleto/GRU de 40%",
+        "",
+        120
+       ],
+       [
+        "02 Boleto/GRU de 20%",
+        "Mostrar boleto/GRU de 20%",
+        "",
+        120
+       ],
+       [
+        "03 Código de Pagamento",
+        "com 40% Mostrar mensagem ao usuário",
+        "para procurar o Banco para pagamento da",
+        120
+       ],
+       [
+        "",
+        "infração com 40%",
+        "",
+        120
+       ],
+       [
+        "04 Código de Pagamento",
+        "com 20% Mostrar mensagem ao usuário",
+        "para procurar o Banco para pagamento da",
+        120
+       ],
+       [
+        "",
+        "infração com 20%",
+        "",
+        120
+       ],
+       [
+        "05 Boleto/GRU - Penalidade",
+        "Vencida Mostrar boleto/GRU com valor",
+        "igual ou acima do valor integral da infração.",
+        120
+       ],
+       [
+        "06 Código de Pagamento",
+        "- Penalidade Vencida Mostrar mensagem ao usuário",
+        "para procurar o Banco para pagamento da",
+        120
+       ],
+       [
+        "",
+        "infração com juros",
+        "",
+        120
+       ],
+       [
+        "07 Codigo de Pagamento",
+        "CPF/CNPJ com 40% Mostrar mensagem a usuário",
+        "para procurar o Banco para pagameto da",
+        120
+       ],
+       [
+        "",
+        "infração com 40%",
+        "",
+        120
+       ],
+       [
+        "08 Codigo de Pagamento",
+        "CPF/CNPJ com 20% Mostrar mensagem a usuário",
+        "para procurar o Banco para pagameto da",
+        120
+       ],
+       [
+        "",
+        "infração com 20%",
+        "",
+        120
+       ],
+       [
+        "09 Código de",
+        "Pagamento CPF/CNPJ – Mostrar mensagem ao usuário",
+        "para procurar o banco para pagamento da",
+        120
+       ],
+       [
+        "Penalidade Vencida",
+        "infração com juros.",
+        "",
+        120
+       ]
+      ],
+      "pagina": 120,
+      "subtitulo": null
+     }
+    },
+    {
+     "texto": "3 – Valor-a-pagar",
+     "pagina": 120,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR423-NLAY-33"
+    },
+    {
+     "texto": "• Quando o usuário fizer a opção no SNE para pagamento com desconto de 40% este campo deve ser preenchido com: Valor-infração – 40%",
+     "pagina": 120,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR423-NLAY-34"
+    },
+    {
+     "texto": "• Quando o usuário não fizer a opção no SNE pelo pagamento com desconto de 40% e a penalidade não estiver vencida este campo deve ser preenchido com: Valor-infração – 20%",
+     "pagina": 120,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR423-NLAY-35"
+    },
+    {
+     "texto": "• Quando a penalidade estiver vencida o campo de ser preenchido com o valor da multa mais os juros estipulados na resolução 619.",
+     "pagina": 120,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR423-NLAY-36"
+    },
+    {
+     "texto": "4 – Codigos-Bancos",
+     "pagina": 120,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR423-NLAY-37"
+    },
+    {
+     "texto": "Os códigos dos bancos conveniados do Órgão Autuador, onde os boletos poderão ser pagos, deverão ser informados de acordo com a tabela de bancos da FEBRABAN. Formato: 3 posições para cada banco, completando as demais posições vazias do campo com zeros a direita. Quando não houver informação de banco conveniado, todas as posições deverão ser preenchidas com zeros. Ex.: CO-BANCOS: 001104070000000000000000000000000000000000000.",
+     "pagina": 120,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR423-NLAY-38"
+    }
+   ]
+  },
+  {
+   "titulo": "Códigos de retorno de execução - 423",
+   "pagina": 120,
+   "itens": [
+    {
+     "tabela": {
+      "cabecalho": [
+       "Código",
+       "Mensagem",
+       "Obs"
+      ],
+      "linhas": [
+       [
+        "000",
+        "Transação ou atualização efetuada",
+        "1",
+        121
+       ],
+       [
+        "085",
+        "Não foi possível conexão com a UF de destino",
+        "",
+        121
+       ]
+      ],
+      "pagina": 120,
+      "subtitulo": null
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Códigos de diagnóstico adicionais com relação ao retorno do boleto. - 423",
+   "pagina": 121,
+   "itens": [
+    {
+     "tabela": {
+      "cabecalho": [
+       "Código",
+       "Mensagem",
+       "Obs"
+      ],
+      "linhas": [
+       [
+        "033",
+        "INFRACAO_JA_PAGA",
+        "",
+        121
+       ],
+       [
+        "034",
+        "BOLETO_SERA_ENVIADO_DENTRO_48_HORAS",
+        "",
+        121
+       ],
+       [
+        "035",
+        "ORGAO AUTUADOR NAO INFORMOU DADOS PARA PAGAMENTO DE SUA INFRACAO",
+        "",
+        121
+       ],
+       [
+        "036",
+        "INFRACAO RECONHECIDA POREM COM PENDENCIA ADMINISTRATIVA",
+        "",
+        121
+       ],
+       [
+        "037",
+        "MODALIDADE PAGAMENTO INVALIDA",
+        "",
+        121
+       ],
+       [
+        "038",
+        "CODIGO DE RESPOSTA ORGAO AUTUADOR INVALIDO",
+        "",
+        121
+       ],
+       [
+        "039",
+        "VALOR DA INFRACAO DIFERE DO REGISTRADO NO SISTEMA",
+        "",
+        121
+       ],
+       [
+        "040",
+        "QUANTIDADE_VEICULOS_INVALIDA",
+        "",
+        121
+       ],
+       [
+        "041",
+        "VALOR DA INFRACAO NAO INFORMADA PELO ORGAO AUTUADOR",
+        "",
+        121
+       ],
+       [
+        "042",
+        "VALOR PAGAMENTO INVALIDA",
+        "",
+        121
+       ],
+       [
+        "043",
+        "DATA VENCIMENTO INVALIDA",
+        "",
+        121
+       ],
+       [
+        "044",
+        "CODIGO DE BARRAS NÃO PREENCHIDO",
+        "",
+        121
+       ]
+      ],
+      "pagina": 121,
+      "subtitulo": null
+     }
+    }
+   ]
+  }
+ ],
+ "mensagens": [
+  {
+   "id": "TR423-EV01",
+   "titulo": "Envio 423 (EV01)",
+   "secao": "Lay-outs",
+   "pagina": 117,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 117
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 43,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-Órgão-Autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 117
+    },
+    {
+     "pos_ini": 44,
+     "pos_fim": 53,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 117
+    },
+    {
+     "pos_ini": 54,
+     "pos_fim": 57,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 117
+    },
+    {
+     "pos_ini": 58,
+     "pos_fim": 68,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-Renainf",
+     "obs": null,
+     "grupo": null,
+     "pagina": 117
+    },
+    {
+     "pos_ini": 69,
+     "pos_fim": 70,
+     "tamanho": 2,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-Órgão-Autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 117
+    },
+    {
+     "pos_ini": 71,
+     "pos_fim": 71,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-Pagamento-desconto-20%-40%",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 117
+    },
+    {
+     "pos_ini": 72,
+     "pos_fim": 79,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-opção-pagamento-desconto",
+     "obs": null,
+     "grupo": null,
+     "pagina": 117
+    },
+    {
+     "pos_ini": 80,
+     "pos_fim": 80,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-adesão-SNE",
+     "obs": "2",
+     "grupo": null,
+     "pagina": 117
+    },
+    {
+     "pos_ini": 81,
+     "pos_fim": 88,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-adesão-SNE",
+     "obs": "3",
+     "grupo": null,
+     "pagina": 117
+    },
+    {
+     "pos_ini": 89,
+     "pos_fim": 92,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Hora-adesão-SNE",
+     "obs": "4",
+     "grupo": null,
+     "pagina": 117
+    },
+    {
+     "pos_ini": 80,
+     "pos_fim": 80,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-adesão-Possuidor-SNE",
+     "obs": "2",
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 117
+    },
+    {
+     "pos_ini": 81,
+     "pos_fim": 88,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-adesão-Possuidor-SNE",
+     "obs": "3",
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 117
+    },
+    {
+     "pos_ini": 89,
+     "pos_fim": 92,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Hora-Adesão-Possuidor-SNE",
+     "obs": "4",
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 117
+    },
+    {
+     "pos_ini": 93,
+     "pos_fim": 93,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-adesão-Possuidor-Epoca-SNE",
+     "obs": null,
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 117
+    },
+    {
+     "pos_ini": 94,
+     "pos_fim": 101,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-adesão-Possuidor-Epoca-SNE",
+     "obs": null,
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 117
+    },
+    {
+     "pos_ini": 102,
+     "pos_fim": 105,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Hora-Adesão-Possuidor-Epoca-SNE",
+     "obs": null,
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 117
+    },
+    {
+     "pos_ini": 106,
+     "pos_fim": 106,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-adesão-PC-SNE",
+     "obs": null,
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 118
+    },
+    {
+     "pos_ini": 107,
+     "pos_fim": 114,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-adesão-PC-SNE",
+     "obs": null,
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 118
+    },
+    {
+     "pos_ini": 115,
+     "pos_fim": 118,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Hora-Adesão-PC-SNE",
+     "obs": null,
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 118
+    },
+    {
+     "pos_ini": 119,
+     "pos_fim": 119,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-adesão-Infrator-Abordado/ Indicado-SNE",
+     "obs": "6",
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 118
+    },
+    {
+     "pos_ini": 120,
+     "pos_fim": 127,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-adesão-Infrator-Abordado/Indicado- SNE",
+     "obs": "6",
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 118
+    },
+    {
+     "pos_ini": 128,
+     "pos_fim": 131,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Hora-Adesão-Infrator-Abordado/Indicado- SNE",
+     "obs": "6",
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 118
+    },
+    {
+     "pos_ini": 132,
+     "pos_fim": 132,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-Adesão-OA-SNE",
+     "obs": "5",
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 118
+    }
+   ]
+  },
+  {
+   "id": "TR423-RT01",
+   "titulo": "Retorno 423 (RT01)",
+   "secao": "Lay-outs",
+   "pagina": 119,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 119
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-Retorno-Execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 119
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 46,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-Órgão-Autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 119
+    },
+    {
+     "pos_ini": 47,
+     "pos_fim": 56,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 119
+    },
+    {
+     "pos_ini": 57,
+     "pos_fim": 60,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 119
+    },
+    {
+     "pos_ini": 61,
+     "pos_fim": 71,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-Renainf",
+     "obs": null,
+     "grupo": null,
+     "pagina": 119
+    },
+    {
+     "pos_ini": 72,
+     "pos_fim": 73,
+     "tamanho": 2,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-Órgão-Autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 119
+    },
+    {
+     "pos_ini": 74,
+     "pos_fim": 75,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Resposta-OA",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 119
+    },
+    {
+     "pos_ini": 76,
+     "pos_fim": 77,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Modalidade-Pagamento",
+     "obs": "2",
+     "grupo": null,
+     "pagina": 119
+    },
+    {
+     "pos_ini": 78,
+     "pos_fim": 127,
+     "tamanho": 50,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Código-Barra-linha-digitavel",
+     "obs": null,
+     "grupo": null,
+     "pagina": 119
+    },
+    {
+     "pos_ini": 128,
+     "pos_fim": 135,
+     "tamanho": 8,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-Vencimento-boleto",
+     "obs": null,
+     "grupo": null,
+     "pagina": 119
+    },
+    {
+     "pos_ini": 136,
+     "pos_fim": 142,
+     "tamanho": 7,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Valor-infracao",
+     "obs": null,
+     "grupo": null,
+     "pagina": 119
+    },
+    {
+     "pos_ini": 143,
+     "pos_fim": 149,
+     "tamanho": 7,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Valor-a-pagar",
+     "obs": "3",
+     "grupo": null,
+     "pagina": 119
+    },
+    {
+     "pos_ini": 150,
+     "pos_fim": 194,
+     "tamanho": 45,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Codigos-Bancos",
+     "obs": "4",
+     "grupo": null,
+     "pagina": 119
+    }
+   ]
+  }
+ ],
+ "codigos_retorno": [
+  {
+   "codigo": "000",
+   "mensagem": "Transação ou atualização efetuada",
+   "obs": "1",
+   "pagina": 121
+  },
+  {
+   "codigo": "085",
+   "mensagem": "Não foi possível conexão com a UF de destino",
+   "obs": null,
+   "pagina": 121
+  },
+  {
+   "codigo": "033",
+   "mensagem": "INFRACAO_JA_PAGA",
+   "obs": null,
+   "pagina": 121
+  },
+  {
+   "codigo": "034",
+   "mensagem": "BOLETO_SERA_ENVIADO_DENTRO_48_HORAS",
+   "obs": null,
+   "pagina": 121
+  },
+  {
+   "codigo": "035",
+   "mensagem": "ORGAO AUTUADOR NAO INFORMOU DADOS PARA PAGAMENTO DE SUA INFRACAO",
+   "obs": null,
+   "pagina": 121
+  },
+  {
+   "codigo": "036",
+   "mensagem": "INFRACAO RECONHECIDA POREM COM PENDENCIA ADMINISTRATIVA",
+   "obs": null,
+   "pagina": 121
+  },
+  {
+   "codigo": "037",
+   "mensagem": "MODALIDADE PAGAMENTO INVALIDA",
+   "obs": null,
+   "pagina": 121
+  },
+  {
+   "codigo": "038",
+   "mensagem": "CODIGO DE RESPOSTA ORGAO AUTUADOR INVALIDO",
+   "obs": null,
+   "pagina": 121
+  },
+  {
+   "codigo": "039",
+   "mensagem": "VALOR DA INFRACAO DIFERE DO REGISTRADO NO SISTEMA",
+   "obs": null,
+   "pagina": 121
+  },
+  {
+   "codigo": "040",
+   "mensagem": "QUANTIDADE_VEICULOS_INVALIDA",
+   "obs": null,
+   "pagina": 121
+  },
+  {
+   "codigo": "041",
+   "mensagem": "VALOR DA INFRACAO NAO INFORMADA PELO ORGAO AUTUADOR",
+   "obs": null,
+   "pagina": 121
+  },
+  {
+   "codigo": "042",
+   "mensagem": "VALOR PAGAMENTO INVALIDA",
+   "obs": null,
+   "pagina": 121
+  },
+  {
+   "codigo": "043",
+   "mensagem": "DATA VENCIMENTO INVALIDA",
+   "obs": null,
+   "pagina": 121
+  },
+  {
+   "codigo": "044",
+   "mensagem": "CODIGO DE BARRAS NÃO PREENCHIDO",
+   "obs": null,
+   "pagina": 121
+  }
+ ]
+}

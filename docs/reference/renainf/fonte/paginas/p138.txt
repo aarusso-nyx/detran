@@ -1,0 +1,57 @@
+                                                                                                         Tabela de código de Retorno
+
+
+ 81             88         8          X                   N                  Data-adesão-Infrator-Abordado/    Indicado- 7
+                                                                             SNE
+ 89             92         04         X                   N                  Hora-Adesão-Infrator-Abordado/    Indicado- 7
+                                                                             SNE
+ 93             93         01         X          X        N                  Indicador-Adesão-OA-SNE                        6
+
+
+Observação:
+
+ 1. Campos que se repetem (até 10 vezes) conforme quantidade de histórico
+ 2. Situação: 0 = Inativo, 1 = Ativo e 2 = Cancelado
+ 3. Origem Situação (somente para situação igual 2 Cancelado) : 1 = CDT, 2 = PORTAL, 3 = Comunicação de Venda e 4 -
+ APES Migração Fusão
+ 4. Pode ser preenchido com o CPF ou CNPJ para o qual se quer consultar a adesão ao SNE. Não deve ser preenchido
+ se Placa-Veículo for informada Chave do Auto de Infração (Código-Órgão-Autuador, Número-auto-infação, Código-
+ infração) for informada e é obrigatório caso ela não seja.
+
+
+ 5. Se preenchidos esses campos o retorno será todas as adesões SNE relacionadas a Infração informada.
+
+ 6. Informa se a adesão do Órgão Autuador ao SNE estar ativa:
+
+    • 0 – Não
+
+    • 1 – Sim
+
+ 7. Caso o Código da Infração seja 6831-0, Excesso de Peso, e o Embarcador/Transportador tenha sido informado/
+ indicado, será retornado a Adesão do Embarcador/Transportador.
+
+
+
+Tabela de código de Retorno
+
+ Código Mensagem                                                                 Obs
+   000   Transação ou atualização efetuada
+   001   Nenhum registro encontrado
+   003   Existem mais registros/ocorrências do que previsto para esta consulta
+   159   Placa inválida/não informada
+   223   Argumento de pesquisa inválido/não informado                            1
+   316   Dois argumentos de pesquisa informados.                                 2
+
+
+Observações
+
+ 1. Número-documento inválido ou, pelo menos, um dos argumentos deve ser informado, Placa-Veículo ou Número-
+ documento ou Chave do Auto de Infração (Código-Órgão-Autuador, Número-auto-infação, Código-infração).
+
+ 2. Somente um dos argumentos deve ser informado, ou Placa-Veículo ou Número-documento ou Chave do Auto de
+ Infração (Código-Órgão-Autuador, Número-auto-infação, Código-infração)
+
+
+
+
+                                                          - 138/250 -                                                    serpro.gov.br

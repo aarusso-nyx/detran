@@ -1,0 +1,49 @@
+                                                                                                 Códigos de retorno de execução
+
+
+Observações
+
+ 1. É obrigatória a informação de ao menos um dos 3 campos (chassi / placa / renavam).
+
+ 2. Estado Indicação do Principal Condutor para busca informar:
+
+      • 0: Pesquisar todos os registros
+
+      • 1: Pesquisar Somente os registros Ativos
+
+ 3. Caso preenchido, o formato obrigatório deve ser igual AAAAMMDD.
+
+ 4. Qualifica o tipo de documento de identificação informado. Somente são permitidos 1-CPF ou 2-CNPJ.
+
+ 5. Estado-indicado do principal condutor, conforme dicionário de dados
+
+ 6. Data-Hora no formato AAAAMMDDHHMMSS.
+
+ 7. Campos preenchidos somente se o principal condutor estiver com o Estado-indicado 2 : Excluido.
+
+ 8. Motivo de exclusão do principal condutor, conforme Tabela de Motivos de Exclusão de Principal Condutor
+
+ 9. RT03 - Grupo dos dados do Principal Condutor, repete até 7 vezes
+
+      • Caso Retorne 2 registros, o tamanho da RT03 será 189. Para cada registro adicional há um aumento de 46
+         bytes.
+
+
+
+Códigos de retorno de execução
+
+ Código Mensagem                                                                    Observação
+   000    Transação ou atualização efetuada
+   001    Nenhum registro encontrado
+   003    Existem mais registros/ocorrências do que o previsto para essa consulta
+   023    Estado Indicação Principal Condutor Inválido
+   056    Placa inválida
+   065    Código RENAVAM inválido
+   077    Chassi (VIN) inválido
+   209    Data para consulta inválida
+   223    Argumento de pesquisa inválido ou não informado
+
+
+
+
+                                                            - 55/250 -                                              serpro.gov.br

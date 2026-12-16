@@ -1,0 +1,59 @@
+                                                                                                                         Lay-outs
+
+
+ 6. Formato de placa informado na Infração.
+
+      a. Se for informado placa no formato cinza (AAA9999) e o veículo objeto da infração estiver cadastrado com placa
+        no formato cinza ou convertida para o formato mercosul, a infração será registrada com placa no formato
+        informado (cinza). Caso não seja encontrado veículo com placa no formato informado cinza ou com placa
+        convertida para o formato mercosul, será retornado erro 041 (Veículo não cadastrado na BIN).
+
+      b. Se for informado placa no formato mercosul (AAA9A99), e for encontrado veículo no formato mercosul, a
+        infração será registrada com placa no formato informado (mercosul). Caso não seja encontrado veículo com
+        placa no formato informado mercosul, será retornado erro 041 (Veículo não cadastrado na BIN).
+
+
+
+Lay-outs
+
+Envio 411 (EV01)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados                         Obs.
+ 1             37           37       X                    AN                 Parte-fixa-transação
+ 38            43           6        X           X        N                  Código-orgão-autuador
+ 44            53           10       X                    AN                 Número-auto-infração
+ 54            57           4        X           X        N                  Código-infração
+ 58            58           1        X           X        N                  Código-desdobramento-infração
+ 59            60           2        X           X        AN                 UF-órgão-autuador
+ 61            70           10       X                    AN                 Placa-veiculo                             9
+ 72            72           2                    X        AN                 UF-emplacamento-informada                 1
+ 73            74           2                    X        N                  Código-país-veículo                       2
+ 75            75           1                    X        N                  Indicador-assinatura-auto                 10
+ 76            76           1                    X        N                  Modelo-CH-condutor                        10
+ 77            87           11                            N                  Número-registro-CH-condutor               10
+ 88            89           2                    X        AN                 Local-expedição-CH-condutor               10
+ 90            169          80       X                    AN                 Local-ocorrência-infração
+ 170           177          8        X                    N                  Data-infração (AAAAMMDD)
+ 178           181          4        X                    N                  Hora-infração (HHMM)
+ 182           185          4        X           X        N                  Código-município-infração
+ 186           186          1        X           X        N                  Tipo-auto-infração                        8
+ 187           194          8                             N           2      Medição-real                              3
+ 195           202          8                             N           2      Limite-permitido                          3
+ 203           210          8                             N           2      Medição-considerada                       3
+ 211           212          2                    X        N                  Unidade-medida                            3
+ 213           219          7        X                    N           2      Valor-integral-infração
+ 220           220          1                    X        N                  Tipo-documento-condutor-nãohabilitado     4
+ 221           234          14                            NA                 Número-documento-condutor-nãohabilitado 5
+ 235           240          6                    X        N                  Código-orgão-autuador-competente          6
+ 241           241          1                    X        AN                 Veículo-Vinculado-a-Infração              7
+ 242           261          20                            AN                 Nº-Equipamento/instrumento de aferição    11
+ 262           276          15                            AN                 Agente-fiscalizador-Matricula
+ 277           290          14                            AN                 CPF-CNPJ-Embarcador/Transportador         12
+ 291           340          50                            AN                 Nome-Transportador/Embarcador
+ 341           440          100                           AN                 Observações
+ 441           451          11                   X        N                  Cód-Renainf-Origem-NIC                    13
+
+
+
+
+                                                         - 63/250 -                                                   serpro.gov.br

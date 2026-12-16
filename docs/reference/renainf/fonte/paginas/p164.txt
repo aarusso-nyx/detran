@@ -1,0 +1,40 @@
+                                                                                                                            Lay-outs
+
+
+
+
+Lay-outs
+
+Arquivo com transações pendentes no restart
+
+
+Layout Registro HEADER
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados             Obs.
+ 1             1            1        X           X        N                  Tipo-Registro (0=Header)
+ 2             9            8        X           X        AN                 Grupo-Processamento
+ 10            21           12       X                    AN                 Data-Hora-Processamento
+ 22            23           2        X           X        AN                 UF-Destino-Arquivo
+
+
+Layout Registro TRAILLER
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados                    Obs.
+ 1             1            1        X           X        N                  Tipo-Registro (9 = Trailer)
+ 2             2            1        X                    N                  Quantidade-Header
+ 3             12           10       X                    N                  Quantidade-Registros-Gravados
+ 13            13           1        X                    N                  Quantidade-Trailler
+
+
+Layout Registro – Transação
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados               Obs.
+ 1             1            1        X           X        N                  Tipo-Registro (1 = Transação)
+ 2             3            2        X           X        AN                 UF-Destino-Transação
+ 4             33           30       X                    AN                 Identificador-Processo
+ 34            568          535      X                    AN                 Transação
+
+
+
+
+                                                         - 164/250 -                                                     serpro.gov.br

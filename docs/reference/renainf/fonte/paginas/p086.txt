@@ -1,0 +1,62 @@
+                                                                                                                    Observações
+
+
+ 6. Os pagamentos recebidos a menor pelo agente arrecadador não podem ser registrados e devem ser rejeitados pelo
+      DETRAN de jurisdição do veículo.
+
+ 7. O RENAINF não acatará registro de pagamento com valor diferente do informado pelo órgão autuador no registro da
+      infração, exceto quando o valor informado não ultrapassar R$ 0,5 centavos para mais ou para menos.
+
+ 8. O RENAINF não acatará registro de pagamento com valor com desconto, caso a data de pagamento informada seja
+      maior que a data de vencimento da notificação de penalidade + 5 dias.
+
+ 9. Não serão registradas no RENAINF as devoluções de pagamento efetuadas pelo órgão autuador.
+
+10. O cancelamento de registro indevido de pagamento deverá ser utilizado exclusivamente para cancelar o registro por
+      erro, ou seja, para estornar o registro de um pagamento que não ocorreu.
+
+11. Para o cancelamento de registro indevido de pagamento deverão ser informados todos os dados do pagamento
+      registrado.
+
+12. Não será gerado o EV02 quando a infração for estadual, ou seja, UF do Órgão Autuador for igual a UF de Jurisdição,
+      exceto quando o órgão autuador integrar-se diretamente ao Renainf mediante autorização do órgão máximo
+      executivo de trânsito.
+
+
+Observações
+
+ Para indicar o registro normal de pagamento ou o cancelamento de registro indevido deverá ser formatado o campo
+ Tipo de Lançamento (1 – registro normal, 2 – cancelamento de registro indevido).
+
+
+Lay-outs
+
+Envio 414 (EV01)
+
+  Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados              Obs.
+  1                 37         37     X                    AN                 Parte-fixa-transação
+  38                43         6      X           X        N                  Código-orgão-autuador
+  44                53         10     X                    AN                 Número-auto-infração
+  54                57         4      X           X        N                  Código-infração
+  58                59         2      X           X        AN                 UF-pagamento
+  60                75         16     X                    N                  Número-documento-arrecadação
+  76                83         8      X                    N                  Data-pagamento-infração
+  84                90         7      X                    N           2      Valor-multa-pago
+  91                93         3                  X        N                  Código-banco-pagamento
+  94                97         5                  X        AN                 Código-agência-pagamento
+  98                104        6                           N                  Número-terminal-financeiro
+  105               110        6                           N                  Número-autenticação
+  111               118        8                           N                  Data-crédito-órgão-autuador
+  119               125        7                           N           2      Valor-repasse                  1
+  126               126        1      X           X        N                  Tipo-lançamento
+
+Observações
+
+
+ 1 – Acatar Valor-repasse sem críticas ao valor informado para infrações que possuem alguma Notificação de
+ Penalidade cancelada.
+
+
+
+
+                                                          - 86/250 -                                                 serpro.gov.br

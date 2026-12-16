@@ -1,0 +1,58 @@
+                                                                                                                     Observações
+
+
+
+Observações
+
+ Os dados da infração e da notificação da autuação são encaminhados à UF de jurisdição do veículo somente nesta
+ transação, para infrações interestaduais (UF do Órgão Autuador diferente da UF de Jurisdição)
+
+
+Lay-outs
+
+Envio 412 (EV01)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados              Obs.
+ 1              37          37       X                    AN                 Parte-fixa-transação
+ 38             43          6        X           X        N                  Código-orgão-autuador
+ 44             53          10       X                    AN                 Número-auto-infração
+ 54             57          4        X           X        N                  Código-infração
+ 58             59          2        X           X        AN                 UF-órgão-autuador
+ 60             70          11       X           X        N                  Código-RENAINF
+ 71             78          8        X                    N                  Data-emissão-notificação-412
+ 79             86          8        X                    N                  Data-limite-defesa-autuação
+
+
+Envio 412 (EV02)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados                Obs.
+ 1              37          37       X                    AN                 Parte-fixa-transação
+ Código RENAINF
+ 38             48          11       X           X        N                  Código-RENAINF
+ 49             56          8        X                    N                  Data-cadastramento-infração
+ Dados do AIT
+ 57             62          6        X           X        N                  Código-orgão-autuador
+ 63             72          10       X                    AN                 Número-auto-infração
+ 73             76          4        X           X        N                  Código-infração
+ 77             77          1        X           X        N                  Código-desdobramento-infração
+ 78             79          2        X           X        AN                 UF-órgão-autuador
+ 80             89          10       X                    AN                 Placa-veiculo                    1
+ 90             91          2                    X        AN                 UF-emplacamento-informada
+ 92             93          2                    X        N                  Código-país-veículo
+ 94             94          1                    X        N                  Indicador-assinatura-auto
+ 95             95          1                    X        N                  Modelo-CH-condutor               2
+ 96             106         11                            N                  Número-registro-CH-condutor      2
+ 107            108         2                    X        AN                 Local-expedição-CH-condutor      2
+ 109            188         80       X                    AN                 Local-ocorrência-infração
+ 189            196         8        X                    N                  Data-infração (AAAAMMDD)
+ 197            200         4        X                    N                  Hora-infração (HHMM)
+ 201            204         4        X           X        N                  Código-município-infração
+ 205            205         1        X           X        N                  Tipo-auto-infração
+ 206            213         8                             N           2      Medição-real
+ 214            221         8                             N           2      Limite-permitido
+ 222            229         8                             N           2      Medição-considerada
+
+
+
+
+                                                         - 71/250 -                                                   serpro.gov.br

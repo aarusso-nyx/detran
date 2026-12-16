@@ -1,0 +1,61 @@
+                                                                                                                      Lay-outs
+
+
+     Notificação de Autuação. Caso seja questionado por algum usuário, o DETRAN poderá realizar a consulta 401 –
+     Consulta Infração de Trânsito ou 402 – Consulta Infrações por Placa.
+
+  • Só serão obtidos os dados da CNH do possuidor quando se tratar de infração de proprietário, ou quando se tratar de
+     infração de condutor e não existam informações do condutor no auto de infração.
+
+  • Seguindo o padrão RENAVAM, campos numéricos não obrigatórios podem vir preenchidos com brancos ou zeros.
+
+  • Para a infração 5002-0 - Multa, por não identificação do condutor infrator, imposta à pessoa jurídica, será acatada a
+     Notificação de Penalidade sem o registro da Notificação de Autuação (transação 412)
+
+  • O Órgão Autuador poderá cancelar uma notificação de penalidade a qualquer tempo. Caso já tenha ocorrido a
+     pontuação do infrator, esse será cancelado no próximo processamento de pontuação.
+
+  • Caso a infração seja relativa a exame toxicológico vencido serão obtidos dados do responsável na BINCO
+
+
+
+Lay-outs
+
+Envio 413 (EV01)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados              Obs.
+ 1              37          37        X                   AN                 Parte-fixa-transação
+ 38             43          6         X          X        N                  Código-orgão-autuador
+ 44             53          10        X                   AN                 Número-auto-infração
+ 54             57          4         X          X        N                  Código-infração
+ 58             59          2         X          X        AN                 UF-órgão-autuador
+ 60             69          10        X                   N                  Número-notificação
+ 70             77          8         X                   N                  Data-emissão-notificação-413 7
+ 78             85          8         X                   N                  Data-vencimento-notificação    7
+ 86             86          1         X          X        N                  Tipo-penalidade                7
+ 87             97          11        X          X        N                  Código-RENAINF                 7
+ 98             98          1         X          X        N                  Tipo-Lancamento                5
+ 99             100         2                    X        N                  Motivo-Cancelamento            6
+
+ Envio 413 (EV02)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados                        Obs.
+ 1              37          37       X                    AN                 Parte-fixa-transação
+ 38             43          6        X           X        N                  Código-orgão-autuador
+ 44             53          10       X                    AN                 Número-auto-infração
+ 54             57          4        X           X        N                  Código-infração
+ 58             58          1                    X        N                  Desdobramento-infração
+ 59             60          2        X           X        AN                 UF-órgão-autuador
+ 61             70          10       X                    N                  Número-notificação
+ 71             78          8        X                    N                  Data-emissão-notificação-413             7
+ 79             86          8        X                    N                  Data-vencimento-notificação              7
+ 87             87          1        X           X        N                  Tipo-penalidade                          7
+ 88             98          11       X           X        N                  Código-RENAINF                           7
+ Dados do AIT
+ 99             108         10       X                    AN                 Placa-veiculo                            8
+ 109            110         2                    X        AN                 UF-emplacamento-informada
+ 111            112         2                    X        N                  Código-país-veículo
+
+
+
+                                                         - 79/250 -                                                serpro.gov.br

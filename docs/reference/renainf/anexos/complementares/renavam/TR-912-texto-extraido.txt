@@ -1,0 +1,196 @@
+Transação 912 - Consulta base estadual por placa
+
+
+
+
+Transação 912 - Consulta base estadual por placa
+Versão: 1.0.0
+
+
+
+Objetivo
+Exibir os dados existentes na base estadual da UF de jurisdição do veículo consultado por placa.
+
+
+
+Fluxo de dados
+
+
+
+
+O CPD estadual ou a BIN envia uma transação EV01 para a base estadual da UF de jurisdição do veículo e esta por sua vez responderá
+com: RT01, RT02 ou RT03.
+
+RT01 será utilizada quando não for localizado nenhum veículo com a placa informada ou, quando houverem mais de 7 veículos
+cadastrados com a mesma placa.
+
+RT02 será utilizado para informar os dados do veículo solicitado.
+
+RT03 será utilizado quando houverem de 2 a 7 veículos com a mesma placa informada. O CPD estadual ou a BIN poderão fazer uma
+transação 911 - Consulta a Base Estadual por Chassi para recuperar informações de um veículo.
+
+
+
+Consistências
+     N/A
+
+
+
+Observações
+Não será aceita a constante "N/PLACA" no campo placa.
+
+
+
+
+                                                                                                                                345
+Layout
+
+
+
+
+Layout
+
+Envio (EV01)
+  Pos. Inicial   Pos. Final    Tam.     Obriga.     Tabelado     Formato      Decimais        Elem. de Dados        Obs
+         1           37         37                                   AN                      parte-fixa-transação
+         38          44            7                                 AN                             placa
+
+
+Observações
+    N/A
+
+
+
+Retorno (RT01)
+  Pos. Inicial   Pos. Final   Tam.     Obriga.    Tabelado     Formato     Decimais         Elem. de Dados          Obs
+         1          37         37        X                       AN                        parte-fixa-transação
+         38         40         3         X                       N                       código-retorno-execução     1
+
+
+
+
+                                                                                                                         346
+Layout
+
+
+
+
+Retorno (RT02)
+ Pos. Inicial   Pos. Final   Tam.   Obriga.   Tabelado   Formato   Decimais           Elem. de Dados              Obs
+         1         37         37                           AN                       parte-fixa-transação
+     38            39         2                            A                           UF-jurisdição
+     40            60         21                           AN                   código-identificação-veículo
+     61            67         7                            AN                               placa
+     68            78         11                           N                         código-RENAVAM
+     79            84         6                            N                       código-marca-modelo
+     85            86         2                            N                             código-cor
+     87            90         4                            N                           ano-fabricação
+     91            94         4                            N                            ano-modelo
+     95            96         2                            N                        código-combustível
+     97            98         2                            N                         código-tipo-veículo
+     99            99         1                            N                       código-espécie-veículo
+     100           101        2                            N                      código-categoria-veículo
+     102           104        3                            N                          potência-veículo
+     105           108        4                            N                             cilindradas
+     109           129        21                           AN                          número-motor
+     130           150        21                           AN                      número-caixa-câmbio
+     151           171        21                           AN                       número-eixo-traseiro
+     172           192        21                           AN                       número-eixo-auxiliar
+     193           213        21                           AN                        número-carroceria
+     214           216        3                            N                       código-tipo-carroceria
+     217           221        5                            N          2                CMT-veículo
+     222           226        5                            N          2                 PBT-veículo
+     227           231        5                            N          2               capacidade-carga
+     232           234        3                            N                       capacidade-passageiros
+     235           236        2                            N                           número-eixos
+     237           237        1                            N                       tipo-remarcação-chassi
+     238           238        1                            N                        procedência-veículo
+     239           258        20                           AN                         nome-restrição-1
+     259           278        20                           AN                         nome-restrição-2
+     279           298        20                           AN                         nome-restrição-3
+     299           318        20                           AN                         nome-restrição-4
+     319           326        8                            N                   data-limite-restrição-tributária
+     327           327        1                            N                    tipo-documento-proprietário
+     328           341        14                           AN                 número-identificação-proprietário
+     342           381        40                           AN                        nome-proprietário
+     382           411        30                           AN                  nome-logradouro-proprietário
+     412           416        5                            AN                   número-imóvel-proprietário
+     417           436        20                           AN                 complemento-imóvel-proprietário
+
+
+
+                                                                                                                   347
+Layout
+
+
+     437   444   8           AN       CEP-imóvel-proprietário
+     445   446   2           A         UF-imóvel-proprietário
+     447   447   1           A          tipo-situação-veículo
+     448   448   1           N        código-débito-IPVA-licenc
+     449   449   1           N          código-débito-multas
+     450   453   4           N     código-município-emplacamento
+     454   461   8           N         data-última-atualização
+     462   469   8           N            valor-debito-IPVA
+     470   477   8           N        valor-debito-licenciamento
+     478   485   8           N           valor-debito-multas
+     486   493   8           N          valor-debito-DPVAT
+     494   494   1       X   N       indicador-multa-RENAINF
+     495   495   1   X   X   N      indicador-comunicação-venda
+     496   496   1   X   X   N      indicador-restrição-RENAJUD
+     497   497   1   X   X   N    indicador-emplacamento-eletrônico
+     498   498   1   X   X   N         indicador-restrição-RFB
+
+
+
+
+                                                                      348
+Layout
+
+
+
+
+Retorno (RT03)
+ Pos. Inicial   Pos. Final    Tam.     Obriga.    Tabelado     Formato      Decimais             Elem. de Dados              Obs
+         1          37          37                                AN                            parte-fixa-transação
+     38             39          2                                  A                               UF-jurisdição
+     40             46          7                                 AN                                   placa
+     47             47          1                                  N                     quantidade-ocorrências-1-posições
+     48             68          21                                AN                        código-identificação-veículo      1
+
+     69             79          11                                 N                            código-RENAVAM                1
+
+     80             85          6                                  N                           código-marca-modelo            1
+
+     86             87          2                                  N                                código-cor                1
+
+     88             91          4                                  N                              ano-fabricação              1
+
+     92             95          4                                  N                                ano-modelo                1
+
+
+
+Observações
+  1. Campo do grupo que se repete até 7 vezes. O tamanho da transação RT03 varia de acordo com a quantidade de veículos
+
+  recuperados. Uma transação que recupere dois veículos tem o tamanho de 139 bytes, para cada veículo recuperado a mais é
+  incrementada em 48 bytes. ↩
+
+
+
+
+                                                                                                                              349
+Retorno
+
+
+
+
+Códigos de retorno de execução
+   Código                                 Mensagem                                     Observação
+     001                          Nenhum registro encontrado
+     003     Existem mais registros/ocorrências do que o previsto para essa consulta
+     056                                 Placa inválida
+
+
+
+
+                                                                                                    350

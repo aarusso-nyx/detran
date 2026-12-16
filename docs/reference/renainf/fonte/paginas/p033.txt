@@ -1,0 +1,59 @@
+                                                                                                                       Lay-outs
+
+
+ 389            389           1       X          X        AN                 Origem-ocorrência
+ 390            409           20      X                   AN                 Número-processo
+ 410            415           6       X                   N                  Data-ocorrência-t6
+ 416            421           6       X                   N                  Data-registro-ocorrência-t6
+ Dados do Infrator (Tr 418)
+ 422            461           40                          AN                 Nome-infrator
+ 462            462           1                  X        N                  Modelo-CH-infrator
+ 463            473           11                          N                  Número-registro-CH-infrator
+ 474            475           2                  X        AN                 UF-expedição-CNH-infrator
+ 476            481           6                           N                  Data-apresentação-t6
+ Dados da Indicação de Pontuação Automática
+ 482            485           4                           AN                 Status-análise-pontuação
+ 486            486           1                  X        N                  Modelo-CH-infrator
+ 487            497           11                          N                  Número-registro-CNH-infrator
+ 498            499           2                  X        AN                 UF-expedição-CNH-infrator
+ 500            505           6                           N                  Data-indicação-PA-t6
+ Dados da Desvinculação da Multa
+ 506            507           2                  X        AN                 UF-origem-desvinculação
+ 508            508           1                  X        N                  Motivo-desvinculação
+ 509            514           6                           N                  Data-solicitação-desvinculação-t6
+ 515            520           6                           N                  Data-aceite-UF-relacionada-t6
+ Indicador de Exigibilidade
+ 521            521           1       X                   N                  Indicador-Exigibilidade
+
+
+Retorno 403 (RT03)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados               Obs.
+ 1              37            37     X                    AN                 Parte-fixa-transação
+ 38             40            3      X           X        N                  Código-retorno-execução
+ 41             42            2      X                    N                  Quantidade-ocorrências
+ 43             43            1      X           X        N                  Indicador-argumento
+ 44             57            14     X                    AN                 Argumento-pesquisa
+ 58             59            2                  X        AN                 UF-PGU-informada
+ 60             65            6      X           X        N                  Código-orgão-autuador           4
+ 66             75            10     X                    AN                 Número-auto-infração            4
+ 76             79            4      X           X        N                  Código-infração                 4
+ 80             85            6      X                    N                  Data-infração-t6                4
+ 86             86            1      X           X        N                  Indicador-envolvimento-infração 4
+
+
+Observações
+
+ 1 – Indica o argumento de pesquisa utilizado: 1 – CPF, 2 – CNPJ, 3 – CNH modelo com foto (RENACH), 4 – CNH
+ modelo sem foto (PGU) e 5 – Carteira de Habilitação Estrangeira.
+
+ 2 – Número do documento a ser pesquisado, conforme argumento de pesquisa informado
+
+ 3 – Obrigatório quando argumento de pesquisa for 4 – CNH modelo sem foto (PGU)
+
+ 4 – Campo do grupo que se repete até 17 vezes.
+ O tamanho da transação RT03 varia de acordo com a quantidade de infrações recuperadas. Uma transação que
+
+
+
+                                                         - 33/250 -                                                 serpro.gov.br

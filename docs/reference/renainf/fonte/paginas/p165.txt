@@ -1,0 +1,57 @@
+                                                                                            Arquivo com Imagens de Infrações
+
+
+
+
+Arquivo com Imagens de Infrações
+Objetivo
+
+ Gravar no sistema Renainf as imagens das infrações quando existirem.
+
+
+Fluxo de dados
+
+
+
+
+ Os arquivos serão transmitidos pela UF do Orgão Autuador utilizando a ferramenta AutoSCP (SFG).
+
+
+Consistências
+
+ 1. As imagens deverão ser enviadas após o registro da infração no sistema Renainf (transação 411)
+
+ 2. Cada infração poderá ter até três (3) imagens
+
+ 3. A foto 1 é a principal foto da infração.
+
+ 4. Na transação 411, o Auto de Infração com imagem deverá ser registrado com o tipo-auto-infração 3 – Eletrônico
+   com Imagem
+
+ 5. Os arquivos poderão ser enviados em dois formatos: JSON ou CSV.
+
+ 6. No arquivo com formato CSV, deve-se utilizar o caractere vírgula como separador dos campos do layout descrito a
+   seguir.
+
+ 7. Tamanho máximo de 100MB por arquivo. Caso exceda, poderá não ser enviado o arquivo de retorno.(Este item é
+   apenas para informar o erro que ocorre no processo batch, e retorna um erro apenas.)
+
+
+Lay-outs
+
+
+Observações
+
+ 1. Nome do Arquivo
+
+ K3244.X33211UF.DAAMMDD.VHHMM.TIMG.R0000
+
+ Onde:
+
+ K3244 : Constante para o arquivo de envio
+ X : Ambiente (P - Produção, H – Homologação).
+ 33211 : Constante, é o código de serviço.
+ UF : Sigla da UF do Detran, ou sigla do órgão autuador.
+
+
+                                                       - 165/250 -                                               serpro.gov.br

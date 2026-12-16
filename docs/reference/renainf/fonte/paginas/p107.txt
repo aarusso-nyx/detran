@@ -1,0 +1,49 @@
+                                                                                                                   Lay-outs
+
+
+
+
+Lay-outs
+
+Envio 420 (EV01/EV02)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados       Obs.
+ 1             37           37       X                    AN                 Parte-fixa-transação
+ 38            43           6        X           X        N                  Código-órgão-autuador
+ 44            53           10       X                    AN                 Número-auto-infração
+ 54            57           4        X           X        N                  Código-infração
+ 58            58           1        X           X        AN                 Motivo-cancelamento
+ 59            60           2        X           X        AN                 UF-órgão-autuador
+ 61            71           11                            N                  NU-RENAINF              1
+
+ Observação:
+
+ 1. Obrigatório quando o Motivo-cancelamento for 6 - Duplicidade de Infração, deverá ser informado o Número
+     RENAINF que permanecerá no sistema RENAINF.
+
+
+Retorno 420 (RT01)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados           Obs.
+ 1             37           37       X                    AN                 Parte-fixa-transação
+ 38            40           3        X           X        N                  Código-retorno-execução
+ 41            46           6        X           X        N                  Código-órgão-autuador
+ 47            56           10       X                    AN                 Número-auto-infração
+ 57            60           4        X           X        N                  Código-infração
+ 61            61           1        X           X        AN                 Motivo-cancelamento
+ 62            63           2        X           X        AN                 UF-órgão-autuador
+
+
+Retorno 420 (RT02/RT03)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados           Obs.
+ 1             37           37       X                    AN                 Parte-fixa-transação
+ 38            40           3        X           X        N                  Código-retorno-execução
+ 41            46           6        X           X        N                  Código-orgão-autuador
+ 47            56           10       X                    AN                 Número-auto-infração
+ 57            60           4        X           X        N                  Código-infração
+
+
+
+
+                                                         - 107/250 -                                            serpro.gov.br

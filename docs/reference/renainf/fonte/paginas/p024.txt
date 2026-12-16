@@ -1,0 +1,60 @@
+                                                                                                Códigos de retorno de execução - 401
+
+
+ 410            415           6       X                     N            Data-ocorrência-t6
+ 416            421           6       X                     N            Data-registro-ocorrência-t6
+ Dados do Infrator (Tr 418)
+ 422            461           40                            AN           Nome-infrator
+ 462            462           1                   X         N            Modelo-CH-infrator
+ 463            473           11                            N            Número-registro-CH-infrator
+ 474            475           2                   X         AN           UF-expedição-CNH-infrator
+ 476            481           6                             N            Data-apresentação-t6
+ Dados da Indicação de Pontuação Automática
+ 482            485           4                             AN           Status-análise-pontuação
+ 486            486           1                   X         N            Modelo-CH-infrator
+ 487            497           11                            N            Número-registro-CNH-infrator
+ 498            499           2                   X         AN           UF-expedição-CNH-infrator
+ 500            505           6                             N            Data-indicação-PA-t6
+ Dados da Desvinculação da Multa
+ 506            507           2                   X         AN           UF-origem-desvinculação
+ 508            508           1                   X         N            Motivo-desvinculação
+ 509            514           6                             N            Data-solicitação-desvinculação-t6
+ 515            520           6                             N            Data-aceite-UF-relacionada-t6
+ Indicador de Exigibilidade
+ 521            521           1       X                     N            Indicador-Exigibilidade
+
+
+Observações
+
+ 1– Como argumento de pesquisa, pode-se informar o conjunto de campos: Código-orgão-autuador/ Número-auto-
+ infração/ Código-infração ou o campo Código-RENAINF.
+ 2– Será retornado um dos formatos permitidos no sistema RENAVAM, inclusive Placa Mercosul, conforme dicionário
+ de dados.
+ 3– Serão preenchidos com as informações do Principal Condutor, caso:
+
+  • Veículo possua Principal Condutor informado
+
+  • Inexistência de Condutor no AIT
+
+  • Infração seja de condutores
+
+  • Infração tenha sido cometida após ou data do registro de Principal Condutor
+
+
+Códigos de retorno de execução - 401
+
+ Código Mensagem                                      Obs
+  000    Transação ou atualização efetuada
+  151    Órgão autuador inválido/não informado
+  152    Órgão autuador não cadastrado
+  153    Número do auto de infração não informado
+  154    Código de infração inválido/não informado
+  155    Código de infração não cadastrado
+  180    Infração não cadastrada
+  255    Código do Renainf invalido/não informado
+  315    Argumento de pesquisa não informado
+  316    Dois argumentos de pesquisa informados
+
+
+
+                                                            - 24/250 -                                                   serpro.gov.br

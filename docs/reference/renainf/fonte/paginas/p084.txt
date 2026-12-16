@@ -1,0 +1,49 @@
+                                                                                                   Códigos de retorno de execução - 413
+
+
+  156   UF do órgão autuador inválida/não informada
+  157   UF origem da transação diferente da UF do órgão autuador
+  180   Infração não cadastrada
+  181   Notificação já emitida por este órgão                                                                                    2
+  182   Data da emissão da notificação inválida/não informada
+  183   Data de vencimento da notificação inválida                                                                               3
+  187   Tipo de lançamento inválido/não informado
+  232   Número da notificação inválido/não informado
+  233   UF do órgão autuador informada difere da UF do órgão autuador cadastrada na infração ou na Tabela de Órgãos
+        Autuadores
+  255   Código RENAINF inválido/não informado
+  257   Registro de notificação de penalidade para infração sem notificação da autuação (exceto para a infração de 5002-0)
+  258   Notificação de penalidade já registrada para essa infração                                                               2
+  270   Registro de notificação de penalidade para infração com defesa da autuação em julgamento ou defesa da autuação
+        deferida
+  322   Data de emissão da notificação de penalidade ≥ data de vencimento                                                        4
+  323   Data de expedição da notificação de penalidade ≤ data de emissão da notificação de autuação
+  354   Indicador da tabela de contas indevidamente informado
+  370   Tipo de penalidade inválido/não informado
+  371   Penalidade de multa não aceito para infração com solicitação de penalidade de advertência por escrito deferida
+  372   Registro de penalidade não aceito para infração com solicitação de penalidade de advertência por escrito em
+        julgamento
+  373   Penalidade de advertência por escrito não aceito para infração com solicitação de penalidade de advertência por
+        escrito indeferida
+  437   Não existe Notificação de Penalidade para Cancelamento
+  438   Motivo Inválido/Não Informado
+  452   Registro recusado conforme Deliberação FreeFlow 277/2026
+
+
+Observações
+
+1 – Código de retorno esperado da UF de jurisdição.
+
+2 – Se a UF de jurisdição do veículo responder com este código de retorno da execução, a transação será finalizada e
+a data de aceite na BINIT será atualizada.
+
+3 – A data de vencimento para o Tipo-Penalidade Advertência por Escrito passa a ser obrigatória com a
+implementação da consulta TR 435.
+
+4 – Essa crítica passa a valer também para o Tipo-Penalidade Advertência por Escrito após a implementação da
+consulta TR 435.
+
+
+
+
+                                                           - 84/250 -                                                       serpro.gov.br

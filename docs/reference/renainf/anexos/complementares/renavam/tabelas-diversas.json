@@ -1,0 +1,259 @@
+{
+ "fonte": {
+  "documento": "SERPRO — Manual de Sistema RENAVAM – Manual de Usuário DETRAN, versão de 31/05/2019 (cópia não oficial)",
+  "arquivo": "manual-renavam-usuario-detran-2019-05-31-copia-nao-oficial.pdf",
+  "ressalva": "Transcrição derivada de cópia não oficial de 2019; pode estar desatualizada. Em divergência com fonte oficial vigente, vale a oficial."
+ },
+ "tabelas": [
+  {
+   "tabela": "Tabela de Correção de Chassi / RENAVAM",
+   "pagina_pdf": 45,
+   "linhas": [
+    {
+     "codigo": "1",
+     "mensagem": "Correção de chassi"
+    },
+    {
+     "codigo": "2",
+     "mensagem": "Correção de RENAVAM"
+    },
+    {
+     "codigo": "3",
+     "mensagem": "Correção de chassi e RENAVAM"
+    }
+   ]
+  },
+  {
+   "tabela": "Tabela de Estado da Estampagem",
+   "pagina_pdf": 46,
+   "linhas": [
+    {
+     "codigo": "01",
+     "mensagem": "Solicitado (Sistema Nacional de Emplacamento - Emplaca)"
+    },
+    {
+     "codigo": "02",
+     "mensagem": "Com Qr-Code (Sistema Nacional de Emplacamento - Emplaca)"
+    },
+    {
+     "codigo": "03",
+     "mensagem": "Enviado para o Estampador (Sistema Nacional de Emplacamento - Emplaca)"
+    },
+    {
+     "codigo": "04",
+     "mensagem": "Recebido pelo Estampador (Sistema Nacional de Emplacamento - Emplaca)"
+    },
+    {
+     "codigo": "05",
+     "mensagem": "Estampagem iniciada (Sistema Nacional de Emplacamento - Emplaca)"
+    },
+    {
+     "codigo": "06",
+     "mensagem": "Estampagem aguardando conclusão"
+    },
+    {
+     "codigo": "07",
+     "mensagem": "Estampagem concluída"
+    }
+   ]
+  },
+  {
+   "tabela": "Tabela de Etapa e Estado da Transação",
+   "pagina_pdf": 48,
+   "observacao": "Campos Etapa-transação (118) e Estado-etapa-transação (119) do arquivo de controle.",
+   "linhas": [
+    {
+     "codigo_etapa": "1",
+     "etapa": "Recepção",
+     "codigo_estado": "1",
+     "estado": "Gravou arquivo de controle"
+    },
+    {
+     "codigo_etapa": "1",
+     "etapa": "Recepção",
+     "codigo_estado": "2",
+     "estado": "Resposta da transmissão"
+    },
+    {
+     "codigo_etapa": "2",
+     "etapa": "Validação",
+     "codigo_estado": "1",
+     "estado": "Transação inválida"
+    },
+    {
+     "codigo_etapa": "2",
+     "etapa": "Validação",
+     "codigo_estado": "2",
+     "estado": "Transação válida"
+    },
+    {
+     "codigo_etapa": "3",
+     "etapa": "Processamento",
+     "codigo_estado": "1",
+     "estado": "Enviou para transmissão"
+    },
+    {
+     "codigo_etapa": "3",
+     "etapa": "Processamento",
+     "codigo_estado": "2",
+     "estado": "Enviou para expedição"
+    },
+    {
+     "codigo_etapa": "4",
+     "etapa": "Transmissão",
+     "codigo_estado": "1",
+     "estado": "Enviou para expedição"
+    },
+    {
+     "codigo_etapa": "5",
+     "etapa": "Expedição",
+     "codigo_estado": "1",
+     "estado": "Enviou para APLIC 456"
+    }
+   ]
+  },
+  {
+   "tabela": "Tabela de Indicador de Integração de Estado",
+   "pagina_pdf": 49,
+   "linhas": [
+    {
+     "codigo": "1",
+     "mensagem": "Estado não integrado"
+    },
+    {
+     "codigo": "2",
+     "mensagem": "Estado integrado e disponível"
+    },
+    {
+     "codigo": "3",
+     "mensagem": "Estado integrado e não disponível"
+    },
+    {
+     "codigo": "4",
+     "mensagem": "Estado integrado e veículo não existe na UF"
+    }
+   ]
+  },
+  {
+   "tabela": "Tabela de Indicador de Ocorrência de RECALL",
+   "pagina_pdf": 50,
+   "linhas": [
+    {
+     "codigo": "01",
+     "mensagem": "Recall de Chassi"
+    }
+   ]
+  },
+  {
+   "tabela": "Tabela de Códigos de Retorno da Comunicação de Dados",
+   "paginas_pdf": [
+    42,
+    43
+   ],
+   "observacao": "Idêntica à do Manual RENAINF (p. 244–246), já transcrita em dados/codigos-comunicacao.json do pacote; não repetida aqui.",
+   "linhas": []
+  },
+  {
+   "tabela": "Definição do Arquivo de Controle (Módulo de suporte)",
+   "pagina_pdf": 22,
+   "observacao": "Não é tabela de domínio: registro interno de acompanhamento de cada transação. Posições 1–37 = parte fixa.",
+   "linhas": [
+    {
+     "inicio": 1,
+     "fim": 6,
+     "elemento": "Número-seqüencial-transação"
+    },
+    {
+     "inicio": 7,
+     "fim": 9,
+     "elemento": "Código-transação"
+    },
+    {
+     "inicio": 10,
+     "fim": 10,
+     "elemento": "Código-modalidade-processamento"
+    },
+    {
+     "inicio": 11,
+     "fim": 21,
+     "elemento": "Código-identificação-cliente"
+    },
+    {
+     "inicio": 22,
+     "fim": 23,
+     "elemento": "UF-origem-transação"
+    },
+    {
+     "inicio": 24,
+     "fim": 25,
+     "elemento": "UF-origem-transmissão"
+    },
+    {
+     "inicio": 26,
+     "fim": 27,
+     "elemento": "UF-destino-transmissão"
+    },
+    {
+     "inicio": 28,
+     "fim": 28,
+     "elemento": "Tipo-condicionalidade-transação"
+    },
+    {
+     "inicio": 29,
+     "fim": 32,
+     "elemento": "Tamanho-transação"
+    },
+    {
+     "inicio": 33,
+     "fim": 34,
+     "elemento": "Código-retorno-transação"
+    },
+    {
+     "inicio": 35,
+     "fim": 37,
+     "elemento": "Dia-juliano"
+    },
+    {
+     "inicio": 38,
+     "fim": 53,
+     "elemento": "Data-hora-recepção"
+    },
+    {
+     "inicio": 54,
+     "fim": 69,
+     "elemento": "Data-hora-validação"
+    },
+    {
+     "inicio": 70,
+     "fim": 85,
+     "elemento": "Data-hora-processamento"
+    },
+    {
+     "inicio": 86,
+     "fim": 101,
+     "elemento": "Data-hora-transmissão"
+    },
+    {
+     "inicio": 102,
+     "fim": 117,
+     "elemento": "Data-hora-expedição"
+    },
+    {
+     "inicio": 118,
+     "fim": 118,
+     "elemento": "Etapa-transação"
+    },
+    {
+     "inicio": 119,
+     "fim": 119,
+     "elemento": "Estado-etapa-transação"
+    },
+    {
+     "inicio": 120,
+     "fim": null,
+     "elemento": "Parte variável da transação"
+    }
+   ]
+  }
+ ]
+}

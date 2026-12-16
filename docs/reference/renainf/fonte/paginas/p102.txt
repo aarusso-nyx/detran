@@ -1,0 +1,60 @@
+                                                                                                    Códigos de retorno de execução – 418
+
+
+Retorno 418 (RT01)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados               Obs.
+ 1               37            37       X                     AN             Parte-fixa-transação
+ 38              40            3        X           X         N              Código-retorno-execução
+ 41              46            6        X           X         N              Código-orgão-autuador
+ 47              56            10       X                     AN             Número-auto-infração
+ 57              60            4        X           X         N              Código-infração
+ 61              62            2        X           X         AN             UF-órgão-autuador
+ 63              102           40       X                     AN             Nome-infrator
+ 103             103           1        X           X         N              Modelo-CH-infrator
+ 104             114           11                             N              Número-registro-CH-infrator
+ 115             116           2                    X         AN             UF-expedição-CNH-infrator
+ 117             124           8        X                     N              Data-apresentação
+ 125             125           1        X           X         N              Tipo-lançamento
+
+
+Retorno 418 (RT02)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados            Obs.
+ 1               37            37       X                     AN             Parte-fixa-transação
+ 38              40            3        X           X         N              Código-retorno-execução
+ 41              46            6        X           X         N              Código-orgão-autuador
+ 47              56            10       X                     AN             Número-auto-infração
+ 57              60            4        X           X         N              Código-infração
+
+
+Observação:
+
+ 1- Quando o Código da Infração for 6831-0, Excesso de Peso, esse campo não deverá ser preenchido.
+
+ 2- Quando o Código da Infração for 6831-0, Excesso de Peso, será permitido apenas CPF ou CNPJ.
+
+ 3- Quando o Código da Infração for 6831-0, Excesso de Peso, esses campos serão obrigatórios, e serão relativos ao
+ Embarcador/Transportador.
+
+ 4- Não será permitido quando o Código de Infração for "7820-0"
+
+
+Códigos de retorno de execução – 418
+
+ Código Mensagem                                                                                                                 Obs
+     000   Transação ou atualização efetuada
+     151   Órgão autuador inválido/não informado
+     152   Órgão autuador não cadastrado
+     153   Número do auto de infração não informado
+     154   Código de infração inválido/não informado
+     155   Código de infração não cadastrado
+     156   UF do órgão autuador inválida/não informada
+     157   UF origem da transação diferente da UF do órgão autuador
+     180   Infração não cadastrada
+     187   Tipo de lançamento inválido/não informado
+     199   Nome do infrator não informado
+     203   Modelo da Carteira de Habilitação do infrator não informado
+
+
+                                                            - 102/250 -                                                      serpro.gov.br

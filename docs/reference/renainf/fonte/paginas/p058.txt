@@ -1,0 +1,60 @@
+                                                                                                Tabela Origem e Destino da transação 410
+
+
+
+
+Retorno 410 (RT01)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados            Obs.
+ 1              37           37        X                    AN                Parte-fixa-transação
+ 38             40           3         X          X         N                 Código-retorno-execução 1
+ 41             46           6         X          X         N                 Código-Órgão-Autuador
+ 47             56           10        X                    AN                Número-Auto-Infração
+ 57             60           4         X          X         N                 Código-Infração
+ 61             62           2         X          X         AN                UF-Destino-Transacao
+ 63             65           3         X          X         N                 Código- Transação
+ 66             67           2         X          X         N                 Ocorrência-Transação
+ 68             68           1         X          X         AN                Ind-Alteracao-data-NA-NP
+ 69             74           6                    X         AN                Código-Órgão-Favorecido
+ 75             84           10                             AN                Identificação-repasse
+
+ Observação: 1 - Código de Retorno Execução diferente de 000
+
+
+Retorno 410 (RT02)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados                        Obs.
+ 1              37           37        X                    AN                Parte-fixa-transação
+ 38             40           3         X          X         N                 Código-retorno-execução                 1
+ 41             46           6         X          X         N                 Código-Órgão-Autuador
+ 47             56           10        X                    AN                Número-Auto-Infração
+ 57             60           4         X          X         N                 Código-Infração
+ 61             62           2         X          X         AN                UF-Destino-Transacao
+ 63             65           3         X          X         N                 Código- Transação
+ 66             67           2                              N                 Ocorrência-Transação
+ 68             68           1                    X         AN                Ind-Alteracao-data-NA-NP
+ 69             74           3                    X         N                 Código-Órgão-Favorecido
+ 75             84           10                             AN                Identificação Repasse
+ 85             87           3         X          X         N                 Código-retorno-execução-UF-Destino
+
+ Observação: 1 - Código de retorno igual 000
+
+
+Tabela Origem e Destino da transação 410
+
+ Transação                             Origem                                                   Destino
+      412    UF Órgão Autuador, UF Jurisdição                            UF Jurisdição
+      413    UF Órgão Autuador, UF Jurisdição                            UF Jurisdição
+      414    UF Órgão Autuador, UF Jurisdição, UF Pagamento              UF relacionada (diferente da UF de pagamento)
+      415    UF Jurisdição Nova, UF Jurisdição Antiga, UF Órgão Autuador UF Jurisdição Nova, UF Jurisdição Antiga
+      416    UF Órgão Autuador, UF Relacionada, UF Jurisdição            UF Relacionada (diferente da UF de Ocorrência)
+      418    UF Órgão Autuador                                           UF Órgão Autuador e UF Jurisdição
+      419    UF Órgão Autuador                                           UF Órgão Autuador
+      420    UF Órgão Autuador, UF Jurisdição                            UF Jurisdição
+      421    UF Órgão Autuador, UF Jurisdição                            UF Jurisdição
+      422    UF Órgão Autuador, UF Jurisdição                            UF Relacionada (diferente da UF de disvinculação)
+      432    UF Órgão Arrecadação, UF Órgão Favorecido                   UF Órgão Arrecadação, UF Órgão Favorecido
+
+
+
+                                                           - 58/250 -                                                        serpro.gov.br

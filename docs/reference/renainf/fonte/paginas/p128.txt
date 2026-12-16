@@ -1,0 +1,58 @@
+                                                                                                                            Lay-outs
+
+
+  • Caso sejam registradas infrações repassadas (transação 431), relacionadas a um repasse registrado na transação
+     430 que venha a ser cancelado por registro indevido, as infrações relacionadas ao repasse não serão canceladas
+     automaticamente, devendo a UF de jurisdição do veículo que está comandando o cancelamento do registro de
+     repasse (transação 430), proceder o mesmo cancelamento para as infrações relacionadas (transação 431), de
+     forma a manter a consistência da informação.
+
+
+Lay-outs
+
+Envio 430 (EV01)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados                       Obs.
+ 1              37          37       X                    AN                 Parte-fixa-transação
+ 38             39          2        X           X        AN                 UF-jurisdição-veículo
+ 40             49          10       X                    AN                 Identificação-repasse
+ 50             57          8        X                    N                  Data-repasse
+ 58             58          1        X           X        N                  Tipo-repasse
+ 59             78          20                            AN                 Número-documento-repasse
+ 79             81          3        X                    N                  Código-banco-origem-repasse
+ 82             86          5        X                    AN                 Código-agência-origem-repasse
+ 87             88          2        X           X        AN                 UF-órgão-autuador
+ 89             91          3        X                    N                  Código-banco-destino-repasse            1
+ 92             96          5        X                    AN                 Código-agência-destino-repasse          1
+ 97             109         13       X                    AN                 Número-conta-corrente-destinorepasse 1
+ 110            129         20                            N                  Código-identificação-depósito
+ 130            138         9        X                    N        2         Valor-repassado
+ 139            147         9                             N        2         Valor-tarifa-repasse
+ 148            151         4        X                    N                  Quantidade-infrações-repassadas
+ 152            271         120                           AN                 Observações-sobre-repasse
+ 272            272         1        X                    N                  Tipo-lançamento
+
+ Observações
+ 1. Preenchimento não é obrigatório quando o tipo-repasse for 5 (GRU).
+
+
+Retorno 430 (RT01)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados                       Obs.
+ 1              37          37        X                   AN                 Parte-fixa-transação
+ 38             40          3         X                   N                  Código-retorno-execução
+ 41             42          2         X          X        AN                 UF-jurisdição-veículo
+ 43             52          10        X                   AN                 Identificação-repasse
+ 53             60          8         X                   N                  Data-repasse
+ 61             61          1         X          X        N                  Tipo-repasse
+ 62             81          20                            AN                 Número-documento-repasse
+ 82             84          3         X                   N                  Código-banco-origem-repasse
+ 85             89          5         X                   AN                 Código-agência-origem-repasse
+ 90             91          2         X          X        N                  UF-órgão-autuador
+ 92             94          3         X                   N                  Código-banco-destino-repasse
+ 95             99          5         X                   AN                 Código-agência-destino-repasse
+ 100            112         13        X                   AN                 Número-conta-corrente-destino-repasse
+ 113            132         20                            N                  Código-identificação-depósito
+
+
+                                                         - 128/250 -                                                     serpro.gov.br

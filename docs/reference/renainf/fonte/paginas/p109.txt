@@ -1,0 +1,54 @@
+                                                                       Transação 421 – Alteração de prazos e/ou Notificação por Edital
+
+
+
+
+Transação 421 – Alteração de prazos e/ou Notificação por Edital
+Objetivo
+
+ Alterar prazo para interposição de defesa ou prazo de vencimento da notificação de penalidade, e/ou registra
+ notificação de autuação ou notificação de penalidade por edital.
+
+
+Fluxo de dados
+
+
+
+
+ Para alterar o prazo para interposição de defesa da Notificação de Autuação, ou para alterar o prazo de vencimento de
+ uma Notificação de Penalidade da Infração de Trânsito, ou registrar a notificação de autuação ou notificação de
+ penalidade por edital, a UF do órgão autuador enviará um EV01 para a BINIT que validará os dados.
+
+ Havendo inconsistências, a BINIT retornará à UF do órgão autuador um RT01 com o código de retorno de execução
+ correspondente.
+
+ Se a transação for aceita, a BINIT atualizará a nova data no registro da infração e retornará um RT02 com código de
+ retorno 000 – Transação efetuada para a UF do órgão autuador.
+
+ A BINIT informará a alteração da data à UF de jurisdição do veículo, quando integrada, através de um EV02. Por sua
+ vez a UF de jurisdição do veículo confirmará a recepção para a BINIT através de um RT03.
+
+
+Consistências
+
+ 1. A UF de origem da transação deve ser a UF do órgão autuador.
+
+ 2. A alteração do prazo para interposição de defesa, quando já houver registro da notificação de penalidade, só será
+   permitida se a infração estiver suspensa.
+
+ 3. O registro de notificação de autuação por edital, ou notificação de penalidade por edital só será aceito se houver o
+   registro anterior da notificação da autuação normal (transação 412) ou notificação da penalidade normal (transação
+   413), respectivamente.
+
+ 4. Não será aceita alteração de prazo de vencimento de uma notificação de penalidade ou registro de notificação de
+   penalidade por edital para infração que possua registro de notificação de penalidade de advertência por escrito.
+
+ 5. Não será permitido o registro de notificação da autuação por edital ou notificação de penalidade por edital para
+   infração que já possua esse registro.
+
+ 6. Não será acatada quando a pontuação já estiver gerada para infração.
+
+
+
+
+                                                      - 109/250 -                                                         serpro.gov.br

@@ -1,0 +1,58 @@
+                                                                            Cód. Retorno Execução do Diagnóstico do Arquivo Repasse Financeiro
+
+
+Layout Registro – Dados Da Infração
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados                    Obs.
+ 1               1             1         X            X        AN                  Tipo-Registro (Infração= 3)
+ 2               33            32        X            X        AN                  Identificação do Arquivo
+ 34              35            2         X            X        AN                  UF-órgão-autuador
+ 36              41            6         X            X        AN                  Código-órgão-autuador
+ 42              51            10        X                     AN                  Identificação-repasse
+ 52              52            1                      X        N                   Tipo-lançamento (igual a 1)
+ 53              54            2         X            X        AN                  UF-DETRAN-arrecadação
+ 55              64            10        X                     AN                  Número-auto-infração
+ 65              68            4         X            X        N                   Código-infração
+ 69              79            11        X                     N                   Código-RENAINF
+ 80              88            9         X                     N        2          Valor-Multa-pago
+ 89              97            9         X                     N        2          Valor-FUNSET
+ 98              106           9         X                     N        2          Valor-DETRAN
+ 107             115           9         X                     N        2          Valor-DENATRAN
+ 116             124           9         X                     N        2          Valor-Multa-Repasse
+ 125             325           201                             AN                  Filler (brancos)
+ 326             328           3                      X        AN                  Código-Retorno-Execução
+
+ Observações
+
+ 1. Órgão favorecido: órgão autuador ou DETRAN com delegação.
+
+ 2. Tipo-lançamento: 1 – inclusão; 2 – exclusão. Para exclusão de boleto ou GRU, o registro deve ser preenchido da
+ posição 1 a 52.
+
+ 3. O campo Data-Vencimento passa a ser obrigatório.
+
+
+Cód. Retorno Execução do Diagnóstico do Arquivo Repasse Financeiro
+
+ Código Mensagem
+     000   Bloqueto/GRU ou dados da infração consistentes – Arquivo Aceito
+  A01      Tipo de registro inválido/não informado
+  A02      Tipo de lançamento inválido/não informado
+  A03      Identificação do arquivo inválido/não informado
+  A04      Identificação do arquivo diferente da informada no header
+  A05      Data de geração do arquivo inválida/não informada - arquivo recusado
+  A06      Data de geração do arquivo maior do que a data do processamento - arquivo recusado
+  A07      Hora de geração do arquivo inválida/não informada - arquivo recusado
+  A08      O código de retorno não está em “branco”
+  A09      UF do Órgão Autuador/Favorecido inválida/não informada
+  A10      UF do Órgão Autuador/Favorecido diferente da informada no header
+  A11      Órgão Autuador/Favorecido inválido/não informado
+  A12      Órgão Autuador/Favorecido não cadastrado
+  A13      Órgão Favorecido não pode ser a PRF ou o DNIT
+  A14      Órgão Autuador deve ser a PRF ou o DNIT
+  A15      Identificação do repasse inválida/ não informada
+  A16      Identificação de repasse não registrada
+  A17      Identificação do repasse já registrada
+
+
+                                                              - 156/250 -                                                          serpro.gov.br

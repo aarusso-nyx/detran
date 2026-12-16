@@ -1,0 +1,56 @@
+                                                                                      Transação 406 – Consulta Conta do Órgão Autuador
+
+
+
+
+Transação 406 – Consulta Conta do Órgão Autuador
+Objetivo
+
+ Consultar uma conta de órgão autuador cadastrado na Tabela de Órgãos Autuadores do RENAINF.
+
+
+Fluxo de dados
+
+
+
+
+ Para consultar os dados de um órgão autuador, a UF origem da transação enviará um EV01 para a BINIT que validará
+ os dados.
+
+ Havendo inconsistências, a BINIT retornará à UF origem da transação um RT01 com o código de retorno de execução
+ correspondente.
+
+ Se a transação for aceita, a BINIT retornará um RT02 informando os dados da infração e sua situação atual.
+
+
+Consistências
+
+  • N/A
+
+
+Observações
+
+  • N/A
+
+
+Lay-outs
+
+Envio 406 (EV01)
+
+  Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados         Obs.
+  1             37           37       X                    AN                 Parte-fixa-transação
+  38            43           6        X           X        N                  Código-orgão-autuador
+  44            45           2        X           X        N                  Indicador-tabela-contas
+
+
+Retorno 406 (RT01)
+
+  Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados          Obs.
+  1             37           37       X                    AN                 Parte-fixa-transação
+  38            40           3        X           X        N                  Código-retorno-execução
+  41            46           6        X           X        N                  Código-orgão-autuador
+  47            48           2        X           X        N                  Indicador-tabela-contas
+
+
+
+                                                          - 41/250 -                                                       serpro.gov.br

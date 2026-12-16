@@ -1,0 +1,43 @@
+                                                                               Transação 405 – Consulta Ocorrências de Infração
+
+
+
+
+Transação 405 – Consulta Ocorrências de Infração
+Objetivo
+
+ Consultar os dados de ocorrências registrados para uma infração na BINIT.
+
+
+Fluxo de dados
+
+
+
+
+ Para consultar as ocorrências de uma infração cadastrada na BINIT, a UF origem da transação enviará um EV01 para a
+ BINIT que validará os dados.
+
+ Havendo inconsistências, a BINIT retornará à UF origem da transação um RT01 com o código de retorno de execução
+ correspondente.
+
+ Se a transação for aceita, a BINIT retornará um RT02 informando os dados das ocorrências da infração consultada.
+
+ Caso existam mais de 7 registros de ocorrência para a infração consultada, a BINIT informará as 7 primeiras
+ ocorrências registradas e formatará o código de retorno do RT02 com o código 003 – Existem mais registros/
+ ocorrências do que o previsto para essa consulta.
+
+
+Consistências
+
+  • N/A
+
+
+Observações
+
+ Serão informadas todas as ocorrências registradas na BINIT para a infração consultada, inclusive as que tiverem seu
+ registro cancelado, por ordem crescente de data de registro de ocorrência.
+
+
+
+
+                                                      - 38/250 -                                                    serpro.gov.br

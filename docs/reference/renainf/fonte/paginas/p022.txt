@@ -1,0 +1,60 @@
+                                                                                                                   Lay-outs
+
+
+
+
+Lay-outs
+
+Envio 401 (EV01)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados       Obs.
+ 1              37          37        X                   AN                 Parte-fixa-transação
+ 38             43          6         X          X        N                  Código-órgão-autuador 1
+ 44             53          10        X                   AN                 Número-auto-infração    1
+ 54             57          4         X          X        N                  Código-infração         1
+ 58             68          11        X                   N                  Código-RENAINF          1
+
+
+Retorno 401 (RT01)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados           Obs.
+ 1              37          37        X                   AN                 Parte-fixa-transação
+ 38             40          3         X          X        N                  Código-retorno-execução
+ 41             46          6         X          X        N                  Código-órgão-autuador
+ 47             56          10        X                   AN                 Número-auto-infração
+ 57             60          4         X          X        N                  Código-infração
+ 61             71          11        X                   N                  Código-RENAINF
+
+
+Retorno 401 (RT02)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados                    Obs.
+ 1              37          37       X                    AN                 Parte-fixa-transação
+ 38             40          3        X           X        N                  Código-retorno-execução
+ 41             51          11       X           X        N                  Código-RENAINF
+ 52             57          6        X                    N                  Data-cadastramento-infração-t6
+ Dados do AIT
+ 58             63          6        X           X        N                  Código-orgão-autuador
+ 64             73          10       X                    AN                 Número-auto-infração
+ 74             77          4        X           X        N                  Código-infração
+ 78             78          1        X           X        N                  Código-desdobramento-infração
+ 79             80          2        X           X        AN                 UF-órgão-autuador
+ 81             90          10       X                    AN                 Placa-veículo                        2
+ 91             92          2                    X        AN                 UF-emplacamento-informada
+ 93             94          2                    X        N                  Código-país
+ 95             95          1                    X        N                  Indicador-assinatura-auto
+ 96             96          1                    X        N                  Modelo-CH-condutor                   3
+ 97             107         11                            N                  Número-registro-CH-condutor          3
+ 108            109         2                    X        AN                 Local-expedição-CH-condutor          3
+ 110            139         30       X                    AN                 Local-ocorrência-infração
+ 140            145         6        X                    N                  Data-infração-t6
+ 146            149         4        X                    N                  Hora-infração (HHMM)
+ 150            153         4        X           X        N                  Código-município-infração
+ 154            154         1        X           X        N                  Tipo-auto-infração
+ 155            162         8                             N           2      Medição-real
+ 163            170         8                             N           2      Limite-permitido
+ 171            178         8                             N           2      Medição-considerada
+
+
+
+                                                         - 22/250 -                                             serpro.gov.br

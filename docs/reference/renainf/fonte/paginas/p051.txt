@@ -1,0 +1,60 @@
+                                                                                                                      Lay-outs
+
+
+
+
+Lay-outs
+
+Envio 409 (EV01)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados           Obs.
+ 1             37           37        X                   AN                 Parte-fixa-transação
+ 38            43           6         X          X        N                  Código-orgão-autuador
+ 44            53           10        X                   AN                 Número-auto-infração
+ 54            57           4         X          X        N                  Código-infração
+ 58            65           8                             N                  Data-Cancelamento-Inicial
+ 66            73           8                             N                  Data-Cancelamento-Final
+
+
+Retorno 409 (RT01)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados           Obs.
+ 1             37           37       X                    AN                 Parte-fixa-transação
+ 38            40           3        X           X        N                  Código-retorno-execução
+ 41            46           6        X           X        N                  Código-orgão-autuador
+ 47            56           10       X                    AN                 Número-auto-infração
+ 57            60           4        X           X        N                  Código-infração
+ 61            68           8                             N                  Data-Cancelamento-Inicial
+ 69            76           8                             N                  Data-Cancelamento-Final
+
+
+Retorno 409 (RT02)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados              Obs.
+ 1             37           37        X                   AN                 Parte-fixa-transação
+ 38            40           3         X          X        N                  Código-retorno-execução
+ 41            46           6         X          X        N                  Código-órgão-autuador
+ 47            56           10        X                   AN                 Número-auto-infração
+ 57            60           4         X          X        N                  Código-infração
+ 61            62           2         X          X        AN                 UF-órgão-autuador
+ 63            73           11        X          X        N                  Código-RENAINF
+ 74            75           2         X                   N                  Quantidade-ocorrências
+ 76            85           10        X                   N                  Número-notificação             2
+ 86            93           8         X                   N                  Data-emissão-notificação-413 2
+ 94            101          8         X                   N                  Data-vencimento-notificação    2
+ 102           102          1         X          X        N                  Tipo-penalidade                2
+ 103           110          8         X                   N                  Data-Cancelamento              1, 2
+ 111           112          2         X          X        N                  Motivo-Cancelamento            1, 2
+
+
+Observação
+
+ 1. Data de registro da transação 413 com Tipo Lançamento igual a 2-Cancelamento e seu motivo
+
+ 2. Campo do grupo que se repete até 12 vezes.
+ O tamanho do RT02 varia de acordo com a quantidade de notificações de penalidade cancelada recuperada. Uma
+ transação que recupere 2 registros tem o tamanho de 149 bytes, para cada registro de pagamento recuperado a mais
+ o tamanho é incrementado em 37 bytes.
+
+
+                                                         - 51/250 -                                                serpro.gov.br

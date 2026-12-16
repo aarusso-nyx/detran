@@ -1,0 +1,58 @@
+                                                                                                     Códigos de 300 a 399
+
+
+
+Códigos de 300 a 399
+
+ 300 - Identificação de repasse não registrada
+ A identificação do repasse da infração deve ser previamente registrada pela transação 430 – Registra Informações de
+ Repasse ao Órgão Autuador.
+
+ 301 - Infração não registrada como paga
+ Não é permitido o registro de repasse de uma infração que não tenha sido registrada como paga no RENAINF. A UF de
+ jurisdição que recebeu o pagamento da multa deve registrar o pagamento efetuado através da transação 414 –
+ Registra Pagamento, e só então, registrar o repasse da arrecadação.
+
+ 302 - Registro de infração repassada em duplicidade
+ Não é permitido o registro de uma infração repassada em duplicidade.
+
+ 303 - Infração já registrada em outro repasse
+ A infração informada já foi registrada em outro repasse. Essa crítica não será realizada se a transação for enviada
+ com a condicionalidade ‘2’.
+
+ 304 - Valor recolhido para o FUNSET inválido/não informado
+ Campo obrigatório, formato numérico, diferente de zero, com 2 decimais.
+
+ 305 - Valor recolhido para o DETRAN inválido/não informado
+ Campo obrigatório, formato numérico, diferente de zero, com 2 decimais.
+
+ 306 - Valor recolhido para o DENATRAN inválido/não informado
+ Campo obrigatório, formato numérico, diferente de zero, com 2 decimais.
+
+ 307 - Data de repasse da infração diferente da data do repasse total
+ A data de repasse da infração, informada na transação 431 – Registra Infrações Repassadas ao Órgão Autuador, deve
+ ser a mesma informada no registro do repasse na transação 430 – Registra Informações de Repasse.
+
+ 308 - Registro de infração para infração já registrada como paga
+ Já existe um registro de pagamento para a infração na BINIT, embora com dados de pagamento diferentes ( número
+ do documento de arrecadação e/ou valor e/ou data de pagamento). Essa crítica não será realizada para as transações
+ com condicionalidade 2.
+
+ 309 - Existe uma Ocorrência 20 ativa para este auto
+ Existe uma Ocorrência 20 de cancelamento ativa para este auto de infração.
+
+ 315 - Argumento de pesquisa não informado
+ Nenhum argumento de pesquisa foi informado. Informe um dos argumentos: trio (código órgão autuador/AIT/código
+ infração) ou Código do Renainf.
+
+ 316 - Dois argumentos de pesquisa informados
+ Os dois argumentos de pesquisa: trio (código órgão autuador/AIT/código infração) e Código do Renainf estão
+ preenchidos. Informe apenas um deles.
+
+ 317 - Veículo baixado, infração cometida há mais de 1 ano
+ Data da infração menor que a data atual – 1 ano.
+
+
+
+
+                                                       - 217/250 -                                            serpro.gov.br

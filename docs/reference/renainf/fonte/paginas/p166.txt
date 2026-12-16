@@ -1,0 +1,60 @@
+                                                                                             Leiaute de envio do arquivo CSV
+
+
+ D : Constante para o arquivo de envio
+ AAMMDD : Data formato Ano, Mês e Dia
+ V : Constante para o arquivo de envio
+ HHMM : Hora formato hora e minuto
+ TIMG : Constante, identificando que se trata de um arquivo de imagens de infração.
+ 0000 : Número de referência DETRAN.
+
+
+Leiaute de envio do arquivo CSV
+
+       Tamanho       Obrigatório Tabelado Formato Decimais Elemento de Dados          Obs.
+            6            X         X        N              Código-orgão-autuador
+            10           X                  AN             Número-auto-infração
+            4            X         X        N              Código-infração
+            11                     X        N              Número-Renainf              2
+            1            X         X        N              Tipo-Foto                   1
+ Indeterminado           X                  AN             FotoBase64
+            1                      X        N              Tipo-Foto                   1
+ Indeterminado                              AN             FotoBase64
+            1                      X        N              Tipo-Foto                   1
+ Indeterminado                              AN             FotoBase64
+
+ Obs.:⠀⠀ 1 – Seguencial, para primeira imagen 1, para segunda 2 e para terceira 3.
+ ⠀⠀⠀⠀⠀⠀2 – Número-Renainf poderá ser informado com 00000000000.
+
+
+Leiaute de Retorno do arquivo CSV
+
+ Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados               Obs.
+       6         X           X         N             Código-orgão-autuador
+       10        X                     AN            Número-auto-infração
+       4         X           X         N             Código-infração
+       11                              N             Número-Renainf
+                                   Códigos de Retorno
+       3                     X                       Código-Retorno-Execução      1
+
+ Obs.:⠀⠀ 1 – Poderá se repetir dependendo da quantidade de erros com a infração
+
+   Exemplo de Envio de Arquivo (formato JSON):
+
+
+   {
+       "infracoes": [
+         {
+           "codigoOrgaoAutuador": "000100",
+           "numeroAutoInfracao": "RBT0000001",
+           "codigoInfracao": "5177",
+           "renainf": "00290792410",
+           "fotos": [
+             {
+               "tipoFoto": "1",
+               "fotoBase64": "/9j/4AAQSkZJRgABAQEASABIAAD/4QCARXhpZgAA"
+             },
+
+
+
+                                                             - 166/250 -                                        serpro.gov.br

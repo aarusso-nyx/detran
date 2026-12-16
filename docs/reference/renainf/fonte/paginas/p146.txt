@@ -1,0 +1,58 @@
+                                                                                                                              Layouts
+
+
+
+
+Retorno 436 (RT01)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados           Obs.
+ 1             37           37        X                   AN                 Parte-fixa-transação
+ 38            40           3         X          X        N                  Código-retorno-execução
+ 41            46           6         X          X        N                  Código-orgão-autuador
+ 47            56           10        X                   AN                 Número-auto-infração
+ 57            60           4         X          X        N                  Código-infração
+ 61            71           11        X                   N                  Código-RENAINF
+
+
+Retorno 436 (RT02)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados                        Obs.
+ 1             37           37        X                   AN                 Parte-fixa-transação
+ 38            40           3         X          X        N                  Código-retorno-execução
+ Dados de Identificação da Infração
+ 41            46           6         X          X        N                  Código-orgão-autuador
+ 47            56           10        X                   AN                 Número-auto-infração
+ 57            60           4         X          X        N                  Código-infração
+ 61            61           1         X          X        N                  Código-desdobramento-infração
+ 62            71           10        X                   AN                 Placa-veículo-autuado
+ 72            82           11        X          X        N                  Código-RENAINF
+ 83            162          80        X                   AN                 Local-ocorrência-infração                ?
+ Dados do Principal Condutor nos Sistemas RENAVAM e RENACH
+ 163           173          11        X                   AN                 Número-identificação-PC
+ 174           213          40        X                   AN                 Nome-PC
+ 214           243          30        X                   AN                 Nome-logradouro-PC
+ 244           248          5         X                   AN                 Número-imóvel-PC
+ 249           268          20                            AN                 Complemento-imóvel-PC
+ 269           272          4                    X        N                  Código-município-PC
+ 273           274          2         X          X        AN                 UF-imóvel-PC
+ 275           282          8         X          X        AN                 CEP-imóvel-PC
+ 283           283          1                    X        N                  Modelo-CNH-PC
+ 284           294          11                            N                  Número-registro-CNH-PC
+ 295           296          2                    X        AN                 UF-expedição-CNH-PC
+ 297           316          20                            AN                 Nº-Equipamento/instrumento de aferição
+ 317           331          15                            AN                 Agente-fiscalizador-Matricula
+ 332           345          14                            AN                 CPF-CNPJ-Embarcador /Transportador
+ 346           395          50                            AN                 Nome-Transportador / Embarcador
+ 396           495          100                           AN                 Observações
+ 496           506          11                   X        N                  Cód-Renainf-Origem-NIC
+
+
+Observações
+
+ 1 – Como argumento de pesquisa, pode-se informar o conjunto de campos : Código-orgão-autuador/Número-auto-
+ infração/Código-infração ou o campo Código-RENAINF.
+
+
+
+
+                                                         - 146/250 -                                                      serpro.gov.br

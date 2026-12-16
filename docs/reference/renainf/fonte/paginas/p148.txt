@@ -1,0 +1,56 @@
+                                                                             Transação 437 – Consulta Bloqueios RENACH
+
+
+
+
+Transação 437 – Consulta Bloqueios RENACH
+Objetivo
+
+ Permitir que os órgãos autuadores consultem bloqueios de suspensão no RENACH, oriundos de infrações auto
+ suspensivas, utilizando o RENAINF como entrada.
+
+
+Fluxo de dados
+
+
+
+
+ Para indicar uma infração auto suspensiva no RENACH, a UF origem da transação enviará um EV01 para o RENAINF
+ que validará os dados.
+
+
+Lay-outs
+
+Envio 437 (EV01)
+
+  37 AN Parte-fixa-transação                                Conteúdo
+  1    N   Tipo-Chave Identificação do Condutor/Candidato 2
+  11 NA Número Identificação do Condutor/Candidato
+  6    N   Código-Órgão-Autuador
+
+ Observações:
+
+ 1. Tipo de chave de Identificação do Condutor:
+
+       • 2 – Número de registro - sempre 2
+
+
+Retorno 437 (RT01)
+
+  37 AN Parte-fixa-transação                                Obs
+  3    N   Código-retorno-execução-Renainf
+  1    N   Tipo-Chave Identificação do Condutor/Candidato
+  11 NA Número Identificação do Condutor/Candidato
+  6    N   Código-Órgão-Autuador
+  3    N   Código-retorno-execução-Renach
+
+
+Retorno 437 (RT02)
+
+  37   AN Parte-fixa-transação               Obs
+  3    N    Código-retorno-execução          000
+  1    N    Tipo-Chave
+  11   NA Número
+
+
+                                                            - 148/250 -                                    serpro.gov.br

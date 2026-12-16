@@ -1,0 +1,47 @@
+                                                                                                 Códigos de retorno de execução - 435
+
+
+Observações
+
+ 1. Indica o argumento de pesquisa utilizado: 1 – CPF, 2 – CNPJ, 3 – CNH modelo com foto (RENACH), 4 – CNH modelo
+   sem foto (PGU) e 5 – Carteira de Habilitação Estrangeira.
+
+ 2. Número do documento a ser pesquisado, conforme argumento de pesquisa informado
+
+ 3. Obrigatório quando argumento de pesquisa for 4 – CNH modelo sem foto (PGU)
+
+ 4. Campo do grupo que se repete até 21 vezes.
+   O tamanho da transação RT02 varia de acordo com a quantidade de infrações recuperadas. Uma transação que
+   recupere duas infrações tem o tamanho de 97 bytes, para cada infração recuperada a mais o tamanho é
+   incrementado de 19 bytes.
+
+ 5. Tipo de Infração apresentada
+   1 – Pontuada* (no período de 1 ano)
+   2 – Advertência por Escrito (vencidas sem cancelamento/suspensão
+
+ Pontuada* : informações das multas RENAINF que se tornaram aptas para pontuação, constantes do Arquivo com
+ Informações da Multa para Pontuação do Infrator – PA.
+
+
+Códigos de retorno de execução - 435
+
+ Código Mensagem                                                                           Obs
+   000   Transação ou atualização efetuada
+   001   Nenhum registro encontrado
+   003   Existem mais registros/ocorrências do que previsto para esta consulta
+   168   UF de expedição da CNH do condutor inválida
+   207   UF da CNH é obrigatória para PGU
+   209   Data inicio para consulta inválida
+   211   Data fim para consulta inválida
+   222   Indicador do argumento de pesquisa inválido/não informado
+   223   Argumento de pesquisa inválido/não informado
+   245   Data início para consulta maior que data corrente
+   246   Data fim para consulta maior que data corrente
+   247   Data início para consulta maior que data fim para consulta
+   248   Data início para consulta ou data fim para consulta não informada
+   339   Há mais infrações que o suportado pela consulta. Refinar critérios de pesquisa.
+
+
+
+
+                                                             - 144/250 -                                                  serpro.gov.br

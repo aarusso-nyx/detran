@@ -1,0 +1,784 @@
+{
+ "fonte": {
+  "documento": "SERPRO — Manual de Sistema RENAVAM – Manual de Usuário DETRAN, versão de 31/05/2019 (cópia não oficial)",
+  "arquivo": "manual-renavam-usuario-detran-2019-05-31-copia-nao-oficial.pdf",
+  "ressalva": "Transcrição derivada de cópia não oficial de 2019; pode estar desatualizada. Em divergência com fonte oficial vigente, vale a oficial."
+ },
+ "dominio_tipo_autorizacao": {
+  "M": "Modificação",
+  "T": "Transformação",
+  "F": "Fabricação Artesanal",
+  "S": "Recuperação de Sinistro",
+  "P": "Transporte Precário"
+ },
+ "observacoes": [
+  "CSV = Certificado de Segurança Veicular.",
+  "Extração automática com recomposição das descrições quebradas em várias linhas; a linha 1045 (T10), partida entre as p. 26 e 27, foi unida.",
+  "Os códigos 1074 a 1079 (p. 44) vêm sem a coluna 'Típo'.",
+  "Os IDs 1025 e 1027 (inativos) e 1074–1079 não têm linha na tabela de regras 'De × Para'."
+ ],
+ "tabelas": [
+  {
+   "tabela": "Tabela de Alterações Permitidas que não exigem emissão de CSV",
+   "pagina_pdf": 23,
+   "linhas": [
+    {
+     "id_alteracao": "3000",
+     "tipo": "M",
+     "codigo": "12",
+     "descricao": "Cor.",
+     "pagina_pdf": 23
+    },
+    {
+     "id_alteracao": "3001",
+     "tipo": "M",
+     "codigo": "13",
+     "descricao": "Espécie para coleção.",
+     "pagina_pdf": 23
+    },
+    {
+     "id_alteracao": "3002",
+     "tipo": "M",
+     "codigo": "14",
+     "descricao": "Espécie para competição.",
+     "pagina_pdf": 23
+    },
+    {
+     "id_alteracao": "2003",
+     "tipo": "M",
+     "codigo": "17",
+     "descricao": "Inclusão de dispositivo para transporte de carga, para fins de transporte remunerado de carga.",
+     "pagina_pdf": 23
+    },
+    {
+     "id_alteracao": "2004",
+     "tipo": "M",
+     "codigo": "18",
+     "descricao": "Exclusão de dispositivo para transporte de carga.",
+     "pagina_pdf": 23
+    },
+    {
+     "id_alteracao": "3005",
+     "tipo": "M",
+     "codigo": "26",
+     "descricao": "Inclusão/retirada de película não-refletiva.",
+     "pagina_pdf": 23
+    },
+    {
+     "id_alteracao": "3006",
+     "tipo": "M",
+     "codigo": "41",
+     "descricao": "Mudança no sistema de rodas / pneus.",
+     "pagina_pdf": 23
+    }
+   ]
+  },
+  {
+   "tabela": "Tabela de Alterações Permitidas para Emissão de CSV - Códigos Inativos",
+   "pagina_pdf": 24,
+   "linhas": [
+    {
+     "id_alteracao": "1025",
+     "tipo": "M",
+     "codigo": "29",
+     "descricao": "Retorno à condição original do veículo para modificações previstas",
+     "pagina_pdf": 24
+    },
+    {
+     "id_alteracao": "1027",
+     "tipo": "M",
+     "codigo": "31",
+     "descricao": "Sistema de freios",
+     "pagina_pdf": 24
+    }
+   ]
+  },
+  {
+   "tabela": "Tabela de Alterações Permitidas para Emissão de CSV (Certificado de Segurança Veicular)",
+   "paginas_pdf": [
+    25,
+    27
+   ],
+   "linhas": [
+    {
+     "id_alteracao": "1072",
+     "tipo": "F",
+     "codigo": "1",
+     "descricao": "Fabricação artesanal",
+     "pagina_pdf": 25
+    },
+    {
+     "id_alteracao": "1000",
+     "tipo": "M",
+     "codigo": "1",
+     "descricao": "Acessibilidade para transporte de portadores de necessidades especiais, sem que haja alteração da estrutura do veículo e/ou alteração/reposicionamento dos componentes do sistema de segurança do veículo.",
+     "pagina_pdf": 25
+    },
+    {
+     "id_alteracao": "2000",
+     "tipo": "M",
+     "codigo": "2",
+     "descricao": "Retirada de componentes e dispositivos de acessibilidade para transporte de portadores de necessidades especiais, sem que haja alteração da estrutura do veículo e/ou alteração/reposicionamento dos componentes do sistema de segurança do veículo.",
+     "pagina_pdf": 25
+    },
+    {
+     "id_alteracao": "1001",
+     "tipo": "M",
+     "codigo": "3",
+     "descricao": "Alteração de potência/cilindrada.",
+     "pagina_pdf": 25
+    },
+    {
+     "id_alteracao": "1002",
+     "tipo": "M",
+     "codigo": "4",
+     "descricao": "Alteração de potência/cilindrada. Qualquer diminuição ou qualquer aumento até 10% superior ao original.",
+     "pagina_pdf": 25
+    },
+    {
+     "id_alteracao": "1003",
+     "tipo": "M",
+     "codigo": "5",
+     "descricao": "Diminuição da lotação sem rearranjo de layout interno.",
+     "pagina_pdf": 25
+    },
+    {
+     "id_alteracao": "1004",
+     "tipo": "M",
+     "codigo": "6",
+     "descricao": "Inclusão de blindagem.",
+     "pagina_pdf": 25
+    },
+    {
+     "id_alteracao": "2001",
+     "tipo": "M",
+     "codigo": "7",
+     "descricao": "Retirada de Blindagem.",
+     "pagina_pdf": 25
+    },
+    {
+     "id_alteracao": "1005",
+     "tipo": "M",
+     "codigo": "8",
+     "descricao": "Alteração de Combustível (exceto inclusão ou exclusão de GNV).",
+     "pagina_pdf": 25
+    },
+    {
+     "id_alteracao": "1006",
+     "tipo": "M",
+     "codigo": "9",
+     "descricao": "Alteração dos componentes do Sistema de suspensão.",
+     "pagina_pdf": 25
+    },
+    {
+     "id_alteracao": "1007",
+     "tipo": "M",
+     "codigo": "10",
+     "descricao": "Inclusão de sistema GNV.",
+     "pagina_pdf": 25
+    },
+    {
+     "id_alteracao": "2002",
+     "tipo": "M",
+     "codigo": "11",
+     "descricao": "Retirada de sistema GNV.",
+     "pagina_pdf": 25
+    },
+    {
+     "id_alteracao": "1009",
+     "tipo": "M",
+     "codigo": "15",
+     "descricao": "Troca de carroceria Trio Elétrico para transporte de carga.",
+     "pagina_pdf": 25
+    },
+    {
+     "id_alteracao": "1010",
+     "tipo": "M",
+     "codigo": "16",
+     "descricao": "Inclusão de carroceria comércio para uso diverso com ou sem diminuição de lugares, sem que haja alteração da estrutura e/ou sistemas de segurança originais do veículo.",
+     "pagina_pdf": 25
+    },
+    {
+     "id_alteracao": "1011",
+     "tipo": "M",
+     "codigo": "19",
+     "descricao": "Exclusão de rótula e terceiro-eixo (articulação).",
+     "pagina_pdf": 25
+    },
+    {
+     "id_alteracao": "1012",
+     "tipo": "M",
+     "codigo": "20",
+     "descricao": "Inclusão de CABINE SUPLEMENTAR.",
+     "pagina_pdf": 25
+    },
+    {
+     "id_alteracao": "2005",
+     "tipo": "M",
+     "codigo": "21",
+     "descricao": "Retirada de CABINE SUPLEMENTAR.",
+     "pagina_pdf": 25
+    },
+    {
+     "id_alteracao": "1014",
+     "tipo": "M",
+     "codigo": "22",
+     "descricao": "Inclusão de carroceria INTERCAMBIÁVEL (camper).",
+     "pagina_pdf": 25
+    },
+    {
+     "id_alteracao": "2006",
+     "tipo": "M",
+     "codigo": "23",
+     "descricao": "Retirada da carroceria INTERCAMBIÁVEL (camper).",
+     "pagina_pdf": 25
+    },
+    {
+     "id_alteracao": "1015",
+     "tipo": "M",
+     "codigo": "24",
+     "descricao": "Inclusão de mecanismo operacional que não constitua a própria carroceria do veículo.",
+     "pagina_pdf": 25
+    },
+    {
+     "id_alteracao": "2007",
+     "tipo": "M",
+     "codigo": "25",
+     "descricao": "Retirada de mecanismo operacional que não constitua a própria carroceria do veículo.",
+     "pagina_pdf": 25
+    },
+    {
+     "id_alteracao": "1017",
+     "tipo": "M",
+     "codigo": "27",
+     "descricao": "Inclusão/Retirada de tanque suplementar.",
+     "pagina_pdf": 25
+    },
+    {
+     "id_alteracao": "1018",
+     "tipo": "M",
+     "codigo": "28",
+     "descricao": "Inclusão/Retirada de tanque suplementar para alimentação do sistema de refrigeração.",
+     "pagina_pdf": 25
+    },
+    {
+     "id_alteracao": "1019",
+     "tipo": "M",
+     "codigo": "29",
+     "descricao": "Inclusão de sidecar para transporte de pessoas ou carga",
+     "pagina_pdf": 25
+    },
+    {
+     "id_alteracao": "2008",
+     "tipo": "M",
+     "codigo": "30",
+     "descricao": "Retirada de Sidecar para transporte de pessoas ou carga.",
+     "pagina_pdf": 25
+    },
+    {
+     "id_alteracao": "1020",
+     "tipo": "M",
+     "codigo": "31",
+     "descricao": "Modificação no para-choque, grade, capô, saias laterais e aerofólios de forma que o veículo fique com características visuais diferentes daquelas do veículo original.",
+     "pagina_pdf": 25
+    },
+    {
+     "id_alteracao": "2009",
+     "tipo": "M",
+     "codigo": "32",
+     "descricao": "Modificação no para-choque, grade, capô, saias laterais e aerofólios de forma que o veículo fique com características visuais iguais daquelas do veículo original.",
+     "pagina_pdf": 25
+    },
+    {
+     "id_alteracao": "1021",
+     "tipo": "M",
+     "codigo": "33",
+     "descricao": "Para aprendizagem.",
+     "pagina_pdf": 25
+    },
+    {
+     "id_alteracao": "2010",
+     "tipo": "M",
+     "codigo": "34",
+     "descricao": "Retirada da condição para aprendizagem.",
+     "pagina_pdf": 25
+    },
+    {
+     "id_alteracao": "1022",
+     "tipo": "M",
+     "codigo": "35",
+     "descricao": "Para condução por pessoas portadoras de necessidades especiais sem que haja alteração da estrutura do veículo e/ou alteração/reposicionamento dos componentes do sistema de segurança do veículo.",
+     "pagina_pdf": 25
+    },
+    {
+     "id_alteracao": "2011",
+     "tipo": "M",
+     "codigo": "36",
+     "descricao": "Retirada de componentes e dispositivos de acessibilidade para condutores portadores de necessidades especiais, sem que haja alteração da estrutura do veículo e/ou alteração/reposicionamento dos componentes do sistema de segurança do veículo.",
+     "pagina_pdf": 25
+    },
+    {
+     "id_alteracao": "1023",
+     "tipo": "M",
+     "codigo": "37",
+     "descricao": "Inclusão de carroceria funeral (sem modificação de entre-eixos e/ou balanço traseiro e/ou sistemas de segurança originais do veículo).",
+     "pagina_pdf": 26
+    },
+    {
+     "id_alteracao": "2012",
+     "tipo": "M",
+     "codigo": "38",
+     "descricao": "Troca da carroceria funeral para outra de espécie CARGA (sem modificação de entre-eixos e/ou balanço traseiro e/ou sistemas de segurança originais do veículo), exceto carroceria Furgão.",
+     "pagina_pdf": 26
+    },
+    {
+     "id_alteracao": "1024",
+     "tipo": "M",
+     "codigo": "39",
+     "descricao": "Rebaixamento, alongamento ou encurtamento do chassi (exceto monobloco) com ou sem alteração de entre-eixos e/ou balanço traseiro.",
+     "pagina_pdf": 26
+    },
+    {
+     "id_alteracao": "1026",
+     "tipo": "M",
+     "codigo": "40",
+     "descricao": "Sistema de sinalização/iluminação.",
+     "pagina_pdf": 26
+    },
+    {
+     "id_alteracao": "1029",
+     "tipo": "M",
+     "codigo": "42",
+     "descricao": "Suspensão/inclusão ou exclusão de eixo veicular auxiliar, eixo direcional ou eixo auto direcional.",
+     "pagina_pdf": 26
+    },
+    {
+     "id_alteracao": "1030",
+     "tipo": "M",
+     "codigo": "43",
+     "descricao": "Inclusão/Troca da Carroçaria para outra, também de transporte de CARGA.",
+     "pagina_pdf": 26
+    },
+    {
+     "id_alteracao": "1031",
+     "tipo": "M",
+     "codigo": "44",
+     "descricao": "Inclusão/Troca da Carroçaria para outra, também de espécie CARGA, mantendo a cabine dupla, tripla, linear ou suplementar.",
+     "pagina_pdf": 26
+    },
+    {
+     "id_alteracao": "1032",
+     "tipo": "M",
+     "codigo": "45",
+     "descricao": "Troca de carroçaria (reencarroçamento).",
+     "pagina_pdf": 26
+    },
+    {
+     "id_alteracao": "1033",
+     "tipo": "M",
+     "codigo": "46",
+     "descricao": "Inclusão/Troca da Carroçaria para Transporte Recreativo ou Transporte Trabalhador ou Som, o qual não é requerido código de marca-modelo- versão.",
+     "pagina_pdf": 26
+    },
+    {
+     "id_alteracao": "2013",
+     "tipo": "M",
+     "codigo": "47",
+     "descricao": "Troca da Carroçaria de Transporte Recreativo ou Transporte Trabalhador ou Som, para outra o qual não é requerido código de marca-modelo-versão.",
+     "pagina_pdf": 26
+    },
+    {
+     "id_alteracao": "1034",
+     "tipo": "M",
+     "codigo": "48",
+     "descricao": "Inclusão de mecanismo operacional cujo mecanismo constitua a própria carroceria do veículo.",
+     "pagina_pdf": 26
+    },
+    {
+     "id_alteracao": "2014",
+     "tipo": "M",
+     "codigo": "49",
+     "descricao": "Retirada de mecanismo operacional, cujo mecanismo constitua a própria carroceria do caminhão trator.",
+     "pagina_pdf": 26
+    },
+    {
+     "id_alteracao": "1035",
+     "tipo": "M",
+     "codigo": "50",
+     "descricao": "Instalação ou remoção de capota em carroceria aberta.",
+     "pagina_pdf": 26
+    },
+    {
+     "id_alteracao": "1063",
+     "tipo": "M",
+     "codigo": "51",
+     "descricao": "Instalação do Teto Solar.",
+     "pagina_pdf": 26
+    },
+    {
+     "id_alteracao": "1064",
+     "tipo": "M",
+     "codigo": "52",
+     "descricao": "Inclusão de carroceria para Transporte Escolar sem alteração de lotação e/ou rearranjo de layout interno.",
+     "pagina_pdf": 26
+    },
+    {
+     "id_alteracao": "2015",
+     "tipo": "M",
+     "codigo": "53",
+     "descricao": "Retirada da condição de Transporte Escolar sem alteração de lotação e/ou rearranjo de layout interno.",
+     "pagina_pdf": 26
+    },
+    {
+     "id_alteracao": "1065",
+     "tipo": "M",
+     "codigo": "54",
+     "descricao": "Inclusão de dispositivo de segurança para impedir o acionamento da tomada de força involuntária para veículos com carroceria basculante.",
+     "pagina_pdf": 26
+    },
+    {
+     "id_alteracao": "2016",
+     "tipo": "M",
+     "codigo": "55",
+     "descricao": "Para Ambulância (sem alteração estrutural).",
+     "pagina_pdf": 26
+    },
+    {
+     "id_alteracao": "2017",
+     "tipo": "M",
+     "codigo": "56",
+     "descricao": "Retirada da condição ambulância (sem alteração estrutural).",
+     "pagina_pdf": 26
+    },
+    {
+     "id_alteracao": "2018",
+     "tipo": "M",
+     "codigo": "57",
+     "descricao": "Inclusão de carroceria ambulância (sem modificação de entre-eixos e/ou balanço traseiro) exceto carroceria Furgão.",
+     "pagina_pdf": 26
+    },
+    {
+     "id_alteracao": "2019",
+     "tipo": "M",
+     "codigo": "58",
+     "descricao": "Troca de carroceria ambulância para outra de espécie CARGA (sem modificação de entre-eixos e/ou balanço traseiro) exceto carroceria Furgão.",
+     "pagina_pdf": 26
+    },
+    {
+     "id_alteracao": "2020",
+     "tipo": "M",
+     "codigo": "59",
+     "descricao": "Retirada da condição ambulância para veículo furgão.",
+     "pagina_pdf": 26
+    },
+    {
+     "id_alteracao": "2021",
+     "tipo": "M",
+     "codigo": "60",
+     "descricao": "alteração de espelhos retrovisores, guidão, de componentes do sistema de suspensão e assento (alteração dos pontos de fixação originais)",
+     "pagina_pdf": 26
+    },
+    {
+     "id_alteracao": "1080",
+     "tipo": "P",
+     "codigo": "1",
+     "descricao": "Transporte precário de passageiros em veículos de carga ou misto.",
+     "pagina_pdf": 26
+    },
+    {
+     "id_alteracao": "1073",
+     "tipo": "S",
+     "codigo": "1",
+     "descricao": "Recuperação de sinistro",
+     "pagina_pdf": 26
+    },
+    {
+     "id_alteracao": "1036",
+     "tipo": "T",
+     "codigo": "1",
+     "descricao": "Ambulância (com alteração de estrutura).",
+     "pagina_pdf": 26
+    },
+    {
+     "id_alteracao": "1037",
+     "tipo": "T",
+     "codigo": "2",
+     "descricao": "Aumento de lotação com número final de assentos >20 (excluindo-se o do motorista).",
+     "pagina_pdf": 26
+    },
+    {
+     "id_alteracao": "1038",
+     "tipo": "T",
+     "codigo": "3",
+     "descricao": "Aumento de lotação com número final de assentos >= 10 e <= 20 (excluindo-se o motorista).",
+     "pagina_pdf": 26
+    },
+    {
+     "id_alteracao": "1039",
+     "tipo": "T",
+     "codigo": "4",
+     "descricao": "Aumento de potência/cilindrada (acima de 10%).",
+     "pagina_pdf": 26
+    },
+    {
+     "id_alteracao": "1040",
+     "tipo": "T",
+     "codigo": "5",
+     "descricao": "Aumento do número de assentos e retirada da divisória do compartimento para tipo de carroçaria furgão (MONOVOLUME).",
+     "pagina_pdf": 26
+    },
+    {
+     "id_alteracao": "1041",
+     "tipo": "T",
+     "codigo": "6",
+     "descricao": "Buggy.",
+     "pagina_pdf": 26
+    },
+    {
+     "id_alteracao": "1042",
+     "tipo": "T",
+     "codigo": "7",
+     "descricao": "Caminhão-Trator.",
+     "pagina_pdf": 26
+    },
+    {
+     "id_alteracao": "1043",
+     "tipo": "T",
+     "codigo": "8",
+     "descricao": "Caminhão.",
+     "pagina_pdf": 26
+    },
+    {
+     "id_alteracao": "1044",
+     "tipo": "T",
+     "codigo": "9",
+     "descricao": "Conversível.",
+     "pagina_pdf": 26
+    },
+    {
+     "id_alteracao": "1045",
+     "tipo": "T",
+     "codigo": "10",
+     "descricao": "Diminuição da lotação com a finalidade de transporte de CARGA no mesmo compartimento dos PASSAGEIROS.",
+     "pagina_pdf": 26
+    },
+    {
+     "id_alteracao": "1046",
+     "tipo": "T",
+     "codigo": "11",
+     "descricao": "Inclusão de Cabine Estendida, Dupla ou Tripla.",
+     "pagina_pdf": 27
+    },
+    {
+     "id_alteracao": "1047",
+     "tipo": "T",
+     "codigo": "12",
+     "descricao": "Inclusão de rótula e terceiro eixo (articulação).",
+     "pagina_pdf": 27
+    },
+    {
+     "id_alteracao": "1048",
+     "tipo": "T",
+     "codigo": "13",
+     "descricao": "Limusine.",
+     "pagina_pdf": 27
+    },
+    {
+     "id_alteracao": "1049",
+     "tipo": "T",
+     "codigo": "14",
+     "descricao": "Motor casa para uso turístico, moradia ou escritório.",
+     "pagina_pdf": 27
+    },
+    {
+     "id_alteracao": "1050",
+     "tipo": "T",
+     "codigo": "15",
+     "descricao": "Trator de Rodas.",
+     "pagina_pdf": 27
+    },
+    {
+     "id_alteracao": "1051",
+     "tipo": "T",
+     "codigo": "16",
+     "descricao": "Triciclo.",
+     "pagina_pdf": 27
+    },
+    {
+     "id_alteracao": "1052",
+     "tipo": "T",
+     "codigo": "17",
+     "descricao": "Trio Elétrico.",
+     "pagina_pdf": 27
+    },
+    {
+     "id_alteracao": "1053",
+     "tipo": "T",
+     "codigo": "18",
+     "descricao": "Troca da Carroçaria para transporte de PASSAGEIROS.",
+     "pagina_pdf": 27
+    },
+    {
+     "id_alteracao": "1054",
+     "tipo": "T",
+     "codigo": "19",
+     "descricao": "Camioneta com lotação menor que 10.",
+     "pagina_pdf": 27
+    },
+    {
+     "id_alteracao": "1055",
+     "tipo": "T",
+     "codigo": "20",
+     "descricao": "Instalação de sistema de tração em outro eixo, além do original.",
+     "pagina_pdf": 27
+    },
+    {
+     "id_alteracao": "1056",
+     "tipo": "T",
+     "codigo": "21",
+     "descricao": "Bombeiro.",
+     "pagina_pdf": 27
+    },
+    {
+     "id_alteracao": "1057",
+     "tipo": "T",
+     "codigo": "22",
+     "descricao": "Transporte de Valores.",
+     "pagina_pdf": 27
+    },
+    {
+     "id_alteracao": "1058",
+     "tipo": "T",
+     "codigo": "23",
+     "descricao": "Inclusão de ROPS.",
+     "pagina_pdf": 27
+    },
+    {
+     "id_alteracao": "1059",
+     "tipo": "T",
+     "codigo": "24",
+     "descricao": "Transporte Funerário (com modificação de entre-eixos e/ou balanço traseiro).",
+     "pagina_pdf": 27
+    },
+    {
+     "id_alteracao": "1060",
+     "tipo": "T",
+     "codigo": "25",
+     "descricao": "Retirada de banco traseiro de veículo mono ou dois volumes e inclusão de parede divisória.",
+     "pagina_pdf": 27
+    },
+    {
+     "id_alteracao": "1061",
+     "tipo": "T",
+     "codigo": "26",
+     "descricao": "Diminuição da lotação com rearranjo de layout interno ou aumento do número de assentos, sem alteração do tipo espécie.",
+     "pagina_pdf": 27
+    },
+    {
+     "id_alteracao": "1062",
+     "tipo": "T",
+     "codigo": "27",
+     "descricao": "Alteração de forma de tração",
+     "pagina_pdf": 27
+    },
+    {
+     "id_alteracao": "1066",
+     "tipo": "T",
+     "codigo": "28",
+     "descricao": "Aumento de lotação ou rearranjo de layout interno, com ou sem retirada de parede divisória, para fins de transporte de escolares.",
+     "pagina_pdf": 27
+    },
+    {
+     "id_alteracao": "1067",
+     "tipo": "T",
+     "codigo": "29",
+     "descricao": "Para comércio, com alteração das características externas.",
+     "pagina_pdf": 27
+    },
+    {
+     "id_alteracao": "1068",
+     "tipo": "T",
+     "codigo": "30",
+     "descricao": "Transporte militar.",
+     "pagina_pdf": 27
+    },
+    {
+     "id_alteracao": "1069",
+     "tipo": "T",
+     "codigo": "31",
+     "descricao": "Transporte de presos.",
+     "pagina_pdf": 27
+    },
+    {
+     "id_alteracao": "1070",
+     "tipo": "T",
+     "codigo": "32",
+     "descricao": "Acessibilidade para transporte de portadores de necessidades especiais, em que haja alteração da estrutura do veículo e/ou alteração/reposicionamento dos componentes do sistema de segurança do veículo.",
+     "pagina_pdf": 27
+    },
+    {
+     "id_alteracao": "1071",
+     "tipo": "T",
+     "codigo": "33",
+     "descricao": "Para condução por pessoas portadoras de necessidades especiais, em que haja alteração da estrutura do veículo e/ou alteração/reposicionamento dos componentes do sistema de segurança do veículo.",
+     "pagina_pdf": 27
+    },
+    {
+     "id_alteracao": "2022",
+     "tipo": "T",
+     "codigo": "34",
+     "descricao": "Alteração no chassi, sem aumento da capacidade de ocupantes (alongamento, encurtamento, mudança de geometria e alteração nos pontos de solda",
+     "pagina_pdf": 27
+    }
+   ]
+  },
+  {
+   "tabela": "Tabela de Códigos para CSV que não exigem autorização prévia",
+   "pagina_pdf": 44,
+   "linhas": [
+    {
+     "id_alteracao": "1074",
+     "tipo": null,
+     "codigo": "39",
+     "descricao": "Basculante periódico",
+     "pagina_pdf": 44
+    },
+    {
+     "id_alteracao": "1075",
+     "tipo": null,
+     "codigo": "40",
+     "descricao": "Protótipo",
+     "pagina_pdf": 44
+    },
+    {
+     "id_alteracao": "1076",
+     "tipo": null,
+     "codigo": "42",
+     "descricao": "Importação",
+     "pagina_pdf": 44
+    },
+    {
+     "id_alteracao": "1077",
+     "tipo": null,
+     "codigo": "43",
+     "descricao": "ANTT",
+     "pagina_pdf": 44
+    },
+    {
+     "id_alteracao": "1078",
+     "tipo": null,
+     "codigo": "44",
+     "descricao": "Veicular",
+     "pagina_pdf": 44
+    },
+    {
+     "id_alteracao": "1079",
+     "tipo": null,
+     "codigo": "45",
+     "descricao": "GNV periódico",
+     "pagina_pdf": 44
+    }
+   ]
+  }
+ ]
+}

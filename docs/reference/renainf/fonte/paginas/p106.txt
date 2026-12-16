@@ -1,0 +1,53 @@
+                                                                                    Transação 420 – Cancela Registro de Infração
+
+
+
+
+Transação 420 – Cancela Registro de Infração
+Objetivo
+
+ Cancelar o registro de uma infração de trânsito.
+
+
+Fluxo de dados
+
+
+
+
+ Ao solicitar o cancelamento do registro de uma infração de trânsito, a UF origem da transação (UF do órgão autuador)
+ enviará um EV01 para a BINIT que validará os dados.
+
+ Havendo inconsistências, a BINIT retornará à UF origem da transação um RT01 com o código de retorno de execução
+ correspondente.
+
+ Se a transação for aceita, a BINIT procederá ao cancelamento do registro da infração e retornará um RT02 com código
+ de retorno 000 – Transação efetuada.
+
+ A BINIT informará os dados do cancelamento à UF de jurisdição do veículo, quando integrada, através de um EV02. A
+ UF de jurisdição do veículo deverá retornar um RT03, confirmando que recebeu a informação.
+
+ Não será gerado o EV02 quando a infração for estadual, ou seja, UF do Órgão Autuador for igual a UF de Jurisdição,
+ exceto quando o órgão autuador integrar-se diretamente ao Renainf mediante autorização do órgão máximo
+ executivo de trânsito.
+
+
+Consistências
+
+  • A UF de origem da transação deve ser a UF do órgão autuador.
+
+  • Todos os dados serão consistidos quanto ao formato, à obrigatoriedade e a existência em tabela, quando
+   tabelados.
+
+  • Não é permitido o cancelamento de registro de uma infração com notificação de penalidade registrada, defesa da
+   autuação registrada (em trânsito, em julgamento, deferida ou indeferida), solicitação de advertência por escrito
+   registrada (em trânsito, em julgamento, deferida ou indeferida), pagamento registrado ou desvinculada.
+
+
+Observações
+
+  • Os dados da infração cancelada são migrados para o arquivo de infrações canceladas do RENAINF.
+
+
+
+
+                                                       - 106/250 -                                                   serpro.gov.br

@@ -1,0 +1,55 @@
+                                                                          Arquivo com Informações de Multas pagas e não repassadas - MC
+
+
+
+
+Arquivo com Informações de Multas pagas e não repassadas - MC
+Objetivo
+
+ Extrair do sistema RENAINF mensalmente as informações de Registro Pagamentos (a partir de 01/09/2008)
+ realizados no DETRANS de Jurisdição e não Repassados, no mês anterior ao processamento do arquivo
+
+
+Fluxo de dados
+
+
+
+
+ Os arquivos serão transmitidos aos DETRANS do órgão autuador , no início de cada mês, utilizando a ferramenta
+ AutoSCP (SFG).
+
+
+Consistências
+
+  • A Data Lançamento do pagamento da infração deve ser maior que 01/09/2008 e menor que o último dia do mês
+      anterior ao processamento.
+
+  • O Tipo de Lançamento tem que ser igual a 1, ou seja, existe um pagamento.
+
+  • A UF de Pagamento deve ser diferente da UF do Órgão Autuador.
+
+  • Não existir registro de Repasse Financeiro para a infração.
+
+
+Observações
+
+  • O arquivo tem formato Texto (txt).
+
+  • Padrão de nomes de arquivos
+      Homologação: K3249.K29822XX.HAAMMDD.MC
+      Produção: K3249.K29822XX.PAAMMDD.MC
+
+
+Leiaute de envio do arquivo
+
+Layout Registro HEADER
+
+  Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados
+  1              1           1         X                   AN                 Tipo-Registro (0=Header)
+  2              33          32        X                   AN                 Identificação-Arquivo
+  34             51          10        X                   AN                 Filler (brancos)
+
+
+
+
+                                                          - 159/250 -                                                       serpro.gov.br

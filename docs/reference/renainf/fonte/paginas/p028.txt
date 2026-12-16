@@ -1,0 +1,59 @@
+                                                                                                                       Lay-outs
+
+
+ 410            415           6      X                    N                  Data-ocorrência-t6
+ 416            421           6      X                    N                  Data-registro-ocorrência-t6
+ Dados do Infrator (Tr 418)
+ 422            461           40                          AN                 Nome-infrator
+ 462            462           1                  X        N                  Modelo-CH-infrator
+ 463            473           11                          N                  Número-registro-CH-infrator
+ 474            475           2                  X        AN                 UF-expedição-CNH-infrator
+ 476            481           6                           N                  Data-apresentação-t6
+ Dados da Indicação de Pontuação Automática
+ 482            485           4                           AN                 Status-análise-pontuação
+ 486            486           1                  X        N                  Modelo-CH-infrator
+ 487            497           11                          N                  Número-registro-CNH-infrator
+ 498            499           2                  X        AN                 UF-expedição-CNH-infrator
+ 500            505           6                           N                  Data-indicação-PA-t6
+ Dados da Desvinculação da Multa
+ 506            507           2                  X        AN                 UF-origem-desvinculação
+ 508            508           1                  X        N                  Motivo-desvinculação
+ 509            514           6                           N                  Data-solicitação-desvinculação-t6
+ 515            520           6                           N                  Data-aceite-UF-relacionada-t6
+ Indicador de Exigibilidade
+ 521            521           1      X                    N                  Indicador-Exigibilidade
+
+
+Retorno 402 (RT03)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados               Obs.
+ 1              37            37     X                    AN                 Parte-fixa-transação
+ 38             40            3      X           X        N                  Código-retorno-execução
+ 41             42            2      X                    N                  Quantidade-ocorrências
+ 43             52            10     X                    AN                 Placa-veiculo                   4
+ 53             54            2      X           X        AN                 UF-emplacamento-informada
+ 55             60            6      X           X        N                  Código-orgão-autuador           3
+ 61             70            10     X                    AN                 Número-auto-infração            3
+ 71             74            4      X           X        N                  Código-infração                 3
+ 75             80            6      X                    N                  Data-infração-t6                3
+ 81             81            1      X           X        N                  Indicador-exigibilidade         3
+
+
+Observações
+
+ 1) Obrigatório para placa antiga (amarela)
+
+ 2) Opcional
+
+ 3) Campo do grupo que se repete até 17 vezes.
+ O tamanho do RT03 varia de acordo com a quantidade de infrações recuperadas. Uma transação que recupere duas
+ infrações tem o tamanho de 108 bytes, para cada infração recuperada a mais o tamanho é incrementado em 27 byte
+
+ 4) Será acatado um dos formatos permitidos no Sistema Renavam inclusive Placa Mercosul, conforme dicionário de
+ dados
+
+  • não será permitido consulta com a chave "SEMPLACA".
+
+
+
+                                                         - 28/250 -                                                 serpro.gov.br

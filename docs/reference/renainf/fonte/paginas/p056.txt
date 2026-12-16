@@ -1,0 +1,55 @@
+                                                                                   Transação 410 – Solicita Reenvio de Transação
+
+
+
+
+Transação 410 – Solicita Reenvio de Transação
+Objetivo
+
+ Consultar ou propagar os dados de uma transação anteriormente registrada e propagada pela BINIT.
+
+
+Fluxo de dados
+
+
+
+
+ Para consultar ou propagar uma transação originada pela BINIT, a UF origem da transação enviará um EV01 para a
+ BINIT que validará os dados.
+
+ Havendo inconsistências, a BINIT retornará à UF origem da transação um RT01 com o código de retorno de execução
+ correspondente.
+
+ Se a transação for a aceita, a BNIT enviará a transação solicitada para a UF Destino Transação e após enviará o RT02
+ da transação 410 para o DETRAN Solicitante contendo o retorno da UF Destino Transação.
+
+ Caso a UF Destino Transação não responda a transação enviada, a BNIT enviará RT01 para a UF Solicitante Transação
+ com o código de retorno 085.
+
+ Caso a UFOrigem Transação e a UF Destino Transação sejam as mesmas, o processo de envio e retorno das
+ transações será o mesmo, ou seja, a BNNIT aguardará o retorno da Transação Solicitada e somente após enviará o
+ RT02 ou RT01 para a UFOrigem Transação.
+
+ Quando a data de aceite estiver em branco na BNIT e for o caso, a mesma será atualizada quando da resposta da
+ transação solicitada pela UF Destino Transação.
+
+
+Consistências
+
+  • A transação a ser reenviada tem que estar registrada na BINIT.
+
+  • Transações que podem ser reenviadas: 412, 413, 414, 415, 416, 418, 419, 420, 421 e 422.
+
+  • Para as transações 412, 413, 415, 418, 419, 420, 421 e 422 o campo Ocorrência transação deve estar preenchido
+   com 0 (zero).
+
+  • Para as transações 414, 416 o campo Ocorrência-Transação deve ser diferente de 0 (zero) e deve ser informada a
+   ocorrência a ser enviada.
+
+  • Para a transação 421 deve ser informado o campo IND-ALTERACAO-DATA-NA-NP. Para as demais transações, este
+   campo deve estar preenchido com 0 (zero), conforme tabela de origem e destino da transação 410.
+
+
+
+
+                                                       - 56/250 -                                                    serpro.gov.br

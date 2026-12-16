@@ -1,0 +1,58 @@
+                                                                                                                  Lay-outs
+
+
+ 2.1) Capa de BOLETO/GRU - Único Registro tipo 1 ou 2 iniciando o conjunto;
+ 2.2) Detalhes Infração - Um ou vários Registros tipo 3 sucedendo a capa de BOLETO/GRU ou nenhum
+ se o TIPO-LANÇAMENTO do BOLETO/GRU = 2 (Exclusão).
+ 3) Repetição .... Conjunto BOLETO/GRU:
+ 3.1) Capa de BOLETO/GRU;
+ 3.2) Detalhes Infração.
+ ...
+ ...
+ 4) Registro TRAILER (Tipo 9) finalizando o Arquivo.
+
+ - O valor repasse nos registros tipos 1 e 2, correspondem ao somatório do valor-multa- repasse dos registros tipo 3
+ associados.
+
+ - Tipo-lançamento: 1- inclusão; 2- exclusão.
+
+ Para exclusão de Boleto ou GRU, os registros tipos 1 e 2 formatados nos arquivos K3244 ... CO e⠀K3249⠀...⠀CO
+ devem estar preenchidos somente das posições 1 a 52. E, para os arquivos K3249⠀...⠀CD⠀e K3249⠀...⠀CE as
+ posições 53 a 328 apresentam os dados originais do Boleto/GRU recebidos na inclusão, para fins de controle de
+ qualidade do DETRAN.
+
+ - O Arquivo de Cobrança do Órgão Autuador – CO, pode ser recusado com os seguintes sufixos:
+ ⠀⠀⠀⠀ERRO 1 – Identificação externa do arquivo fora do padrão;
+ ⠀⠀⠀⠀ERRO 2 – Identificação externa diferente da identificação interna (Heaader);
+ ⠀⠀⠀⠀ERRO 3 – UF de transmissão diferente da UF da identificação do arquivo;
+ ⠀⠀⠀⠀ERRO 4 – Arquivo enviado fora do prazo;
+ ⠀⠀⠀⠀ERRO 5 – Arquivo excede contador de infrações (limite 99.999 por boleto/GRU);
+
+
+Lay-outs
+
+Arquivo Cobrança de Repasse Financeiro
+
+
+Layout Registro HEADER
+
+  Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados
+  1             1            1         X          X        AN                 Tipo de Registro (0=Header)
+  2             33           32        X          X        AN                 Identificação do Arquivo
+  34            325          292                           AN                 Preencher com 0 (zero)
+  326           328          3                    X        AN                 Código-Retorno-Execução
+
+
+Layout Registro TRAILER
+
+  Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados
+  1             1            1         X          X        AN                 Tipo de Registro (9 = Trailer)
+  2             33           32        X          X        AN                 Identificação do Arquivo
+  34            52           19                            N                  Preencher com 9
+  53            60           8         X                   N                  Total-registros-tipo 1
+  61            68           8         X                   N                  Total-registros-tipo 2
+  69            76           8         X                   N                  Total-registros-tipo 3
+  77            84           8         X                   N                  Total-registros
+
+
+                                                          - 154/250 -                                          serpro.gov.br

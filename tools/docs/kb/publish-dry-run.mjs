@@ -81,7 +81,8 @@ const leaked = [...selected].filter(
     entry.split('/').includes('_intake') ||
     /\.(?:pdf|html|txt|docx)$/i.test(entry) ||
     entry.startsWith('docs/meta/knowledge-base/') ||
-    entry.startsWith('docs/reference/institutional/'),
+    entry.startsWith('docs/reference/institutional/') ||
+    entry.startsWith('docs/reference/renainf/'),
 );
 if (leaked.length)
   throw new Error(

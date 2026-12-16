@@ -1,0 +1,2769 @@
+{
+ "tabela": "Tabela de Autorizações permitidas de Códigos de Tipos de veículos aplicáveis - Regras De vs Para",
+ "fonte": {
+  "documento": "SERPRO — Manual de Sistema RENAVAM – Manual de Usuário DETRAN, versão de 31/05/2019 (cópia não oficial)",
+  "arquivo": "manual-renavam-usuario-detran-2019-05-31-copia-nao-oficial.pdf",
+  "ressalva": "Transcrição derivada de cópia não oficial de 2019; pode estar desatualizada. Em divergência com fonte oficial vigente, vale a oficial."
+ },
+ "paginas_pdf": [
+  28,
+  31
+ ],
+ "legenda": {
+  "codigo_autorizacao": "tipo e código de autorização – exemplo: M01 (tipo = Modificação, código = 01)",
+  "de_tipos_veiculo": "códigos de tipos de veículos que podem ser autorizados a sofrer determinada alteração",
+  "para": "regras dos atributos do veículo após a alteração, comparando com o dado cadastrado na BIN antes da alteração: tipo, marca-modelo, espécie, carroceria, potência, cilindrada, lotação, cor, combustível, PBT (peso bruto total), CMC (capacidade de carga), CMT (capacidade máxima de tração)",
+  "exige_csv": {
+   "S": "exige CSV",
+   "N": "não exige CSV"
+  },
+  "regras": {
+   "EQ": "atributo “para” deve ser igual ao atributo “de”",
+   "NE": "deve ser diferente",
+   "LT": "deve ser menor",
+   "GT": "deve ser maior",
+   "LE": "deve ser menor ou igual",
+   "GE": "deve ser maior ou igual",
+   "CL": "qualquer valor compatível com a tabela de classificação",
+   "NC": "não será criticado",
+   "OR": "deve ser igual ao atributo original do veículo",
+   "valor numérico": "deve ser igual a um dos valores atribuídos na regra",
+   "T1": "Se lotação < 10 e PBT > 3500, tipo veículo deve ser 14 (caminhão). Se lotação < 10 e PBT <= 3500, tipo veículo deve ser 13 (caminhoneta). Se lotação >= 10, tipo veículo deve ser 07 (micro-ônibus).",
+   "T2": "Se lotação < 11, tipo veículo deve ser 13 (caminhoneta). Se 11 <= lotação <= 21, tipo veículo deve ser 07 (micro-ônibus). Se lotação > 21, tipo veículo deve ser 08 (ônibus).",
+   "E1": "Se lotação < 10 e PBT > 3500, espécie deve ser 6 (especial). Se lotação < 10 e PBT <= 3500, espécie deve ser 3 (misto). Se lotação >= 10, espécie deve ser 1 (passageiro).",
+   "E2": "Se lotação < 11, espécie deve ser 3 (misto). Se lotação >= 11, espécie deve ser 1 (passageiro).",
+   "E3": "Se tipo veículo é 25, então espécie deve ser igual a 3 (misto). Se tipo veículo é diferente de 25, então espécie deve continuar a mesma.",
+   "C1": "Se lotação < 10 e PBT > 3500, carroceria deve ser 137 (carroceria fechada cabine dupla). Se lotação < 10 e PBT <= 3500, carroceria deve ser 999 (nenhuma). Se lotação >= 10, carroceria deve ser 999 (nenhuma).",
+   "C2": "Se tipo = 25, carroceria deve ser 113 (jipe)",
+   "C3": "Carroceria deve ser igual a: 102, 107, 108, 109, 118, 120, 121, 127, 128, 132, 133, 135, 138, 140, 143, 144, 156, 162, 165, 168, 174, 179, 180, 182, 184, 185, 186, 187, 188, 193, 195, 241 ou 256.",
+   "C4": "Carroceria deve ser igual a: 136, 139, 151, 154, 157, 160, 163, 166, 169, 172, 175, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 243, 249 ou 254.",
+   "C5": "Carroceria deve ser igual a: 102, 107, 108, 109, 116, 118, 120, 121, 127, 128, 133, 140, 143, 145, 146, 147, 148, 179, 180, 181, 193, 194, 246 ou 251.",
+   "C6": "Carroceria deve ser igual a: 102, 107, 108, 109, 112, 118, 120, 121, 127, 128, 133, 135, 138, 140, 143, 145, 146, 147, 148, 150, 153, 156, 159, 162, 165, 168, 171, 174, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 193, 195, 196, 241, 246, 247, 251, 252, 256, 257, 258, 262 ou 263.",
+   "C7": "Carroceria deve ser igual a 134, 136, 137, 139, 141, 142, 149, 151, 152, 154, 155, 157, 158, 160, 161, 163, 164, 166, 167, 169, 170, 172, 173, 175, 176, 177, 197, 198, 199, 200, 201, 202, 203, 204, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 217, 218, 219 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 239, 240, 242, 243, 244, 248, 249, 250, 253, 254, 255, 259, 260, 261, 264, 265 ou 266.",
+   "C8": "Carroceria deve ser igual a 116, 142, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 158, 159, 160, 170, 171, 172, 181, 183, 192, 196, 204, 207, 214, 221, 230, 231, 232, 233, 236, 239, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 262, 263, 264, 265 ou 266",
+   "C9": "Carroceria deve ser igual a 107, 108, 134, 135, 136, 137, 138, 139, 140, 145, 146, 149, 150, 151, 152, 153, 154, 173, 174, 175, 176 ou 177",
+   "C10": "Carroceria deve ser igual a 102, 107, 108, 118, 120, 121, 127, 128, 133, 135, 138, 143, 156, 162, 165, 168, 179, 180, 182, 184, 185, 186, 187, 188, 193, 195, 241, 256, 257, 258, 268, 269",
+   "P5": "Ou a potência ou a cilindrada deve aumentar. E esse aumento deve ser mais que 10% do valor original.",
+   "L1": "Lotação deve ser maior que 21.",
+   "L2": "Lotação deve ser maior igual a 11 e menor igual a 21.",
+   "L3": "Lotação deve ser menor que 10.",
+   "G1": "Se tipo veículo for igual a 25 (utilitário), então combustível deve ser do tipo 3. Se tipo veículo for diferente de 25 (utilitário), então combustível deve ser igual a: 1, 2, 3, 4, 5, 11 ou 16."
+  }
+ },
+ "observacoes": [
+  "A regra I5 (cilindrada, linha T04) é usada na tabela e não está na legenda; a legenda só define P5, que cobre potência ou cilindrada.",
+  "LE e OR estão na legenda e não são usadas em nenhuma linha.",
+  "As regras C6, C7, C8 e C10 citam carrocerias 247, 259, 264, 266, 268 e 269, que não constam da Tabela de Classificação de Veículos desta versão.",
+  "Na linha F01 o manual completa a lista de tipos com zeros ('0, 0, 0, …'); foram omitidos.",
+  "Na regra C7 falta uma vírgula entre 219 e 220 no manual; T1 e T2 chamam o tipo 13 de 'caminhoneta' (a tabela de classificação diz 13-Camioneta).",
+  "Combustível é referido por código (ex.: 12 a 17; 01, 02, 03, 16), mas o manual não traz a tabela de combustíveis.",
+  "Extração automática por colunas, com recomposição das células quebradas em várias linhas; cada linha foi validada com 12 atributos + indicador de CSV."
+ ],
+ "linhas": [
+  {
+   "codigo_autorizacao": "F01",
+   "id_alteracao": "1072",
+   "de_tipos_veiculo": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    11,
+    13,
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "EQ",
+    "cilindrada": "EQ",
+    "lotacao": "EQ",
+    "cor": "EQ",
+    "combustivel": "EQ",
+    "pbt": "EQ",
+    "cmc": "EQ",
+    "cmt": "EQ"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M01",
+   "id_alteracao": "1000",
+   "de_tipos_veiculo": [
+    6,
+    7,
+    8,
+    13,
+    25
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M02",
+   "id_alteracao": "2000",
+   "de_tipos_veiculo": [
+    6,
+    7,
+    8,
+    13,
+    25
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M03",
+   "id_alteracao": "1001",
+   "de_tipos_veiculo": [
+    7,
+    8,
+    14,
+    17
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M04",
+   "id_alteracao": "1002",
+   "de_tipos_veiculo": [
+    6,
+    13,
+    23,
+    25
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M05",
+   "id_alteracao": "1003",
+   "de_tipos_veiculo": [
+    6,
+    7,
+    8,
+    13,
+    23,
+    25
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M06",
+   "id_alteracao": "1004",
+   "de_tipos_veiculo": [
+    6,
+    7,
+    8,
+    10,
+    11,
+    13,
+    14,
+    17,
+    21,
+    23,
+    25,
+    26
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M07",
+   "id_alteracao": "2001",
+   "de_tipos_veiculo": [
+    6,
+    7,
+    8,
+    10,
+    11,
+    13,
+    14,
+    17,
+    21,
+    23,
+    25,
+    26
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M08",
+   "id_alteracao": "1005",
+   "de_tipos_veiculo": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    13,
+    14,
+    17,
+    21,
+    23,
+    25,
+    26
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "E3",
+    "carroceria": "C2",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "G1",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M09",
+   "id_alteracao": "1006",
+   "de_tipos_veiculo": [
+    6,
+    7,
+    8,
+    10,
+    11,
+    13,
+    14,
+    17,
+    23,
+    25,
+    26
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M10",
+   "id_alteracao": "1007",
+   "de_tipos_veiculo": [
+    6,
+    7,
+    8,
+    13,
+    14,
+    17,
+    21,
+    23,
+    25,
+    26
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "12, 13, 14, 15, 17",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M11",
+   "id_alteracao": "2002",
+   "de_tipos_veiculo": [
+    6,
+    7,
+    8,
+    13,
+    14,
+    17,
+    21,
+    23,
+    25,
+    26
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "01, 02, 03, 16",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M12",
+   "id_alteracao": "3000",
+   "de_tipos_veiculo": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    13,
+    14,
+    17,
+    18,
+    19,
+    20,
+    21,
+    23,
+    25,
+    26
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "NC",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "N",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M13",
+   "id_alteracao": "3001",
+   "de_tipos_veiculo": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    13,
+    14,
+    17,
+    18,
+    19,
+    20,
+    21,
+    23,
+    25,
+    26
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "7",
+    "carroceria": "EQ",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "NC",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "N",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M14",
+   "id_alteracao": "3002",
+   "de_tipos_veiculo": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    13,
+    14,
+    17,
+    18,
+    19,
+    20,
+    21,
+    23,
+    25,
+    26
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "4",
+    "carroceria": "EQ",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "NC",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "N",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M15",
+   "id_alteracao": "1009",
+   "de_tipos_veiculo": [
+    10,
+    11,
+    14,
+    23
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "2",
+    "carroceria": "C3",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M16",
+   "id_alteracao": "1010",
+   "de_tipos_veiculo": [
+    6,
+    7,
+    8,
+    13,
+    14,
+    23,
+    25
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "6",
+    "carroceria": "178, 270, 271",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M17",
+   "id_alteracao": "2003",
+   "de_tipos_veiculo": [
+    3,
+    4
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "2",
+    "carroceria": "EQ",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "NC",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "N",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M18",
+   "id_alteracao": "2004",
+   "de_tipos_veiculo": [
+    3,
+    4
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "1",
+    "carroceria": "CL",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "NC",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M19",
+   "id_alteracao": "1011",
+   "de_tipos_veiculo": [
+    8
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M20",
+   "id_alteracao": "1012",
+   "de_tipos_veiculo": [
+    14,
+    17,
+    23
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "6",
+    "carroceria": "C4",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M21",
+   "id_alteracao": "2005",
+   "de_tipos_veiculo": [
+    14,
+    17,
+    23
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "2, 6",
+    "carroceria": "C5",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M22",
+   "id_alteracao": "1014",
+   "de_tipos_veiculo": [
+    14,
+    23
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "EQ",
+    "carroceria": "132, 140, 173, 174, 175, 229",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M23",
+   "id_alteracao": "2006",
+   "de_tipos_veiculo": [
+    14,
+    23
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "EQ",
+    "carroceria": "107, 134, 135, 136, 218, 194",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M24",
+   "id_alteracao": "1015",
+   "de_tipos_veiculo": [
+    10,
+    11,
+    14,
+    17,
+    23
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "EQ",
+    "carroceria": "NC",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M25",
+   "id_alteracao": "2007",
+   "de_tipos_veiculo": [
+    10,
+    11,
+    14,
+    17,
+    23
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "EQ",
+    "carroceria": "NC",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M26",
+   "id_alteracao": "3005",
+   "de_tipos_veiculo": [
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    13,
+    14,
+    17,
+    18,
+    19,
+    20,
+    21,
+    23,
+    25
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "NC",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "N",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M27",
+   "id_alteracao": "1017",
+   "de_tipos_veiculo": [
+    14,
+    17
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M28",
+   "id_alteracao": "1018",
+   "de_tipos_veiculo": [
+    10,
+    11
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M29",
+   "id_alteracao": "1019",
+   "de_tipos_veiculo": [
+    4
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "1, 2",
+    "carroceria": "119",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M30",
+   "id_alteracao": "2008",
+   "de_tipos_veiculo": [
+    4
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "1, 2",
+    "carroceria": "999",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M31",
+   "id_alteracao": "1020",
+   "de_tipos_veiculo": [
+    5,
+    6,
+    7,
+    8,
+    13,
+    14,
+    17,
+    21,
+    23,
+    25,
+    26
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M32",
+   "id_alteracao": "2009",
+   "de_tipos_veiculo": [
+    5,
+    6,
+    7,
+    8,
+    13,
+    14,
+    17,
+    21,
+    23,
+    25,
+    26
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M33",
+   "id_alteracao": "1021",
+   "de_tipos_veiculo": [
+    6,
+    8,
+    13,
+    14,
+    17,
+    23,
+    25
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M34",
+   "id_alteracao": "2010",
+   "de_tipos_veiculo": [
+    6,
+    8,
+    13,
+    14,
+    17,
+    23,
+    25
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M35",
+   "id_alteracao": "1022",
+   "de_tipos_veiculo": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    13,
+    14,
+    17,
+    21,
+    23,
+    25,
+    26
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M36",
+   "id_alteracao": "2011",
+   "de_tipos_veiculo": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    13,
+    14,
+    17,
+    21,
+    23,
+    25,
+    26
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M37",
+   "id_alteracao": "1023",
+   "de_tipos_veiculo": [
+    6,
+    7,
+    8,
+    10,
+    11,
+    13,
+    14,
+    23,
+    25
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "6",
+    "carroceria": "111",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M38",
+   "id_alteracao": "2012",
+   "de_tipos_veiculo": [
+    14,
+    23
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "2",
+    "carroceria": "NC",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M39",
+   "id_alteracao": "1024",
+   "de_tipos_veiculo": [
+    14,
+    17
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M40",
+   "id_alteracao": "1026",
+   "de_tipos_veiculo": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    13,
+    14,
+    17,
+    21,
+    23,
+    25,
+    26
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M41",
+   "id_alteracao": "3006",
+   "de_tipos_veiculo": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    13,
+    14,
+    17,
+    18,
+    19,
+    20,
+    21,
+    23,
+    25,
+    26
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "NC",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "N",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M42",
+   "id_alteracao": "1029",
+   "de_tipos_veiculo": [
+    8,
+    10,
+    11,
+    14,
+    17
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M43",
+   "id_alteracao": "1030",
+   "de_tipos_veiculo": [
+    5,
+    10,
+    11,
+    14,
+    23
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "2",
+    "carroceria": "C6",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M44",
+   "id_alteracao": "1031",
+   "de_tipos_veiculo": [
+    14,
+    23
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "6",
+    "carroceria": "C7",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M45",
+   "id_alteracao": "1032",
+   "de_tipos_veiculo": [
+    7,
+    8
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M46",
+   "id_alteracao": "1033",
+   "de_tipos_veiculo": [
+    10,
+    11,
+    13,
+    14,
+    23
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "1, 6",
+    "carroceria": "125, 126, 189, 245",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M47",
+   "id_alteracao": "2013",
+   "de_tipos_veiculo": [
+    10,
+    11,
+    13,
+    14,
+    23
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "EQ",
+    "carroceria": "NC",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M48",
+   "id_alteracao": "1034",
+   "de_tipos_veiculo": [
+    14,
+    17,
+    23
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "2, 5, 6",
+    "carroceria": "C8",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M49",
+   "id_alteracao": "2014",
+   "de_tipos_veiculo": [
+    17
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "5, 6",
+    "carroceria": "999, 106, 129, 216, 238",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M50",
+   "id_alteracao": "1035",
+   "de_tipos_veiculo": [
+    23
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "EQ",
+    "carroceria": "C9",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M51",
+   "id_alteracao": "1063",
+   "de_tipos_veiculo": [
+    6,
+    13,
+    14,
+    17,
+    23,
+    25
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 28
+  },
+  {
+   "codigo_autorizacao": "M52",
+   "id_alteracao": "1064",
+   "de_tipos_veiculo": [
+    7,
+    8,
+    13
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "1, 3",
+    "carroceria": "190",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "M53",
+   "id_alteracao": "2015",
+   "de_tipos_veiculo": [
+    7,
+    8,
+    13
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "1, 3, 6",
+    "carroceria": "999, 125, 126",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "M54",
+   "id_alteracao": "1065",
+   "de_tipos_veiculo": [
+    14,
+    17
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "EQ",
+    "carroceria": "NC",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "M55",
+   "id_alteracao": "2016",
+   "de_tipos_veiculo": [
+    4,
+    5
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "6",
+    "carroceria": "101",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "M56",
+   "id_alteracao": "2017",
+   "de_tipos_veiculo": [
+    4,
+    5
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "1, 2",
+    "carroceria": "999, 102, 107, 108",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "M57",
+   "id_alteracao": "2018",
+   "de_tipos_veiculo": [
+    10,
+    11,
+    14,
+    23
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "6",
+    "carroceria": "101",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "M58",
+   "id_alteracao": "2019",
+   "de_tipos_veiculo": [
+    10,
+    11,
+    14,
+    23
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "2",
+    "carroceria": "C10",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "M59",
+   "id_alteracao": "2020",
+   "de_tipos_veiculo": [
+    14,
+    23
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "2",
+    "carroceria": "112",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "M60",
+   "id_alteracao": "2021",
+   "de_tipos_veiculo": [
+    3,
+    4,
+    5
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "P01",
+   "id_alteracao": "1080",
+   "de_tipos_veiculo": [
+    13,
+    14,
+    23,
+    25
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "S01",
+   "id_alteracao": "1073",
+   "de_tipos_veiculo": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    13,
+    14,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    25,
+    26
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "EQ",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "EQ",
+    "cilindrada": "EQ",
+    "lotacao": "EQ",
+    "cor": "EQ",
+    "combustivel": "EQ",
+    "pbt": "EQ",
+    "cmc": "EQ",
+    "cmt": "EQ"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "T01",
+   "id_alteracao": "1036",
+   "de_tipos_veiculo": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    13,
+    14,
+    23,
+    25
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "NE",
+    "especie": "6",
+    "carroceria": "101",
+    "potencia": "EQ",
+    "cilindrada": "EQ",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "EQ",
+    "cmc": "NC",
+    "cmt": "EQ"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "T02",
+   "id_alteracao": "1037",
+   "de_tipos_veiculo": [
+    7
+   ],
+   "para": {
+    "tipo_veiculo": "8",
+    "marca_modelo": "NE",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "EQ",
+    "cilindrada": "EQ",
+    "lotacao": "L1",
+    "cor": "EQ",
+    "combustivel": "EQ",
+    "pbt": "EQ",
+    "cmc": "NC",
+    "cmt": "EQ"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "T03",
+   "id_alteracao": "1038",
+   "de_tipos_veiculo": [
+    6,
+    13,
+    23,
+    25
+   ],
+   "para": {
+    "tipo_veiculo": "7",
+    "marca_modelo": "NE",
+    "especie": "1, 6",
+    "carroceria": "CL",
+    "potencia": "EQ",
+    "cilindrada": "EQ",
+    "lotacao": "L2",
+    "cor": "EQ",
+    "combustivel": "EQ",
+    "pbt": "EQ",
+    "cmc": "NC",
+    "cmt": "EQ"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "T04",
+   "id_alteracao": "1039",
+   "de_tipos_veiculo": [
+    6,
+    13,
+    23,
+    25
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "NE",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "P5",
+    "cilindrada": "I5",
+    "lotacao": "EQ",
+    "cor": "EQ",
+    "combustivel": "EQ",
+    "pbt": "EQ",
+    "cmc": "EQ",
+    "cmt": "EQ"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "T05",
+   "id_alteracao": "1040",
+   "de_tipos_veiculo": [
+    14,
+    23
+   ],
+   "para": {
+    "tipo_veiculo": "T1",
+    "marca_modelo": "NE",
+    "especie": "E1",
+    "carroceria": "C1",
+    "potencia": "EQ",
+    "cilindrada": "EQ",
+    "lotacao": "GT",
+    "cor": "EQ",
+    "combustivel": "EQ",
+    "pbt": "EQ",
+    "cmc": "NC",
+    "cmt": "EQ"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "T06",
+   "id_alteracao": "1041",
+   "de_tipos_veiculo": [
+    6
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "NE",
+    "especie": "1",
+    "carroceria": "105",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "EQ",
+    "combustivel": "EQ",
+    "pbt": "EQ",
+    "cmc": "NC",
+    "cmt": "EQ"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "T07",
+   "id_alteracao": "1042",
+   "de_tipos_veiculo": [
+    14
+   ],
+   "para": {
+    "tipo_veiculo": "17",
+    "marca_modelo": "NE",
+    "especie": "5",
+    "carroceria": "999",
+    "potencia": "EQ",
+    "cilindrada": "EQ",
+    "lotacao": "EQ",
+    "cor": "EQ",
+    "combustivel": "EQ",
+    "pbt": "EQ",
+    "cmc": "EQ",
+    "cmt": "EQ"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "T08",
+   "id_alteracao": "1043",
+   "de_tipos_veiculo": [
+    17
+   ],
+   "para": {
+    "tipo_veiculo": "14",
+    "marca_modelo": "NE",
+    "especie": "2, 6",
+    "carroceria": "CL",
+    "potencia": "EQ",
+    "cilindrada": "EQ",
+    "lotacao": "EQ",
+    "cor": "EQ",
+    "combustivel": "EQ",
+    "pbt": "EQ",
+    "cmc": "EQ",
+    "cmt": "EQ"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "T09",
+   "id_alteracao": "1044",
+   "de_tipos_veiculo": [
+    6
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "NE",
+    "especie": "1",
+    "carroceria": "110",
+    "potencia": "EQ",
+    "cilindrada": "EQ",
+    "lotacao": "EQ",
+    "cor": "EQ",
+    "combustivel": "EQ",
+    "pbt": "EQ",
+    "cmc": "EQ",
+    "cmt": "EQ"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "T10",
+   "id_alteracao": "1045",
+   "de_tipos_veiculo": [
+    7
+   ],
+   "para": {
+    "tipo_veiculo": "13",
+    "marca_modelo": "NE",
+    "especie": "3",
+    "carroceria": "999",
+    "potencia": "EQ",
+    "cilindrada": "EQ",
+    "lotacao": "LT",
+    "cor": "EQ",
+    "combustivel": "EQ",
+    "pbt": "EQ",
+    "cmc": "EQ",
+    "cmt": "EQ"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "T11",
+   "id_alteracao": "1046",
+   "de_tipos_veiculo": [
+    14,
+    17,
+    23
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "NE",
+    "especie": "CL",
+    "carroceria": "CL",
+    "potencia": "EQ",
+    "cilindrada": "EQ",
+    "lotacao": "NC",
+    "cor": "EQ",
+    "combustivel": "EQ",
+    "pbt": "EQ",
+    "cmc": "EQ",
+    "cmt": "EQ"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "T12",
+   "id_alteracao": "1047",
+   "de_tipos_veiculo": [
+    8
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "NE",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "EQ",
+    "cilindrada": "EQ",
+    "lotacao": "NC",
+    "cor": "EQ",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "EQ"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "T13",
+   "id_alteracao": "1048",
+   "de_tipos_veiculo": [
+    6,
+    13,
+    14,
+    23,
+    25
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "NE",
+    "especie": "6",
+    "carroceria": "115",
+    "potencia": "EQ",
+    "cilindrada": "EQ",
+    "lotacao": "NC",
+    "cor": "EQ",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "EQ"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "T14",
+   "id_alteracao": "1049",
+   "de_tipos_veiculo": [
+    7,
+    8,
+    13,
+    14,
+    23,
+    25
+   ],
+   "para": {
+    "tipo_veiculo": "26",
+    "marca_modelo": "NE",
+    "especie": "6",
+    "carroceria": "108",
+    "potencia": "EQ",
+    "cilindrada": "EQ",
+    "lotacao": "NC",
+    "cor": "EQ",
+    "combustivel": "EQ",
+    "pbt": "EQ",
+    "cmc": "EQ",
+    "cmt": "EQ"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "T15",
+   "id_alteracao": "1050",
+   "de_tipos_veiculo": [
+    14
+   ],
+   "para": {
+    "tipo_veiculo": "18",
+    "marca_modelo": "NE",
+    "especie": "5",
+    "carroceria": "999",
+    "potencia": "EQ",
+    "cilindrada": "EQ",
+    "lotacao": "EQ",
+    "cor": "EQ",
+    "combustivel": "EQ",
+    "pbt": "EQ",
+    "cmc": "EQ",
+    "cmt": "EQ"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "T16",
+   "id_alteracao": "1051",
+   "de_tipos_veiculo": [
+    3,
+    4
+   ],
+   "para": {
+    "tipo_veiculo": "5",
+    "marca_modelo": "NE",
+    "especie": "1, 2",
+    "carroceria": "CL",
+    "potencia": "EQ",
+    "cilindrada": "EQ",
+    "lotacao": "NC",
+    "cor": "EQ",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "EQ"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "T17",
+   "id_alteracao": "1052",
+   "de_tipos_veiculo": [
+    10,
+    11,
+    23,
+    14
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "NE",
+    "especie": "6",
+    "carroceria": "130",
+    "potencia": "EQ",
+    "cilindrada": "EQ",
+    "lotacao": "NC",
+    "cor": "EQ",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "EQ"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "T18",
+   "id_alteracao": "1053",
+   "de_tipos_veiculo": [
+    10,
+    11
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "NE",
+    "especie": "1",
+    "carroceria": "CL",
+    "potencia": "EQ",
+    "cilindrada": "EQ",
+    "lotacao": "NC",
+    "cor": "EQ",
+    "combustivel": "EQ",
+    "pbt": "EQ",
+    "cmc": "NC",
+    "cmt": "EQ"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "T19",
+   "id_alteracao": "1054",
+   "de_tipos_veiculo": [
+    23
+   ],
+   "para": {
+    "tipo_veiculo": "13",
+    "marca_modelo": "NE",
+    "especie": "3",
+    "carroceria": "999",
+    "potencia": "EQ",
+    "cilindrada": "EQ",
+    "lotacao": "L3",
+    "cor": "EQ",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "EQ"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "T20",
+   "id_alteracao": "1055",
+   "de_tipos_veiculo": [
+    6,
+    7,
+    8,
+    13,
+    14,
+    17,
+    23,
+    25,
+    26
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "NE",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "EQ",
+    "cilindrada": "EQ",
+    "lotacao": "EQ",
+    "cor": "EQ",
+    "combustivel": "EQ",
+    "pbt": "EQ",
+    "cmc": "EQ",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "T21",
+   "id_alteracao": "1056",
+   "de_tipos_veiculo": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    13,
+    14,
+    17,
+    23,
+    25
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "NE",
+    "especie": "6",
+    "carroceria": "104",
+    "potencia": "EQ",
+    "cilindrada": "EQ",
+    "lotacao": "NC",
+    "cor": "EQ",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "EQ"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "T22",
+   "id_alteracao": "1057",
+   "de_tipos_veiculo": [
+    7,
+    8,
+    10,
+    11,
+    14,
+    17,
+    23
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "NE",
+    "especie": "6",
+    "carroceria": "191",
+    "potencia": "EQ",
+    "cilindrada": "EQ",
+    "lotacao": "NC",
+    "cor": "EQ",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "EQ"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "T23",
+   "id_alteracao": "1058",
+   "de_tipos_veiculo": [
+    14,
+    23
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "NE",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "EQ",
+    "cilindrada": "EQ",
+    "lotacao": "EQ",
+    "cor": "EQ",
+    "combustivel": "EQ",
+    "pbt": "EQ",
+    "cmc": "EQ",
+    "cmt": "EQ"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "T24",
+   "id_alteracao": "1059",
+   "de_tipos_veiculo": [
+    6,
+    7,
+    8,
+    10,
+    11,
+    13,
+    14,
+    23,
+    25
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "NE",
+    "especie": "6",
+    "carroceria": "111",
+    "potencia": "EQ",
+    "cilindrada": "EQ",
+    "lotacao": "EQ",
+    "cor": "EQ",
+    "combustivel": "EQ",
+    "pbt": "EQ",
+    "cmc": "EQ",
+    "cmt": "EQ"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "T25",
+   "id_alteracao": "1060",
+   "de_tipos_veiculo": [
+    6,
+    13
+   ],
+   "para": {
+    "tipo_veiculo": "23",
+    "marca_modelo": "NE",
+    "especie": "2",
+    "carroceria": "112",
+    "potencia": "EQ",
+    "cilindrada": "EQ",
+    "lotacao": "EQ",
+    "cor": "EQ",
+    "combustivel": "EQ",
+    "pbt": "EQ",
+    "cmc": "EQ",
+    "cmt": "EQ"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "T26",
+   "id_alteracao": "1061",
+   "de_tipos_veiculo": [
+    6,
+    7,
+    8,
+    13,
+    23,
+    25
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "NE",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "EQ",
+    "cilindrada": "EQ",
+    "lotacao": "NC",
+    "cor": "EQ",
+    "combustivel": "EQ",
+    "pbt": "EQ",
+    "cmc": "EQ",
+    "cmt": "EQ"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "T27",
+   "id_alteracao": "1062",
+   "de_tipos_veiculo": [
+    7,
+    8,
+    13,
+    14,
+    23,
+    6,
+    25
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "NE",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "EQ",
+    "cor": "EQ",
+    "combustivel": "NC",
+    "pbt": "EQ",
+    "cmc": "EQ",
+    "cmt": "EQ"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "T28",
+   "id_alteracao": "1066",
+   "de_tipos_veiculo": [
+    7,
+    8,
+    13,
+    14,
+    23
+   ],
+   "para": {
+    "tipo_veiculo": "T2",
+    "marca_modelo": "NE",
+    "especie": "E2",
+    "carroceria": "190",
+    "potencia": "EQ",
+    "cilindrada": "EQ",
+    "lotacao": "GE",
+    "cor": "EQ",
+    "combustivel": "EQ",
+    "pbt": "EQ",
+    "cmc": "NC",
+    "cmt": "EQ"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "T29",
+   "id_alteracao": "1067",
+   "de_tipos_veiculo": [
+    6,
+    7,
+    8,
+    13,
+    14,
+    23,
+    25
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "NE",
+    "especie": "6",
+    "carroceria": "178",
+    "potencia": "EQ",
+    "cilindrada": "EQ",
+    "lotacao": "LT",
+    "cor": "EQ",
+    "combustivel": "EQ",
+    "pbt": "EQ",
+    "cmc": "NC",
+    "cmt": "EQ"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "T30",
+   "id_alteracao": "1068",
+   "de_tipos_veiculo": [
+    10,
+    11,
+    14,
+    23
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "NE",
+    "especie": "CL",
+    "carroceria": "123",
+    "potencia": "EQ",
+    "cilindrada": "EQ",
+    "lotacao": "NC",
+    "cor": "EQ",
+    "combustivel": "EQ",
+    "pbt": "EQ",
+    "cmc": "NC",
+    "cmt": "EQ"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "T31",
+   "id_alteracao": "1069",
+   "de_tipos_veiculo": [
+    6,
+    13,
+    23,
+    14,
+    10,
+    11,
+    8,
+    7,
+    25
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "NE",
+    "especie": "CL",
+    "carroceria": "124",
+    "potencia": "EQ",
+    "cilindrada": "EQ",
+    "lotacao": "NC",
+    "cor": "EQ",
+    "combustivel": "EQ",
+    "pbt": "EQ",
+    "cmc": "NC",
+    "cmt": "EQ"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "T32",
+   "id_alteracao": "1070",
+   "de_tipos_veiculo": [
+    6,
+    7,
+    8,
+    13,
+    25
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "NE",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "EQ",
+    "cilindrada": "EQ",
+    "lotacao": "NC",
+    "cor": "EQ",
+    "combustivel": "EQ",
+    "pbt": "EQ",
+    "cmc": "NC",
+    "cmt": "EQ"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "T33",
+   "id_alteracao": "1071",
+   "de_tipos_veiculo": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    13,
+    14,
+    17,
+    18,
+    19,
+    20,
+    21,
+    23,
+    25,
+    26
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "NE",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "EQ",
+    "cilindrada": "EQ",
+    "lotacao": "NC",
+    "cor": "EQ",
+    "combustivel": "EQ",
+    "pbt": "EQ",
+    "cmc": "NC",
+    "cmt": "EQ"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  },
+  {
+   "codigo_autorizacao": "T34",
+   "id_alteracao": "2022",
+   "de_tipos_veiculo": [
+    3,
+    4
+   ],
+   "para": {
+    "tipo_veiculo": "EQ",
+    "marca_modelo": "NE",
+    "especie": "EQ",
+    "carroceria": "EQ",
+    "potencia": "NC",
+    "cilindrada": "NC",
+    "lotacao": "NC",
+    "cor": "NC",
+    "combustivel": "EQ",
+    "pbt": "NC",
+    "cmc": "NC",
+    "cmt": "NC"
+   },
+   "exige_csv": "S",
+   "pagina_pdf": 29
+  }
+ ]
+}

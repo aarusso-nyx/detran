@@ -1,0 +1,57 @@
+                                                                                                              Dicionário de Dados
+
+
+    Valores:                0 = Sem restrição RENAJUD ativa
+                            1 = Com restrição RENAJUD ativa
+
+
+
+    INDICADOR-RESTRIÇÃO-RENAVAM⠀⠀⠀⠀Tamanho: 1⠀⠀⠀⠀Formato: NUMÉRICO
+    Descrição:⠀             Indicador de existência de restrição RENAVAM ativa.
+    Críticas:               Numérico. Valor válido.
+    Valores:                0 = Sem restrição RENAVAM ativa
+                            1 = Veículo em processo de leilão
+                            2 = Veículo apreendido pela RFB
+
+
+
+    INDICADOR-ROUBO-FURTO-RENAVAM⠀⠀⠀⠀Tamanho: 1⠀⠀⠀⠀Formato: NUMÉRICO
+    Descrição:⠀ Indicador de existência de restrição de roubo/furto no Sistema RENAVAM, na data do cadastramento da
+                  infração.
+    Críticas:     Numérico. Valor válido.
+    Valores:      0 = Sem restrição de roubo/furto
+                  1 = Com restrição de roubo/furto
+
+
+
+    INDICADOR-TABELA-CONTAS⠀⠀⠀⠀Tamanho: 2⠀⠀⠀⠀Formato: NUMÉRICO
+    Descrição:⠀ Aponta para uma das contas do órgão autuador, cadastradas na tabela administrada pelo DENATRAN, a
+
+                  qual deverá ser utilizada para crédito do repasse da arrecadação da respectiva notificação da penalidade,
+                  quando arrecadado pelo DETRAN de jurisdição do veículo.
+                  Cada órgão autuador, ao solicitar sua adesão ao RENAINF, através de formulário específico, deverá
+                  cadastrar de uma a vinte contas, com o indicador 01 a 20 e os dados de identificação da conta no agente
+                  financeiro com o qual mantem relacionamento (banco, agência, conta corrente, nome do titular, CNPJ).
+    Críticas:     Numérico. Deve estar contido entre 01 e 20.
+
+
+
+L
+
+
+
+    LIMITE-PERMITIDO⠀⠀⠀⠀Tamanho: 9⠀⠀⠀⠀Formato: NUMÉRICO
+    Descrição:⠀ Limite permitido.
+
+                  Nas infrações de excesso de velocidade: este campo deverá conter a velocidade permitida para ao local em
+                  Km/h;
+                  Nas infrações de excesso de peso: este campo deverá conter o peso permitido para o veículo em questão
+                  em KG;
+                  Nas infrações de alcoolemia este campo limite deverá conter o valor limite.
+                  OBS: Nos casos em que o infrator seja conduzido para fazer o exame de sangue, esse campo poderá estar
+                  zerado.
+    Críticas:     Numérico. Com 2 decimais.
+
+
+
+                                                                - 185/250 -                                           serpro.gov.br

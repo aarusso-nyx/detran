@@ -1,0 +1,53 @@
+                                                                           Transação 425 – Indica Infração Auto Suspensiva RENACH
+
+
+
+
+Transação 425 – Indica Infração Auto Suspensiva RENACH
+Objetivo
+
+ Permitir que os órgãos autuadores mantenham bloqueios de suspensão noRENACH, oriundos de infrações auto
+ suspensivas, utilizando o RENAINF como entrada.
+
+
+Fluxo de dados
+
+
+
+
+ Para indicar uma infração auto suspensiva no RENACH, a UF origem da transação enviará um EV01 para o RENAINF
+ que validará os dados.
+
+
+Lay-outs
+
+Envio 425 (EV01)
+
+  37   AN Parte-fixa-transação                   Conteúdo
+           Identificação do Condutor/Candidato
+  1    N   Tipo-Chave                            2
+  11   AN Número
+  1    AN Tipo-Evento                            B
+  1    A   Tipo-Atualização                      I, S ou E
+  2    A   UF-Detran-Bloqueio/RENAJUD            OA
+  8    N   Data-Inicio-Penalidade-Bloqueios
+  1    AN Motivo-Bloqueio                        2
+  8    N   Data-Bloqueio
+  2    N   Código-Órgão-Resp-Bloqueio.           91
+  30   AN Documento-Gerador-Bloqueio
+  120 N    Código-RENAINF                        Até 5 (concatenados)
+  1    N   Tipo-Decisão-Bloqueio                 2
+  1    N   Recolhimento-CNH                      1,2
+  30   AN Requisitos-Liberação
+  5    N   Prazo-Penalidade
+  1    N   Tipo-Prazo                            1,2 ou 3
+  5    N   Prazo-Penalidade-Total
+  1    N   Tipo-Prazo-Total                      1,2 ou 3
+  2    A   UF-Detran-Liberação-Bloqueio          OA
+  8    N   Data-Liberação-Bloqueio
+  1    AN Motivo-Liberação-Bloqueio              1, 2, 4, 5, 7
+  2    N   Código-Órgão-Resp-Lib-Bloqueio        91
+  30   AN Doc-Gerador-Liberação-Bloqueio
+
+
+                                                             - 122/250 -                                              serpro.gov.br

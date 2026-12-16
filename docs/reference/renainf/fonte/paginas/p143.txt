@@ -1,0 +1,58 @@
+                                                                                                                        Observações
+
+
+ 8. Infrações não pontuadas* não entrarão nesta pesquisa, exceto se tratar de pesquisa de infrações com advertência
+     vencida e ou CNPJ.
+
+
+Observações
+
+ Serão informadas as infrações registradas, identificadas pelo número RENAINF, na BINIT para o documento
+ consultado, por ordem decrescente de data da autuação da infração.
+
+ Não serão informadas as infrações cujo registro tenha sido cancelado ou não pontuadas.
+
+
+Lay-outs
+
+Envio 435 (EV01)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimai s Elemento de Dados                  Obs.
+ 1              37          37        X                    AN                 Parte-fixa-transação
+ 38             38          1         X          X         N                  Indicador-argumento                1
+ 39             52          14        X                    AN                 Argumento-pesquisa                 2
+ 53             54          2                    X         AN                 UF-CNH-informada                   3
+ 55             62          8                              N                  Data-início-consulta (AAAAMMDD)
+ 63             70          8                              N                  Data-fim-consulta (AAAAMMDD)
+
+
+Retorno 435 (RT01)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimai s Elemento de Dados                  Obs.
+ 1              37          37        X                    AN                 Parte-fixa-transação
+ 38             40          3         X          X         N                  Código-retorno-execução
+ 41             41          1         X          X         N                  Indicador-argumento
+ 42             55          14        X                    AN                 Argumento-pesquisa
+ 56             57          2                    X         AN                 UF-CNH-informada
+ 58             65          8                              N                  Data-início-consulta (AAAAMMDD)
+ 66             73          8                              N                  Data-fim-consulta (AAAAMMDD)
+
+
+Retorno 435 (RT02)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados               Obs.
+ 1              37          37        X                    AN                Parte-fixa-transação
+ 38             40          3         X          X         N                 Código-retorno-execução
+ 41             42          2         X                    N                 Quantidade-ocorrências
+ 43             43          1         X          X         N                 Indicador-argumento
+ 44             57          14        X                    AN                Argumento-pesquisa
+ 58             59          2                    X         AN                UF-PGU-informada
+ 60             70          11        X          X         N                 Número RENAINF                  4
+ 71             78          8         X                    N                 Data-infração                   4
+ 79             79          1         X          X         N                 Indicador-envolvimento-infração 4
+ 80             80          1         X          X         N                 Tipo de Infração                4/5
+
+
+
+
+                                                         - 143/250 -                                                     serpro.gov.br

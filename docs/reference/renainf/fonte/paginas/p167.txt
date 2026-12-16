@@ -1,0 +1,63 @@
+                                                                                  Tabela Códigos de Retorno
+
+
+            {
+                "tipoFoto": "2",
+                "fotoBase64": "/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAMCAgMCAg=="
+               }
+             ]
+           },
+           {
+             "codigoOrgaoAutuador": "000100",
+             "numeroAutoInfracao": "RBT0000002",
+             "codigoInfracao": "5002",
+             "renainf": "00290792428",
+             "fotos": [
+               {
+                 "tipoFoto": "1",
+                 "fotoBase64": "/9j/4AAQSkZJRgABAQEASABIAAD/4QCARXhpZgAA"
+               },
+               {
+                 "tipoFoto": "2",
+                 "fotoBase64": "/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAMCAgMCAg=="
+               }
+             ]
+           }
+       ]
+   }
+
+
+  Exemplo de Arquivo de Resposta (formato JSON):
+
+
+   {
+       "infracoes": [
+         {
+           "codigoOrgaoAutuador": "000100",
+           "numeroAutoInfracao": "RBT0000001",
+           "codigoInfracao": "5177",
+           "renainf": "00290792410",
+           "codigosRetorno": ["151", "154"]
+         },
+         {
+           "codigoOrgaoAutuador": "000100",
+           "numeroAutoInfracao": "RBT0000002",
+           "codigoInfracao": "5002",
+           "renainf": "00290792428",
+           "codigosRetorno": ["151", "154"]
+         }
+       ]
+   }
+
+
+
+Tabela Códigos de Retorno
+
+ Código Mensagem                                               Obs.
+  151           Órgão Autuador inválido ou não Informado
+  154           Código de Infração Invalido ou não informado
+  180           Infração não cadastrada
+  181           Notificação já emitida por este órgão           1
+
+
+                                                                    - 167/250 -                 serpro.gov.br

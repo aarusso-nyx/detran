@@ -1,0 +1,57 @@
+                                                                                                           Observações
+
+
+ 9. Uma infração somente pode participar de mais de um rateio, ou mais de uma vez no mesmo rateio, se a mesma
+   tiver sido registrada no Renainf várias vezes (transação 414). O número máximo de vezes que aparecer em rateios
+   tem que ser igual ao número de registros da 414.
+
+10. Somente as multas pagas a partir de 01/setembro/2008 podem participar desta sistemática de rateio.
+
+
+Observações
+
+ 1. Por motivo da Pandemia de Covid 19, será adicionado 180 dias para vencimento de Boleto de Repasse Financeiro.
+   (Não será acatado data de vencimento do boleto inferior a 180 dias.)
+
+ 2. Quando este procedimento for implantado, as transações 430 e 431 serão desativadas.
+
+ 3. Este procedimento não pode ser utilizado para repasse dos pagamentos registrados antes da sua implantação.
+
+ 4. Os arquivos são formato TXT.
+
+ 5. Para repasses intraestaduais, órgãos de mesma UF, não haverá arrecadação da parte relativa ao Denatran, de R$
+   6,35.
+
+ 6. Padrão de nomes de arquivos (identificação do arquivo):
+   1-) Arquivos de Cobrança do Órgão Autuador - CO
+   Homologação:
+   ⠀⠀⠀⠀Arq.1: K3244.K29822XX.HAAMMDD.VHHMM.CO
+   ⠀⠀⠀⠀Arq.2: K3249.K29822XX.HAAMMDD.VHHMM.CO
+   Produção:
+   ⠀⠀⠀⠀Arq.1: K3244.K29822XX.PAAMMDD.VHHMM.CO
+   ⠀⠀⠀⠀Arq.2: K3249.K29822XX.PAAMMDD.VHHMM.CO
+   2-) Arquivo de Cobrança para o DETRAN de Arrecadação – CD
+   Homologação:
+   ⠀⠀⠀⠀Arq.3: K3249.K29822YY.HAAMMDD.VHHMM.CD
+   Produção:
+   ⠀⠀⠀⠀Arq.3: K3249.K29822YY.PAAMMDD.VHHMM.CD
+   3-) Arquivo de Cobrança para o DETRAN de Arrecadação Estadual – CE
+   Homologação:
+   ⠀⠀⠀⠀Arq.4: K3249.K29822YY.HAAMMDD.VHHMM.CE
+   Produção:
+   ⠀⠀⠀⠀Arq.4: K3249.K29822YY.PAAMMDD.VHHMM.CE
+   4-) Codificação:
+   ⠀⠀⠀⠀- XX é a UF do órgão favorecido (órgão autuador ou Detran com delegação);
+   ⠀⠀⠀⠀- YY é a UF do DETRAN de arrecadação da infração;
+   ⠀⠀⠀⠀- AAMMDD é data da geração do arquivo (Ano, Mês e Dia);
+   ⠀⠀⠀⠀- HHMM é a hora da geração do arquivo (Hora e Minuto);
+   ⠀⠀⠀⠀- Demais caracteres presentes no nome do arquivo são “constantes”.
+
+ - Classificação:
+ Os arquivos devem apresentar a seguinte ordenação:
+ 1) Registro Header (Tipo 0) iniciando o Arquivo;
+ 2) Conjunto BOLETO/GRU (individualizado pela
+ IDENTIFICAÇÃO-REPASSE/CÓDIGO-ORGÃO):
+
+
+                                                      - 153/250 -                                           serpro.gov.br

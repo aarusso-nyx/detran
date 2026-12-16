@@ -1,0 +1,54 @@
+                                                  Arquivo com Informações de Multas canceladas por falta de Notificação de Autuação - CS.
+
+
+
+
+Arquivo com Informações de Multas canceladas por falta de Notificação de
+Autuação - CS.
+Objetivo
+
+ Cancelar e gerar arquivo periodicamente da base de dados do RENAINF as infrações que estão sem registro de
+ notificação de autuação por mais de 120 dias
+
+
+Fluxo de dados
+
+
+
+
+ Os arquivos serão transmitidos aos DETRANS de jurisdição utilizando a ferramenta AutoSCP (SFG).
+
+
+Consistências
+
+ Para cada Auto de infração sem Notificação de Autuação (Data NA igual 00000000), serão feitas as críticas abaixo,
+ caso a infração atenda a todas as críticas a mesma será cancelada.
+
+  • O Auto está incompleto;
+
+  • O Auto está duplicado;
+
+  • A UF do Órgão Autuador está correta;
+
+  • A data de atuação da infração está em formato correto;
+
+  • A autuação foi feita a mais de 120 dias;
+
+  • O Auto de infração realmente está sem NA.
+
+
+Observações
+
+  • O arquivo tem formato Texto (txt).
+
+  • Padrão de nomes de arquivos
+   Homologação: K3249.K29822XX.HAAMMDD.CS
+   Produção: K3249.K29822XX.PAAMMDD.CS
+
+  • o processamento de Cancelamento de infração 7730-2 está suspenso a partir de abril/2026 pela Deliberação
+   FreeFlow 277/2026
+
+
+
+
+                                                      - 161/250 -                                                             serpro.gov.br

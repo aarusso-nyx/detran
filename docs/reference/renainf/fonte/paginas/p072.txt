@@ -1,0 +1,58 @@
+                                                                                                                          Lay-outs
+
+
+
+
+Envio 412 (EV02) – continuação
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados                          Obs.
+ 230            231           2                  X        N                  Unidade-medida
+ 232            238           7      X                    N           2      Valor-integral-infração
+ 239            239           1                  X        N                  Tipo-documento-condutor-nãohabilitado
+ 240            253           14                          AN                 Número-documento-condutornão-habilitado
+ Dados do Veículo
+ 254            255           2      X           X        AN                 UF-jurisdição-veículo
+ 256            259           4      X           X        N                  Código-município-emplacamento
+ 260            265           6      X           X        N                  Código-marca-modelo
+ 266            276           11     X                    N                  Código-RENAVAM
+ 277            278           2      X           X        N                  Código-tipo-veículo
+ 279            279           1      X           X        N                  Código-espécie-veículo
+ 280            282           3      X           X        N                  Código-carroceria-veículo
+ 283            284           2      X           X        N                  Código-categoria-veículo
+ 285            286           2      X           X        N                  Código-cor-veículo
+ 287            288           2      X           X        N                  Código-restrição-1
+ 289            290           2      X           X        N                  Código-restrição-2
+ 291            292           2      X           X        N                  Código-restrição-3
+ 293            294           2      X           X        N                  Código-restrição-4
+ 295            295           1      X           X        N                  Indicador-restrição-RENAJUD
+ 296            296           1      X           X        N                  Indicador-restrição-RENAVAM
+ Dados do Possuidor/Responsável a Época
+ 297            297           1      X           X        N                  Origem-possuidor-veículo                   3
+ 298            298           1      X           X        N                  Tipo-documento-possuidor
+ 299            312           14     X                    AN                 Número-identificação-possuidor
+ 313            352           40     X                    AN                 Nome-possuidor
+ 353            382           30     X                    AN                 Nome-logradouro-possuidor
+ 383            387           5      X                    AN                 Número-imóvel-possuidor
+ 388            407           20                          AN                 Complemento-imóvel-possuidor
+ 408            427           20                          AN                 Bairro-imóvel-possuidor
+ 428            431           4                  X        N                  Código-município-possuidor
+ 432            433           2      X           X        AN                 UF-imóvel-possuidor
+ 434            441           8      X           X        AN                 CEP-imóvel-possuidor
+ 442            442           1                  X        N                  Modelo-CNH-possuidor
+ 443            453           11                          N                  Número-registro-CNH-possuidor
+ 454            455           2                  X        AN                 UF-expedição-CNH-possuidor
+ Dados da Notificação de Autuação
+ 456            463           8      X                    N                  Data-emissão-notificação-412
+ 464            471           8      X                    N                  Data-limite-defesa-autuação
+ Indicador de Exigibilidade
+ 472            472           1      X           X        N                  Indicador-exigibilida
+ 473            516           44                          AN                 Nome-CH-Condutor                           2
+
+ Observações:
+
+ 1. Será retornado um dos formatos permitidos no sistema RENAVAM, inclusive Placa Mercosul e "SEMPLACA"
+ (apenas para código de infração 7820-0), conforme dicionário de dados.
+
+
+
+                                                         - 72/250 -                                                    serpro.gov.br

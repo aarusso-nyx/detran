@@ -55,7 +55,8 @@ function excludeDirectory(source) {
   return (
     sourceRelative.split('/').includes('_intake') ||
     isWithin(sourceRelative, 'docs/meta/knowledge-base') ||
-    isWithin(sourceRelative, 'docs/reference/institutional')
+    isWithin(sourceRelative, 'docs/reference/institutional') ||
+    isWithin(sourceRelative, 'docs/reference/renainf')
   );
 }
 

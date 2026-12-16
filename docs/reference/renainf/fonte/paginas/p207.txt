@@ -1,0 +1,57 @@
+                                                                                                     Códigos de 001 a 199
+
+
+160 - Infração já cadastrada
+A infração identificada pelo código do órgão autuador, número do auto de infração e código da infração já está
+cadastrada na BINIT. Não será criticado quando o tipo de condicionalidade da transação for 2, retornando os dados da
+infração na BINIT para o órgão autuador no lay-out do RT02.
+
+161 - UF de jurisdição do veículo autuado igual a UF do órgão autuador
+A UF de jurisdição do veículo deve ser diferente da UF do órgão autuador. O RENAINF só está registrando infrações
+interestaduais.
+As transações de repasse só registram valores arrecadados pela UF de jurisdição do veículo e repassados ao órgão
+autuador de outra UF.
+
+162 - Veículo não cadastrado na UF indicada pela BIN
+O veículo não foi encontrado na UF de emplacamento indicado no cadastro de veículos do Sistema RENAVAM
+
+163 - Código do país do veículo autuado inválido
+Quando informado, o código do país deve estar no formato NN.
+
+164 - Código do país do veículo autuado não cadastrado
+Código do país deve pertencer a Tabela de Países definida pelo CONTRAN (Resolução n.01/98 de 23/01/1998)
+
+165 - Indicador de assinatura no auto de infração inválido
+Quando informado o indicador de assinatura deve ser numérico e conter um dos seguintes valores:
+1 – Assinado
+2 – Não assinado
+
+166 - Modelo da CNH do condutor inválido
+Quando informado este campo deve ser numérico e conter um valor válido.
+
+167 - Número de registro da CNH do condutor inválido
+Quando informado este campo deve ser numérico e maior que zero.
+
+168 - UF de expedição da CNH do condutor inválida
+UF de expedição da CNH deve pertencer a Tabela de UFs.
+
+169 - Local da infração não informado
+Campo obrigatório.
+
+170 - Data da infração inválida/não informada
+Campo obrigatório, deve ser numérico no formato AAAAMMDD, menor ou igual a data corrente.
+
+171 - Hora da infração inválida/não informada
+Campo obrigatório, deve ser numérico no formato HHMM
+
+172 - Código do município de infração inválido/não informado
+Campo obrigatório, deve ser numérico, maior que zero.
+
+173 - Código do município de infração não cadastrado
+Deve pertencer a Tabela TOM.
+
+174 - UF do município da infração diferente da UF do órgão autuador
+UF do município da infração deve ser igual a UF do órgão autuador.
+
+
+                                                     - 207/250 -                                              serpro.gov.br

@@ -1,0 +1,60 @@
+                                                                                                                Observações
+
+
+
+Observações
+
+  • Essa transação tem por objetivo permitir que os dados do repasse da arrecadação sejam informados pela UF de
+     jurisdição do veículo e conhecidos pelo órgão autuador.
+
+  • O RENAINF não tem o papel de conciliador de contas, atuando exclusivamente como repositório de dados, motivo
+     pelo qual são realizadas consistências mínimas sobre a informação registrada. Trata-se de informações de repasse
+     já efetuado, não cabendo, portanto, ao RENAINF questionar / consistir as informações do repasse.
+
+  • Caso sejam registradas infrações repassadas (transação 431), relacionadas a um repasse registrado na transação
+     430 que venha a ser cancelado por registro indevido, as infrações relacionadas ao repasse não serão canceladas
+     automaticamente, devendo a UF de jurisdição do veículo que está comandando o cancelamento do registro de
+     repasse (transação 430), proceder o mesmo cancelamento para as infrações relacionadas (transação 431), de
+     forma a manter a consistência da informação.
+
+
+Lay-outs
+
+Envio 431 (EV01)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados           Obs.
+ 1              37          37        X                   AN                 Parte-fixa-transação
+ 38             39          2         X          X        AN                 UF-jurisdição-veículo
+ 40             49          10        X                   AN                 Identificação-repasse
+ 50             57          8         X                   N                  Data-repasse
+ 58             63          6         X          X        N                  Código-órgão-autuador
+ 64             65          2         X          X        N                  Indicador-tabela-contas     1
+ 66             76          11        X                   N                  Código-RENAINF
+ 77             85          9         X                   N        2         Valor-FUNSET
+ 86             94          9         X                   N        2         Valor-DETRAN
+ 95             103         9         X                   N        2         Valor-DENATRAN
+ 104            112         9         X                   N        2         Valor-repassado
+ 113            232         120                           AN                 Observações-sobre-repasse
+ 233            233         1         X                   N                  Tipo-lançamento
+
+ Observações: 1. Preenchimento não é obrigatório para órgão autuador federal (DPRF e DNIT).
+
+
+Retorno 431 (RT01)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados           Obs.
+ 1              37          37        X                   AN                 Parte-fixa-transação
+ 38             40          3         X                   N                  Código-retorno-execução
+ 41             42          2         X          X        AN                 UF-jurisdição-veículo
+ 43             52          10        X                   AN                 Identificação-repasse
+ 53             60          8         X                   N                  Data-repasse
+ 61             66          6         X          X        N                  Código-órgão-autuador
+ 67             68          2         X          X        N                  Indicador-tabela-contas
+ 69             79          11        X                   N                  Código-RENAINF
+ 80             88          9         X                   N        2         Valor-FUNSET
+ 89             97          9         X                   N        2         Valor-DETRAN
+ 98             106         9         X                   N        2         Valor-DENATRAN
+ 107            115         9         X                   N        2         Valor-repassado
+
+
+                                                         - 131/250 -                                             serpro.gov.br

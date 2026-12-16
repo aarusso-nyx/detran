@@ -1,0 +1,60 @@
+                                                                                                                        Lay-outs
+
+
+ 58            67              10     X                   AN                 Número-auto-infração      5
+ 68            71              04     X          X        N                  Código-infração           5
+
+
+Retorno 433 (RT01)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados         Obs.
+ 1             37              37    X                    AN                 Parte-fixa-transação
+ 38            40              3     X           X        N                  Código-retorno-execução
+ 41            50              10    X                    AN                 Placa-Veículo
+ 41            54              14    X                    AN                 Número-documento
+ 55            60              06    X           X        N                  Código-Órgão-Autuador     5
+ 61            70              10    X                    AN                 Número-auto-infração      5
+ 71            74              04    X           X        N                  Código-infração           5
+
+
+Retorno 433 (RT02)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados                Obs.
+ 1             37              37     X                   AN                 Parte-fixa-transação
+ 38            40              3      X          X        N                  Código-retorno-execução
+ 41            41              1      X          X        N                  Situação-Atual                   2
+ 42            55              14     X                   N                  Data-Adesao-Situação-Atual
+ 56            56              1                 X        N                  Origem-Adesao-Situação-Atual 3
+ 57            70              14     X                   N                  Data-CancelSituação-Atual
+ 71            71              1                 X        N                  Origem-Cancel-Situação-Atual     3
+ 72            73              2      X                   N                  Quantidade-Histórico
+ Histórico
+ 74            74              1      X          X        N                  Situacao                         1, 2
+ 75            88              14     X                   N                  Data-Adesão                      1
+ 89            89              1                 X        N                  Origem-adesao                    1, 3
+ 90            103             14     X                   N                  Data-Cancelamento                1
+ 104           104             1                 X        N                  Origem-Cancelamento              1, 3
+
+
+Retorno 433 (RT03)
+
+ Posição      Posição      Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados                              Obs.
+ Inicial      Final
+ 1            37           37       X                    AN                Parte-fixa-transação
+ 38           40           3        X           X        N                 Código-retorno-execução
+ Indicadores de Adesão ao SNE
+ 41           41           1        X           X        N                 Indicador-adesão-Possuidor-SNE
+ 42           49           8        X                    N                 Data-adesão-Possuidor-SNE
+ 50           53           4        X                    N                 Hora-Adesão-Possuidor-SNE
+ 54           54           1        X           X        N                 Indicador-adesão-Possuidor-Epoca-SNE
+ 55           62           8        X                    N                 Data-adesão-Possuidor-Epoca-SNE
+ 63           66           04       X                    N                 Hora-Adesão-Possuidor-Epoca-SNE
+ 67           67           1        X           X        N                 Indicador-adesão-PC-SNE
+ 68           75           8        X                    N                 Data-adesão-PC-SNE
+ 76           79           04       X                    N                 Hora-Adesão-PC-SNE
+ 80           80           1        X           X        N                 Indicador-adesão-InfratorAbordado/Indicado- 7
+                                                                           SNE
+
+
+
+                                                         - 137/250 -                                                 serpro.gov.br

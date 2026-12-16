@@ -1,0 +1,60 @@
+                                                                                                                           Lay-outs
+
+
+
+Lay-outs
+
+Envio 421 (EV01/EV02)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados                   Obs.
+ 1             37              37    X                    AN                 Parte-fixa-transação
+ 38            43              6     X           X        N                  Código-orgão-autuador
+ 44            53              10    X                    AN                 Número-auto-infração
+ 54            57              4     X           X        N                  Código-infração
+ 58            59              2     X           X        AN                 UF-órgão-autuador
+ 60            70              11    X           X        N                  Código-RENAINF
+ 71            71              1                 X        N                  Indicador-alteração-data-NA-NP-VA 6
+ 72            79              8                          N                  Novo-prazo-NA-NP
+ 80            80              1     X           X        N                  Indicador-notificação-por-edital
+ 81            88              8                          N                  Data-notificação-por-edital         1
+ 89            95              7                          N        2         Novo-Valor-Infração                 5
+
+
+Retorno 421 (RT01)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados                   Obs.
+ 1             37              37    X                    AN                 Parte-fixa-transação
+ 38            40              3     X           X        N                  Código-retorno-execução
+ 41            46              6     X           X        N                  Código-orgão-autuador
+ 47            56              10    X                    AN                 Número-auto-infração
+ 57            60              4     X           X        N                  Código-infração
+ 61            62              2     X           X        AN                 UF-órgão-autuador
+ 63            73              11    X           X        N                  Código-RENAINF
+ 74            74              1     X           X        N                  Indicador-alteração-data-NA-NP-VA
+ 75            82              8     X                    N                  Novo-prazo-NA-NP
+ 83            83              1     X           X        N                  Indicador-notificação-por-edital
+ 84            91              8                          N                  Data-notificação-por-edital         1
+ 92            98              7                          N        2         Novo-Valor-Infração
+
+
+Retorno 421 (RT02/RT03)
+
+ Posição      Posição      Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados                                 Obs.
+ Inicial      Final
+ 1            37           37       X                    AN                Parte-fixa-transação
+ 38           40           3        X           X        N                 Código-retorno-execução
+ 41           46           6        X           X        N                 Código-orgão-autuador
+ 47           56           10       X                    AN                Número-auto-infração
+ 57           60           4        X           X        N                 Código-infração
+ 61           71           11       X           X        N                 Código-RENAINF
+ 72           72           01       X           X        N                 Indicador-adesão-SNE                            2
+ 73           80           08       X                    N                 Data-adesão-SNE                                 3
+ 81           84           04       X                    N                 Hora-adesão-SNE
+ 84           84           01       X           X        N                 Indicador-Adesão-OA-SNE                         4
+ Indicadores de Adesão ao SNE
+ 72           72           1        X           X        N                 Indicador-adesão-Possuidor-SNE                  2
+ 73           80           8        X                    N                 Data-adesão-Possuidor-SNE                       3
+ 81           84           04       X                    N                 Hora-Adesão-Possuidor-SNE
+
+
+                                                         - 110/250 -                                                    serpro.gov.br

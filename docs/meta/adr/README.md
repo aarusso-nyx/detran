@@ -116,3 +116,7 @@ não uma citação, e não muda.
 ## Scorecard measurement fidelity
 
 - [ADR-0058: Preserve compiler metadata and runtime names in scorecard collection](ADR-0058-scorecard-collector-fidelity.md) — Architect, R-0042; measurement only, C6 held.
+
+## RENAINF transactional corpus
+
+- [ADR-0063: Absorb the RENAINF-MOCK specification package](ADR-0063-renainf-transactional-mock-corpus.md) — **Proposed**, Architect 2026-12-16; corpus imported and hash-pinned, simulator home/stack awaits the Owner.

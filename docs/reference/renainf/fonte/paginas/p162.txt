@@ -1,0 +1,42 @@
+                                                                                                            Leiaute de envio do arquivo
+
+
+
+
+Leiaute de envio do arquivo
+
+Layout Registro HEADER
+
+  Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados
+  1             1            1         X                   AN                 Tipo-Registro (0=Header)
+  2             33           32        X                   AN                 Identificação-Arquivo
+  34            51           10        X                   AN                 Filler (brancos)
+
+
+Layout Registro TRAILER
+
+  Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados
+  1             1            1         X                   AN                 Tipo-Registro (9 = Trailer)
+  2             33           32        X                   AN                 Identificação-arquivo
+  34            41           8         X                   N                  Total-registros-Cancelados
+  42            49           8         X                   N                  Total-registros- tipo 1
+  50            59           10        X                   AN                 Filler (brancos)
+
+
+Layout Registro – Dados Registros Cobrança
+
+  Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decim. Elemento de Dados
+  1             1            1         X          X        N                Tipo-Registro
+  2             36           35        X          X        AN               Identificação-arquivo
+  37            42           6         X          X        N                Código-órgão-autuador
+  43            52           10        X                   AN               Número-auto-infração
+  53            56           4         X          X        N                Código-infração
+  57            58           2         X                   N                UF-Órgão-Autuador
+  59            68           10        X                   N                Placa
+  69            70           2         X          X        AN               UF-Jurisdição
+  71            78           8         X                   N                Data-Execução (AAAAMMDD)
+
+
+
+
+                                                          - 162/250 -                                                      serpro.gov.br

@@ -1,0 +1,58 @@
+                                                                                                          Códigos de retorno de execução - 422
+
+
+
+
+Retorno 422 (RT03)
+
+ Posição Inicial Posição Final Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados                 Obs.
+ 1               37            37        X                     AN                  Parte-fixa-transação
+ 38              40            3         X          X          N                   Código-retorno-execução
+ 41              46            6         X          X          N                   Código-orgão-autuador
+ 47              56            10        X                     AN                  Número-auto-infração
+ 57              60            4         X          X          N                   Código-infração
+ 61              71            11        X          X          N                   Código-RENAINF
+
+
+
+Códigos de retorno de execução - 422
+
+ Código Mensagem                                                                                                       Obs
+     000   Transação ou atualização efetuada                                                                             1
+     151   Órgão autuador inválido/não informado
+     152   Órgão autuador não cadastrado
+     153   Número do auto de infração não informado
+     154   Código de infração inválido/não informado                                                                     3
+     155   Código de infração não cadastrado
+     180   Infração não cadastrada
+     187   Tipo de lançamento inválido/não informado
+     224   UF de cancelamento de registro deve ser igual à UF de registro normal
+     255   Código RENAINF inválido/não informado
+     271   Cancelamento de registro não existente no RENAINF
+     374   Infração sem notificação de autuação
+     387   UF da desvinculação inválida/não informada
+     388   UF origem da transação diferente da UF da desvinculação informada
+     389   UF da desvinculação diferente da UF do órgão autuador e da UF de jurisdição do veículo
+     390   Motivo da desvinculação inválido / não informado
+     391   Motivo de desvinculação incompatível com a UF da desvinculação informada
+     392   Número do processo da desvinculação inválido/não informado
+     393   Data de solicitação da desvinculação ou cancelamento da desvinculação inválida/não informada
+     394   Infração já desvinculada do veículo autuado
+     395   UF da desvinculação diferente da UF de desvinculação do registro normal
+     405   Veículo sem registro de Leilão de Veículo, ou situação de leilão incompatível com a desvinculação             2
+     406   Veículo sem registro de Restrição RFB, ou restrição RFB em situação incompatível com a desvinculação
+     410   Cancelamento de registro pela UF de jurisdição possui restrição RFB em situação incompatível
+
+
+Observações
+
+ 1. Código de retorno esperado da UF relacionada à infração.
+
+ 2. Não será criticado enquanto não houver sistema de Leilão em Produção.
+
+ 3. Não será permitido para infração "SEMPLACA".
+
+
+
+
+                                                              - 116/250 -                                                          serpro.gov.br

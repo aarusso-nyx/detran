@@ -1,0 +1,50 @@
+                                                                      Transação 415 – Informa Infração de Veículo Transferido de UF
+
+
+
+
+Transação 415 – Informa Infração de Veículo Transferido de UF
+Objetivo
+
+ Informar à nova UF de jurisdição do veículo os dados da infração, do veículo e do possuidor à época da infração
+ registrados no RENAINF.
+
+
+Fluxo de dados
+
+
+
+
+ O EV01 da transação 415 é gerado automaticamente quando o veículo, com registro de infração no RENAINF, for
+ transferido para outra UF no sistema RENAVAM.
+
+ É gerado um EV01 para cada infração registrada no RENAINF, que não tenha sido paga, cancelada, suspensa ,
+ desvinculada ou "SEMPLACA".
+
+ O sistema informa à antiga UF de jurisdição do Veículo a transferência da infração para a nova UF de jurisdição do
+ Veículo por meio de um EV02.
+
+ A Nova UF de jurisdição do veículo confirmará a recepção da transação para a BINIT através de um RT01.
+
+ A Antiga UF de jurisdição do veículo confirmará a recepção da transação para a BINIT através de um RT01.
+
+
+Consistências
+
+  • N/A
+
+
+Observações
+
+  • A transação 415 não será gerada para os AIT pagos, cancelados, suspensos ou desvinculados. Conseqüentemente,
+   a transação 415 será gerada quando houver cancelamento do pagamento ou reativação de infração cancelada ou
+   suspensa ou cancelamento de desvinculação, de um veículo transferido de UF.
+
+  • Devido às alterações para adequação à Resolução n. 404/2012, a transação 415 passa a informar apenas a
+   quantidade de ocorrências registradas para a infração, sendo necessário que a Nova UF de Jurisdição do Veículo
+   obtenha as informações das ocorrências através da Transação 406 – Consulta Ocorrências da Infração.
+
+
+
+
+                                                     - 90/250 -                                                        serpro.gov.br

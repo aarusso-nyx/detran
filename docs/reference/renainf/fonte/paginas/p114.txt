@@ -1,0 +1,52 @@
+                                                                                                              Observações
+
+
+ 5. Os registros de cancelamento de desvinculação pela UF de jurisdição do veículo só serão aceitos para as infrações
+     de veículo que possuam registro de destinação concluída no módulo de restrições RFB do Sistema RENAVAM,
+     quando o motivo de desvinculação for RFB.
+
+ 6. Para o cancelamento da desvinculação de multa, somente a própria UF da desvinculação poderá enviar a transação
+     com o tipo de lançamento 2 – cancelamento de registro, informando o mesmo motivo e número de processo do
+     registro normal.
+
+ 7. Desvinculações de origem SENATRAN, incluídas a partir de Determinação Judicial, disparam o envio de EV02 com o
+     campo UF-Origem-Desvinculação = BR, para os Órgãos Autuadores para atualização dos AITs alterados, em suas
+     bases.
+
+
+Observações
+
+ 1. A desvinculação não exclui a infração do Sistema RENAINF, apenas a desvincula do veículo autuado, tornando
+     INEXIGÍVEL a sua cobrança pela UF de jurisdição do veículo. Assim, as consultas a infrações do RENAINF
+     permanecem inalteradas, e, caso a infração seja desvinculada do veículo constarão o indicador e os dados da
+     desvinculação.
+
+ 2. ATENÇÃO: A UF de jurisdição do veículo não deverá exibir as multas desvinculadas nas consultas públicas ao
+     veículo, entretanto o RENAINF continuará encaminhando as informações referentes à infração de trânsito
+     originadas pelo órgão autuador à UF de jurisdição do veículo, pois caso a desvinculação seja cancelada, a UF de
+     jurisdição terá todas as informações necessárias para compor o indicador de exigibilidade e cobrar o pagamento da
+     multa quando for devido.
+
+
+Lay-outs
+
+Envio 422 (EV01)
+
+ Posição       Posição   Tamanho Obrigatório Tabelado Formato Decimais Elemento de Dados                          Obs.
+ Inicial       Final
+ 1             37        37       X                   AN                Parte-fixa-transação
+ 38            43        6        X          X        N                 Código-orgão-autuador
+ 44            53        10       X                   AN                Número-auto-infração
+ 54            57        4        X          X        N                 Código-infração                           3
+ 58            68        11       X          X        N                 Código-RENAINF
+ 69            70        2        X          X        AN                UF-origem-desvinculação
+ 71            71        1        X          X        N                 Motivo-desvinculação
+ 72            91        20       X          X        AN                Número-processo-desvinculação
+ 92            99        8        X          X        N                 Data-solicitação-desvinculação-ou-
+                                                                        cancelamento-desvinculação
+ 100           100       1        X          X        N                 Tipo-lançamento
+
+
+
+
+                                                          - 114/250 -                                          serpro.gov.br

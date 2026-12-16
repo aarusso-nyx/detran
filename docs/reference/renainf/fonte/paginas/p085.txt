@@ -1,0 +1,55 @@
+                                                                                           Transação 414 – Registra Pagamento
+
+
+
+
+Transação 414 – Registra Pagamento
+Objetivo
+
+ Registrar os dados de pagamento de multa por infração de trânsito ou cancelar o registro indevido de pagamento de
+ multa.
+
+
+Fluxo de dados
+
+
+
+
+ O registro de pagamento ou cancelamento de registro de pagamento poderá ocorrer por parte da UF do órgão
+ autuador ou da UF de jurisdição do veículo, e deverá ser comandada sempre que for identificado um pagamento.
+
+ Sempre que houver um pagamento, a UF origem da transação (UF do órgão autuador ou UF de jurisdição do veículo)
+ enviará um EV01 para a BINIT, que validará os dados.
+
+ Havendo inconsistências, a BINIT retornará à UF origem da transação um RT01 com o código de retorno de execução
+ correspondente.
+
+ Se a transação for aceita, a BINIT atualizará os dados do pagamento e retornará um RT02 com código de retorno 000
+ – Transação efetuada.
+
+ Caso a origem da transação seja a UF do órgão autuador, a BINIT informará os dados do pagamento ou cancelamento
+ à UF de jurisdição do veículo, quando integrada, através de um EV02. A UF de jurisdição do veículo deverá retornar um
+ RT03.
+
+ Caso a origem da transação seja a UF de jurisdição do veículo, a BINIT informará à UF do órgão autuador que deverá
+ retornar um RT03.
+
+
+Consistências
+
+ 1. A UF de origem da transação deve ser a UF do órgão autuador ou a UF de jurisdição do veículo.
+
+ 2. Todos os dados serão consistidos quanto à obrigatoriedade e existência em tabela, quando tabelados.
+
+ 3. Os registros de pagamentos pelo DETRAN de jurisdição do veículo só serão aceitos para infrações que tenham o
+   registro da notificação da penalidade, ou seja, o DETRAN de jurisdição do veículo não poderá efetuar o recebimento
+   de uma multa sem que a mesma tenha sido imposta pelo órgão autuador.
+
+ 4. Os registros de pagamento pelo órgão autuador serão aceitos mesmo que não haja registro de notificação de
+   penalidade, bastando que haja o registro da notificação de autuação.
+
+ 5. Todos os pagamentos efetuados devem ser registrados no RENAINF.
+
+
+
+                                                        - 85/250 -                                                serpro.gov.br
