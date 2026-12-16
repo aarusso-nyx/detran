@@ -41,6 +41,11 @@ const TEAT_MODULES = {
     target: ['backend/domains/ops/agency', 'backend/domains/ops/parameter'],
     schemas: ['agency', 'platform', 'core'],
   },
+  shared: {
+    wave: 'W2',
+    target: ['backend/domains/shared', 'packages/ui'],
+    schemas: [],
+  },
   'auditgov-audit-governance': {
     wave: 'W2',
     target: [],
