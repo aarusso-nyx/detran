@@ -8,6 +8,7 @@ maestro, worker e reviewer) foi removido com o DEVAI pela
 O que permanece:
 
 - [`waves.md`](waves.md) — plano de ondas e histórico das rodadas já executadas.
+- [`stynx-3x.md`](stynx-3x.md) — orquestra de adoção do STYNX 3.2.0 (proposta, antes das absorções).
 - [`model-ladder.md`](model-ladder.md) — famílias e níveis de modelo por tipo de tarefa.
 - Perfis e manuais dos agentes em [`docs/meta/agents/`](../README.md), com as definições curtas
   em `.claude/agents/` e `.codex/agents/`.
