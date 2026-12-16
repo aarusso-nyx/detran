@@ -21,7 +21,7 @@ migração, não muda contrato HTTP público e não altera workflow de CI.
 
 Estende, sem substituir, a [ADR-0003](ADR-0003-senatran-adapter-sole-boundary.md) e a
 [ADR-0008](ADR-0008-senatran-port-provider-and-feature-flags.md). Depende da
-ADR-0063 (adoção do STYNX 3.1.0, PR #233, ainda não integrada) para o executor de
+ADR-0063 (adoção do STYNX 3.1.0, PR #246, que substitui o #233; ainda não integrada) para o executor de
 resiliência e reaproveita a semântica de versionamento da
 [ADR-0021](ADR-0021-shared-parameter-store.md).
 
@@ -163,7 +163,7 @@ export interface DriverDescriptor<P extends PortId, Impl> {
 
 export interface DriverContext {
   readonly connection: ResolvedConnection; // já validada, segredo já lido
-  readonly transport: IntegrationTransport; // HTTP(S)/mTLS com guarda de egress
+  readonly transport: IntegrationTransport; // 'http' (síncrono) ou 'message' (assíncrono)
   readonly executor: ResilientExecutor; // wrapper do IntegrationAdapter STYNX
   readonly clock: Clock;
 }
@@ -208,6 +208,26 @@ export interface PortResolver {
 O domínio continua injetando uma porta. A diferença é que a porta injetada é uma fachada
 que, a cada operação, resolve a rota e delega ao driver da conexão resolvida. O código de
 domínio não muda quando a rota muda.
+
+### 2.1 Transporte síncrono e assíncrono
+
+O transporte não é só HTTP. O RENAINF real do SERPRO troca mensagens de largura fixa de forma
+assíncrona (132 leiautes em `docs/reference/renainf/`, absorvidos pela ADR-0065, PR #247),
+enquanto o `RenainfPort` atual e o `senatran-mock` falam REST/JSON. O catálogo prevê por isso
+duas famílias de transporte, ambas com a guarda de egress da invariante I5:
+
+- `http`: requisição e resposta na mesma chamada (WSDenatran, GETRAN, SEFAZ, serviços `ch`).
+- `message`: envio com identificador de correlação e retorno posterior (pacote de retorno,
+  arquivo ou fila, conforme o canal homologado). O driver devolve um recibo de envio; o
+  desfecho chega como evento de entrada, casado pela correlação, e fecha o item no outbox do
+  kernel (ADR-0012). O executor aplica retry e circuito ao envio, nunca à espera do retorno,
+  que tem prazo próprio na conexão (`replyTimeoutMs`).
+
+O driver `renainf-ev01@11` é a composição de um codec de largura fixa (renderização e
+análise dos leiautes, com teste de ida e volta contra o corpus da ADR-0065) com um dos dois
+transportes: `http` quando o GETRAN-AM encapsula a transação 411 numa chamada síncrona (TEAT
+D-058), `message` quando o canal é o SERPRO direto. A porta `RenainfPort` não muda; só a
+conexão escolhe o caminho.
 
 ### 3. Resolução
 
@@ -303,10 +323,14 @@ export interface InboundEndpointSpec {
 }
 ```
 
-O `RenachWebhookGuard` vira a primeira instância. O campo `requestId` dá uma resposta
-delimitada para a questão aberta da ADR-0063 (item 2): o DETRAN só gera `X-Request-Id` na
-borda para rotas declaradas como `InboundEndpoint`, derivando-o deterministicamente do id do
-evento assinado, e mantém o SM-15 em todas as outras. A decisão é do Owner (questão Q-d).
+O `RenachWebhookGuard` vira a primeira instância. O PR #246 (ADR-0063) já resolve o item 2
+da ADR-0063 com `detranRequestIdOptions()`: o servidor gera um `X-Request-Id` UUIDv7 só quando
+o cabeçalho falta em `POST …/callbacks/renach`, `POST …/callbacks/toxicology` e
+`GET /v1/ops/stream`, e mantém o SM-15 em todas as outras rotas. Esta ADR não muda essa
+política. Propõe apenas que, a partir da Fase 4, a lista de rotas de webhook dessa opção seja
+derivada dos `InboundEndpoint` declarados, em vez de mantida à mão. O valor
+`derive-from-event-id` (id determinístico a partir do evento assinado, útil para correlacionar
+reentregas) é opcional e fica para o Owner (questão Q-d).
 
 ### 7. Invariantes
 
@@ -410,14 +434,14 @@ ausência de variável de ambiente de integração não catalogada.
 Cada fase é um PR (ou série) com critério de saída verificável. Nenhuma muda comportamento
 externo até a Fase 3.
 
-| Fase | Escopo                                                                                                                                                                                                                                                               | Critério de saída                                                                                                                                   |
-| ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0    | Esta ADR; inventário; JSON Schema de `ConnectionSpec`, `RouteSpec` e `InboundEndpointSpec` em `docs/framework/schemas/integration/`.                                                                                                                                 | ADR aceita pelo Owner; schemas publicados.                                                                                                          |
-| 1    | `@detran/integration`: tipos, catálogo, resolvedor só com perfil de implantação, transporte com guarda de egress, executor sobre o STYNX. `senatran-rest@1` envolve o `SenatranClient` atual; carregador de compatibilidade de env. Suíte de conformidade por porta. | Mesmos testes do `senatran-adapter` verdes sem mudança de expectativa; e2e do backend com perfil `ci`; `verify:integration-config` no `pnpm check`. |
-| 2    | Drivers `sefaz-rest@1`, `biometric-verify-rest@1`, `council-verify-rest@1`, `clinical-signing-rest@1`, `document-trust-rest@1`; remoção do laço do SEFAZ e do `fetch` cru em `ch`/`shared`. `verify:integration-boundary` substitui o gate do SENATRAN.              | Nenhum `fetch` de terceiro fora dos pacotes de adapter; env antigos só via compatibilidade.                                                         |
-| 3    | Camada de tenant: DDL `integration.connection`, `integration.route` (RLS, exclusão temporal), cofre, API e tela de administração (absorve TEAT D-055/D-065); drivers `getran-rest@1` e `renainf-ev01@11` vindos do TEAT, em conjunto com a frente 4.                 | Rota por órgão troca SENATRAN ↔ GETRAN em e2e sem reinício; testes de RLS, de exclusão temporal e de SSRF (portados do TEAT).                       |
-| 4    | `InboundEndpoint`: `RenachWebhookGuard` vira instância; toxicologia PEC e notificações SEFAZ entram como endpoints; política de `X-Request-Id` conforme Q-d.                                                                                                         | Webhooks atuais verdes no endpoint genérico; nenhum guard de webhook dedicado.                                                                      |
-| 5    | Remoção do carregador de compatibilidade e das variáveis antigas; nota de vigência parcial na ADR-0008; `integration.call_log` e rotas `shadow`.                                                                                                                     | Nenhuma variável `SENATRAN_*`/`DETRAN_<terceiro>_*` lida pelo código; runbook de operação atualizado.                                               |
+| Fase | Escopo                                                                                                                                                                                                                                                                                                                                                   | Critério de saída                                                                                                                                   |
+| ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0    | Esta ADR; inventário; JSON Schema de `ConnectionSpec`, `RouteSpec` e `InboundEndpointSpec` em `docs/framework/schemas/integration/`.                                                                                                                                                                                                                     | ADR aceita pelo Owner; schemas publicados.                                                                                                          |
+| 1    | `@detran/integration`: tipos, catálogo, resolvedor só com perfil de implantação, transporte com guarda de egress, executor sobre o STYNX. `senatran-rest@1` envolve o `SenatranClient` atual; carregador de compatibilidade de env. Suíte de conformidade por porta.                                                                                     | Mesmos testes do `senatran-adapter` verdes sem mudança de expectativa; e2e do backend com perfil `ci`; `verify:integration-config` no `pnpm check`. |
+| 2    | Drivers `sefaz-rest@1`, `biometric-verify-rest@1`, `council-verify-rest@1`, `clinical-signing-rest@1`, `document-trust-rest@1`; remoção do laço do SEFAZ e do `fetch` cru em `ch`/`shared`. `verify:integration-boundary` substitui o gate do SENATRAN.                                                                                                  | Nenhum `fetch` de terceiro fora dos pacotes de adapter; env antigos só via compatibilidade.                                                         |
+| 3    | Camada de tenant: DDL `integration.connection`, `integration.route` (RLS, exclusão temporal), cofre, API e tela de administração (absorve TEAT D-055/D-065); drivers `getran-rest@1` e `renainf-ev01@11` (codec de largura fixa; transporte `http` via GETRAN e `message` para o SERPRO) vindos do TEAT e da ADR-0065, em conjunto com as frentes 2 e 4. | Rota por órgão troca SENATRAN ↔ GETRAN em e2e sem reinício; testes de RLS, de exclusão temporal e de SSRF (portados do TEAT).                       |
+| 4    | `InboundEndpoint`: `RenachWebhookGuard` vira instância; toxicologia PEC e notificações SEFAZ entram como endpoints; política de `X-Request-Id` conforme Q-d.                                                                                                                                                                                             | Webhooks atuais verdes no endpoint genérico; nenhum guard de webhook dedicado.                                                                      |
+| 5    | Remoção do carregador de compatibilidade e das variáveis antigas; nota de vigência parcial na ADR-0008; `integration.call_log` e rotas `shadow`.                                                                                                                                                                                                         | Nenhuma variável `SENATRAN_*`/`DETRAN_<terceiro>_*` lida pelo código; runbook de operação atualizado.                                               |
 
 ## Questões ao Owner
 
@@ -428,9 +452,10 @@ externo até a Fase 3.
 - **Q-b — Cofre.** Proposta: AWS Secrets Manager, como o TEAT já usa em staging, com nome
   `detran/<tenant|_deploy>/integrations/<conexão>`.
 - **Q-c — Mapeamento declarativo (E6).** Proposta: adiado, com a condição da decisão 9.
-- **Q-d — `X-Request-Id` em webhooks (ADR-0063 item 2).** Proposta: gerar na borda só para
-  `InboundEndpoint` declarados, derivado do id do evento assinado; todas as outras rotas
-  seguem o SM-15.
+- **Q-d — `X-Request-Id` em webhooks.** O PR #246 já gera UUIDv7 quando o cabeçalho falta,
+  numa lista fixa de rotas. Proposta: manter essa política, derivar a lista dos
+  `InboundEndpoint` declarados e decidir se reentregas do mesmo evento devem receber o mesmo id
+  (`derive-from-event-id`) ou um id novo a cada entrega (comportamento atual).
 - **Q-e — Rotas `shadow`.** Proposta: permitidas só para leitura, só fora do perfil
   `production` até haver avaliação de LGPD sobre duplicar consultas com dado pessoal a um
   segundo provedor.
