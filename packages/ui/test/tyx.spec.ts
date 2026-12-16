@@ -31,17 +31,17 @@ const KEYS: readonly TyxApp[] = [
   'clinica',
 ];
 
-@Component({
-  standalone: true,
-  imports: [TyxScopeDirective],
-  template: `<div [tyxScope]="app()" [tyxTheme]="theme()" tyxDensity="compact">
-    x
-  </div>`,
-})
+// Applied as a call, not `@Component` syntax: test files fall outside tsconfig.json, so the
+// vitest transform would leave a decorator untransformed for Node to choke on.
 class ScopeHostComponent {
   readonly app = signal<TyxApp>('pauta');
   readonly theme = signal<'light' | 'dark'>('light');
 }
+Component({
+  standalone: true,
+  imports: [TyxScopeDirective],
+  template: `<div [tyxScope]="app()" [tyxTheme]="theme()" tyxDensity="compact">x</div>`,
+})(ScopeHostComponent);
 
 describe('TYX design system (ADR-0066)', () => {
   it('pins the vendored TYX edition and the seven product keys of TYX ADR 0006', () => {
