@@ -214,13 +214,18 @@ domínio não muda quando a rota muda.
 Para tenant `t`, órgão `a`, operação `o` e instante `τ`:
 
 1. rota `primary` vigente em `τ` para `(t, a, o)`; senão
-2. rota `primary` vigente para `(t, ∅, o)`; senão
-3. rota `primary` vigente para `(t, ∅, port.*)`; senão
-4. rota padrão do perfil de implantação para `(*, ∅, o)` ou `(*, ∅, port.*)`; senão
-5. recusa `INTEGRATION_ROUTE_MISSING`. **Nunca há retorno silencioso** a outro nível quando o
+2. rota `primary` vigente para `(t, a, port.*)`; senão
+3. rota `primary` vigente para `(t, ∅, o)`; senão
+4. rota `primary` vigente para `(t, ∅, port.*)`; senão
+5. rota padrão do perfil de implantação para `(*, ∅, o)` ou `(*, ∅, port.*)`; senão
+6. recusa `INTEGRATION_ROUTE_MISSING`. **Nunca há retorno silencioso** a outro nível quando o
    nível encontrado não serve (conexão inativa, driver sem a operação, ambiente proibido no
    perfil): a recusa é nomeada, como no TEAT D-055, porque enviar à base errada é pior do que
    não enviar.
+
+O órgão precede a operação: uma rota curinga do órgão vence uma rota exata do tenant, porque
+quem configurou o órgão quis tirá-lo do padrão do tenant. Toda forma de rota que `RouteSpec`
+aceita aparece nesta ordem; nenhuma configuração aceita pode ser ignorada pela resolução.
 
 A unicidade é garantida no banco: no máximo uma rota `primary` por
 `(tenant, coalesce(agência), operação)` em cada instante, por restrição de exclusão sobre
