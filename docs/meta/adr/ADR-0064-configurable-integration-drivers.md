@@ -2,7 +2,7 @@
 id: ADR-0064
 title: Configurable integration drivers, connections and routes
 type: adr
-status: proposed
+status: active
 date: '2026-12-16'
 authority: Architect
 supersedes: []
@@ -13,15 +13,15 @@ superseded_by: null
 
 ## Status
 
-Proposta pelo Architect em 2026-12-16, a pedido do Owner (frente 3 do programa de
-consolidação: "tratar integração com serviços e APIs de terceiros mais como configuração,
-evitando intervenção em código"). Aguarda decisão do Owner sobre as questões da seção
-"Questões ao Owner". Esta proposta não autoriza implementação além da Fase 0 do plano de
-migração, não muda contrato HTTP público e não altera workflow de CI.
+Aceita pelo Owner em 2026-12-16, com as decisões registradas em "Decisões do Owner"
+(Q-a a Q-e). Proposta pelo Architect na mesma data, a pedido do Owner (frente 3 do programa
+de consolidação: "tratar integração com serviços e APIs de terceiros mais como configuração,
+evitando intervenção em código"). O aceite cobre o desenho; cada fase do plano de migração
+é um PR próprio. Esta ADR não muda contrato HTTP público nem workflow de CI.
 
 Estende, sem substituir, a [ADR-0003](ADR-0003-senatran-adapter-sole-boundary.md) e a
 [ADR-0008](ADR-0008-senatran-port-provider-and-feature-flags.md). Depende da
-ADR-0063 (adoção do STYNX 3.1.0, PR #246, que substitui o #233; ainda não integrada) para o executor de
+[ADR-0067](ADR-0067-stynx-3x-adoption.md) (adoção do STYNX 3.1.0, PR #246, integrada em 2026-12-16) para o executor de
 resiliência e reaproveita a semântica de versionamento da
 [ADR-0021](ADR-0021-shared-parameter-store.md).
 
@@ -79,7 +79,7 @@ Três repositórios em convergência trazem integrações que entram no `detran`
   processo, sem rotação com histórico. O TEAT já mostrou o modelo melhor (cofre, referência,
   troca com justificativa).
 - **P6 — Entrada sem modelo.** O único webhook tem esquema de assinatura, cabeçalhos e janela
-  fixos no código. A ADR-0063 deixou aberto como tratar o `X-Request-Id` obrigatório do STYNX
+  fixos no código. A ADR-0067 deixou aberto como tratar o `X-Request-Id` obrigatório do STYNX
   3.x para chamadores externos (RENACH, toxicologia PEC, SEFAZ).
 - **P7 — A fronteira só cobre o SENATRAN.** `verify:senatran-boundary` impede chamada direta à
   base nacional, mas nada impede `fetch` direto a qualquer outro terceiro em código de
@@ -273,12 +273,12 @@ para homologar um provedor novo com tráfego real sem efeito.
 
 ### 4. Onde a configuração mora
 
-| Camada                | O quê                                                  | Onde                                                                                      | Quem muda                                               | Quando vale                     |
-| --------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------- | ------------------------------------------------------- | ------------------------------- |
-| Catálogo de drivers   | Drivers disponíveis e suas versões                     | Código (`packages/*-adapter`, registrados em `@detran/integration`)                       | PR (Engineer), com suíte de conformidade                | Build                           |
-| Perfil de implantação | Conexões e rotas padrão por ambiente (`tenantId: '*'`) | `config/integration/<perfil>.json`, validado por JSON Schema em `docs/framework/schemas/` | PR (Architect para produção)                            | Boot, com falha rápida          |
-| Tenant                | Conexões e rotas do tenant e do órgão                  | Tabelas `integration.connection` e `integration.route`, com RLS e versão                  | `technical-admin` do tenant, com justificativa          | Evento de invalidação           |
-| Segredos              | Tokens, chaves, PKCS#12, segredos HMAC                 | Cofre (AWS Secrets Manager), nome `detran/<tenant\|_deploy>/integrations/<conexão>`       | `technical-admin` (troca com justificativa, TEAT D-065) | Leitura no uso, com cache curto |
+| Camada                | O quê                                                  | Onde                                                                                      | Quem muda                                                                                                                 | Quando vale                     |
+| --------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
+| Catálogo de drivers   | Drivers disponíveis e suas versões                     | Código (`packages/*-adapter`, registrados em `@detran/integration`)                       | PR (Engineer), com suíte de conformidade                                                                                  | Build                           |
+| Perfil de implantação | Conexões e rotas padrão por ambiente (`tenantId: '*'`) | `config/integration/<perfil>.json`, validado por JSON Schema em `docs/framework/schemas/` | PR (Architect para produção)                                                                                              | Boot, com falha rápida          |
+| Tenant                | Conexões e rotas do tenant e do órgão                  | Tabelas `integration.connection` e `integration.route`, com RLS e versão                  | Administrador geral do DETRAN da instância (homologação); administrador geral da plataforma (produção), com justificativa | Evento de invalidação           |
+| Segredos              | Tokens, chaves, PKCS#12, segredos HMAC                 | Cofre (AWS Secrets Manager), nome `detran/<tenant\|_deploy>/integrations/<conexão>`       | Os mesmos papéis, conforme o ambiente da conexão (troca com justificativa, TEAT D-065)                                    | Leitura no uso, com cache curto |
 
 O perfil de implantação substitui as variáveis `SENATRAN_*`, `DETRAN_SEFAZ_*`,
 `DETRAN_BIOMETRIC_*`, `DETRAN_COUNCIL_*`, `DETRAN_CLINICAL_SIGNING_*` e
@@ -295,7 +295,7 @@ não expressa.
 ### 5. Execução
 
 - **Um executor.** Toda chamada de saída passa por um wrapper único do
-  `@stynx-nyx/integration-adapter` (3.1.0 pela ADR-0063): prazo da conexão, retry só para
+  `@stynx-nyx/integration-adapter` (3.1.0 pela ADR-0067): prazo da conexão, retry só para
   falha de transporte ou provedor (`retryable` decidido pelo driver), circuito com chave
   `connection:operation:tenant`, telemetria em todas as fases. O laço próprio do SEFAZ e o
   `fetch` cru dos adaptadores `ch` deixam de existir.
@@ -338,8 +338,8 @@ export interface InboundEndpointSpec {
 }
 ```
 
-O `RenachWebhookGuard` vira a primeira instância. O PR #246 (ADR-0063) já resolve o item 2
-da ADR-0063 com `detranRequestIdOptions()`: o servidor gera um `X-Request-Id` UUIDv7 só quando
+O `RenachWebhookGuard` vira a primeira instância. O PR #246 (ADR-0067) já resolve o item 2
+da ADR-0067 com `detranRequestIdOptions()`: o servidor gera um `X-Request-Id` UUIDv7 só quando
 o cabeçalho falta em `POST …/callbacks/renach`, `POST …/callbacks/toxicology` e
 `GET /v1/ops/stream`, e mantém o SM-15 em todas as outras rotas. Esta ADR não muda essa
 política. Propõe apenas que, a partir da Fase 4, a lista de rotas de webhook dessa opção seja
@@ -441,8 +441,9 @@ ausência de variável de ambiente de integração não catalogada.
   chamada.
 - Riscos: (1) configuração inválida em produção, mitigado por validação na escrita, schema no
   boot e I8; (2) cofre indisponível derruba integrações, o que é a escolha certa (I2) mas
-  precisa de alarme; (3) dependência da ADR-0063 para o executor 3.1.0 — se ela atrasar, a
-  Fase 1 roda sobre 1.5.3 e o wrapper isola a troca.
+  precisa de alarme; (3) a API do `@stynx-nyx/integration-adapter` 3.x ainda não foi
+  conferida contra este desenho; o wrapper do executor isola a troca de versão (3.1.0 hoje,
+  3.2.0 em adoção).
 
 ## Plano de migração
 
@@ -458,19 +459,22 @@ externo até a Fase 3.
 | 4    | `InboundEndpoint`: `RenachWebhookGuard` vira instância; toxicologia PEC e notificações SEFAZ entram como endpoints; política de `X-Request-Id` conforme Q-d.                                                                                                                                                                                                                                                                                                                  | Webhooks atuais verdes no endpoint genérico; nenhum guard de webhook dedicado.                                                                      |
 | 5    | Remoção do carregador de compatibilidade e das variáveis antigas; nota de vigência parcial na ADR-0008; `integration.call_log` e rotas `shadow`.                                                                                                                                                                                                                                                                                                                              | Nenhuma variável `SENATRAN_*`/`DETRAN_<terceiro>_*` lida pelo código; runbook de operação atualizado.                                               |
 
-## Questões ao Owner
+## Decisões do Owner (2026-12-16)
 
-- **Q-a — Quem edita rotas e conexões de produção?** Proposta: `technical-admin` do tenant
-  edita conexões e rotas de homologação; criar ou ativar rota de produção exige, além disso,
-  `homologationRef` registrado (I4). Alternativa: produção só pelo perfil de implantação, via
-  PR.
-- **Q-b — Cofre.** Proposta: AWS Secrets Manager, como o TEAT já usa em staging, com nome
-  `detran/<tenant|_deploy>/integrations/<conexão>`.
-- **Q-c — Mapeamento declarativo (E6).** Proposta: adiado, com a condição da decisão 9.
-- **Q-d — `X-Request-Id` em webhooks.** O PR #246 já gera UUIDv7 quando o cabeçalho falta,
-  numa lista fixa de rotas. Proposta: manter essa política, derivar a lista dos
-  `InboundEndpoint` declarados e decidir se reentregas do mesmo evento devem receber o mesmo id
-  (`derive-from-event-id`) ou um id novo a cada entrega (comportamento atual).
-- **Q-e — Rotas `shadow`.** Proposta: permitidas só para leitura, só fora do perfil
-  `production` até haver avaliação de LGPD sobre duplicar consultas com dado pessoal a um
-  segundo provedor.
+- **Q-a — Quem edita conexões e rotas.** Cada instância do produto atende um DETRAN, isto é,
+  um estado; o tenant é esse DETRAN e os órgãos de trânsito são os escopos de agência das
+  rotas. O **administrador geral do DETRAN** da instância cria e edita conexões e rotas de
+  ambiente `mock` e `homologation`. Criar, alterar ou ativar rota que aponte para conexão
+  `production` é exclusivo do **administrador geral da plataforma**, e continua exigindo
+  `homologationRef` (I4). As permissões são distintas
+  (`integration:route:write` e `integration:route:write-production`, nomes finais na Fase 3),
+  e a API recusa a segunda para qualquer outro papel.
+- **Q-b — Cofre.** AWS Secrets Manager, nome `detran/<tenant|_deploy>/integrations/<conexão>`.
+- **Q-c — Mapeamento declarativo (E6).** Adiado, com a condição da decisão 9.
+- **Q-d — `X-Request-Id` em webhooks.** Mantida a política do PR #246 (UUIDv7 gerado só
+  quando o cabeçalho falta, nas rotas de webhook e no stream do TEAT; SM-15 nas demais). A
+  partir da Fase 4 a lista de rotas de webhook é derivada dos `InboundEndpoint` declarados.
+  O padrão de `requestId` continua sendo um id novo a cada entrega; `derive-from-event-id`
+  fica disponível por endpoint, ativado só por decisão registrada.
+- **Q-e — Rotas `shadow`.** Só para leitura e só fora do perfil `production`, até haver
+  avaliação de LGPD sobre duplicar consultas com dado pessoal a um segundo provedor.
