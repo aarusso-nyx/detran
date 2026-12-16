@@ -33,3 +33,32 @@ uma decisão ou um teste a acrescentar.
 - S4 é o maior item de contrato da onda 2 (itens 1–3) e precisa de revisão de nível grande.
 - S8 encolhe para testes de data civil (item 9).
 - S5 vira o confronto da lista de `mintWhenAbsent` com todos os chamadores (item 7).
+
+## WP-S5 — chamadores sem X-Request-Id
+
+**Papel:** Engineer. **Base:** `claude/stynx-3x-s1-pin-320` em `c9289145` (STYNX 3.2.0). Data: 2026-12-16.
+Os códigos HTTP vêm de pedidos reais ao `AppModule` no perfil `test`, com `fetch` nativo e sem o
+cabeçalho. "Na lista" quer dizer presente em `detranRequestIdOptions()`.
+
+| Chamador                                                                     | Rota                                                                   | Envia o cabeçalho?          | Na lista           | Sem o cabeçalho         |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------- | --------------------------- | ------------------ | ----------------------- |
+| TEAT web, `EventSource` nativo (`apps/teat/web/src/app/core/sse.service.ts`) | `GET /v1/ops/stream`                                                   | Não consegue                | Sim                | Id gerado pelo servidor |
+| Portal, dashboard e RAIT web, SSE por `HttpClient`                           | `GET /v1/portal/stream`, `/v1/dashboard/stream`, `/v1/inf/rait/stream` | Sim, pelo interceptor STYNX | Não                | 400                     |
+| Webhook RENACH                                                               | `POST /v1/ch/transmissions/callbacks/renach`                           | Não (sistema externo)       | Sim                | Id gerado pelo servidor |
+| Webhook de toxicologia                                                       | `POST /v1/ch/transmissions/callbacks/toxicology`                       | Não (sistema externo)       | Sim                | Id gerado pelo servidor |
+| SEFAZ                                                                        | Nenhuma de entrada: o detran é o cliente (`packages/sefaz-adapter`)    | Não se aplica               | Não                | Não se aplica           |
+| Apps web e `apps/teat/mobile` (inclui a extensão BOAT)                       | `/v1/*`                                                                | Sim, pelo interceptor STYNX | Não                | 400                     |
+| Upload do Portal, `fetch` nativo (`portal.client.ts`)                        | URL assinada do storage, fora do backend                               | Não se aplica               | Não                | Não se aplica           |
+| Sondas de orquestrador                                                       | `GET /healthz`, `/readyz`                                              | Não                         | Isentas pelo STYNX | 200                     |
+| Coletor de métricas e leitores externos (nenhum no repositório)              | `GET /metrics`, `/info`, `/.well-known/jwks.json`                      | Depende do coletor          | Não                | 400                     |
+| TYX Campo, Expo (fora deste repositório, ADR-0068)                           | `/v1/*`                                                                | A confirmar no app          | Não                | 400                     |
+
+Nas rotas da lista, um cabeçalho presente e malformado continua recusado com 400.
+
+- **A lista não muda.** O TEAT web é o único que abre `EventSource` nativo. O `provideHttpClient()`
+  próprio de cada app não descarta o interceptor do STYNX: os interceptors funcionais se somam.
+- **SSE do TEAT fora dos perfis locais.** O `EventSource` nativo também não envia `Authorization`, e
+  o `StynxAuthGuard` só lê o token desse cabeçalho. O id gerado resolve o 400, não o 401. A troca do
+  transporte é do WP-S10.
+- **Métricas.** Um coletor que não envia UUIDv7 recebe 400 em `/metrics`. Liberar a rota ou
+  configurar o coletor é decisão de operação, a tomar quando houver um coletor.
