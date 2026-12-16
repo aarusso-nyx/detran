@@ -299,6 +299,24 @@ function smokeScenarioSource(injection, assertion) {
   `;
 }
 
+test('C-02-05 dado STYNX 3.x quando smoke chama o backend então cada pedido /v1 leva um X-Request-Id UUIDv7 novo (ADR-0067)', () => {
+  const source = smokeScenarioSource(
+    `const id = new Headers(init.headers).get('x-request-id');
+      if (value.includes('/v1/')) {
+        if (!/^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(id ?? ''))
+          throw new Error('UUIDv7 X-Request-Id required on ' + value + ': ' + id);
+        globalThis.seen ??= new Set();
+        if (globalThis.seen.has(id)) throw new Error('X-Request-Id reused: ' + id);
+        globalThis.seen.add(id);
+      }`,
+    `if (report.complete !== true) throw new Error('smoke incomplete');
+      if ((globalThis.seen?.size ?? 0) < targets.frontends.length + targets.ch.length)
+        throw new Error('expected every /v1 call to be observed');`,
+  );
+  const result = runSmokeChild(source);
+  assert.equal(result.status, 0, result.stderr || result.stdout);
+});
+
 test('C-02-05/06 dado targets estruturados quando smoke é executado então percorre root, proxy, health, PEC e CH off sem vazar segredo', () => {
   assert.ok(existsSync(smokePath), 'TASK-0007 must provide smoke.mjs');
   assert.match(
