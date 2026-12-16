@@ -24,7 +24,7 @@ This repository is the DETRAN consolidation monorepo, built on the **STYNX** pla
 | schemas under `docs/framework/schemas`    | the schema and its consumers (`grep -rl`)                                                        |
 | a workflow file                           | `docs/dev/operations/workflows/<stem>.md`                                                        |
 
-Always read the specific file or invariant you intend to edit before editing it. A failed check that names a rule is also a read trigger. Layout: `backend/` (app + domains + ddl), `apps/` (frontends only), `packages/` (`api-clients`, `sefaz-adapter`, `senatran-adapter`, `ui` — published as `@detran/*`), `senatran-mock/`, `tools/`, `docs/` (7-section IA per `docs/_ia/categories.json`).
+Always read the specific file or invariant you intend to edit before editing it. A failed check that names a rule is also a read trigger. Layout: `backend/` (app + domains + ddl), `apps/` (frontends only), `packages/` (`api-clients`, `sefaz-adapter`, `senatran-adapter`, `ui` — published as `@detran/*`), `senatran-mock/`, `renainf-mock/` (RENAINF simulator specification, ADR-0064 — read `renainf-mock/AGENTS.md` before working there), `tools/`, `docs/` (7-section IA per `docs/_ia/categories.json`).
 
 ## Working
 

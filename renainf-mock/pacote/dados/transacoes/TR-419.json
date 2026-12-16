@@ -1,0 +1,658 @@
+{
+ "tipo": "TR",
+ "codigo": "419",
+ "titulo": "Transação 419 – Informa Novo Endereço do Possuidor",
+ "pagina_inicial": 104,
+ "secoes": [
+  {
+   "titulo": "Objetivo",
+   "pagina": 104,
+   "itens": [
+    {
+     "texto": "Informar à UF do Órgão Autuador os dados do novo endereço do possuidor registrado na infração RENAINF quando o veículo for transferido de UF.",
+     "pagina": 104,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR419-OBJ-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Fluxo de dados",
+   "pagina": 104,
+   "itens": [
+    {
+     "texto": "O EV01 da transação 419 é gerado automaticamente quando o veículo, com registro de infração no RENAINF, for transferido para outra UF no sistema RENAVAM com o mesmo possuidor registrado na infração de trânsito.",
+     "pagina": 104,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR419-FLX-01"
+    },
+    {
+     "texto": "É gerado um EV01 para cada infração registrada no RENAINF que não tenha recebido registro de notificação de penalidade.",
+     "pagina": 104,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR419-FLX-02"
+    },
+    {
+     "texto": "A UF do Órgão Autuador confirmará a recepção da transação para a BINIT através de um RT01.",
+     "pagina": 104,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR419-FLX-03"
+    },
+    {
+     "texto": "Não se aplica para infração \"SEMPLACA\".",
+     "pagina": 104,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR419-FLX-04"
+    }
+   ]
+  },
+  {
+   "titulo": "Consistências",
+   "pagina": 104,
+   "itens": [
+    {
+     "texto": "• N/A",
+     "pagina": 104,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR419-CONS-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Observações",
+   "pagina": 104,
+   "itens": [
+    {
+     "texto": "• N/A",
+     "pagina": 104,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR419-OBS-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Lay-outs",
+   "pagina": 104,
+   "itens": [
+    {
+     "subtitulo": "Envio 419 (EV01)",
+     "pagina": 104
+    },
+    {
+     "texto": "Observações:",
+     "pagina": 105,
+     "nivel_x": 26,
+     "marcador": false
+    },
+    {
+     "texto": "Preenchido com 1 para o proprietário ou 2 para o arrendatário",
+     "pagina": 105,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR419-NLAY-01"
+    },
+    {
+     "subtitulo": "Retorno 419 (RT01)",
+     "pagina": 105
+    }
+   ]
+  },
+  {
+   "titulo": "Códigos de retorno de execução - 419",
+   "pagina": 105,
+   "itens": [
+    {
+     "tabela": {
+      "cabecalho": [
+       "Código",
+       "Mensagem",
+       "Obs"
+      ],
+      "linhas": [
+       [
+        "000",
+        "Transação ou atualização efetuada",
+        "1",
+        105
+       ]
+      ],
+      "pagina": 105,
+      "subtitulo": null
+     }
+    },
+    {
+     "subtitulo": "Observações:",
+     "pagina": 105
+    },
+    {
+     "texto": "1 - Código de retorno esperado da UF relacionada à infração.",
+     "pagina": 105,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR419-NCOD-01"
+    },
+    {
+     "texto": "2 - Será retornado um dos formatos permitidos no sistema RENAVAM, inclusive Placa Mercosul, conforme dicionário de dados.",
+     "pagina": 105,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR419-NCOD-02"
+    }
+   ]
+  }
+ ],
+ "mensagens": [
+  {
+   "id": "TR419-EV01",
+   "titulo": "Envio 419 (EV01)",
+   "secao": "Lay-outs",
+   "pagina": 104,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 104
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 43,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 104
+    },
+    {
+     "pos_ini": 44,
+     "pos_fim": 53,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 104
+    },
+    {
+     "pos_ini": 54,
+     "pos_fim": 57,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 104
+    },
+    {
+     "pos_ini": 58,
+     "pos_fim": 68,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-RENAINF",
+     "obs": null,
+     "grupo": null,
+     "pagina": 104
+    },
+    {
+     "pos_ini": 69,
+     "pos_fim": 78,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Placa-veículo",
+     "obs": "2",
+     "grupo": null,
+     "pagina": 104
+    },
+    {
+     "pos_ini": 79,
+     "pos_fim": 80,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-jurisdição-veículo",
+     "obs": null,
+     "grupo": null,
+     "pagina": 104
+    },
+    {
+     "pos_ini": 81,
+     "pos_fim": 84,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-município-emplacamento",
+     "obs": null,
+     "grupo": null,
+     "pagina": 104
+    },
+    {
+     "pos_ini": 85,
+     "pos_fim": 90,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-marca-modelo",
+     "obs": null,
+     "grupo": null,
+     "pagina": 105
+    },
+    {
+     "pos_ini": 91,
+     "pos_fim": 115,
+     "tamanho": 25,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Descrição-marca-modelo",
+     "obs": null,
+     "grupo": null,
+     "pagina": 105
+    },
+    {
+     "pos_ini": 116,
+     "pos_fim": 126,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-RENAVAM",
+     "obs": null,
+     "grupo": null,
+     "pagina": 105
+    },
+    {
+     "pos_ini": 127,
+     "pos_fim": 128,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-tipo-veículo",
+     "obs": null,
+     "grupo": null,
+     "pagina": 105
+    },
+    {
+     "pos_ini": 129,
+     "pos_fim": 129,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-espécie-veículo",
+     "obs": null,
+     "grupo": null,
+     "pagina": 105
+    },
+    {
+     "pos_ini": 130,
+     "pos_fim": 132,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-carroceria-veículo",
+     "obs": null,
+     "grupo": null,
+     "pagina": 105
+    },
+    {
+     "pos_ini": 133,
+     "pos_fim": 134,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-categoria-veículo",
+     "obs": null,
+     "grupo": null,
+     "pagina": 105
+    },
+    {
+     "pos_ini": 135,
+     "pos_fim": 136,
+     "tamanho": 2,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-cor-veículo",
+     "obs": null,
+     "grupo": null,
+     "pagina": 105
+    },
+    {
+     "pos_ini": 137,
+     "pos_fim": 137,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "possuidor-do-veículo",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 105
+    },
+    {
+     "pos_ini": 138,
+     "pos_fim": 138,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-documento-possuidor",
+     "obs": null,
+     "grupo": null,
+     "pagina": 105
+    },
+    {
+     "pos_ini": 139,
+     "pos_fim": 152,
+     "tamanho": 14,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-identificação-possuidor",
+     "obs": null,
+     "grupo": null,
+     "pagina": 105
+    },
+    {
+     "pos_ini": 153,
+     "pos_fim": 192,
+     "tamanho": 40,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Nome-possuidor",
+     "obs": null,
+     "grupo": null,
+     "pagina": 105
+    },
+    {
+     "pos_ini": 193,
+     "pos_fim": 222,
+     "tamanho": 30,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Nome-logradouro-possuidor",
+     "obs": null,
+     "grupo": null,
+     "pagina": 105
+    },
+    {
+     "pos_ini": 223,
+     "pos_fim": 227,
+     "tamanho": 5,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-imóvel-possuidor",
+     "obs": null,
+     "grupo": null,
+     "pagina": 105
+    },
+    {
+     "pos_ini": 228,
+     "pos_fim": 247,
+     "tamanho": 20,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Complemento-imóvel-possuidor",
+     "obs": null,
+     "grupo": null,
+     "pagina": 105
+    },
+    {
+     "pos_ini": 248,
+     "pos_fim": 267,
+     "tamanho": 20,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Bairro-imóvel-possuidor",
+     "obs": null,
+     "grupo": null,
+     "pagina": 105
+    },
+    {
+     "pos_ini": 268,
+     "pos_fim": 275,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "CEP-imóvel-possuidor",
+     "obs": null,
+     "grupo": null,
+     "pagina": 105
+    },
+    {
+     "pos_ini": 276,
+     "pos_fim": 279,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-município-imóvel-possuidor",
+     "obs": null,
+     "grupo": null,
+     "pagina": 105
+    },
+    {
+     "pos_ini": 280,
+     "pos_fim": 281,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-imóvel-possuidor",
+     "obs": null,
+     "grupo": null,
+     "pagina": 105
+    },
+    {
+     "pos_ini": 282,
+     "pos_fim": 282,
+     "tamanho": 1,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Modelo-CNH-possuidor",
+     "obs": null,
+     "grupo": null,
+     "pagina": 105
+    },
+    {
+     "pos_ini": 283,
+     "pos_fim": 293,
+     "tamanho": 11,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Número-registro-CNH-possuidor",
+     "obs": null,
+     "grupo": null,
+     "pagina": 105
+    },
+    {
+     "pos_ini": 294,
+     "pos_fim": 295,
+     "tamanho": 2,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-expedição-CNH-possuidor",
+     "obs": null,
+     "grupo": null,
+     "pagina": 105
+    },
+    {
+     "pos_ini": 296,
+     "pos_fim": 303,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "",
+     "decimais": null,
+     "elemento": "Data-Atualização-Cadastral",
+     "obs": null,
+     "grupo": null,
+     "pagina": 105
+    }
+   ]
+  },
+  {
+   "id": "TR419-RT01",
+   "titulo": "Retorno 419 (RT01)",
+   "secao": "Lay-outs",
+   "pagina": 105,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 105
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 105
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 46,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 105
+    },
+    {
+     "pos_ini": 47,
+     "pos_fim": 56,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 105
+    },
+    {
+     "pos_ini": 57,
+     "pos_fim": 60,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 105
+    },
+    {
+     "pos_ini": 61,
+     "pos_fim": 71,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-RENAINF",
+     "obs": null,
+     "grupo": null,
+     "pagina": 105
+    }
+   ]
+  }
+ ],
+ "codigos_retorno": [
+  {
+   "codigo": "000",
+   "mensagem": "Transação ou atualização efetuada",
+   "obs": "1",
+   "pagina": 105
+  }
+ ]
+}

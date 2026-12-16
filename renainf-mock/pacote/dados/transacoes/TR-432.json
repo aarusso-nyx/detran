@@ -1,0 +1,738 @@
+{
+ "tipo": "TR",
+ "codigo": "432",
+ "titulo": "Transação 432 – Registra Repasse",
+ "pagina_inicial": 133,
+ "secoes": [
+  {
+   "titulo": "Objetivo",
+   "pagina": 133,
+   "itens": [
+    {
+     "texto": "O DETRAN que arrecadou a infração registra a confirmação da realização do repasse para conhecimento do órgão autuador.",
+     "pagina": 133,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR432-OBJ-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Fluxo de dados",
+   "pagina": 133,
+   "itens": [
+    {
+     "texto": "Para solicitar o registro da confirmação do repasse ao órgão favorecido (autuador ou o Detran, por delegação de competência), a UF origem da transação (UF que arrecadou a infração) enviará um EV01 para a BINIT que validará os dados.",
+     "pagina": 133,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR432-FLX-01"
+    },
+    {
+     "texto": "Havendo inconsistências, a BINIT retornará à UF origem da transação um RT01 com o código de retorno de execução correspondente.",
+     "pagina": 133,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR432-FLX-02"
+    },
+    {
+     "texto": "Se a transação for aceita, a BINIT procederá ao registro das informações e retornará um RT02 com código de retorno 000 – Transação efetuada.",
+     "pagina": 133,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR432-FLX-03"
+    },
+    {
+     "texto": "A BINIT informará a confirmação do repasse à UF do órgão favorecido através de um EV01. A UF do órgão favorecido deverá retornar um RT02, confirmando que recebeu a informação.",
+     "pagina": 133,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR432-FLX-04"
+    },
+    {
+     "texto": "Infração com transação 414 e com suspensão ou cancelamento (via transação 416) pode entrar em um repasse.",
+     "pagina": 133,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR432-FLX-05"
+    }
+   ]
+  },
+  {
+   "titulo": "Consistências",
+   "pagina": 133,
+   "itens": [
+    {
+     "texto": "1. A UF origem da transação deve ser a UF que arrecadou a infração.",
+     "pagina": 133,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR432-CONS-01"
+    },
+    {
+     "texto": "2. Todos os dados serão consistidos quanto ao formato, à obrigatoriedade e a existência em tabela, quando tabelados.",
+     "pagina": 133,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR432-CONS-02"
+    },
+    {
+     "texto": "3. Não é permitido o registro de confirmação de repasse em duplicidade.",
+     "pagina": 133,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR432-CONS-03"
+    },
+    {
+     "texto": "4. Não é permitido o registro de repasse com data de repasse posterior a data atual.",
+     "pagina": 133,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR432-CONS-04"
+    }
+   ]
+  },
+  {
+   "titulo": "Lay-outs",
+   "pagina": 134,
+   "itens": [
+    {
+     "subtitulo": "Envio 432(EV01)",
+     "pagina": 134
+    },
+    {
+     "subtitulo": "Retorno 432 (RT01)",
+     "pagina": 134
+    },
+    {
+     "subtitulo": "Retorno 432 (RT02)",
+     "pagina": 134
+    },
+    {
+     "subtitulo": "Observações",
+     "pagina": 134
+    },
+    {
+     "texto": "1. Tipo-lançamento:",
+     "pagina": 134,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR432-NLAY-01"
+    },
+    {
+     "texto": "• 1 – inclusão;",
+     "pagina": 134,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR432-NLAY-02"
+    },
+    {
+     "texto": "• 2 – exclusão. Para a exclusão da transação 432, o registro deve ser preenchido da posição 1 a 57 e posição 75.",
+     "pagina": 134,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR432-NLAY-03"
+    },
+    {
+     "texto": "• 3 – Informa sobre problema com o boleto para pagamento. Mesmo efeito do Tipo-lançamento 2, mas que informa um problema. Não precisa haver um Tipo-lançamento 1. O sistema apenas registra esse evento.",
+     "pagina": 134,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR432-NLAY-04"
+    }
+   ]
+  },
+  {
+   "titulo": "Códigos de retorno de execução - 432",
+   "pagina": 135,
+   "itens": [
+    {
+     "tabela": {
+      "cabecalho": [
+       "Código",
+       "Mensagem",
+       "Obs"
+      ],
+      "linhas": [
+       [
+        "000",
+        "Transação ou atualização efetuada",
+        "1",
+        135
+       ],
+       [
+        "151",
+        "Órgão favorecido inválido/não informado",
+        "",
+        135
+       ],
+       [
+        "152",
+        "Órgão favorecido não cadastrado",
+        "",
+        135
+       ],
+       [
+        "156",
+        "UF do órgão favorecido inválida/não informada",
+        "",
+        135
+       ],
+       [
+        "187",
+        "Tipo de lançamento inválido/não informado",
+        "",
+        135
+       ],
+       [
+        "271",
+        "Cancelamento de registro não existente no RENAINF",
+        "2",
+        135
+       ],
+       [
+        "289",
+        "Identificação do repasse não informada",
+        "",
+        135
+       ],
+       [
+        "298",
+        "Valor repassado inválido/não informado",
+        "",
+        135
+       ],
+       [
+        "345",
+        "Inclusão de registro de Repasse já registrado",
+        "2",
+        135
+       ],
+       [
+        "346",
+        "Registro de repasse inexistente no Renainf",
+        "",
+        135
+       ],
+       [
+        "347",
+        "Valor repassado diferente do valor do repasse no Renainf",
+        "",
+        135
+       ],
+       [
+        "348",
+        "Tentativa de exclusão de registro de repasse já excluído previamente",
+        "",
+        135
+       ],
+       [
+        "349",
+        "Data do repasse inválida/não informada",
+        "",
+        135
+       ],
+       [
+        "350",
+        "Data de repasse superior à data atual",
+        "",
+        135
+       ],
+       [
+        "351",
+        "UF do DETRAN de Arrecadação da Infração igual a UF do órgão favorecido",
+        "",
+        135
+       ],
+       [
+        "352",
+        "UF do DETRAN de Arrecadação da infração inválida/não informada",
+        "",
+        135
+       ],
+       [
+        "353",
+        "UF origem da transação diferente da UF do DETRAN de Arrecadação da infração",
+        "",
+        135
+       ],
+       [
+        "356",
+        "Repasse cancelado pelo órgão autuador. Não pode ser feito o registro do repasse.",
+        "",
+        135
+       ],
+       [
+        "358",
+        "Dados informados indevidamente; informar somente os dados para exclusão.",
+        "",
+        135
+       ]
+      ],
+      "pagina": 135,
+      "subtitulo": null
+     }
+    },
+    {
+     "subtitulo": "Observações",
+     "pagina": 135
+    },
+    {
+     "texto": "1. Código de retorno esperado da UF do órgão autuador.",
+     "pagina": 135,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR432-NCOD-01"
+    },
+    {
+     "texto": "2. Se a UF do órgão autuador responder com este código de retorno da execução, a transação será finalizada e a data de aceite na BINIT será atualizada.",
+     "pagina": 135,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR432-NCOD-02"
+    }
+   ]
+  }
+ ],
+ "mensagens": [
+  {
+   "id": "TR432-EV01",
+   "titulo": "Envio 432(EV01)",
+   "secao": "Lay-outs",
+   "pagina": 134,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 134
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 39,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-DETRAN-Arrecadação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 134
+    },
+    {
+     "pos_ini": 40,
+     "pos_fim": 41,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-Órgão-Favorecido",
+     "obs": null,
+     "grupo": null,
+     "pagina": 134
+    },
+    {
+     "pos_ini": 42,
+     "pos_fim": 47,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Código-Órgão-Favorecido",
+     "obs": null,
+     "grupo": null,
+     "pagina": 134
+    },
+    {
+     "pos_ini": 48,
+     "pos_fim": 57,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Identificação-repasse",
+     "obs": null,
+     "grupo": null,
+     "pagina": 134
+    },
+    {
+     "pos_ini": 58,
+     "pos_fim": 65,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-repasse",
+     "obs": null,
+     "grupo": null,
+     "pagina": 134
+    },
+    {
+     "pos_ini": 66,
+     "pos_fim": 75,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Valor-repassado",
+     "obs": null,
+     "grupo": null,
+     "pagina": 134
+    },
+    {
+     "pos_ini": 76,
+     "pos_fim": 76,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-lançamento",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 134
+    }
+   ]
+  },
+  {
+   "id": "TR432-RT01",
+   "titulo": "Retorno 432 (RT01)",
+   "secao": "Lay-outs",
+   "pagina": 134,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 134
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 134
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 42,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-DETRAN-Arrecadação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 134
+    },
+    {
+     "pos_ini": 43,
+     "pos_fim": 44,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-Órgão-Favorecido",
+     "obs": null,
+     "grupo": null,
+     "pagina": 134
+    },
+    {
+     "pos_ini": 45,
+     "pos_fim": 50,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Código-Órgão-Favorecido",
+     "obs": null,
+     "grupo": null,
+     "pagina": 134
+    },
+    {
+     "pos_ini": 51,
+     "pos_fim": 60,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Identificação-repasse",
+     "obs": null,
+     "grupo": null,
+     "pagina": 134
+    },
+    {
+     "pos_ini": 61,
+     "pos_fim": 68,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-repasse",
+     "obs": null,
+     "grupo": null,
+     "pagina": 134
+    },
+    {
+     "pos_ini": 69,
+     "pos_fim": 78,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Valor-repassado",
+     "obs": null,
+     "grupo": null,
+     "pagina": 134
+    },
+    {
+     "pos_ini": 79,
+     "pos_fim": 79,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-lançamento",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 134
+    }
+   ]
+  },
+  {
+   "id": "TR432-RT02",
+   "titulo": "Retorno 432 (RT02)",
+   "secao": "Lay-outs",
+   "pagina": 134,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 134
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 134
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 42,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-DETRAN-Arrecadação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 134
+    },
+    {
+     "pos_ini": 43,
+     "pos_fim": 44,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-Órgão-Favorecido",
+     "obs": null,
+     "grupo": null,
+     "pagina": 134
+    },
+    {
+     "pos_ini": 45,
+     "pos_fim": 50,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Código-Órgão-Favorecido",
+     "obs": null,
+     "grupo": null,
+     "pagina": 134
+    },
+    {
+     "pos_ini": 51,
+     "pos_fim": 60,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Identificação-repasse",
+     "obs": null,
+     "grupo": null,
+     "pagina": 134
+    }
+   ]
+  }
+ ],
+ "codigos_retorno": [
+  {
+   "codigo": "000",
+   "mensagem": "Transação ou atualização efetuada",
+   "obs": "1",
+   "pagina": 135
+  },
+  {
+   "codigo": "151",
+   "mensagem": "Órgão favorecido inválido/não informado",
+   "obs": null,
+   "pagina": 135
+  },
+  {
+   "codigo": "152",
+   "mensagem": "Órgão favorecido não cadastrado",
+   "obs": null,
+   "pagina": 135
+  },
+  {
+   "codigo": "156",
+   "mensagem": "UF do órgão favorecido inválida/não informada",
+   "obs": null,
+   "pagina": 135
+  },
+  {
+   "codigo": "187",
+   "mensagem": "Tipo de lançamento inválido/não informado",
+   "obs": null,
+   "pagina": 135
+  },
+  {
+   "codigo": "271",
+   "mensagem": "Cancelamento de registro não existente no RENAINF",
+   "obs": "2",
+   "pagina": 135
+  },
+  {
+   "codigo": "289",
+   "mensagem": "Identificação do repasse não informada",
+   "obs": null,
+   "pagina": 135
+  },
+  {
+   "codigo": "298",
+   "mensagem": "Valor repassado inválido/não informado",
+   "obs": null,
+   "pagina": 135
+  },
+  {
+   "codigo": "345",
+   "mensagem": "Inclusão de registro de Repasse já registrado",
+   "obs": "2",
+   "pagina": 135
+  },
+  {
+   "codigo": "346",
+   "mensagem": "Registro de repasse inexistente no Renainf",
+   "obs": null,
+   "pagina": 135
+  },
+  {
+   "codigo": "347",
+   "mensagem": "Valor repassado diferente do valor do repasse no Renainf",
+   "obs": null,
+   "pagina": 135
+  },
+  {
+   "codigo": "348",
+   "mensagem": "Tentativa de exclusão de registro de repasse já excluído previamente",
+   "obs": null,
+   "pagina": 135
+  },
+  {
+   "codigo": "349",
+   "mensagem": "Data do repasse inválida/não informada",
+   "obs": null,
+   "pagina": 135
+  },
+  {
+   "codigo": "350",
+   "mensagem": "Data de repasse superior à data atual",
+   "obs": null,
+   "pagina": 135
+  },
+  {
+   "codigo": "351",
+   "mensagem": "UF do DETRAN de Arrecadação da Infração igual a UF do órgão favorecido",
+   "obs": null,
+   "pagina": 135
+  },
+  {
+   "codigo": "352",
+   "mensagem": "UF do DETRAN de Arrecadação da infração inválida/não informada",
+   "obs": null,
+   "pagina": 135
+  },
+  {
+   "codigo": "353",
+   "mensagem": "UF origem da transação diferente da UF do DETRAN de Arrecadação da infração",
+   "obs": null,
+   "pagina": 135
+  },
+  {
+   "codigo": "356",
+   "mensagem": "Repasse cancelado pelo órgão autuador. Não pode ser feito o registro do repasse.",
+   "obs": null,
+   "pagina": 135
+  },
+  {
+   "codigo": "358",
+   "mensagem": "Dados informados indevidamente; informar somente os dados para exclusão.",
+   "obs": null,
+   "pagina": 135
+  }
+ ]
+}

@@ -1,0 +1,293 @@
+{
+ "tipo": "ARQ",
+ "codigo": "BT",
+ "titulo": "Arquivo com Transações Pendentes no Restart - BT",
+ "pagina_inicial": 163,
+ "secoes": [
+  {
+   "titulo": "Objetivo",
+   "pagina": 163,
+   "itens": [
+    {
+     "texto": "Enviar arquivo contendo as transações pendentes no restart aos DETRANs de destino dessas transações.",
+     "pagina": 163,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "ARQ-BT-OBJ-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Fluxo de dados",
+   "pagina": 163,
+   "itens": [
+    {
+     "texto": "O arquivo contém as transações RENAINF pendentes de aceite pelo DETRAN de destino.",
+     "pagina": 163,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "ARQ-BT-FLX-01"
+    },
+    {
+     "texto": "O arquivo será gerado no dia 10 de cada mês e transmitido ao DETRAN pela ferramenta AutoSCP (SFG).",
+     "pagina": 163,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "ARQ-BT-FLX-02"
+    },
+    {
+     "texto": "A data de aceite na BINIT, das transações contidas no arquivo, será atualizada com a data de processamento deste procedimento.",
+     "pagina": 163,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "ARQ-BT-FLX-03"
+    },
+    {
+     "texto": "As transações gravadas no arquivo serão automaticamente retiradas do restart.",
+     "pagina": 163,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "ARQ-BT-FLX-04"
+    }
+   ]
+  },
+  {
+   "titulo": "Consistências",
+   "pagina": 163,
+   "itens": [
+    {
+     "texto": "• N/A.",
+     "pagina": 163,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "ARQ-BT-CONS-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Observações",
+   "pagina": 163,
+   "itens": [
+    {
+     "texto": "1. O arquivo tem formato Texto (txt).",
+     "pagina": 163,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "ARQ-BT-OBS-01"
+    },
+    {
+     "texto": "2. Padrão de nomes de arquivos: Homologação: K3249.K29822XX.HAAMMDD.BT Produção: K3249.K29822XX.PAAMMDD.BT onde: XX: UF de destino",
+     "pagina": 163,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "ARQ-BT-OBS-02"
+    }
+   ]
+  },
+  {
+   "titulo": "Lay-outs",
+   "pagina": 164,
+   "itens": [
+    {
+     "subtitulo": "Arquivo com transações pendentes no restart",
+     "pagina": 164
+    },
+    {
+     "subtitulo": "Layout Registro HEADER",
+     "pagina": 164
+    },
+    {
+     "subtitulo": "Layout Registro TRAILLER",
+     "pagina": 164
+    },
+    {
+     "subtitulo": "Layout Registro – Transação",
+     "pagina": 164
+    }
+   ]
+  }
+ ],
+ "mensagens": [
+  {
+   "id": "ARQ-BT-LAYOUT-REGISTRO-HEADER",
+   "titulo": "Layout Registro HEADER",
+   "secao": "Lay-outs",
+   "pagina": 164,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 1,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-Registro (0=Header)",
+     "obs": null,
+     "grupo": null,
+     "pagina": 164
+    },
+    {
+     "pos_ini": 2,
+     "pos_fim": 9,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Grupo-Processamento",
+     "obs": null,
+     "grupo": null,
+     "pagina": 164
+    },
+    {
+     "pos_ini": 10,
+     "pos_fim": 21,
+     "tamanho": 12,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Data-Hora-Processamento",
+     "obs": null,
+     "grupo": null,
+     "pagina": 164
+    },
+    {
+     "pos_ini": 22,
+     "pos_fim": 23,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-Destino-Arquivo",
+     "obs": null,
+     "grupo": null,
+     "pagina": 164
+    }
+   ]
+  },
+  {
+   "id": "ARQ-BT-LAYOUT-REGISTRO-TRAILLER",
+   "titulo": "Layout Registro TRAILLER",
+   "secao": "Lay-outs",
+   "pagina": 164,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 1,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-Registro (9 = Trailer)",
+     "obs": null,
+     "grupo": null,
+     "pagina": 164
+    },
+    {
+     "pos_ini": 2,
+     "pos_fim": 2,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Quantidade-Header",
+     "obs": null,
+     "grupo": null,
+     "pagina": 164
+    },
+    {
+     "pos_ini": 3,
+     "pos_fim": 12,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Quantidade-Registros-Gravados",
+     "obs": null,
+     "grupo": null,
+     "pagina": 164
+    },
+    {
+     "pos_ini": 13,
+     "pos_fim": 13,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Quantidade-Trailler",
+     "obs": null,
+     "grupo": null,
+     "pagina": 164
+    }
+   ]
+  },
+  {
+   "id": "ARQ-BT-LAYOUT-REGISTRO-TRANSACAO",
+   "titulo": "Layout Registro – Transação",
+   "secao": "Lay-outs",
+   "pagina": 164,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 1,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-Registro (1 = Transação)",
+     "obs": null,
+     "grupo": null,
+     "pagina": 164
+    },
+    {
+     "pos_ini": 2,
+     "pos_fim": 3,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-Destino-Transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 164
+    },
+    {
+     "pos_ini": 4,
+     "pos_fim": 33,
+     "tamanho": 30,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Identificador-Processo",
+     "obs": null,
+     "grupo": null,
+     "pagina": 164
+    },
+    {
+     "pos_ini": 34,
+     "pos_fim": 568,
+     "tamanho": 535,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 164
+    }
+   ]
+  }
+ ],
+ "codigos_retorno": []
+}
