@@ -41,3 +41,11 @@ work is deferred too:
 
 **Do not build any of the guarda monitorada machinery for MVP** — if you see partially-implemented
 scaffolding for it, treat it as pre-decision debt to flag, not something to complete.
+
+## DT-026 — convergence freeze is per module (2026-12-16)
+
+Owner decision for the convergence of `detran-teat`, `teat-mobile-expo` and `pecam` into detran
+(plan: [convergence-teat-mobile-pecam-plan.md](../convergence-teat-mobile-pecam-plan.md), O1). Each
+origin module freezes on the day its detran port merges; from then on new work on that module
+lands in detran only (ADR-0004). Modules not yet ported keep evolving at origin. No origin repo is
+archived without the Owner's explicit OK.
