@@ -42,7 +42,7 @@ work is deferred too:
 **Do not build any of the guarda monitorada machinery for MVP** — if you see partially-implemented
 scaffolding for it, treat it as pre-decision debt to flag, not something to complete.
 
-## DT-026 — convergence freeze is per module (2026-12-16)
+## DT-134 — convergence freeze is per module (2026-12-16)
 
 Owner decision for the convergence of `detran-teat`, `teat-mobile-expo` and `pecam` into detran
 (plan: [convergence-teat-mobile-pecam-plan.md](../convergence-teat-mobile-pecam-plan.md), O1). Each
