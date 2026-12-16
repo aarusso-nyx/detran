@@ -101,6 +101,15 @@ BEGIN
     RETURN partition_name;
   END IF;
 
+  -- Concurrent first logins in a new month must not race on CREATE TABLE:
+  -- serialize per partition and re-check once the lock is held.
+  PERFORM pg_catalog.pg_advisory_xact_lock(
+    pg_catalog.hashtextextended('auth.sessions:' || partition_name, 0)
+  );
+  IF to_regclass(format('auth.%I', partition_name)) IS NOT NULL THEN
+    RETURN partition_name;
+  END IF;
+
   partition_end := (partition_start + interval '1 month')::date;
   BEGIN
     EXECUTE format(
