@@ -183,7 +183,7 @@ cannot run until 3.1.0 is published and a registry token is available.
 
 ## Amendment 2026-12-16: pin 3.2.0 (orchestra `stynx-3x`, WP-S1)
 
-The Owner approved the `stynx-3x` orchestra (`docs/meta/agents/orchestra/stynx-3x.md`, PR #251) on 2026-12-16,
+The Owner approved the [`stynx-3x` orchestra](../agents/orchestra/stynx-3x.md) on 2026-12-16,
 with 3.2.0 as the target. The pin moves 3.1.0 → 3.2.0 under this record, with no new ADR:
 STYNX 3.1.0 → 3.2.0 changes only tooling (`@stynx-nyx/cli`: `stynx api-docs write`,
 `stynx public-api-baselines write`, `list-routes` reading `@RequireRoles`/`@RequirePermissions`;
