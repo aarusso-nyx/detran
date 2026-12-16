@@ -267,7 +267,8 @@ export class TyxGridComponent<T extends Record<string, unknown>> {
     const direction = this.pending;
     this.pending = null;
     if (!lost) return;
-    const preferred = direction === 'next' ? buttons.at(-1) : buttons[0];
+    const preferred =
+      direction === 'next' ? buttons[buttons.length - 1] : buttons[0];
     const grid = host.querySelector<HTMLElement>('.tyx-grid-scroll');
     const target =
       (direction === 'retry' ? grid : null) ??
