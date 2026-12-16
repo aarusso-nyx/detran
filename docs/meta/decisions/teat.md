@@ -56,4 +56,5 @@ Owner decision (plan O2). The field app `teat-mobile-expo` (Expo/React Native, O
 backend) remains the TYX Campo app. The convergence makes detran's backend serve its contract
 (`/v1/mobile-*`, offline sync, offline provisioning, OTA) instead of taking `apps/teat/mobile`
 (Angular/Capacitor homologation build, ADR-0033) to production. Revisit only after the backend
-convergence.
+convergence. Architecture record:
+[ADR-0068](../adr/ADR-0068-tyx-campo-expo-field-app.md).
