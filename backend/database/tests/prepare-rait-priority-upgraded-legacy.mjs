@@ -64,14 +64,23 @@ for (const name of [
   'STYNX_READER_DATABASE_URL',
 ]) {
   const url = requiredUrl(name);
+  const appPrincipal = name.includes('_APP_') || name.includes('_READER_');
   if (
     url.hostname !== target.hostname ||
     (url.port || '5432') !== (target.port || '5432') ||
-    url.username !== target.username ||
     url.hash
   )
-    throw new Error(`BLOCKED: ${name} diverges from the target owner/server`);
-  if (name.includes('_APP_') || name.includes('_READER_')) {
+    throw new Error(`BLOCKED: ${name} diverges from the target server`);
+  // Owner URLs log in as the target owner. App/reader URLs log in as a
+  // distinct non-owner member of role_app_backend: STYNX 3.x refuses an app
+  // pool whose session user is a superuser or BYPASSRLS role (ADR-0067).
+  if (!appPrincipal && url.username !== target.username)
+    throw new Error(`BLOCKED: ${name} diverges from the target owner`);
+  if (appPrincipal && url.username === target.username)
+    throw new Error(
+      `BLOCKED: ${name} must log in as a non-owner app principal`,
+    );
+  if (appPrincipal) {
     if (
       [...url.searchParams.keys()].length !== 1 ||
       url.searchParams.getAll('options').length !== 1 ||

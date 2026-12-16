@@ -73,7 +73,7 @@ const READS: readonly [string, readonly unknown[]][] = [
 describe('C-06 — canonical fixture provenance', () => {
   it('inventory contains each actual manifest route and its concrete canonical URL', () => {
     const text = readFileSync(
-      join(REPO_ROOT, 'work/rounds/R-0033/inventory-portal-web.md'),
+      join(REPO_ROOT, 'docs/framework/arch/portal-preview-inventory.md'),
       'utf8',
     );
     for (const entry of PORTAL_ROUTE_MANIFEST) {

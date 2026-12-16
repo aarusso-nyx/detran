@@ -1,8 +1,8 @@
 # Project Context — SENATRAN mock
 
 At-a-glance briefing for agents entering the repo cold. Stable architecture,
-layout, and commands. Binding rules live in `AGENTS.md`/`CLAUDE.md`; governance in
-`GOVERNANCE.md`; decisions in `DESIGN-DECISIONS.md`; the plan in `BUILD-PLAN.md`.
+layout, and commands. Binding rules live in `AGENTS.md`/`CLAUDE.md`; decisions in
+`DESIGN-DECISIONS.md`; the plan in `BUILD-PLAN.md`.
 
 ## System summary
 
@@ -65,10 +65,8 @@ database/
 docs/
   framework/contracts/   openapi.yaml (THE contract), auth.md, scenarios.md
   framework/arch/invariants/  INV-*.json (reference signal units)
-  meta/gov/              governance evidence + scorecards
 tests/{unit,integration,e2e,real,utils}
 tools/scripts/           generate-seed.ts, verify-openapi.ts, lib/
-.devai/                  DEVAI adopter state (config, evidence chain)
 ```
 
 ## Commands
@@ -87,8 +85,6 @@ tools/scripts/           generate-seed.ts, verify-openapi.ts, lib/
 | E2E tests                | `pnpm test:e2e`                              |
 | Contract check           | `pnpm openapi:check`                         |
 | Aggregate gate           | `pnpm check`                                 |
-| DEVAI doctor             | `pnpm devai:doctor`                          |
-| DEVAI scorecard          | `pnpm devai:scorecard`                       |
 
 ## Test tiers
 
@@ -96,8 +92,3 @@ Selected by `SENATRAN_TEST_TIER` (default `unit`): `unit` (co-located `*.spec.ts
 DB stubbed) · `integration` (`tests/integration/*.integration.spec.ts`, real PG,
 contract views) · `e2e` (`tests/e2e/*.e2e.spec.ts`, full HTTP + PG, scenario
 matrix) · `real` (reserved).
-
-## Governance surface
-
-DEVAI tier3 adopter. `pnpm devai:doctor` must stay green (6/6). Evidence chain in
-`.devai/state/evidence-chain.json`; scorecards under `docs/meta/gov/compliance/`.

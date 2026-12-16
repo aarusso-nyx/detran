@@ -14,7 +14,10 @@ import { assertDedicatedDatabaseEnvironment } from '../shared/rait-case-command.
 
 const targets = JSON.parse(
   readFileSync(
-    new URL('../../../../law/targets/performance.json', import.meta.url),
+    new URL(
+      '../../../../docs/framework/arch/targets/performance.json',
+      import.meta.url,
+    ),
     'utf8',
   ),
 ) as { targets: Array<{ metric: string; threshold: number }> };

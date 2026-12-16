@@ -1,7 +1,7 @@
 # AGENTS.md — Instructions for agents (SENATRAN mock)
 
-Terser parallel of `CLAUDE.md`. Same substance; keep both in sync (DEVAI
-Constitution, Article 23). Either is authoritative.
+Terser parallel of `CLAUDE.md`. Same substance; keep both in sync. Either is
+authoritative.
 
 ## Project
 
@@ -19,21 +19,7 @@ data. **Two surfaces, one convention** (`/v1`, `x-cpf-usuario` auth,
 ## Read first
 
 `README.md` → `CONTEXT.md` → `BUILD-PLAN.md` →
-`docs/framework/contracts/openapi.yaml` → `DESIGN-DECISIONS.md` →
-`GOVERNANCE.md` → `CONSTITUTION.md`.
-
-## Roles (DEVAI five-role model, Constitution Article 6)
-
-Owner / Architect / Inspector / Engineer / Auditor. Human declares one at session
-start; it constrains actuatable paths:
-
-- Owner → `docs/framework/product/`, `docs/framework/glossary/` (joint).
-- Architect → `docs/` (excl. product/), `README.md`, contracts, invariants, ADRs.
-- Engineer → `apps/`, `domain/`, `database/`, `tools/`, root build config.
-- Inspector → `**/*.spec.ts`, `tests/`, sensor/test config.
-- Auditor → read-only.
-
-If no role is declared, ask.
+`docs/framework/contracts/openapi.yaml` → `DESIGN-DECISIONS.md`.
 
 ## Discipline
 
@@ -59,5 +45,18 @@ TS6 strict + ESM · NestJS 11 · Postgres SQL-first (`database/ddl/*.sql`) · pl
 ## Do not
 
 - Point at real SENATRAN/personal data. Add logic to thin controllers. Edit
-  `.devai/constitution.md` or `docs/framework/schemas/` outside Architect change.
-  Add deps unproposed. Mutate a DB without confirming the target.
+  `docs/framework/schemas/` without a reviewed contract change. Add deps
+  unproposed. Mutate a DB without confirming the target.
+
+## Hard-fails (non-negotiable)
+
+- Weakening the `x-cpf-usuario` auth guard or the `{ returnCode, message }` error
+  envelope (either surface) to pass a test.
+- Business logic added to a **read** (WSDenatran) controller/service beyond a
+  single view read.
+- A **transactional** (RENACH/RENAINF) write that mutates state without enforcing
+  the state machine, without idempotency, or without writing an `audit.evento`
+  (INV-RENACH/RENAINF/IDEMP).
+- Pointing any config at real SENATRAN endpoints or real personal data.
+- Editing `docs/framework/schemas/` without a reviewed contract change.
+- Non-parameterized SQL built from request input.

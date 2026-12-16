@@ -91,7 +91,7 @@ payload. No ORG writes, new dependency/cycle or new incident API is authorized;
 existing legal expiry commands remain under their own contracts.
 
 The additive public API is frozen in
-[the CTG-0001 §5 supplement](../../../work/rounds/R-0025/contracts/P4-02-deadlines-risk-api.md).
+[the CTG-0001 §5 supplement](https://github.com/aarusso-nyx/detran/blob/71d24465e539fe2755692c18c527793445b7cbba/work/rounds/R-0025/contracts/P4-02-deadlines-risk-api.md).
 It extends R-0006's fixed library API by exact new names without editing its
 historical contract. No existing export/engine/date behavior changes.
 

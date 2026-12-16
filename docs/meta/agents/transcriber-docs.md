@@ -1,9 +1,9 @@
 # Manual — Transcriber-docs
 
-Papel: **Architect (transcrição)**, Artigo 7; autoridade por caminho no Artigo 6.
+Papel: **Architect (transcrição)**.
 Transcreve definições já fechadas em fichas, contratos e catálogos documentais; não decide
 produto nem escreve runtime/testes. Alterações de código são entregas Engineer em sessão
-própria; testes são Inspector. A Constituição pinada e `AGENTS.md` prevalecem sobre
+própria; testes são Inspector. `AGENTS.md` prevalece sobre
 permissões históricas deste manual. O Owner mantém a autoridade de negócio.
 
 ## Leitura obrigatória

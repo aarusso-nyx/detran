@@ -41,3 +41,20 @@ work is deferred too:
 
 **Do not build any of the guarda monitorada machinery for MVP** — if you see partially-implemented
 scaffolding for it, treat it as pre-decision debt to flag, not something to complete.
+
+## DT-134 — convergence freeze is per module (2026-12-16)
+
+Owner decision for the convergence of `detran-teat`, `teat-mobile-expo` and `pecam` into detran
+(plan: [convergence-teat-mobile-pecam-plan.md](../convergence-teat-mobile-pecam-plan.md), O1). Each
+origin module freezes on the day its detran port merges; from then on new work on that module
+lands in detran only (ADR-0004). Modules not yet ported keep evolving at origin. No origin repo is
+archived without the Owner's explicit OK.
+
+## DT-135 — TYX Campo stays on the Expo field app (2026-12-16)
+
+Owner decision (plan O2). The field app `teat-mobile-expo` (Expo/React Native, OTA served by the
+backend) remains the TYX Campo app. The convergence makes detran's backend serve its contract
+(`/v1/mobile-*`, offline sync, offline provisioning, OTA) instead of taking `apps/teat/mobile`
+(Angular/Capacitor homologation build, ADR-0033) to production. Revisit only after the backend
+convergence. Architecture record:
+[ADR-0068](../adr/ADR-0068-tyx-campo-expo-field-app.md).

@@ -97,7 +97,7 @@ even for `.ts` sources (NodeNext/Bundler resolution).
 
 ---
 
-## D-0008 — Full DEVAI tier3 adopter bootstrap
+## D-0008 — Full DEVAI tier3 adopter bootstrap (revoked by D-0013)
 
 **Historical decision.** The original bootstrap adopted DEVAI at tier3 via the
 sibling CLI (`../devai`), with a pinned 0.3.0 constitution and the then-current
@@ -257,3 +257,16 @@ deploy target). The cost is a lockfile pair to keep in sync by hand — acceptab
 because this package's dependency set is small, stable, and (per D-0001) will
 never grow a `@stynx-nyx`/workspace-protocol dependency that could make the two
 lockfiles diverge in shape rather than just in content.
+
+## D-0013 — DEVAI removed
+
+**Decision.** DEVAI leaves this package together with the `detran` monorepo
+(root [ADR-0063](../docs/meta/adr/ADR-0063-remove-devai.md)). D-0008 (DEVAI tier3
+adopter bootstrap) and the DEVAI parts of D-0012 (root-CLI `devai:*` scripts and
+the constitution pointers) are revoked: `.devai/`, `CONSTITUTION.md`,
+`GOVERNANCE.md`, `docs/framework/constitution.md` and the `devai:*` scripts are
+gone, and coverage reports move to `coverage/tier-<tier>`.
+
+**Consequences.** The local gate is `pnpm check` plus the tier tests. The
+contract (`openapi.yaml`), invariants and `docs/framework/arch/trace.json` stay as
+plain project records.

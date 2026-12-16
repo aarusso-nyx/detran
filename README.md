@@ -2,8 +2,8 @@
 
 Private monorepo consolidating the DETRAN software suite: the former `pec`, `teat` and
 `senatran` repositories, plus four new applications (RAIT, PORTAL, BOAT, DASHBOARD),
-built on the **STYNX** platform (`@stynx-nyx/*`; 1.5.3 / Angular 22 per ADR-0015, pin updated under ADR-0039) and governed by **DEVAI**
-(`@aarusso-nyx/devai@2.2.0`, Constitution 1.0.2).
+built on the **STYNX** platform (`@stynx-nyx/*`; 3.1.0 / Angular 22 per ADR-0015, pin updated under ADR-0039 and ADR-0067).
+The checks are plain repository scripts; there is no governance framework (ADR-0063).
 
 One unified NestJS **modular-monolith backend** (single deployable, one PostgreSQL with
 schema-per-domain + RLS), `apps/` holding **frontends only**, and a single
@@ -32,13 +32,13 @@ backend/            # THE unified backend: app/ (composition root), domains/, da
 apps/               # frontends only: teat, boat, rait, portal, dashboard (+ pec slot, reserved)
 packages/           # senatran-adapter, ui
 senatran-mock/      # ported national-API mock (D-0001 standalone exception)
-tools/  docs/  .devai/  .github/
+tools/  docs/  .github/
 ```
 
 ## Getting started
 
 ```sh
-export NODE_AUTH_TOKEN="$(gh auth token)"   # GitHub Packages auth (@stynx-nyx, @aarusso-nyx)
+export NODE_AUTH_TOKEN="$(gh auth token)"   # GitHub Packages auth (@stynx-nyx)
 pnpm install
 pnpm check
 ```

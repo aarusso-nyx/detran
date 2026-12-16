@@ -16,7 +16,6 @@ const excludedDirectories = new Set([
   '.cache',
   '.angular',
   '.next',
-  '.devai',
   'tmp',
   'scratch',
 ]);

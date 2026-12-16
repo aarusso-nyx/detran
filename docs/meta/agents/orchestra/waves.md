@@ -1,8 +1,8 @@
 # Ondas, frentes e rodadas
 
 > **Leitura atual — 2026-10-18:** o plano de ondas e suas métricas abaixo são
-> históricos. Para main `06b4a584` e os checkpoints remotos preservados, consultar
-> [rounds](../../../../work/rounds/README.md) e a
+> históricos. Os registros de rodada (`work/rounds/`) saíram com o DEVAI (ADR-0063) e
+> estão no histórico do git. Consultar a
 > [fila reconciliada](../../knowledge-base/backlog.md#reconciliação-em-2026-10-18--fila-de-execução-atual).
 > C-0003 §4/A-C2-16 substitui a ordem anterior para jornadas/costuras; nenhuma
 > regra de aceitação, lock ou decisão do Owner é dispensada por esta nota.

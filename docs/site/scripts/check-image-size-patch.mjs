@@ -10,10 +10,10 @@ const packageJson = JSON.parse(
 
 if (
   packageJson.name !== 'image-size' ||
-  packageJson.version !== '2.0.3-devai.1'
+  packageJson.version !== '2.0.3-detran.1'
 ) {
   throw new Error(
-    'Vendored image-size identity is not the DEVAI-reviewed patched build',
+    'Vendored image-size identity is not the reviewed patched build',
   );
 }
 
