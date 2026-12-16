@@ -334,7 +334,7 @@ export interface InboundEndpointSpec {
     secretRef: string;
   };
   readonly parser: `${string}@${number}`; // codec registrado, ex. 'renach-toxicology@1'
-  readonly requestId: 'require' | 'derive-from-event-id';
+  readonly requestId?: 'mint-when-absent' | 'require' | 'derive-from-event-id'; // padrão: 'mint-when-absent'
 }
 ```
 
@@ -343,9 +343,16 @@ da ADR-0067 com `detranRequestIdOptions()`: o servidor gera um `X-Request-Id` UU
 o cabeçalho falta em `POST …/callbacks/renach`, `POST …/callbacks/toxicology` e
 `GET /v1/ops/stream`, e mantém o SM-15 em todas as outras rotas. Esta ADR não muda essa
 política. Propõe apenas que, a partir da Fase 4, a lista de rotas de webhook dessa opção seja
-derivada dos `InboundEndpoint` declarados, em vez de mantida à mão. O valor
-`derive-from-event-id` (id determinístico a partir do evento assinado, útil para correlacionar
-reentregas) é opcional e fica para o Owner (questão Q-d).
+derivada dos `InboundEndpoint` declarados, em vez de mantida à mão.
+
+`requestId` representa essa política por endpoint:
+
+- `mint-when-absent` (padrão): o servidor gera um UUIDv7 novo a cada entrega sem o cabeçalho e
+  preserva o `X-Request-Id` recebido quando ele vem. É o valor dos endpoints migrados (RENACH e
+  toxicologia) e o único que entra na lista `mintWhenAbsent`.
+- `require`: o chamador precisa enviar o cabeçalho (SM-15); sem ele, a entrega é recusada.
+- `derive-from-event-id`: id determinístico a partir do evento assinado, útil para correlacionar
+  reentregas. Só é ativado por decisão registrada (Q-d).
 
 ### 7. Invariantes
 
