@@ -190,13 +190,17 @@ const isSource = (file) =>
 const isTest = (file) => /\.(spec|test)\.tsx?$/u.test(file);
 
 function normalizePath(raw) {
+  // An escaped colon (`:id\\:rectify`) is a literal action suffix, not a
+  // parameter: keep it apart while parameters are normalized.
+  const LITERAL_COLON = '\u0000';
   const joined = `/${raw}`
-    .replace(/\\\\:/gu, ':')
-    .replace(/\\:/gu, ':')
+    .replace(/\\{1,2}:/gu, LITERAL_COLON)
     .replace(/\/+/gu, '/')
     .replace(/\/$/u, '');
   const withoutVersion = joined.replace(/^\/v1(?=\/|$)/u, '') || '/';
-  return withoutVersion.replace(/:[A-Za-z_][A-Za-z0-9_]*/gu, ':p');
+  return withoutVersion
+    .replace(/:[A-Za-z_][A-Za-z0-9_]*/gu, ':p')
+    .replaceAll(LITERAL_COLON, ':');
 }
 
 // NestJS decorators: @Controller('x') or @Controller({ path: 'x' }) and

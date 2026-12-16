@@ -1,7 +1,7 @@
 {
   "generatedBy": "tools/convergence/inventory.mjs",
   "heads": {
-    "detran": "a6a4d7df2f1ddd86e8755be1e1a076c8b54ca58b",
+    "detran": "79787bd16659356cf839df88e2a1f895dc3408ac",
     "detran-teat": "c73bc50738608f70d167c54384e04490bf14bfb0",
     "pecam": "f137ae0093baf700ee8df912f7f4db8643b79fe3",
     "teat-mobile-expo": "7ba7f53585e74f8dc166cfc57e05dcbbc642ad3c"
@@ -5538,12 +5538,12 @@
             "candidate": null
           },
           {
-            "route": "POST /medical-reports/:p:p",
+            "route": "POST /medical-reports/:p:finalize",
             "file": "src/medical/medical.controller.ts",
             "candidate": null
           },
           {
-            "route": "POST /medical-reports/:p:p",
+            "route": "POST /medical-reports/:p:rectify",
             "file": "src/medical/medical.controller.ts",
             "candidate": null
           }
@@ -5588,17 +5588,17 @@
             "candidate": null
           },
           {
-            "route": "POST /psychological-reports/:p:p-progress",
+            "route": "POST /psychological-reports/:p:save-progress",
             "file": "src/psychological/psychological.controller.ts",
             "candidate": null
           },
           {
-            "route": "POST /psychological-reports/:p:p",
+            "route": "POST /psychological-reports/:p:finalize",
             "file": "src/psychological/psychological.controller.ts",
             "candidate": null
           },
           {
-            "route": "POST /psychological-reports/:p:p",
+            "route": "POST /psychological-reports/:p:rectify",
             "file": "src/psychological/psychological.controller.ts",
             "candidate": null
           }
@@ -5703,7 +5703,7 @@
             "candidate": null
           },
           {
-            "route": "POST /clinics/:p/professional-schedules/:p:p",
+            "route": "POST /clinics/:p/professional-schedules/:p:approve",
             "file": "src/directory/directory.controller.ts",
             "candidate": null
           }
@@ -5810,7 +5810,7 @@
             "candidate": null
           },
           {
-            "route": "GET /documents/:p:p-download",
+            "route": "GET /documents/:p:presign-download",
             "file": "src/documents/documents.controller.ts",
             "candidate": null
           },
@@ -5877,7 +5877,7 @@
             "candidate": null
           },
           {
-            "route": "POST /sessions/current:p-affiliation",
+            "route": "POST /sessions/current:select-affiliation",
             "file": "src/auth/session.controller.ts",
             "candidate": null
           }
