@@ -28,7 +28,7 @@ the 422 as the one 4xx without `code.enum` (`x-kernel: idempotency`) and OD-T45 
 The kernel also persisted and replayed 4xx responses, so a client that corrected its request and
 retried under the same key received the old error.
 
-STYNX 3.1.0 (adopted under ADR-0067 (PR #246)) adds
+STYNX 3.1.0 (adopted under [ADR-0067](ADR-0067-stynx-3x-adoption.md)) adds
 `fingerprintMismatchStatus`, `fingerprintMismatchCode` and `persistClientErrors` to
 `@stynx-nyx/idempotency`, with unchanged defaults.
 
