@@ -147,13 +147,15 @@ try {
     throw new Error(`BLOCKED: cannot determine PostGIS port: ${mapping}`);
 
   const base = `postgresql://postgres:postgres@127.0.0.1:${port}`;
+  const appBase = `postgresql://detran_app_login:detran_app_login@127.0.0.1:${port}`;
   const env = {
     ...process.env,
     DATABASE_URL: `${base}/detran_r7_ctg1_a2`,
     DETRAN_TEST_DATABASE_URL: `${base}/detran_r7_ctg1_a2`,
     STYNX_OWNER_DATABASE_URL: `${base}/detran_r7_ctg1_a2`,
-    STYNX_APP_DATABASE_URL: `${base}/detran_r7_ctg1_a2?options=-c%20role%3Drole_app_backend`,
-    STYNX_READER_DATABASE_URL: `${base}/detran_r7_ctg1_a2?options=-c%20role%3Drole_app_backend`,
+    // Non-owner login provisioned by ensure-app-login.sh (ADR-0063 item 1).
+    STYNX_APP_DATABASE_URL: `${appBase}/detran_r7_ctg1_a2?options=-c%20role%3Drole_app_backend`,
+    STYNX_READER_DATABASE_URL: `${appBase}/detran_r7_ctg1_a2?options=-c%20role%3Drole_app_backend`,
     DETRAN_PRIORITY_BASELINE_ADMIN_DATABASE_URL: `${base}/postgres`,
     DETRAN_SEED_ADMIN_DATABASE_URL: `${base}/postgres`,
     DETRAN_SEED_SCRATCH_DATABASE_URL: `${base}/detran_r7_ctg1_a2_seed_profiles`,
