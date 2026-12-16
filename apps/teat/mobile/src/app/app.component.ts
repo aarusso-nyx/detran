@@ -16,6 +16,8 @@ import {
 
 @Component({
   selector: 'teat-root',
+  // Escopo visual TYX Campo (ADR-0066): tokens e ponte TYX de `@detran/ui/styles`.
+  host: { class: 'tyx tyx-bridge', 'data-app': 'campo' },
   standalone: true,
   imports: [
     FieldShellComponent,
