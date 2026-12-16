@@ -74,6 +74,30 @@ describe('PEC durable idempotency HTTP contract', () => {
       .put(target)
       .set(headers)
       .send({ value: { enabled: false } });
-    expect(mismatch.status).toBe(422);
+    expect(mismatch.status).toBe(409);
+    // PEC has no error catalogue (OD-S4-001): the kernel body, without `code`.
+    expect(mismatch.body).toEqual({
+      statusCode: 409,
+      message: 'IDEMPOTENT_KEY_REUSE_DIFFERENT_BODY',
+      error: 'Conflict',
+    });
+  });
+
+  it('runs a corrected body under the same key after a 4xx (ADR-0069)', async () => {
+    const target = `/v1/ch/admin/process-parameters/e2e.${randomUUID()}`;
+    const put = (body: object) =>
+      request(app.getHttpServer()).put(target).set(headers).send(body);
+    const headers = {
+      authorization: 'Bearer local',
+      'x-tenant-id': tenantId,
+      'idempotency-key': randomUUID(),
+    };
+
+    const refused = await put({});
+    expect(refused.status, JSON.stringify(refused.body)).toBe(400);
+
+    const corrected = await put({ value: { enabled: true } });
+    expect(corrected.status, JSON.stringify(corrected.body)).toBe(200);
+    expect(corrected.headers['idempotency-replayed']).toBeUndefined();
   });
 });
