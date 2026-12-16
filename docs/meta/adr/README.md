@@ -75,6 +75,7 @@ decision; `—` means no partial-validity note is recorded.
 | [ADR-0060](ADR-0060-consolidated-completion-roadmap.md)                | Consolidated eight-milestone completion roadmap; original acceptance preserved          | Accepted | —                                                                                 |
 | [ADR-0061](ADR-0061-devai-270-measurement-adoption.md)                 | Governed DEVAI 2.7.0 measurement adoption and constitution review                       | Accepted | —                                                                                 |
 | [ADR-0062](ADR-0062-source-bound-governed-upgrade-compatibility.md)    | Exact governed-upgrade transition; historical seals retained                            | Accepted | —                                                                                 |
+| [ADR-0065](ADR-0065-renainf-transactional-mock-corpus.md)              | Absorb the RENAINF-MOCK specification package; simulator inside senatran-mock           | Accepted | —                                                                                 |
 
 ADR-0012 and ADR-0013 were taken by the PEC port while the infractions definition round was open on its branch; the infractions ADRs were renumbered 0014…0021 on merge (2026-09-13).
 
@@ -116,7 +117,3 @@ não uma citação, e não muda.
 ## Scorecard measurement fidelity
 
 - [ADR-0058: Preserve compiler metadata and runtime names in scorecard collection](ADR-0058-scorecard-collector-fidelity.md) — Architect, R-0042; measurement only, C6 held.
-
-## RENAINF transactional corpus
-
-- [ADR-0065: Absorb the RENAINF-MOCK specification package](ADR-0065-renainf-transactional-mock-corpus.md) — **Accepted** 2026-12-16; corpus imported and hash-pinned; simulator lives in `senatran-mock` (Owner option C).
