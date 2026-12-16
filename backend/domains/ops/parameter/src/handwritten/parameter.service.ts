@@ -5,8 +5,9 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { RequestContext, StynxError } from '@stynx-nyx/core';
+import { RequestContext } from '@stynx-nyx/core';
 import { Database, type Transaction } from '@stynx-nyx/data';
+import { DetranError } from '@detran/shared';
 import type { Parameter } from '../entities/parameter.entity.js';
 
 export interface ParameterClock {
@@ -138,9 +139,9 @@ export class SqlParameterOutbox implements ParameterOutbox {
   }
 }
 
-export class OpsParameterError extends StynxError {
+export class OpsParameterError extends DetranError {
   constructor(code: string, status: number, context: Record<string, string>) {
-    super(code, { code, status, context });
+    super(code, { status, context });
   }
 }
 
