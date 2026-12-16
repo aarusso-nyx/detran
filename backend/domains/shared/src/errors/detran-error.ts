@@ -45,4 +45,14 @@ export class DetranError extends StynxError {
   }
 }
 
+/** HTTP body of a `DetranError` (rait-error-catalog.md §1). */
+export const detranErrorBody = (error: DetranError) => ({
+  code: error.code,
+  status: error.status,
+  message: error.message,
+  messageKey: error.messageKey,
+  ...(error.requestId ? { requestId: error.requestId } : {}),
+  context: error.context,
+});
+
 export { assertIfMatch, etagOf } from './if-match.js';

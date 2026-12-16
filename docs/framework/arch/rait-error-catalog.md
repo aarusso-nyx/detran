@@ -14,10 +14,12 @@ gerados e de comando) e consumidos por `apps/rait/web`. Complementa `rait-web-fr
 E (gates de transição) de `rait-build-pack.md`. Regras de negócio citadas: `RN-RAIT-*`; estados do
 caso: `WF-RAIT-001`; estados da infração: `WF-INF-003`; sessão: `WF-RAIT-003`.
 
-## 1. Envelope (STYNX 1.3.1)
+## 1. Envelope
 
-Todo erro sai pelo `StynxErrorFilter` do kernel (`@stynx-nyx/core`), que serializa qualquer
-subclasse de `StynxError`:
+Todo erro catalogado é um `DetranError` (`@detran/shared`) e sai pelo `DetranErrorFilter`
+(`backend/app/src/detran-error.filter.ts`). O `StynxErrorFilter` do kernel atende só os erros do
+próprio STYNX e do Nest: ele não serializa `status` nem `messageKey`. `requestId` só aparece quando
+o erro o traz.
 
 ```json
 {
