@@ -1,6 +1,6 @@
 # Convergência de detran-teat, teat-mobile-expo e pecam em detran — inventário e plano
 
-Papel (Constituição, Art. 7): **Architect**. Este documento é inventário e plano; não aceita
+Papel (AGENTS.md): **Architect**. Este documento é inventário e plano; não aceita
 decisão do Owner. As decisões em aberto estão na seção 5 e só valem depois de registradas no
 ledger (`docs/meta/decisions/`) ou num ADR.
 
@@ -138,9 +138,10 @@ retaguarda web vai para Central e só o app vai para Campo.
    `packages/senatran-adapter` como _drivers_. Isso é a mesma peça da frente 3 (driver/adapter por
    configuração) e da frente 2 (RENAINF-MOCK): as três frentes têm de compartilhar o contrato.
 3. **Pacotes de workspace com dependências explícitas (ADR-0001)**, schema por domínio.
-4. **Governança DEVAI.** O `detran-teat` saiu do DEVAI (D-080); o código portado entra sob o
-   DEVAI do `detran`. Os pisos de cobertura e mutação do teat (`quality-floors.json`) devem vir
-   junto como pisos por módulo — não se rebaixa o piso que o código já cumpre na origem.
+4. **Checks do repositório.** O `detran` também saiu do DEVAI (ADR-0063, #243), assim como o
+   `detran-teat` (D-080): os gates são scripts do `package.json` raiz. Os pisos de cobertura e
+   mutação do teat (`quality-floors.json`) devem vir junto como pisos por módulo, sem rebaixar o
+   piso que o código já cumpre na origem.
 5. **STYNX.** O teat está em `@stynx-nyx/*` 1.0.x/Angular 21; o `detran` em 1.5.3/Angular 22 e a
    frente 1 leva a ≥ 3.1.0. Os ports devem cair **depois** da adoção do 3.x no `detran`, para não
    portar duas vezes.
