@@ -1,9 +1,8 @@
 name: DETRAN CI
 
 # NO paths/paths-ignore filters, deliberately: every root *.md (AGENTS.md,
-# CLAUDE.md, README.md, CONSTITUTION.md) and everything under docs/ is content
-# the devai doctor / docs-governance gates parse, and an absent required check
-# is NOT a passing one — a filtered-out required check makes the PR permanently
+# CLAUDE.md, README.md) and everything under docs/ is content the docs and
+# knowledge-base gates parse, and an absent required check is NOT a passing one — a filtered-out required check makes the PR permanently
 # unmergeable under branch protection (pec PR #30 lesson; ADR-CI-ECONOMY
 # Decision 5.3: never filter content a gate reads).
 on:
@@ -21,92 +20,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # Single-source evidence gate (ADR-CI-ECONOMY Decision 7).
-  #
-  # DEVIATION FROM THE PHASE-0 HANDOFF, RECORDED (W0.1, 2026-08-24): the plan
-  # said to call devai's reusable workflow at teat's SHA pin
-  # (devai-nyx/devai/.github/workflows/reusable-evidence-gate.yml@5595c05185
-  # 7a8e11e23c674cfee0646edeb7d602). That commit is UNREACHABLE upstream
-  # (devai main was rewritten for the 1.x ledger model; the adopter-facing
-  # reusable-evidence-gate.yml no longer exists at any reachable ref), and
-  # teat's own main has already migrated to an IN-REPO evidence-gate job
-  # running the installed DEVAI CLI. DETRAN now pins @aarusso-nyx/devai 1.4.5:
-  # verify the canonical record/proofs chain; a corrupt/tampered/missing chain FAILS
-  # this job, and the foundation job below converts that into a red required
-  # check — the gate never silently opens.
-  #
-  # `evidence_mode` selects the externally attested RC route only when an
-  # immutable proof tag exists for the exact candidate tree and no protected
-  # control surface changed. Tag presence is only a claim: the separate
-  # DEVAI verifier must still publish the required `verified-local-rc` check.
-  # A malformed claim therefore blocks; it never silently falls back or opens.
-  evidence-gate:
-    runs-on: ubuntu-24.04
-    outputs:
-      evidence_mode: ${{ steps.attested.outputs.evidence_mode }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-          fetch-depth: 0
-
-      - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
-        with:
-          version: 9.15.0
-
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
-        with:
-          node-version: '24'
-          cache: pnpm
-
-      - name: Install dependencies
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.PACKAGES_READ_TOKEN }}
-        run: pnpm install --frozen-lockfile
-
-      - name: Verify the DEVAI proof chain (fail-closed)
-        run: pnpm exec devai evidence verify --scope chain --repo-root . --show-head --format human
-
-      - name: Select exact-tree attested evidence route
-        id: attested
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-        run: |
-          set -euo pipefail
-          echo "evidence_mode=false" >> "$GITHUB_OUTPUT"
-          case "$EVENT_NAME" in
-            pull_request|push) ;;
-            *) exit 0 ;;
-          esac
-          if test -z "$BASE_SHA" || test "$BASE_SHA" = "0000000000000000000000000000000000000000"; then
-            exit 0
-          fi
-          git cat-file -e "${BASE_SHA}^{commit}"
-          protected=false
-          while IFS= read -r path; do
-            case "$path" in
-              .github/*|.devai/config/*|law/policy/*|test-tasks.json|package.json|pnpm-lock.yaml|tools/ci/*)
-                protected=true
-                break
-                ;;
-            esac
-          done < <(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
-          if test "$protected" = true; then
-            echo "Protected CI control changed; the full remote backend suite is mandatory."
-            exit 0
-          fi
-          tree="$(git rev-parse "${HEAD_SHA}^{tree}")"
-          tag="devai-local-evidence/${tree}"
-          if test -n "$(git ls-remote --tags origin "refs/tags/${tag}")"; then
-            echo "Exact-tree evidence claim found: ${tag}"
-            echo "evidence_mode=true" >> "$GITHUB_OUTPUT"
-          fi
-
-  # Ordinary CI: nine complete semantic suites, independently isolated DB.
-  # Foundation requires every suite job to succeed; native custody remains deferred.
-  invariant-producers:
+  # Nine complete invariant suites (docs/framework/arch/invariants/) against an
+  # isolated database. Foundation requires this job to succeed.
+  invariant-suites:
     runs-on: ubuntu-24.04
     services:
       postgres:
@@ -156,50 +72,45 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.PACKAGES_READ_TOKEN }}
         run: pnpm install --frozen-lockfile
-      - name: Provision real installed native Vitest entrypoint alias
-        run: |
-          node tools/security/install-native-vitest.mjs "$RUNNER_TEMP/detran-native-bin"
-          echo "$RUNNER_TEMP/detran-native-bin" >> "$GITHUB_PATH"
       - name: Apply isolated fixture DDL
         run: bash backend/database/apply.sh --full
-      - name: Provision non-owner app login (STYNX 3.x app role check, ADR-0063)
+      - name: Provision non-owner app login (STYNX 3.x app role check, ADR-0067)
         run: bash backend/database/tests/ensure-app-login.sh
       - name: Seed isolated fixture database
         run: bash backend/database/seed.sh
       - name: Prepare isolated legacy test fixtures
         run: pnpm backend:test:prepare-legacy
-      - name: Run invariant-ch complete semantic population (ordinary CI)
-        run: detran-native-vitest run --config ./tools/security/invariants/ch.config.mjs --configLoader native --reporter @aarusso-nyx/devai/native-vitest-reporter
-      - name: Run invariant-dash complete semantic population (ordinary CI)
-        run: detran-native-vitest run --config ./tools/security/invariants/dash.config.mjs --configLoader native --reporter @aarusso-nyx/devai/native-vitest-reporter
-      - name: Run invariant-est complete semantic population (ordinary CI)
-        run: detran-native-vitest run --config ./tools/security/invariants/est.config.mjs --configLoader native --reporter @aarusso-nyx/devai/native-vitest-reporter
-      - name: Run invariant-inf complete semantic population (ordinary CI)
-        run: detran-native-vitest run --config ./tools/security/invariants/inf.config.mjs --configLoader native --reporter @aarusso-nyx/devai/native-vitest-reporter
-      - name: Run invariant-ops-queue complete semantic population (ordinary CI)
-        run: detran-native-vitest run --config ./tools/security/invariants/ops-queue.config.mjs --configLoader native --reporter @aarusso-nyx/devai/native-vitest-reporter
-      - name: Run invariant-ops-perf complete semantic population (ordinary CI)
-        run: detran-native-vitest run --config ./tools/security/invariants/ops-perf.config.mjs --configLoader native --reporter @aarusso-nyx/devai/native-vitest-reporter
-      - name: Run invariant-portal complete semantic population (ordinary CI)
-        run: detran-native-vitest run --config ./tools/security/invariants/portal.config.mjs --configLoader native --reporter @aarusso-nyx/devai/native-vitest-reporter
-      - name: Run invariant-rbac complete semantic population (ordinary CI)
-        run: detran-native-vitest run --config ./tools/security/invariants/rbac.config.mjs --configLoader native --reporter @aarusso-nyx/devai/native-vitest-reporter
-      - name: Run invariant-errors complete semantic population (ordinary CI)
-        run: detran-native-vitest run --config ./tools/security/invariants/errors.config.mjs --configLoader native --reporter @aarusso-nyx/devai/native-vitest-reporter
+      - name: Run invariant-ch complete suite
+        run: pnpm exec vitest run --config ./tools/security/invariants/ch.config.mjs --configLoader native
+      - name: Run invariant-dash complete suite
+        run: pnpm exec vitest run --config ./tools/security/invariants/dash.config.mjs --configLoader native
+      - name: Run invariant-est complete suite
+        run: pnpm exec vitest run --config ./tools/security/invariants/est.config.mjs --configLoader native
+      - name: Run invariant-inf complete suite
+        run: pnpm exec vitest run --config ./tools/security/invariants/inf.config.mjs --configLoader native
+      - name: Run invariant-ops-queue complete suite
+        run: pnpm exec vitest run --config ./tools/security/invariants/ops-queue.config.mjs --configLoader native
+      - name: Run invariant-ops-perf complete suite
+        run: pnpm exec vitest run --config ./tools/security/invariants/ops-perf.config.mjs --configLoader native
+      - name: Run invariant-portal complete suite
+        run: pnpm exec vitest run --config ./tools/security/invariants/portal.config.mjs --configLoader native
+      - name: Run invariant-rbac complete suite
+        run: pnpm exec vitest run --config ./tools/security/invariants/rbac.config.mjs --configLoader native
+      - name: Run invariant-errors complete suite
+        run: pnpm exec vitest run --config ./tools/security/invariants/errors.config.mjs --configLoader native
 
   foundation:
     runs-on: ubuntu-24.04
-    needs: [evidence-gate, invariant-producers]
-    # Run even when evidence-gate fails so this required check goes RED instead
-    # of SKIPPED (a skipped required check would satisfy branch protection —
-    # ADR-CI-ECONOMY Decision 2 forbids the gate silently opening). The first
-    # step converts a gate failure into a job failure.
+    needs: [invariant-suites]
+    # Run even when the invariant suites fail so this required check goes RED
+    # instead of SKIPPED (a skipped required check would satisfy branch
+    # protection). The first step converts that failure into a job failure.
     if: ${{ !cancelled() }}
     steps:
-      - name: Enforce evidence and invariant producer results
-        if: ${{ needs.evidence-gate.result != 'success' || needs.invariant-producers.result != 'success' }}
+      - name: Enforce invariant suite results
+        if: ${{ needs.invariant-suites.result != 'success' }}
         run: |
-          echo "::error title=evidence-gate::Evidence/invariant gates did not succeed (evidence: ${{ needs.evidence-gate.result }}, invariants: ${{ needs.invariant-producers.result }}) — failing foundation (the gate never silently opens)."
+          echo "::error title=invariant-suites::Invariant suites did not succeed (${{ needs.invariant-suites.result }}) — failing foundation."
           exit 1
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -207,10 +118,9 @@ jobs:
           fetch-depth: 0
 
       # pnpm must exist before setup-node's `cache: pnpm` runs. All @stynx-nyx
-      # and @aarusso-nyx packages install from GitHub Packages (.npmrc);
-      # PACKAGES_READ_TOKEN is a read:packages PAT covering the stynx-nyx and
-      # aarusso-nyx orgs — the built-in GITHUB_TOKEN cannot read another org's
-      # private packages.
+      # packages install from GitHub Packages (.npmrc); PACKAGES_READ_TOKEN is a
+      # read:packages PAT covering the stynx-nyx org — the built-in GITHUB_TOKEN
+      # cannot read another org's private packages.
       - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
         with:
           version: 9.15.0
@@ -225,19 +135,8 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.PACKAGES_READ_TOKEN }}
         run: pnpm install --frozen-lockfile
 
-      - name: Provision real installed native Vitest entrypoint alias
-        run: |
-          node tools/security/install-native-vitest.mjs "$RUNNER_TEMP/detran-native-bin"
-          echo "$RUNNER_TEMP/detran-native-bin" >> "$GITHUB_PATH"
-
       - name: Install documentation dependencies
         run: npm ci --prefix docs/site
-
-      - name: Generate complete native security inventory bodies
-        run: node tools/security/prepare-security-inventories.mjs
-
-      - name: Validate security exports against explicit generated native bodies
-        run: node tools/security/check-security-exports.mjs --api-map .devai/state/sensors/inventory_api/api-map.json --data-model .devai/state/sensors/inventory_data_model/data-model.json --pii-model .devai/state/sensors/inventory_data_handling/data-model-pii.json
 
       # The staged gate set grows with the repo (Phase 2 adds RLS smoke,
       # decorator check, OpenAPI drift, boundary check...). Today `pnpm check`
@@ -251,11 +150,7 @@ jobs:
       - name: Audit documentation dependencies
         run: pnpm docs:security
 
-      # CI validates the site but never publishes it. DEVAI reserves Pages
-      # publication for an explicitly authorized local external effect.
-      - name: DEVAI doctor (blocking)
-        run: pnpm exec devai doctor --repo-root . --format human
-
+      # CI validates the site but never publishes it.
       - name: Whitespace check
         run: git diff --check
 
@@ -265,12 +160,7 @@ jobs:
   # the orchestrator observes the first green PR run.
   backend-kernel-full:
     name: backend-kernel
-    needs: evidence-gate
-    if: ${{ !cancelled() && needs.evidence-gate.result == 'success' && needs.evidence-gate.outputs.evidence_mode != 'true' }}
     runs-on: ubuntu-24.04
-    permissions:
-      contents: read
-      checks: write
     services:
       postgres:
         image: postgis/postgis@sha256:44126d872ac91993766c341e369c539e8196614321765d36a6f1bab0419a5fa5
@@ -321,28 +211,8 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.PACKAGES_READ_TOKEN }}
         run: pnpm install --frozen-lockfile
 
-      - name: Run complete remote backend-kernel fallback
+      - name: Run complete backend kernel suite
         run: pnpm ci:backend-full
-
-      - name: Publish exact-candidate fallback check
-        if: always()
-        env:
-          GH_TOKEN: ${{ github.token }}
-          CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-          JOB_STATUS: ${{ job.status }}
-        run: |
-          set -euo pipefail
-          conclusion=failure
-          if test "$JOB_STATUS" = success; then conclusion=success; fi
-          jq -n \
-            --arg name verified-local-rc \
-            --arg head_sha "$CANDIDATE_SHA" \
-            --arg conclusion "$conclusion" \
-            --arg title "Remote backend fallback" \
-            --arg summary "No eligible exact-tree attestation was selected; the complete backend suite ran remotely." \
-            '{name:$name,head_sha:$head_sha,status:"completed",conclusion:$conclusion,output:{title:$title,summary:$summary}}' \
-            | gh api --method POST "repos/$GITHUB_REPOSITORY/check-runs" --input -
-          test "$conclusion" = success
 
   boat-documents-real:
     runs-on: ubuntu-24.04
@@ -453,7 +323,7 @@ jobs:
   # whose context is scoped to senatran-mock/ alone (DESIGN-DECISIONS.md
   # D-0012) — it is irrelevant here. Consequently this job needs
   # PACKAGES_READ_TOKEN like `foundation`, even though senatran-mock itself has
-  # zero @stynx-nyx/@devai-nyx deps: the root workspace install resolves every
+  # zero @stynx-nyx deps: the root workspace install resolves every
   # member together.
   senatran-mock-tests:
     runs-on: ubuntu-24.04

@@ -212,7 +212,7 @@ bypassTenancyForPortalPublicRequests();
  * middleware) and `TenantContextInterceptor` patches that active context
  * after validating membership, whatever the order of the global
  * interceptors (tenancy-context-1.5 UPS-TEN-01). The former ordering shim
- * for @stynx-nyx/tenancy 1.1.1 is therefore gone (ADR-0063).
+ * for @stynx-nyx/tenancy 1.1.1 is therefore gone (ADR-0067).
  *
  * What remains is the portal public-route bypass: `@Public()` routes under
  * `/v1/portal/*` (R-0009 CTG-0001 §8/§9, M11) resolve their tenant from Host
@@ -809,7 +809,7 @@ export class AppModule {
       module: AppModule,
       imports: [
         // Server-minted X-Request-Id only for the routes in
-        // detranRequestIdOptions() (ADR-0063 item 2); STYNX merges these
+        // detranRequestIdOptions() (ADR-0067 item 2); STYNX merges these
         // rules with the strict default of every other core import.
         StynxCoreModule.forRoot({
           appName: 'detran-backend',

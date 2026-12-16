@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Provisions the disposable non-owner login that test and CI app/reader pools
-# use under STYNX 3.x (ADR-0063 item 1).
+# use under STYNX 3.x (ADR-0067 item 1).
 #
 # STYNX >= 1.5.7 (ADR-OUTBOX-0003 D1) refuses an app pool whose `current_user`
 # is not the configured app role, or whose `session_user` behind `SET ROLE` is

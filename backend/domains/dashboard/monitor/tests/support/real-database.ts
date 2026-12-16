@@ -57,7 +57,7 @@ export function createRealDatabase(): RealDatabaseHandle {
   pool.on('error', () => undefined);
   // STYNX >= 1.5.7 proves the app role once before the first app-role
   // transaction (`StynxPoolRegistry.ensureAppRole`, ADR-OUTBOX-0003 D1); the
-  // hand-built registry keeps that check against DETRAN's role (ADR-0063).
+  // hand-built registry keeps that check against DETRAN's role (ADR-0067).
   const appRoleName = 'role_app_backend';
   let appRoleVerified: Promise<void> | undefined;
   const ensureAppRole = () =>

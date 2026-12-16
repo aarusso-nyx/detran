@@ -112,7 +112,7 @@ describe('DETRAN runtime hooks', () => {
     );
   });
 
-  it('declares role_app_backend as the STYNX application SQL role (ADR-0063)', () => {
+  it('declares role_app_backend as the STYNX application SQL role (ADR-0067)', () => {
     process.env.DETRAN_RUNTIME_PROFILE = 'test';
     delete process.env.STYNX_APP_ROLE_NAME;
     expect(detranDataOptions().appRoleName).toBe('role_app_backend');
@@ -122,7 +122,7 @@ describe('DETRAN runtime hooks', () => {
     expect(detranDataOptions().appRoleName).toBe('role_app_backend');
   });
 
-  it('omits readiness causes from the public /readyz outside local profiles (ADR-0063)', () => {
+  it('omits readiness causes from the public /readyz outside local profiles (ADR-0067)', () => {
     const readiness = { check: vi.fn() } as never;
     process.env.DETRAN_RUNTIME_PROFILE = 'test';
     expect(detranHealthOptions(readiness).readinessDetails).toBe('expose');
@@ -134,7 +134,7 @@ describe('DETRAN runtime hooks', () => {
     expect(detranHealthOptions(readiness).readinessDetails).toBe('omit');
   });
 
-  it('lets the server mint X-Request-Id only on the named external-caller routes (ADR-0063)', () => {
+  it('lets the server mint X-Request-Id only on the named external-caller routes (ADR-0067)', () => {
     const rules = detranRequestIdOptions().mintWhenAbsent ?? [];
     const matches = (method: string, path: string): boolean =>
       rules.some((rule) =>

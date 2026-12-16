@@ -26,7 +26,7 @@ group_end() {
 group_start "Apply unified backend DDL and canonical fixtures"
 pnpm backend:db:reset
 bash backend/database/seed.sh
-# STYNX 3.x refuses an app pool that logs in as the owner (ADR-0063 item 1).
+# STYNX 3.x refuses an app pool that logs in as the owner (ADR-0067 item 1).
 bash backend/database/tests/ensure-app-login.sh
 group_end
 

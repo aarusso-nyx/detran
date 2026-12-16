@@ -15,7 +15,7 @@
 Accepted by Architect, 2026-10-19, formalizing Owner-approved P4-02-S1-A3.
 Supplements ADR0046 without editing accepted text. Owner explicitly answered
 “Approve A3 as written (recommended)” to the bounded packet in
-[the R-0025 report](../../../work/rounds/R-0025/reports/P4-02-S1-A3-replay-provenance.md).
+[the R-0025 report](https://github.com/aarusso-nyx/detran/blob/71d24465e539fe2755692c18c527793445b7cbba/work/rounds/R-0025/reports/P4-02-S1-A3-replay-provenance.md).
 This is S1-only authority, not S2, release or round completion.
 
 ## Context

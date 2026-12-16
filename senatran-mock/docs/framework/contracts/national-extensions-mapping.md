@@ -4,8 +4,8 @@ This document explains **why** the RENAEST, SNE, CDT and State-DETRAN-bridge
 surfaces belong in `senatran`, what national-base semantics they model, and —
 critically — what stays **out**. It is the boundary authority for the national
 extensions the way [`canonical-mapping.md`](canonical-mapping.md) is for the
-ported RENACH/RENAINF corpus (DEVAI Constitution Article 23 tie-breaker: the
-contract + this map win over consumer assumptions).
+ported RENACH/RENAINF corpus (the contract + this map win over consumer
+assumptions).
 
 Unlike RENACH/RENAINF, these surfaces have **no canonical reference corpus** under
 `docs/reference/`. They are modeled from public national-base semantics and

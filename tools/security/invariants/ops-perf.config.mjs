@@ -14,7 +14,7 @@ export default defineConfig({
     globals: true,
     include: ['tests/performance/backend-baseline.perf.spec.ts'],
     // Same HTTP client setup as the @detran/app HTTP tiers: STYNX 3.x requires
-    // a client-minted UUIDv7 X-Request-Id on every request (ADR-0063).
+    // a client-minted UUIDv7 X-Request-Id on every request (ADR-0067).
     setupFiles: ['./tests/shared/request-id.setup.ts'],
     passWithNoTests: false,
     fileParallelism: false,

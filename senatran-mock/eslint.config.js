@@ -5,7 +5,7 @@ import prettierPlugin from 'eslint-plugin-prettier';
 import prettierConfig from 'eslint-config-prettier';
 
 export default [
-  { ignores: ['dist/**', 'node_modules/**', '.devai/**'] },
+  { ignores: ['dist/**', 'node_modules/**'] },
   {
     files: [
       'apps/api/src/**/*.ts',

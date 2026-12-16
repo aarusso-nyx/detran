@@ -251,7 +251,7 @@ export function detranDataOptions(): StynxDataModuleOptions {
     // pool's `current_user` is this role, that it is neither superuser nor
     // BYPASSRLS, and that a different `session_user` behind `SET ROLE` is not
     // either. DETRAN's application role is `role_app_backend` (DDL 01), not
-    // the STYNX default `stynx_app` (ADR-0063).
+    // the STYNX default `stynx_app` (ADR-0067).
     appRoleName: process.env.STYNX_APP_ROLE_NAME?.trim() || 'role_app_backend',
     connections: {
       owner: {
@@ -1052,7 +1052,7 @@ export function detranHealthOptions(
     appInfo: { name: 'detran-backend', stack: 'nestjs-postgresql-postgis' },
     // STYNX 3.1.0 makes /healthz and /readyz public under the global
     // StynxAuthGuard (stynx#429). Outside local profiles a failing /readyz
-    // answers only { status: 'error' }, without dependency causes (ADR-0063).
+    // answers only { status: 'error' }, without dependency causes (ADR-0067).
     readinessDetails: isLocalRuntimeProfile(detranRuntimeProfile())
       ? 'expose'
       : 'omit',
@@ -1070,7 +1070,7 @@ export function detranHealthOptions(
  * STYNX 3.x requires a client-minted UUIDv7 `X-Request-Id` on every non-probe
  * request (SM-15, D-014). STYNX 3.1.0 `requestId.mintWhenAbsent` lets the
  * server mint one, flagged `requestIdServerMinted`, only on routes whose
- * callers cannot send it (ADR-0063 item 2):
+ * callers cannot send it (ADR-0067 item 2):
  *
  * - the RENACH and PEC toxicology webhooks, posted by external systems and
  *   authenticated by `RenachWebhookGuard`;

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Executor de workers pela CLI do Codex (docs/meta/agents/orchestra/README.md §2 — desvio
+# Executor de workers pela CLI do Codex (docs/meta/agents/orchestra/README.md — desvio
 # autorizado pelo Owner em R-0014 AUTHORIZATION.md Amendment 2: workers da outra família enquanto
 # a família do maestro está no limite de uso). O worker escreve na worktree dentro da sua fronteira
 # (sandbox workspace-write), nunca executa git (regra do prompt; o transcript JSONL é conferido e o
@@ -17,9 +17,6 @@ if [[ -z "$model" || -z "$effort" || -z "$prompt" || -z "$out" ]]; then
 fi
 [[ -f "$prompt" ]] || { echo "worker: prompt não encontrado: $prompt" >&2; exit 2; }
 [[ -d "$cwd" ]] || { echo "worker: worktree não encontrada: $cwd" >&2; exit 2; }
-repo_root="$(cd "$(dirname "$0")/../.." && pwd)"
-command -v node >/dev/null || { echo "worker: ARCHIVAL_PC_GUARD_INTEGRITY: Node ausente" >&2; exit 7; }
-node "$repo_root/tools/devai/assert-archival-prompt-not-dispatchable.mjs" --repo-root "$repo_root" --prompt "$prompt"
 command -v codex >/dev/null || { echo "worker: codex CLI ausente" >&2; exit 3; }
 mkdir -p "$(dirname "$out")"
 

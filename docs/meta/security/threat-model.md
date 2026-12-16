@@ -1,7 +1,7 @@
 # DETRAN threat model
 
 Architect assessment for C5, baseline `92be0db44f9cc111ec9369f2fb81c5f6bd1efa1c`.
-The structured source is [law/security/threat-model.json](../../../law/security/threat-model.json).
+The structured source is [threat-model.json](threat-model.json).
 This engineering assessment describes threats and existing controls; it is not a production security certification.
 
 ## Assets, actors and flows
@@ -55,4 +55,4 @@ recognizes two security signals (threat model and RBAC) and both robustness sign
 the sensor still requires a native SQL PII registry. Supplemental sourced PII
 metadata does not satisfy that predicate. No SQL registry, legal basis, retention
 period or absence-of-personal-data declaration is invented. See the
-[continuation register](c5-c8-continuation.md) for raw evidence and limits.
+[continuation register](https://github.com/aarusso-nyx/detran/blob/71d24465e539fe2755692c18c527793445b7cbba/docs/meta/security/c5-c8-continuation.md) for raw evidence and limits.

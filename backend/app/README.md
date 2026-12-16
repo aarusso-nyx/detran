@@ -21,7 +21,7 @@ it is neither superuser nor `BYPASSRLS`, and that a different `session_user`
 behind `SET ROLE` is neither. Connect the app and reader pools through a
 non-owner login that is a member of `role_app_backend`. Every HTTP request
 except a liveness/readiness probe must carry a client-minted UUIDv7
-`X-Request-Id` (ADR-0063).
+`X-Request-Id` (ADR-0067).
 
 The inbound RENACH acknowledgement route is
 `POST /v1/ch/transmissions/callbacks/renach`. The deployment must terminate the

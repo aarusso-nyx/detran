@@ -6,14 +6,7 @@ import process from 'node:process';
 
 const image =
   'postgis/postgis@sha256:44126d872ac91993766c341e369c539e8196614321765d36a6f1bab0419a5fa5';
-const container = `detran-local-rc-${process.pid}-${Date.now()}`;
-const expectedEnvironment = {
-  DEVAI_DB_TESTS: '1',
-  DETRAN_RC_CONTAINER_RUNTIME: 'docker',
-  DETRAN_RC_POSTGIS_IMAGE: image,
-  DETRAN_RC_POSTGRES_MAJOR: '16',
-  DETRAN_RC_POSTGIS_VERSION: '3.4',
-};
+const container = `detran-backend-kernel-${process.pid}-${Date.now()}`;
 
 function exec(command, args, options = {}) {
   return execFileSync(command, args, {
@@ -21,38 +14,6 @@ function exec(command, args, options = {}) {
     stdio: ['ignore', 'pipe', 'pipe'],
     ...options,
   }).trim();
-}
-
-function assertExactCandidate() {
-  const status = exec('git', [
-    'status',
-    '--porcelain=v1',
-    '--untracked-files=all',
-  ]);
-  if (status !== '')
-    throw new Error('BLOCKED: local RC requires a clean worktree');
-  const head = exec('git', ['rev-parse', 'HEAD']);
-  let upstream;
-  try {
-    upstream = exec('git', ['rev-parse', '@{upstream}']);
-  } catch {
-    throw new Error('BLOCKED: local RC requires a published upstream branch');
-  }
-  if (head !== upstream)
-    throw new Error('BLOCKED: local RC HEAD must equal the published upstream');
-  const branch = exec('git', ['branch', '--show-current']);
-  if (branch === '')
-    throw new Error('BLOCKED: local RC requires a named published branch');
-  const published = exec('git', [
-    'ls-remote',
-    '--heads',
-    'origin',
-    `refs/heads/${branch}`,
-  ]).split(/\s/u)[0];
-  if (published !== head)
-    throw new Error(
-      'BLOCKED: local RC HEAD is not the current remote branch head',
-    );
 }
 
 function freePort() {
@@ -69,16 +30,11 @@ function freePort() {
   });
 }
 
-assertExactCandidate();
-for (const [key, value] of Object.entries(expectedEnvironment)) {
-  if (process.env[key] !== value)
-    throw new Error(`BLOCKED: protected environment mismatch for ${key}`);
-}
 exec('docker', ['info']);
 const mockPort = await freePort();
 const transcript = join(
   process.env.TMPDIR ?? '/tmp',
-  `detran-local-rc-${process.pid}.log`,
+  `detran-backend-kernel-${process.pid}.log`,
 );
 let started = false;
 try {
@@ -153,7 +109,7 @@ try {
     DATABASE_URL: `${base}/detran_r7_ctg1_a2`,
     DETRAN_TEST_DATABASE_URL: `${base}/detran_r7_ctg1_a2`,
     STYNX_OWNER_DATABASE_URL: `${base}/detran_r7_ctg1_a2`,
-    // Non-owner login provisioned by ensure-app-login.sh (ADR-0063 item 1).
+    // Non-owner login provisioned by ensure-app-login.sh (ADR-0067 item 1).
     STYNX_APP_DATABASE_URL: `${appBase}/detran_r7_ctg1_a2?options=-c%20role%3Drole_app_backend`,
     STYNX_READER_DATABASE_URL: `${appBase}/detran_r7_ctg1_a2?options=-c%20role%3Drole_app_backend`,
     DETRAN_PRIORITY_BASELINE_ADMIN_DATABASE_URL: `${base}/postgres`,
@@ -179,7 +135,7 @@ try {
       'pipefail',
       '-c',
       'bash tools/ci/run-backend-kernel.sh 2>&1 | tee "$1"',
-      'detran-local-rc',
+      'detran-backend-kernel',
       transcript,
     ],
     { env, stdio: 'inherit' },

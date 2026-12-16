@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Ponte entre famílias para o reviewer das orquestras (docs/meta/agents/orchestra/README.md §8).
+# Ponte entre famílias para revisões das orquestras (docs/meta/agents/orchestra/README.md).
 # Invoca a CLI da OUTRA família de forma não interativa e somente leitura, grava a resposta e um
 # registro com os hashes do prompt e da saída. Nunca escreve no repositório além de <saida>.
 #
@@ -14,9 +14,6 @@ if [[ -z "$family" || -z "$model" || -z "$prompt" || -z "$out" ]]; then
 fi
 [[ -f "$prompt" ]] || { echo "bridge: prompt não encontrado: $prompt" >&2; exit 2; }
 [[ -d "$cwd" ]] || { echo "bridge: worktree não encontrada: $cwd" >&2; exit 2; }
-repo_root="$(cd "$(dirname "$0")/../.." && pwd)"
-command -v node >/dev/null || { echo "bridge: ARCHIVAL_PC_GUARD_INTEGRITY: Node ausente" >&2; exit 7; }
-node "$repo_root/tools/devai/assert-archival-prompt-not-dispatchable.mjs" --repo-root "$repo_root" --prompt "$prompt"
 mkdir -p "$(dirname "$out")"
 raw_out="$(mktemp "${out}.raw.XXXXXX")"
 formatted_out="$(mktemp "${out}.formatted.XXXXXX")"

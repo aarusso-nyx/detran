@@ -1,6 +1,6 @@
 // STYNX 3.x (core SM-15, D-014) rejects every non-probe HTTP request without a
 // client-minted UUIDv7 `X-Request-Id` with 400 `REQUEST_ID_INVALID`; the
-// platform never synthesises one (ADR-0063). Real DETRAN web clients send it
+// platform never synthesises one (ADR-0067). Real DETRAN web clients send it
 // through the STYNX Angular `requestIdInterceptor`. This setup makes the HTTP
 // test clients behave the same way: a request that does not set the header
 // gets a fresh UUIDv7, and a test that sets one (valid or not) keeps it.

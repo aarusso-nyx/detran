@@ -18,7 +18,7 @@ artefatos de produto: quando divergirem, vale `docs/framework/product/`.
 | Item               | Definição                                                                                                                                                                                                                               |
 | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Plataforma         | STYNX **1.3.1**, Angular **22.x**, NestJS 11, DEVAI **1.5.4**, Node 24, pnpm 9 (ADR-0015, ADR-0028)                                                                                                                                     |
-| Governança         | DEVAI (`pnpm devai:doctor`, `pnpm exec devai evidence record` a cada PR); PR-only; nunca enfraquecer gates; declarar papel Art. 6 no início de cada tarefa                                                                              |
+| Governança         | PR-only; nunca enfraquecer gates; declarar o papel no início de cada tarefa (DEVAI removido pelo ADR-0063)                                                                                                                              |
 | Geração            | módulos CRUD só por blueprint (`docs/framework/blueprints/*.json` → `pnpm blueprints:generate`; ADR-0007); comportamento (comandos, guardas, timers) em arquivos não gerados sob `src/handwritten/` exportados via `handwrittenExports` |
 | Contratos          | OpenAPI gerado (`pnpm contracts:openapi`; ADR-0009); comandos documentados no mesmo contrato por extensão manual versionada (`docs/framework/contracts/BP-INF-RAIT-*.commands.openapi.json`, novo, verificado por `contracts:check`)    |
 | Fronteira nacional | nenhuma chamada direta a SENATRAN/RENAINF/RENACH/SNE fora de `packages/senatran-adapter` (ADR-0003; `verify:senatran-boundary`)                                                                                                         |
@@ -232,7 +232,7 @@ de modelagem e guardas de estado).
 ## 4. Definições de pronto por pacote
 
 - Código gerado nunca editado à mão; provenance header presente.
-- Cada PR: papel declarado, `pnpm check` verde, `pnpm exec devai evidence record`, sem tokens.
+- Cada PR: papel declarado, `pnpm check` verde, sem tokens.
 - Nenhuma tela, rota, comando ou erro fora dos documentos deste pacote; a mudança começa pelo
   documento (Owner/Architect) e só depois pelo código.
 - Toda questão de `open-decisions-rait.md` tocada pelo pacote aparece como parâmetro "pendente de

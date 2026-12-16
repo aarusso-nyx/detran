@@ -12,7 +12,6 @@ a deterministic integration target for the sibling repositories `pec` and `teat`
 - **[API contract](../framework/contracts/openapi.yaml)** — the authoritative
   WSDenatran surface (OpenAPI 3.1).
 - **[Design decisions](../../DESIGN-DECISIONS.md)** — why the design is what it is.
-- **[Governance](../../GOVERNANCE.md)** — the evidence-based governance model.
 
 ## What this is not
 

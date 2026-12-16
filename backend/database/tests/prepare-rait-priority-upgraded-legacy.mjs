@@ -73,7 +73,7 @@ for (const name of [
     throw new Error(`BLOCKED: ${name} diverges from the target server`);
   // Owner URLs log in as the target owner. App/reader URLs log in as a
   // distinct non-owner member of role_app_backend: STYNX 3.x refuses an app
-  // pool whose session user is a superuser or BYPASSRLS role (ADR-0063).
+  // pool whose session user is a superuser or BYPASSRLS role (ADR-0067).
   if (!appPrincipal && url.username !== target.username)
     throw new Error(`BLOCKED: ${name} diverges from the target owner`);
   if (appPrincipal && url.username === target.username)

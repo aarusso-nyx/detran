@@ -114,7 +114,7 @@ beforeAll(async () => {
   process.env.DATABASE_URL = connectionString;
   process.env.STYNX_OWNER_DATABASE_URL = connectionString;
   // STYNX 3.x refuses an app pool whose session is a superuser or BYPASSRLS
-  // role (ADR-0063); keep the caller's non-owner app/reader principal.
+  // role (ADR-0067); keep the caller's non-owner app/reader principal.
   process.env.STYNX_APP_DATABASE_URL =
     previousEnv.STYNX_APP_DATABASE_URL ?? connectionString;
   process.env.STYNX_READER_DATABASE_URL =

@@ -1,6 +1,6 @@
 # Manual — Inspector-tests
 
-Papel: **Inspector** (Art. 6). Escreve e revisa testes; não altera comportamento para "fazer o
+Papel: **Inspector**. Escreve e revisa testes; não altera comportamento para "fazer o
 teste passar". Um teste que falha revela um defeito ou uma especificação errada — ambos viram
 relatório, nunca `skip`.
 
@@ -43,4 +43,4 @@ pnpm --filter @detran/rait-web test
 
 PR com a matriz "transição/regra → teste → resultado" e, para defeitos, um relatório por item
 (reprodução com fixture, comportamento esperado com fonte, comportamento observado). "Papel:
-Inspector" e evidência DEVAI.
+Inspector".
