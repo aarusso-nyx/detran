@@ -162,19 +162,19 @@ Cada onda é uma série de PRs no `detran`, um por módulo, cada um com parity c
 DDL, testes, decisões D-0xx absorvidas) em `docs/meta/convergence/<módulo>.md`, no formato do
 `pec-porting-report.md`. Nenhum repositório é arquivado sem OK do Antonio.
 
-| Onda | Escopo                                                                                                                                               | Depende de      |
-| ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
-| W0   | Este plano; decisões O1–O5; adoção do STYNX ≥ 3.1 (frente 1); contrato de driver/adapter (frente 3)                                                  | —               |
-| W1   | Inventário de paridade por capacidade, gerado por script (rotas, tabelas, transições, ids do corpus, decisões) para os 15 módulos e o pecam          | W0              |
-| W2   | Fundação: `agency-context` (instalação, órgão em contexto, marca → tokens TYX), `auditgov`, `snapshots`, `shared` (tenant scope, idempotência D-050) | W1              |
-| W3   | Integrações: GETRAN-AM, RENAINF EV01, fichas de conexão e cofre como drivers do `senatran-adapter` (junto com frentes 2 e 3)                         | W2, frente 3    |
-| W4   | Núcleo de fiscalização: `normative`, `ait` (D-088…D-090), `alcohol`, `measures`, `evidence`                                                          | W2, W3          |
-| W5   | Campo: `ops-mobile-operations`, `offline-sync`, provisionamento KMS (D-084…D-087), OTA; contrato do TYX Campo                                        | W4              |
-| W6   | TYX Pauta e Portal: `appeals` (266 rotas) contra `inf/rait-*` e `portal/*`, por capacidade                                                           | W4, O3          |
-| W7   | `crash` → `est/crash` (TYX Informe), `reporting-bi` → dashboard/Atlas                                                                                | W4              |
-| W8   | Frentes web: retaguarda → TYX Central (`apps/teat/web`), console RAIT → TYX Pauta, Portal                                                            | W4–W6, frente 5 |
-| W9   | pecam → `ch` (backend) e TYX Clínica em `apps/pec/web` (Angular)                                                                                     | W2, W3          |
-| W10  | Assinatura de paridade, congelamento formal, migração dos ambientes de stage (teat AWS, pecam EC2), arquivamento com OK do Antonio                   | todas           |
+| Onda | Escopo                                                                                                                                                                                                                                    | Depende de      |
+| ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| W0   | Este plano; decisões O1–O5; adoção do STYNX ≥ 3.1 (frente 1); contrato de driver/adapter (frente 3)                                                                                                                                       | —               |
+| W1   | Inventário mecânico gerado por script ([convergence/](convergence/README.md): rotas, tabelas, ids do corpus, decisões por módulo, contrato do app Expo). A paridade por capacidade é feita no relatório de cada port, nas ondas seguintes | W0              |
+| W2   | Fundação: `agency-context` (instalação, órgão em contexto, marca → tokens TYX), `auditgov`, `snapshots`, `shared` (tenant scope, idempotência D-050)                                                                                      | W1              |
+| W3   | Integrações: GETRAN-AM, RENAINF EV01, fichas de conexão e cofre como drivers do `senatran-adapter` (junto com frentes 2 e 3)                                                                                                              | W2, frente 3    |
+| W4   | Núcleo de fiscalização: `normative`, `ait` (D-088…D-090), `alcohol`, `measures`, `evidence`                                                                                                                                               | W2, W3          |
+| W5   | Campo: `ops-mobile-operations`, `offline-sync`, provisionamento KMS (D-084…D-087), OTA; contrato do TYX Campo                                                                                                                             | W4              |
+| W6   | TYX Pauta e Portal: `appeals` (266 rotas) contra `inf/rait-*` e `portal/*`, por capacidade                                                                                                                                                | W4, O3          |
+| W7   | `crash` → `est/crash` (TYX Informe), `reporting-bi` → dashboard/Atlas                                                                                                                                                                     | W4              |
+| W8   | Frentes web: retaguarda → TYX Central (`apps/teat/web`), console RAIT → TYX Pauta, Portal                                                                                                                                                 | W4–W6, frente 5 |
+| W9   | pecam → `ch` (backend) e TYX Clínica em `apps/pec/web` (Angular)                                                                                                                                                                          | W2, W3          |
+| W10  | Assinatura de paridade, congelamento formal, migração dos ambientes de stage (teat AWS, pecam EC2), arquivamento com OK do Antonio                                                                                                        | todas           |
 
 _Opinião sobre esforço:_ W6 e W5 concentram mais de metade do volume; W9 é independente das ondas do
 TEAT depois de W3 e pode correr em paralelo.
