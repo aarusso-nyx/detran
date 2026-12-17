@@ -5,6 +5,7 @@ export * from './events/index.js';
 export * from './policy.js';
 export * from './policy.guard.js';
 export * from './roles.js';
+export * from './tenant-civil-day.js';
 export * from './tenant-context.js';
 // Re-exported so domain packages (`inf/ait`'s `AitCancelRequestsController`,
 // M3/H.39) can read the STYNX principal from the request without adding a

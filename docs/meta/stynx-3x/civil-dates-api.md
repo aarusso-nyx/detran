@@ -47,14 +47,16 @@ a usar o dia no fuso do tenant (`rait-deadline-engine.md` §5):
 - sessão: publicação da ata, vigência de parâmetro, dias úteis da convocação e data da próxima sessão
   no pedido de vista (uma sessão às 21h contava como do dia seguinte).
 
+No TEAT, por decisão do Owner (DT-136, OD-T74), também seguem o fuso do tenant a validade do etilômetro,
+a do certificado do medidor de velocidade e a janela de reimpressão do AIT.
+
 Os testes de banco estão no mesmo `civil-dates.e2e.spec.ts`; os dos comandos de caso, em
 `rait-case-behavioral-matrix.spec.ts`.
 
 ## Pendências
 
-- Etilômetro, certificado do medidor e janela de reimpressão do AIT: o fuso não está escrito em
-  documento do TEAT. Pergunta ao Owner em OD-T74. O etilômetro só passou a recusar com esta correção,
-  então o erro da última noite de validade fica visível a partir dela.
+- `committedOn` no evento `AIT_INTEGRADO` continua no dia UTC, como fixa o C-0001-32. A decisão
+  DT-136 não trata dele.
 - CH, parâmetros gerais (`ops.parameter` fora do RAIT) e a transmissão RENAEST ainda comparam
   vigências com o dia em UTC. Nenhuma regra escrita fixa o fuso para eles.
 

@@ -1,6 +1,6 @@
 // CTG-0004 §3.1, §5.2 (R-0008, TASK-0009, RN-TEAT-133) —
 // `POST procedures/{id}/tests`.
-import { DetranError } from '@detran/shared';
+import { civilDayIn, DetranError, tenantTimeZone } from '@detran/shared';
 
 import { classifyConsidered } from './classification.js';
 import { alcoholTestRegisteredEvent } from './events.js';
@@ -70,11 +70,16 @@ export class RecordTestCommand {
       const calibrationValidUntil = stringOf(
         breathalyzer?.calibration_valid_until,
       );
+      // ADR-0070, OD-T74: o dia do teste é o do fuso do tenant.
+      const testedOn = civilDayIn(
+        testedAt,
+        await tenantTimeZone(tx, scope.tenantId),
+      );
       const notVerified =
         !breathalyzer ||
         breathalyzer.status !== 'active' ||
         !calibrationValidUntil ||
-        calibrationValidUntil.slice(0, 10) < testedAt.slice(0, 10);
+        calibrationValidUntil.slice(0, 10) < testedOn;
       if (notVerified)
         throw new DetranError('TEAT.ALCOHOL_BREATHALYZER_NOT_VERIFIED', {
           status: 422,

@@ -34,6 +34,8 @@ a `Date`, which is never true or never false, so some rules did not act.
 2. The parser is process-wide. STYNX creates the pools and has no option for type parsers.
 3. RAIT and infraction code that needs "today" (deadlines, sweeps, duty schedules, mandates, session
    notice) uses the civil date in the tenant's timezone (`rait-deadline-engine.md` §5).
+   TEAT does the same for breathalyzer and speed-meter validity and for the AIT reprint window
+   (Owner decision DT-136).
 4. The canonical form hashed into a mobile package manifest keeps dates as midnight-UTC instants. The
    `manifest_hash` of published packages stays valid, and the content sent to devices is unchanged.
 

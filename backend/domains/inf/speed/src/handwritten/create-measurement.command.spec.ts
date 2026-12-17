@@ -41,11 +41,20 @@ interface Deps {
   clock: { now(): string };
 }
 
+/** Transação de teste: só responde o fuso do tenant; o resto são os dublês. */
+const tenantTx = {
+  query: async (sql: string) => {
+    if (!sql.includes('from auth.tenants'))
+      throw new Error(`SQL inesperado no teste unitário: ${sql}`);
+    return { rows: [{ timezone: 'America/Manaus' }] };
+  },
+};
+
 function deps(overrides: Partial<Deps> = {}): Deps {
   return {
     database: overrides.database ?? {
       async tx<T>(work: (tx: unknown) => Promise<T>): Promise<T> {
-        return work({});
+        return work(tenantTx);
       },
     },
     requestContext: overrides.requestContext ?? {
@@ -225,4 +234,37 @@ describe('CTG-0004 §6 — create-measurement: certificado vencido (C-0004-27, R
       }),
     });
   });
+});
+
+describe('OD-T74 — validade do certificado pelo dia do tenant', () => {
+  // 23h59 de Manaus já é o dia seguinte em UTC; o dia que vale é o do tenant.
+  it.each([
+    ['2026-12-29T03:59:59.000Z', true],
+    ['2026-12-28T23:59:59-04:00', true],
+    ['2026-12-29T04:00:00.000Z', false],
+    ['2026-12-29T00:00:00-04:00', false],
+  ])(
+    'dado certificado válido até 2026-12-28 quando a medição ocorre em %s então aceito=%s',
+    async (measuredAt, accepted) => {
+      const dependencies = deps();
+      dependencies.repositories.certificates = repository([
+        {
+          id: CERTIFICATE_VALID,
+          tenant_id: TENANT_ID,
+          meter_id: METER_ID,
+          valid_until: '2026-12-28',
+        },
+      ]);
+      const outcome = await createMeasurement(
+        dependencies,
+        baseBody({ measured_at: measuredAt }),
+      ).then(
+        () => undefined,
+        (error: { code?: string }) => error.code,
+      );
+      expect(outcome).toBe(
+        accepted ? undefined : 'TEAT.AIT_EQUIPMENT_REQUIRED',
+      );
+    },
+  );
 });

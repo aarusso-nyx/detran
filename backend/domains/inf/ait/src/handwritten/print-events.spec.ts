@@ -10,9 +10,21 @@ import { AitLifecycleService } from '../ait-lifecycle.service.js';
  * `AitLifecycleService`.
  */
 
+/** Transação de teste: responde a trava do AIT e o fuso do tenant. */
+const tenantTx = {
+  query: async (sql: string) => {
+    if (/^select id from inf\.ait_ait .* for update$/u.test(sql))
+      return { rows: [{ id: 'ait-30' }] };
+    if (!sql.includes('from auth.tenants'))
+      throw new Error(`SQL inesperado no teste unitário: ${sql}`);
+    return { rows: [{ timezone: 'America/Manaus' }] };
+  },
+};
+
 function stubService(issuedAt: string) {
   const ait: Record<string, unknown> = {
     id: 'ait-30',
+    tenant_id: 'tenant-1',
     current_status: 'FINALIZADO_LOCAL',
     ait_number: 'TEAT-030',
     series: 'F',
@@ -21,7 +33,9 @@ function stubService(issuedAt: string) {
   };
   const repositories = {
     ait: {
-      transaction: vi.fn(async (work: (tx: unknown) => unknown) => work({})),
+      transaction: vi.fn(async (work: (tx: unknown) => unknown) =>
+        work(tenantTx),
+      ),
       findOne: vi.fn(async () => ({ ...ait })),
       update: vi.fn(async (_id: string, patch: Record<string, unknown>) => ({
         ...ait,
@@ -72,4 +86,25 @@ describe('AIT — reimpressão só no dia da lavratura (C-0001-25, RN-TEAT-116)'
       service.recordPrint('ait-30', { event_type: 'impressao' } as never),
     ).resolves.toBeDefined();
   });
+
+  // OD-T74: às 20h de Manaus já é o dia seguinte em UTC.
+  it.each([
+    ['2026-09-14T09:00:00.000-04:00', '2026-09-14T23:59:00.000-04:00', true],
+    ['2026-09-14T21:00:00.000-04:00', '2026-09-14T22:00:00.000-04:00', true],
+    ['2026-09-14T21:00:00.000-04:00', '2026-09-15T09:00:00.000-04:00', false],
+  ])(
+    'dado AIT lavrado em %s quando reimpresso em %s então aceito=%s, pelo dia do tenant',
+    async (issuedAt, now, accepted) => {
+      vi.setSystemTime(new Date(now));
+      const outcome = await stubService(issuedAt)
+        .recordPrint('ait-30', { event_type: 'reimpressao' } as never)
+        .then(
+          () => undefined,
+          (error: { code?: string }) => error.code,
+        );
+      expect(outcome).toBe(
+        accepted ? undefined : 'TEAT.AIT_PRINT_REPRINT_WINDOW_EXCEEDED',
+      );
+    },
+  );
 });
