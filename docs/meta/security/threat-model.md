@@ -40,6 +40,27 @@ privileged infrastructure access remain review surfaces. A mitigation is only ve
 its actual scoped test or operational evidence passes on the candidate. Listed paths are test
 references, not fresh execution results; candidate-bound results belong to the active round.
 
+## STYNX 3.1.0 review (2026-12-16)
+
+Source review of `backend/app/src/app.module.ts` and `detran-runtime.ts` for
+[ADR-0067](../adr/ADR-0067-stynx-3x-adoption.md), against TB-HTTP and TB-CALLBACK:
+
+- **Unchanged:** `ProvisioningPolicyGuard` still requires a principal, tenant membership and
+  the command's roles or `agent_id`/`device_id` claims, and delegates every other path to
+  `DetranPolicyErrorGuard`. `seedPortalPublicRequest` and the opportunistic-auth cleanup on
+  `POST /v1/portal/manifestations` are also unchanged.
+- **Narrowed:** the former tenancy patch also seeded a missing request context for
+  authenticated requests. Only the portal public bypass remains
+  (`bypassTenancyForPortalPublicRequests`). It triggers on `request.portalPublic`, which only
+  the server sets, for `/v1/portal/*`. Every other request goes to the published STYNX
+  interceptor, which validates membership.
+- **New public surface:** `/healthz` and `/readyz` are public in STYNX 3.1.0 as well as in the
+  DETRAN guards. Outside `local-sandbox` and `test`, a failing `/readyz` returns only
+  `{ status: 'error' }`.
+- **New exception:** the server mints `X-Request-Id` when it is absent on the RENACH and
+  toxicology callbacks and on `GET /v1/ops/stream`. `RenachWebhookGuard` and the normal
+  authentication of the stream still apply; a malformed id is still rejected.
+
 ## Measurement compatibility
 
 DEVAI 2.6.3 recognizes the structured `boundaries` record. The source-bound

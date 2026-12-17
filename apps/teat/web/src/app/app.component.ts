@@ -15,6 +15,8 @@ import {
 
 @Component({
   selector: 'teat-root',
+  // Escopo visual TYX Central (ADR-0066): tokens e ponte TYX de `@detran/ui/styles`.
+  host: { class: 'tyx tyx-bridge', 'data-app': 'central' },
   imports: [RouterOutlet, ErrorOutletComponent],
   template: `
     <teat-error-outlet>

@@ -2,7 +2,7 @@
 
 Private monorepo consolidating the DETRAN software suite: the former `pec`, `teat` and
 `senatran` repositories, plus four new applications (RAIT, PORTAL, BOAT, DASHBOARD),
-built on the **STYNX** platform (`@stynx-nyx/*`; 1.5.3 / Angular 22 per ADR-0015, pin updated under ADR-0039).
+built on the **STYNX** platform (`@stynx-nyx/*`; 3.2.0 / Angular 22 per ADR-0015, pin updated under ADR-0039 and ADR-0067).
 The checks are plain repository scripts; there is no governance framework (ADR-0063).
 
 One unified NestJS **modular-monolith backend** (single deployable, one PostgreSQL with
