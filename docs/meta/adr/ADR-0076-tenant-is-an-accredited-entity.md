@@ -1,6 +1,6 @@
 ---
 id: ADR-0076
-title: A tenant is an accredited legal entity, not the DETRAN
+title: A tenant is an accredited legal entity; the DETRAN is the master tenant
 type: adr
 status: active
 date: '2026-12-17'
@@ -9,16 +9,17 @@ supersedes: []
 superseded_by: null
 ---
 
-# ADR-0076: Tenant é um credenciado com personalidade jurídica própria, não o DETRAN
+# ADR-0076: Tenant é um credenciado com CNPJ próprio; o DETRAN é o tenant-mestre
 
 ## Status
 
-Aceita em 2026-12-17 quanto à definição, que é do Owner e fecha a OD-A75-001. Substitui em parte a
-[ADR-0002](ADR-0002-unified-backend-modular-monolith.md) ("Tenancy (UF DETRANs)") e a decisão Q-a
-da [ADR-0064](ADR-0064-configurable-integration-drivers.md) ("o tenant é esse DETRAN e os órgãos de
-trânsito são os escopos de agência"). **Nenhum código, DDL ou teste muda aqui.** A migração do
-modelo depende das perguntas OD-A76-001 a 004 e de um plano próprio; até lá `main` continua com um
-tenant por instalação.
+Aceita em 2026-12-17. A definição e as quatro respostas que a completam (OD-A76-001 a 004) são do
+Owner, na mesma data, e fecham a OD-A75-001. Substitui em parte a
+[ADR-0002](ADR-0002-unified-backend-modular-monolith.md) ("Tenancy (UF DETRANs)") e precisa a
+decisão Q-a da [ADR-0064](ADR-0064-configurable-integration-drivers.md): o DETRAN continua sendo um
+tenant, o tenant-mestre, e os órgãos de trânsito continuam sendo escopos de agência dentro dele.
+**Nenhum código, DDL ou teste muda aqui.** A migração do modelo pede plano próprio; até lá `main`
+continua com um tenant por instalação.
 
 ## Decisão do Owner
 
@@ -29,12 +30,14 @@ tenant por instalação.
 
 Junto com a [ADR-0075](ADR-0075-portal-tenant-from-installation-config.md), o vocabulário fica:
 
-| Termo          | Significado                                                                                   |
-| -------------- | --------------------------------------------------------------------------------------------- |
-| Instalação     | Uma implantação do produto, com um hostname público. Atende um cliente.                       |
-| Cliente        | O DETRAN daquela instalação. Não é um tenant entre os outros.                                 |
-| Tenant         | Pessoa jurídica distinta do DETRAN, credenciada para prestar ou intermediar serviços.         |
-| Credenciamento | O vínculo que dá ao tenant um tipo de serviço: clínica, CFC, emplacadora, depósito, autuador. |
+| Termo             | Significado                                                                                               |
+| ----------------- | --------------------------------------------------------------------------------------------------------- |
+| Instalação        | Uma implantação do produto, com um hostname público. Atende um cliente.                                   |
+| Cliente           | O DETRAN daquela instalação.                                                                              |
+| Tenant-mestre     | O tenant do próprio DETRAN, um por instalação. Guarda o que é do órgão e é o tenant do Portal.            |
+| Tenant            | Pessoa jurídica distinta do DETRAN, credenciada para prestar ou intermediar serviços. Um CNPJ, um tenant. |
+| Credenciamento    | O vínculo que dá ao tenant um único tipo de serviço: clínica, CFC, emplacadora, depósito.                 |
+| Escopo de agência | Município ou companhia de trânsito, dentro do tenant-mestre (`traffic_agency_id`). Não é tenant.          |
 
 ## O que o repositório tem hoje
 
@@ -56,44 +59,49 @@ Medido em `main` (`783baf70`):
 
 ## Consequências
 
-- **A RLS passa a ter trabalho real.** O isolamento entre clínicas, e entre municípios autuadores,
-  vira garantia de banco em vez de filtro de aplicação. É o ganho principal.
-- **O DETRAN precisa de um lugar.** O STYNX exige `tenantId` em toda transação do caminho da
-  requisição, e há dados que não são de nenhum credenciado: Portal, julgamento do RAIT, painéis,
-  parâmetros, catálogo normativo. A ADR-0075 já fala em "tenant do Portal"; quem ele é está na
-  OD-A76-001.
-- **`clinic_id` e `traffic_agency_id` mudam de papel.** Onde hoje recortam dentro do tenant, passam
-  a coincidir com o tenant ou a desaparecer. São 139 ocorrências no DDL, mais blueprints,
-  contratos e políticas.
-- **O dado do cidadão atravessa tenants.** Um condutor faz exame numa clínica, é autuado por um
-  município e consulta tudo no Portal. As projeções do Portal e do Dashboard, e a supervisão do
-  DETRAN, passam a ler vários tenants, o que hoje não existe sob RLS.
-- **Dado de referência deixa de ser por tenant.** Parâmetros, tabelas normativas e catálogo de
-  papéis valem para a instalação inteira.
-- **Integrações nacionais.** As conexões da ADR-0064 e o outbox da ADR-0073 são por tenant. Com
-  tenant igual a credenciado, a conexão com RENACH ou RENAEST é da instalação e o item transmitido é
-  do credenciado.
-- **Tamanho.** É uma mudança de modelo de dados em todos os domínios, com migração. Não cabe em
-  correção pontual e precisa de plano, ensaio e ADRs por domínio.
+- **A RLS passa a ter trabalho real.** O isolamento entre credenciados vira garantia de banco em
+  vez de filtro de aplicação. É o ganho principal.
+- **O dado do cidadão atravessa tenants.** Um condutor faz exame numa clínica, é autuado no
+  tenant-mestre e consulta tudo no Portal. As projeções do Portal e do Dashboard e a supervisão do
+  DETRAN passam a ler mais de um tenant, o que hoje não existe sob RLS.
+- **Tamanho.** É uma mudança de modelo de dados com migração, concentrada em `ch`. Não cabe em
+  correção pontual e precisa de plano, ensaio e ADR própria.
 
-## Perguntas abertas ao Owner
+## Respostas do Owner (2026-12-17)
 
-Registradas em `open-decisions-rait.md`:
+1. **OD-A76-001: o DETRAN é o tenant-mestre.** Cada instalação tem um tenant do próprio DETRAN. Ele
+   guarda o que é do órgão (Portal, julgamento do RAIT, painéis, parâmetros) e é o "tenant do
+   Portal" da ADR-0075.
+2. **OD-A76-002: um CNPJ, um tenant.** Um CNPJ não pode ter mais de um tipo de credenciamento.
+   Tipos diferentes são CNPJs diferentes e, portanto, tenants diferentes.
+3. **OD-A76-003: municípios e companhias de trânsito continuam sendo escopo de agência**, não
+   tenants. A fiscalização feita pelo próprio DETRAN fica no tenant-mestre. Esta resposta prevalece
+   sobre a menção a municípios na definição citada acima, e mantém o recorte por
+   `traffic_agency_id` da ADR-0064 Q-a.
+4. **OD-A76-004: um credenciado não enxerga nada do cidadão atendido por outro**, salvo regra
+   expressa por tipo de serviço.
 
-- **OD-A76-001.** A que tenant pertencem os dados do próprio DETRAN? A proposta do Architect é um
-  tenant reservado do órgão por instalação, que não é credenciado, guarda o que é do DETRAN e é o
-  "tenant do Portal" da ADR-0075.
-- **OD-A76-002.** Uma pessoa jurídica com dois credenciamentos (por exemplo, clínica e CFC) é um
-  tenant com dois tipos ou são dois tenants?
-- **OD-A76-003.** Os órgãos autuadores (municípios, companhias de trânsito) deixam de ser
-  `traffic_agency_id` dentro de um tenant e passam a ser tenants? E a fiscalização feita pelo
-  próprio DETRAN, fica no tenant do órgão?
-- **OD-A76-004.** O que um credenciado enxerga do cidadão atendido por outro credenciado? A proposta
-  é nada, salvo regra expressa por tipo de serviço.
+## O que as respostas implicam para a migração
+
+- **O tenant de hoje vira o tenant-mestre.** O tenant único de cada instalação já é o DETRAN. Nada
+  do que é do órgão muda de dono: Portal, RAIT, infrações, sinistros, campo e painéis ficam onde
+  estão.
+- **A mudança se concentra em `ch` (PEC).** Cada clínica passa de linha de `ch.clinic` a tenant, e
+  os dados clínicos passam a pertencer ao tenant da clínica. `clinic_id` (38 ocorrências no DDL)
+  muda de papel; `traffic_agency_id` (101) não muda.
+- **`auth.tenants` ganha o que falta:** CNPJ obrigatório e único para credenciados, tipo de
+  credenciamento e a marca de tenant-mestre, um por instalação.
+- **CFC, emplacadora e depósito** entram como tenants novos quando os seus domínios existirem.
+- **Leitura entre tenants fica restrita a dois casos:** a supervisão do DETRAN, a partir do
+  tenant-mestre, e as projeções do Portal e do Dashboard. Fora deles, só por regra expressa de tipo
+  de serviço.
+- **Dado de referência e integrações nacionais** (parâmetros, catálogo normativo, conexões da
+  ADR-0064) ficam no tenant-mestre. O item transmitido ao RENACH é da clínica; a conexão é da
+  instalação.
 
 ## Alternativas descartadas
 
 - **Manter "tenant é o DETRAN" e chamar o credenciado por outro nome.** Contraria a decisão do Owner
   e mantém o isolamento entre credenciados fora do banco.
-- **Mudar o modelo já, sem as respostas.** As quatro perguntas mudam o desenho de tabelas em todos os
-  domínios.
+- **Tornar tenants os municípios e as companhias de trânsito.** Descartada pelo Owner na resposta
+  3: seguem como escopo de agência no tenant-mestre.
