@@ -17,7 +17,7 @@ sources:
     REF-DECRETO-34398-2014,
     REF-JARI-ORGANIZACAO-BENCHMARK,
   ]
-updated: 2026-09-12
+updated: 2026-12-17
 ---
 
 ## Escopo e posição
@@ -106,11 +106,11 @@ flowchart TB
 
 Uma **fila** é a lista de casos num estado de [WF-RAIT-001] à espera de um papel; um **backlog**
 é a fila medida (tamanho, idade, risco). Cada fila tem dono, ordem de consumo e indicador. A ordem
-de consumo é única em todo o RAIT ([RN-RAIT-141]): **(1) bandeira de risco** ([WF-RAIT-002] §4,
-`CRITICO` > `ALERTA_N3` > `ALERTA_N2` > `ALERTA_N1`), depois **(2) prioridade legal de tramitação**
+de consumo é única em todo o RAIT ([RN-RAIT-141]): **(1) prioridade legal de tramitação**
 (pessoa com deficiência — [REF-LEI-13146-2015-acessibilidade] art. 9º VII; pessoa idosa —
-Estatuto da Pessoa Idosa art. 71, **fonte pendente** no corpus), depois **(3) ordem cronológica do
-marco de tempestividade** ([RN-RAIT-106]). Nenhum papel escolhe caso fora dessa ordem sem motivo
+Estatuto da Pessoa Idosa art. 71, **fonte pendente** no corpus), depois **(2) ordem cronológica do
+marco de tempestividade** ([RN-RAIT-106]). A bandeira de risco ([WF-RAIT-002] §4) deixou de ser o
+primeiro critério, por enquanto (DT-138). Nenhum papel escolhe caso fora dessa ordem sem motivo
 registrado.
 
 ### 2.1 — 1º circuito (pool `defesa_previa`)
@@ -209,7 +209,7 @@ Estratégia do pool: `pull` (claim-next), decisão A.2/A.3. Detalhamento:
 
 ```mermaid
 flowchart LR
-    q["Fila coletiva ADMITIDO — ordem: risco > prioridade legal > cronológica"] --> claim{"revisor DISPONIVEL e WIP < limite?"}
+    q["Fila coletiva ADMITIDO — ordem: prioridade legal > cronológica"] --> claim{"revisor DISPONIVEL e WIP < limite?"}
     claim -->|sim| take["Puxar próximo → DISTRIBUIDO → EM_INSTRUCAO"]
     claim -->|não| wait["aguarda concluir minuta ou fim da ausência"]
     take --> imp{"impedimento ou suspeição no caso?"}
@@ -329,7 +329,7 @@ JARI-AM nem para o CETRAN-AM. Padrões e a posição deste workflow:
 | Padrão observado                                                                                                     | Onde                                                      | Posição de [WF-RAIT-004]                                                                                                               |
 | -------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
 | Distribuição impessoal registrada (alternada, rodízio, sorteio, sequencial equitativa), por secretaria ou presidente | todos                                                     | adotado: round-robin aleatorizado por lote com ata (§5)                                                                                |
-| Ordem cronológica de interposição/recebimento, com quebra motivada e preferências                                    | CET-SP, DNIT, DF, MS, CETRAN-SP, MG, PVH                  | adotado como 3º critério da ordem única, após risco e prioridade legal (§2)                                                            |
+| Ordem cronológica de interposição/recebimento, com quebra motivada e preferências                                    | CET-SP, DNIT, DF, MS, CETRAN-SP, MG, PVH                  | adotado como 2º critério da ordem única, após a prioridade legal (§2)                                                                  |
 | Prazo interno de relatoria curto: 10 d (MS, PVH), 20 d (ES), 30 d (DNIT), "2ª sessão" (PB), "48h antes" (DF)         | vários                                                    | mantido `T-VOTO` 20 d (A.5)                                                                                                            |
 | Perda de mandato por retenção de processos (ES: 80 em 30 d; CETRAN-SP: >30 d; DF: retorno para redistribuição)       | ES, SP, DF, DNIT, RS                                      | reforça `ADVERTIDO`→`AFASTADO_TEMP` ([WF-RAIT-002] §5); propõe limiar explícito de retenção **(pendente regimento)**                   |
 | Teto mensal de sessões remuneradas (8 a 15) — jeton limita a capacidade                                              | RS, ES, PB, PVH, PR                                       | entra no §8 como restrição de capacidade: sessões/mês é parâmetro orçamentário, a confirmar para o AM                                  |

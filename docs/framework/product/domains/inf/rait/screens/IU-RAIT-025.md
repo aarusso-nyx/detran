@@ -44,7 +44,7 @@ Fontes: [UC-RAIT-016], [RN-RAIT-141], [RN-RAIT-143].
   passo 1).
 - campos exibidos: minuta pronta por caso, circunscrição, dias restantes de `T-DEC` por caso
   ([UC-RAIT-016] Fluxo 1), `T-ASS` (meta operacional, [WF-RAIT-004] §9).
-- calculado do backend: ordem única de consumo — risco de prescrição, prioridade legal,
+- calculado do backend: ordem única de consumo — prioridade legal, depois
   cronologia ([RN-RAIT-141]) — a tela nunca reordena localmente.
 
 ## 5. Estados
