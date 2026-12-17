@@ -419,15 +419,15 @@ const TENANT_TODAY =
  * `aggregate` e `data` do contrato SSE §2.2. Escala e impedimento não têm
  * `aggregate.kind` no contrato: sem `aggregate`, o evento não é entregue.
  */
-function streamPayload(type: string | undefined, row: Record<string, unknown>) {
-  if (type === 'rait.batch.changed')
-    return raitStreamPayload(type, 'batch', row.id, row.version, {
+function streamPayload(event: { type?: string }, row: Record<string, unknown>) {
+  if (event.type === 'rait.batch.changed')
+    return raitStreamPayload(event.type, 'batch', row.id, row.version, {
       batchId: row.id,
       state: row.state,
     });
   // Uma atribuição não tem versão própria: a troca cria uma linha nova.
-  if (type === 'rait.assignment.changed')
-    return raitStreamPayload(type, 'assignment', row.id, 1, {
+  if (event.type === 'rait.assignment.changed')
+    return raitStreamPayload(event.type, 'assignment', row.id, 1, {
       caseId: row.case_id,
       assignmentId: row.id,
       memberId: row.member_id,
@@ -1543,7 +1543,7 @@ export class RaitWorklistCommandService {
           type,
           entity,
           String(data.id),
-          JSON.stringify(streamPayload(type, data) ?? event),
+          JSON.stringify(streamPayload(event, data) ?? event),
           `${input.headers['Idempotency-Key']}:${type}`,
         ],
       );
