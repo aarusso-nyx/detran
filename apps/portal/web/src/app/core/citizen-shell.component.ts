@@ -33,6 +33,9 @@ interface FooterLink extends ShellLink {
 
 @Component({
   selector: 'portal-citizen-shell',
+  // Escopo visual TYX Portal (ADR-0066) no próprio host, para não alterar a grade de :host.
+  // A identidade do órgão prevalece: a ponte TYX usa as cores do órgão no cabeçalho.
+  host: { class: 'tyx tyx-bridge', 'data-app': 'portal' },
   imports: [
     RouterLink,
     RouterLinkActive,
