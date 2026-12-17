@@ -212,14 +212,14 @@ async function inventory(): Promise<string[]> {
   const files = JSON.parse(encoded) as unknown;
   if (
     !Array.isArray(files) ||
-    files.length !== 64 ||
+    files.length !== 66 ||
     files.some(
       (file) =>
         typeof file !== 'string' || !/^[0-9][0-9A-Za-z-]*\.sql$/u.test(file),
     ) ||
     new Set(files).size !== files.length
   )
-    throw new Error('The closed 64-DDL inventory is incomplete');
+    throw new Error('The closed 66-DDL inventory is incomplete');
   return files;
 }
 
@@ -644,11 +644,11 @@ describe('CTG-0001-C4-OD V3 pre-SQL static apply contract', () => {
     expect(source).toContain('--single-transaction');
     expect(source).toContain('pg_advisory_xact_lock(7007, 1)');
     const listed = await inventory();
-    expect(new Set(listed).size).toBe(64);
+    expect(new Set(listed).size).toBe(66);
     const directory = await isolatedCopy(true);
     try {
       const copied = await readdir(join(directory, 'ddl'));
-      expect(copied.length).toBe(68);
+      expect(copied.length).toBe(70);
       expect(
         copied.filter((name) => name === '20-rls-policies.sql'),
       ).toHaveLength(1);
@@ -687,7 +687,7 @@ describe('CTG-0001-C4-OD V3 pre-SQL static apply contract', () => {
       const files = argv
         .filter((arg) => arg.endsWith('.sql'))
         .map((arg) => arg.split('/').at(-1));
-      expect(files).toHaveLength(69);
+      expect(files).toHaveLength(71);
       expect(
         files.filter((name) => name === '21-ops-provisioning.sql'),
       ).toHaveLength(2);

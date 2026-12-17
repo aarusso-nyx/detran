@@ -1,8 +1,8 @@
 # Orquestra `stynx-3x` — adoção do STYNX 3.2.0
 
 **Autoridade:** Architect. **Estado:** aprovado pelo Owner em 2026-12-16 ("plano aceito. Prossiga"),
-com Q1–Q7 nas recomendações da §6; execução iniciada na mesma data. Em 2026-12-17, S0–S10 estão em
-`main`, o S11 (outbox) espera merge, e S12 e S13 ficaram fora por Q5 e Q6. Resultado:
+com Q1–Q7 nas recomendações da §6; execução iniciada na mesma data. Concluída em 2026-12-17: S0–S11 em
+`main`, S12 e S13 fora por Q5 e Q6. Resultado:
 [relatório de adoção](../../stynx-3x/adoption-report.md). As tabelas abaixo são o plano original.
 **Precede:** as absorções do TEAT, do PECAM e do mock Renainf
 ([plano de convergência](../../convergence-teat-mobile-pecam-plan.md), §4.5 e onda W0). A tela
@@ -121,6 +121,8 @@ Gates: `pnpm check`, `pnpm ci:backend-kernel:local`, `pnpm test:invariants`, CI.
   destinos nomeados (UPS-OBX-11), armazenamento do consumidor e o verificador de storage; tratamento
   de `RETIRED`. O adapter SENATRAN continua o único caminho para a base nacional (ADR-0003).
   Migração dos registros pendentes sem apagar histórico. Fecha o lado detran do #320.
+  Entregue pela [ADR-0073](../../adr/ADR-0073-national-transmissions-on-stynx-outbox.md): RENACH e
+  RENAEST migrados. SEFAZ não tinha transmissão a migrar, porque o backend só consulta pagamento.
 
 ### Onda 4 — capacidades com dependência externa (condicionais)
 

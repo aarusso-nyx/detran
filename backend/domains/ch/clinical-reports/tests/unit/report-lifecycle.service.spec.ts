@@ -30,13 +30,19 @@ function subject(
       work({ query }),
   };
   const context = { snapshot: () => ({ actorId }) };
+  const transmissions = {
+    append: vi.fn(async () => ({ id: 'event-1' })),
+    retry: vi.fn(),
+  };
   return {
     service: new ReportLifecycleService(
       repository as never,
       context as never,
       signing as never,
+      transmissions,
     ),
     signing,
+    transmissions,
   };
 }
 
@@ -146,7 +152,7 @@ describe('ReportLifecycleService', () => {
         contentSha256: request.contentSha256,
       })),
     };
-    const { service } = subject(query, signing);
+    const { service, transmissions } = subject(query, signing);
 
     await service.create({
       encounterId: 'encounter-1',
@@ -168,12 +174,20 @@ describe('ReportLifecycleService', () => {
         receipt.certificateValidationStatus,
       ]),
     );
-    expect(query.mock.calls[3]?.[0]).toContain('integration.outbox');
-    expect(query.mock.calls[3]?.[1]).toEqual(['report-1', 'MEDICAL']);
+    expect(transmissions.append).toHaveBeenCalledExactlyOnceWith(
+      { query },
+      {
+        topic: 'ch.renach.exam-result',
+        aggregateType: 'ch.report',
+        aggregateId: 'report-1',
+        payload: { reportId: 'report-1', kind: 'MEDICAL' },
+        idempotencyKey: 'ch.report:report-1',
+      },
+    );
     // Hotfix B9: a linha do atendimento é travada antes do recálculo.
-    expect(query.mock.calls[4]?.[0]).toContain('for no key update');
-    expect(query.mock.calls[4]?.[1]).toEqual(['encounter-1']);
-    const statusSql = query.mock.calls[5]?.[0] as string;
+    expect(query.mock.calls[3]?.[0]).toContain('for no key update');
+    expect(query.mock.calls[3]?.[1]).toEqual(['encounter-1']);
+    const statusSql = query.mock.calls[4]?.[0] as string;
     expect(statusSql).toContain('not exists');
     expect(statusSql).toContain("else 'READY_FOR_SIGNATURE'");
     expect(statusSql).not.toContain("set status = 'SIGNED'");
@@ -206,7 +220,8 @@ describe('ReportLifecycleService', () => {
       })),
     };
 
-    await subject(query, signing).service.create({
+    const { service, transmissions } = subject(query, signing);
+    await service.create({
       encounterId: 'encounter-1',
       kind: 'MEDICAL',
       templateVersion: 'v1',
@@ -225,7 +240,10 @@ describe('ReportLifecycleService', () => {
       '2026-10-01',
       'user-1',
     ]);
-    expect(query.mock.calls[4]?.[0]).toContain('integration.outbox');
+    expect(transmissions.append).toHaveBeenCalledExactlyOnceWith(
+      { query },
+      expect.objectContaining({ topic: 'ch.renach.exam-result' }),
+    );
   });
 
   it('AC-PEC-007-2 requires Supervisor and Admin Clínica approvals by distinct actors', async () => {
@@ -315,7 +333,7 @@ describe('ReportLifecycleService', () => {
         contentSha256: source.content_sha256,
       })),
     };
-    const { service } = subject(query, signing);
+    const { service, transmissions } = subject(query, signing);
 
     await expect(service.signAddendum('addendum-1')).resolves.toMatchObject({
       status: 'SIGNED',
@@ -331,12 +349,19 @@ describe('ReportLifecycleService', () => {
       }),
     );
     expect(query.mock.calls[2]?.[0]).toContain('ch.registration_block_notice');
-    expect(query.mock.calls[3]?.[0]).toContain('integration.outbox');
-    expect(query.mock.calls[3]?.[1]).toEqual([
-      'addendum-1',
-      'report-1',
-      'MEDICAL',
-    ]);
-    expect(query.mock.calls[3]?.[0]).toContain('ch.report-addendum:');
+    expect(transmissions.append).toHaveBeenCalledExactlyOnceWith(
+      { query },
+      {
+        topic: 'ch.renach.exam-result',
+        aggregateType: 'ch.report_addendum',
+        aggregateId: 'addendum-1',
+        payload: {
+          reportId: 'report-1',
+          addendumId: 'addendum-1',
+          kind: 'MEDICAL',
+        },
+        idempotencyKey: 'ch.report-addendum:addendum-1',
+      },
+    );
   });
 });

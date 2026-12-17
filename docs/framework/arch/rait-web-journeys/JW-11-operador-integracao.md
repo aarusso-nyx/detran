@@ -2,7 +2,8 @@
 
 Origem: `UC-RAIT-029`, `UC-RAIT-030`, `UC-RAIT-031`, `WF-INF-003` §8, ADR-0003. Rotas
 `/integracoes/*`. O browser nunca fala com RENAINF/RENACH/SNE: tudo passa pelo senatran-adapter e
-pela outbox do kernel (`integration.outbox`).
+pela outbox do kernel (`integration.outbox`). As transmissões RENACH e RENAEST vivem no outbox do
+STYNX e aparecem na mesma lista por `integration.outbox_item` (ADR-0073).
 
 ## Passos
 

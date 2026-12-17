@@ -19,7 +19,10 @@ let projectors: PortalProjectors;
 type BoatEvent = {
   id: string;
   type: 'crash.changed' | 'crash.renaest.changed';
-  domainEvent: 'SINISTRO_FECHADO' | 'SINISTRO_SITUACAO_NACIONAL';
+  domainEvent:
+    | 'SINISTRO_FECHADO'
+    | 'SINISTRO_SITUACAO_NACIONAL'
+    | 'SINISTRO_TRANSMISSAO_PENDENTE';
   schemaVersion?: number;
   occurredAt: string;
   tenantId: string;
@@ -86,6 +89,7 @@ async function asTenant<T>(
 async function insertOutbox(
   event: BoatEvent,
   createdAt = '2026-09-16T12:00:00.000Z',
+  topic: string = event.domainEvent,
 ) {
   await client.query(
     `insert into integration.outbox
@@ -94,7 +98,7 @@ async function insertOutbox(
     [
       event.id,
       event.tenantId,
-      event.domainEvent,
+      topic,
       event.aggregate.kind,
       event.aggregate.id,
       JSON.stringify(event),
@@ -148,6 +152,20 @@ describe('C-2-13 — PortalProjectors e o par canônico', () => {
       [TENANT, [first.id, second.id], aggregateId],
     );
     expect(result.rows[0]).toEqual({ ledger: '1', rows: '0' });
+  });
+
+  it('ADR-0073 projeta a transmissão pendente pelo envelope, já que o item durável vive no outbox do STYNX', async () => {
+    const event: BoatEvent = {
+      ...canonical('SINISTRO_FECHADO'),
+      domainEvent: 'SINISTRO_TRANSMISSAO_PENDENTE',
+    };
+    await insertOutbox(event, undefined, 'crash.changed');
+    await asTenant(TENANT, () => projectors.tick(TENANT));
+    const result = await client.query<{ ledger: string }>(
+      `select count(*)::text as ledger from portal.projection_applied_event where tenant_id = $1 and event_id = $2 and projection = 'crash_view'`,
+      [TENANT, event.id],
+    );
+    expect(result.rows[0]?.ledger).toBe('1');
   });
 
   it('rebuild crash_view e tick reencontram commit tardio por anti-join de ledger', async () => {

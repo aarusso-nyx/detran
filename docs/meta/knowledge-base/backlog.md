@@ -173,11 +173,11 @@ Entradas repetidas referem a frente/DT/OD existente; não gerar outra tarefa par
 
 Resultado e lista completa: [relatório de adoção](../stynx-3x/adoption-report.md).
 
-- [ ] **Outbox (WP-S11):** implementado em branch, pendente de merge e da aprovação do Owner; depois,
-      finalizar a seção do relatório (added 2026-12-17).
-- [ ] **SSE do RAIT por pool:** analista e relator recebem eventos de casos que não são deles
-      (OD-R22-53) (added 2026-12-17).
-- [ ] **Token no SSE do TEAT web:** o `EventSource` nativo não envia o bearer (added 2026-12-17).
+- [x] **Outbox (WP-S11):** aprovado pelo Owner e mesclado com a ADR-0073 (added 2026-12-17).
+- [x] **SSE do RAIT por pool:** analista e relator só recebem eventos de casos que podem abrir
+      (OD-R22-53), #266 (added 2026-12-17).
+- [x] **Token no SSE do TEAT web:** o stream passou ao cliente do STYNX, que envia o bearer, #266
+      (added 2026-12-17).
 
 ## Follow-up R-0033 — sensor browser Portal (2026-10-18)
 

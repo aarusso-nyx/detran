@@ -17,6 +17,7 @@ import {
   summarize,
   type RaceDatabase,
 } from './race-harness.js';
+import { transmissionPort } from './transmission-port.js';
 
 let clone: RaceDatabase;
 let owner: pg.Client;
@@ -73,6 +74,7 @@ function sign(
     new ReportRepository(database as never, requestContext as never),
     requestContext as never,
     { renderAndSign: async () => receipt() } as never,
+    transmissionPort(tenantId),
   ).create({ encounterId, kind, templateVersion: 'race-1' });
 }
 

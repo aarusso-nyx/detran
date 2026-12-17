@@ -336,7 +336,7 @@ describe('CTG-0002 — comandos HTTP BOAT', () => {
   it('dado VALIDADO quando transmit é executado então C-2-04 recusa BOAT.TRANSMIT_NOT_CLOSED e não cria outbox', async () => {
     const before = await client.query<{ count: string }>(
       `select count(*)::text as count
-         from integration.outbox
+         from integration.outbox_item
         where tenant_id = $1 and aggregate_id = $2`,
       [TENANT_ID, BOAT_NOT_CLOSED],
     );
@@ -348,7 +348,7 @@ describe('CTG-0002 — comandos HTTP BOAT', () => {
     expect(response.body.code).toBe('BOAT.TRANSMIT_NOT_CLOSED');
     const after = await client.query<{ count: string }>(
       `select count(*)::text as count
-         from integration.outbox
+         from integration.outbox_item
         where tenant_id = $1 and aggregate_id = $2`,
       [TENANT_ID, BOAT_NOT_CLOSED],
     );

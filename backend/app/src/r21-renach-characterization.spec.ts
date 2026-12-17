@@ -16,30 +16,37 @@ function subject(query: ReturnType<typeof vi.fn>) {
       requestId: 'fixture-request',
     }),
   };
-  return new PecRenachTransmissionService(
-    database as never,
-    context as never,
-    {
-      submitMedicalExam: vi.fn(),
-    } as never,
-  );
+  const outbox = {
+    dispatchTenantEventsDue: vi.fn(async () => []),
+    ackTenantEvent: vi.fn(async () => undefined),
+  };
+  return {
+    service: new PecRenachTransmissionService(
+      database as never,
+      context as never,
+      outbox as never,
+      { protocolOf: () => undefined } as never,
+    ),
+    outbox,
+  };
 }
 
 describe('R-0021 RENACH caracterizado', () => {
-  it('dado trabalho processing com quinze minutos quando claim ocorre então torna-o elegível sob skip locked', async () => {
-    const query = vi.fn().mockResolvedValue({ rows: [] });
+  // A retomada após quinze minutos e o skip locked são do pacote e estão
+  // provados no PostgreSQL em transmission-outbox.integration.spec.ts.
+  it('dado limite acima do teto quando o despacho ocorre então reclama no máximo 25 itens do destino RENACH', async () => {
+    const query = vi.fn();
+    const { service, outbox } = subject(query);
 
-    await expect(subject(query).dispatchDue(99)).resolves.toEqual([]);
-    expect(query.mock.calls[0]?.[0]).toContain(
-      "status = 'processing' and dispatched_at <= now() - interval '15 minutes'",
-    );
-    expect(query.mock.calls[0]?.[0]).toContain('for update skip locked');
-    expect(query.mock.calls[0]?.[1]).toEqual([25]);
+    await expect(service.dispatchDue(99)).resolves.toEqual([]);
+    expect(outbox.dispatchTenantEventsDue).toHaveBeenCalledWith(25, {
+      destination: 'renach',
+    });
   });
 
   it('dado ACK de erro sem mensagem ou status inválido quando recebido então rejeita antes de persistir', async () => {
     const query = vi.fn();
-    const service = subject(query);
+    const { service } = subject(query);
 
     expect(() =>
       service.recordAcknowledgement('fixture-event', Buffer.from('{}'), {
@@ -56,7 +63,7 @@ describe('R-0021 RENACH caracterizado', () => {
     expect(query).not.toHaveBeenCalled();
   });
 
-  it('dado ACK ERROR com mensagem quando recebido então persiste erro e retry de quinze minutos', async () => {
+  it('dado ACK ERROR com mensagem quando recebido então entrega o ERROR ao outbox e guarda a mensagem do provedor', async () => {
     const body = Buffer.from('{"status":"ERROR"}');
     const payloadHash = createHash('sha256').update(body).digest('hex');
     const query = vi
@@ -68,33 +75,28 @@ describe('R-0021 RENACH caracterizado', () => {
         ],
       })
       .mockResolvedValueOnce({
-        rows: [{ id: 'outbox-1', status: 'processing', attempts: 2 }],
+        rows: [{ id: 'outbox-1', status: 'SENT' }],
       })
-      .mockResolvedValueOnce({ rows: [] })
       .mockResolvedValueOnce({ rows: [] })
       .mockResolvedValueOnce({ rows: [] });
 
+    const { service, outbox } = subject(query);
     await expect(
-      subject(query).recordAcknowledgement('fixture-error-event', body, {
+      service.recordAcknowledgement('fixture-error-event', body, {
         idempotencyKey: 'ch.report:fixture-report',
         status: 'ERROR',
         message: 'provider refused fixture',
         providerCode: 'REFUSED',
       }),
     ).resolves.toMatchObject({ status: 'error', duplicate: false });
+    expect(outbox.ackTenantEvent).toHaveBeenCalledExactlyOnceWith({
+      eventId: 'outbox-1',
+      status: 'ERROR',
+      rawBody: body,
+      hmacVerified: true,
+    });
     expect(query.mock.calls[3]?.[1]).toEqual([
       'outbox-1',
-      2,
-      'error',
-      null,
-      'REFUSED',
-      'provider refused fixture',
-      payloadHash,
-    ]);
-    expect(query.mock.calls[4]?.[0]).toContain("interval '15 minutes'");
-    expect(query.mock.calls[4]?.[1]).toEqual([
-      'outbox-1',
-      'error',
       'provider refused fixture',
     ]);
   });
@@ -111,21 +113,24 @@ describe('R-0021 RENACH caracterizado', () => {
         ],
       })
       .mockResolvedValueOnce({
-        rows: [{ id: 'outbox-1', status: 'acked', attempts: 1 }],
+        rows: [{ id: 'outbox-1', status: 'ACKED' }],
       })
-      .mockResolvedValueOnce({ rows: [] })
       .mockResolvedValueOnce({ rows: [] })
       .mockResolvedValueOnce({ rows: [] });
 
+    const { service } = subject(query);
     await expect(
-      subject(query).recordAcknowledgement('fixture-late-event', body, {
+      service.recordAcknowledgement('fixture-late-event', body, {
         idempotencyKey: 'ch.report:fixture-report',
         status: 'ERROR',
         message: 'late provider error',
       }),
     ).resolves.toMatchObject({ status: 'acked' });
-    expect(query.mock.calls[3]?.[1]?.[2]).toBe('acked');
-    expect(query.mock.calls[4]?.[1]?.[1]).toBe('acked');
+    expect(
+      query.mock.calls.some(([statement]) =>
+        String(statement).includes('outbox.event_delivery\n              set'),
+      ),
+    ).toBe(false);
   });
 
   it('dado event_id reutilizado com payload divergente quando ACK chega então conflita sem atualizar efeitos', async () => {
@@ -143,7 +148,7 @@ describe('R-0021 RENACH caracterizado', () => {
       });
 
     await expect(
-      subject(query).recordAcknowledgement(
+      subject(query).service.recordAcknowledgement(
         'fixture-reused-event',
         Buffer.from('{"status":"ACKED"}'),
         { idempotencyKey: 'ch.report:fixture-report', status: 'ACKED' },

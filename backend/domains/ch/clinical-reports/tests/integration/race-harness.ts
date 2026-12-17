@@ -85,6 +85,7 @@ export function deferred(): Deferred {
 }
 
 export interface RaceQueryable {
+  readonly role: 'app';
   query<T extends Record<string, unknown> = Record<string, unknown>>(
     sql: string,
     values?: readonly unknown[],
@@ -114,6 +115,7 @@ export class RaceSession {
 
   get tx(): RaceQueryable {
     return {
+      role: 'app',
       query: (sql, values) =>
         this.client.query(sql, values as unknown[]) as never,
     };
@@ -132,7 +134,8 @@ export class RaceSession {
         try {
           await this.client.query('set local role role_app_backend');
           await this.client.query(
-            `select set_config('app.tenant_id', $1, true),
+            `select set_config('app.role', 'app', true),
+                    set_config('app.tenant_id', $1, true),
                     set_config('app.actor_id', $2, true)`,
             [tenantId, actorId],
           );

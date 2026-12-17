@@ -17,6 +17,7 @@ describe('CTG-0004 — comandos de integração', () => {
       service as never,
       {} as never,
       context as never,
+      {} as never,
     );
     const result = await controller.reconcile({
       system: 'renainf',

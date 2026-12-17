@@ -1,7 +1,15 @@
 // CTG-0004 §7.3 (R-0008, TASK-0009, ADR-0020) — projeção de leitura e
-// comando de `retry` sobre `integration.outbox`.
-import { Injectable } from '@nestjs/common';
-import { DetranError, withTenantContext } from '@detran/shared';
+// comando de `retry` sobre as duas trilhas de saída: `integration.outbox` e as
+// transmissões nacionais no outbox do STYNX (ADR-0073), unidas na leitura por
+// `integration.outbox_item`.
+import { Inject, Injectable } from '@nestjs/common';
+import {
+  DetranError,
+  TRANSMISSION_OUTBOX,
+  TransmissionNotFailedError,
+  withTenantContext,
+  type TransmissionOutbox,
+} from '@detran/shared';
 import { RequestContext } from '@stynx-nyx/core';
 import { Database, type Transaction } from '@stynx-nyx/data';
 
@@ -39,6 +47,8 @@ export class TeatIntegrationsService {
   constructor(
     private readonly database: Database,
     private readonly requestContext: RequestContext,
+    @Inject(TRANSMISSION_OUTBOX)
+    private readonly transmissions: TransmissionOutbox,
   ) {}
 
   async list(params: {
@@ -84,7 +94,7 @@ export class TeatIntegrationsService {
                 dispatched_at::text as dispatched_at,
                 completed_at::text as completed_at,
                 created_at::text as created_at
-           from integration.outbox
+           from integration.outbox_item
            ${where}
           order by created_at desc, id
           limit 200`,
@@ -97,6 +107,8 @@ export class TeatIntegrationsService {
   async retry(
     id: string,
   ): Promise<{ id: string; status: string; attempts: number }> {
+    const transmission = await this.retryTransmission(id);
+    if (transmission) return transmission;
     return withTenantContext(this.database, this.requestContext, async (tx) => {
       const current = await asQueryable(tx).query<{
         id: string;
@@ -107,11 +119,7 @@ export class TeatIntegrationsService {
       ]);
       const row = current.rows[0];
       if (!row || row.status !== 'error')
-        throw new DetranError('TEAT.INTEGRATION_ITEM_NOT_FAILED', {
-          status: 409,
-          context: { outboxId: id, status: row?.status ?? 'unknown' },
-          message: 'Só um item em erro pode ser reenviado.',
-        });
+        throw notFailed(id, row?.status ?? 'unknown');
       const updated = await asQueryable(tx).query<{
         id: string;
         status: string;
@@ -127,6 +135,21 @@ export class TeatIntegrationsService {
     });
   }
 
+  private async retryTransmission(
+    id: string,
+  ): Promise<{ id: string; status: string; attempts: number } | undefined> {
+    try {
+      const item = await this.transmissions.retry(id);
+      return (
+        item && { id: item.id, status: item.status, attempts: item.attempts }
+      );
+    } catch (error) {
+      if (error instanceof TransmissionNotFailedError)
+        throw notFailed(id, error.status);
+      throw error;
+    }
+  }
+
   async health(config: {
     provider: string;
     baseUrl: string;
@@ -137,7 +160,7 @@ export class TeatIntegrationsService {
         count: string;
       }>(
         `select status, count(*)::text as count
-           from integration.outbox
+           from integration.outbox_item
           where status in ('pending','processing','error')
           group by status`,
       );
@@ -156,4 +179,12 @@ export class TeatIntegrationsService {
       };
     });
   }
+}
+
+function notFailed(id: string, status: string): DetranError {
+  return new DetranError('TEAT.INTEGRATION_ITEM_NOT_FAILED', {
+    status: 409,
+    context: { outboxId: id, status },
+    message: 'Só um item em erro pode ser reenviado.',
+  });
 }
