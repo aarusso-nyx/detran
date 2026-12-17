@@ -310,8 +310,14 @@ não expressa.
   lista de campos declarada no driver, absorvendo `integration-tracking.ts` e `redaction.ts`
   do PECAM e `integration_event` do TEAT. Corpo de resposta nunca é gravado inteiro.
 - **Entrega assíncrona.** Operações de escrita disparadas por fato de domínio seguem pelo
-  outbox do kernel (ADR-0012); o worker resolve a rota no momento da entrega, não no momento
-  do enfileiramento, e grava a conexão usada no recibo.
+  outbox do kernel (ADR-0012). O worker resolve a rota na **primeira** tentativa de entrega
+  (não no enfileiramento) e grava a conexão escolhida no item do outbox **antes** de despachar.
+  Toda retentativa do mesmo item reutiliza essa conexão, mesmo que a rota mude no intervalo:
+  uma escrita cujo desfecho é incerto (resposta perdida, timeout após envio) pode já ter sido
+  aceita pelo provedor, e a chave de idempotência não deduplica entre provedores diferentes.
+  Mover um item incerto para outra conexão exige reconciliação explícita (consulta ao
+  provedor original ou decisão registrada), nunca uma retentativa automática. A nova rota
+  vale para itens cuja primeira tentativa ainda não aconteceu.
 
 ### 6. Entrada (webhooks)
 
