@@ -13,8 +13,7 @@ import type {
   TenantResolverContext,
   TokenVerifier,
 } from '@stynx-nyx/contracts';
-import { AsyncLocalStorage } from 'node:async_hooks';
-import { ForbiddenException } from '@nestjs/common';
+import { ForbiddenException, HttpException } from '@nestjs/common';
 import { CognitoTokenVerifier } from '@stynx-nyx/auth';
 import { headerToString } from '@stynx-nyx/contracts';
 import {
@@ -56,6 +55,7 @@ import type { StynxStorageModuleOptions } from '@stynx-nyx/storage';
 
 import {
   DetranError,
+  detranErrorBody,
   isDetranActionAllowed,
   permissionsForRoles,
 } from '@detran/shared';
@@ -476,17 +476,6 @@ export function portalHostOf(
   return withoutPort || undefined;
 }
 
-/**
- * `TenantResolverContext` do STYNX (`{ principal, headerTenantId? }`) não
- * expõe o `Host`: os guards de autenticação do app (`app.module.ts`) executam
- * o guard interno dentro deste escopo, e `DetranTenantResolver.resolve` lê o
- * Host daqui (CTG-0001 §9, "middleware/guard global do app que popula o
- * mesmo contexto").
- */
-export const portalRequestHostStorage = new AsyncLocalStorage<
-  string | undefined
->();
-
 export interface PortalTenantResolutionInput {
   /** `X-Tenant-Id` ou `principal.tenants[0]` (comportamento atual). */
   sessionTenantId?: string;
@@ -509,23 +498,16 @@ export class DetranTenantResolver implements TenantResolver {
     private readonly directory: PortalHostnameDirectory = detranPortalHostnameDirectory,
   ) {}
 
+  /**
+   * R-0022 CTG-0003 R-6: o Host vem de `TenantResolverContext.host` (cabeçalho
+   * cru, preenchido pelo `AuthContextGuard` publicado nos perfis locais),
+   * normalizado pela mesma regra de `portalHostOf`.
+   */
   resolve(context: TenantResolverContext): string {
     return this.resolveTenant({
       sessionTenantId: context.headerTenantId ?? context.principal.tenants[0],
-      host: portalRequestHostStorage.getStore(),
+      host: portalHostOf({ host: context.host }),
     });
-  }
-
-  /**
-   * Tenant pedido EXPLICITAMENTE pela requisição (cabeçalho `X-Tenant-Id`
-   * e/ou Host mapeado com a consulta ao Host ligada), pela mesma regra de
-   * `resolveTenant` — inclusive a exceção na divergência. `undefined` quando
-   * não há cabeçalho nem Host mapeado (hotfix 2026-09-29, §2.8/OD-P30).
-   */
-  requestedTenant(input: PortalTenantResolutionInput): string | undefined {
-    const session = input.sessionTenantId || undefined;
-    if (!session && !this.mappedTenantFor(input.host)) return undefined;
-    return this.resolveTenant(input);
   }
 
   private hostLookupEnabled(): boolean {
@@ -573,57 +555,44 @@ export class DetranTenantResolver implements TenantResolver {
 export const PORTAL_ROUTE_PREFIX = '/v1/portal/';
 
 /**
- * Ator nominal das rotas `@Public()` de `/v1/portal/*` (CTG-0001 §8: "não há
- * actorId em rota pública"). `Database.tx({ role: 'app' })` do STYNX 1.3.1
- * exige `tenantId` E `actorId` no `RequestContext`
- * (`resolveExecutionContext` → `ActorContextMissingError`), logo a leitura
- * pública de `brand_profile`/`service_catalog` precisa de um ator no
- * contexto. UUID nulo (RFC 9562 §5.9) = "nenhum ator": `uuidOrNull` do sink
- * de auditoria o descarta e nenhuma tabela o referencia. Valor sem fonte no
- * contrato — registrado como OD-P27 (relatório de TASK-0004).
+ * Ator nominal das rotas públicas de `/v1/portal/*` (CTG-0001 §8: "não há
+ * actorId em rota pública"). `Database.tx({ role: 'app' })` exige `tenantId`
+ * E `actorId` no `RequestContext`, logo a leitura pública precisa de um ator no
+ * contexto. OD-R22-62 (a) (Owner, AUTHORIZATION.md Adenda B15): UUIDv7 fixo e
+ * documentado — a `@stynx-nyx/tenancy` recusa o UUID nulo em
+ * `publicTenant.actorId`. Preserva OD-P27 ("nenhum ator"): o sink de auditoria
+ * o grava como ator nulo (`auditActorOrNull`) e nenhuma tabela o referencia.
  */
-export const PORTAL_PUBLIC_ACTOR_ID = '00000000-0000-0000-0000-000000000000';
-
-export interface PortalPublicRequestLike {
-  headers: Record<string, unknown>;
-  path?: string;
-  url?: string;
-  originalUrl?: string;
-  tenantId?: string;
-  /** Ator nominal lido pelo `RequestContextInterceptor` do STYNX core. */
-  actor?: { id: string };
-  /** Contexto semeado para rotas públicas do Portal (lido em `app.module.ts`). */
-  portalPublic?: { tenantId: string; actorId: string };
-}
+export const PORTAL_PUBLIC_ACTOR_ID = '01a0f0bb-6b7e-74ab-bd54-f1b2761276a2';
 
 export function isPortalRoutePath(path: string): boolean {
   return path.startsWith(PORTAL_ROUTE_PREFIX);
 }
 
 /**
- * Rotas `@Public()` de `/v1/portal/*` (`GET brand`, `GET services[/{key}]`,
- * CTG-0001 §8/§9): sem sessão, o tenant vem de `X-Tenant-Id` (semeia a
- * sessão, route contract §1.5) e/ou do `Host`, pelas mesmas regras de
- * `DetranTenantResolver`; o resultado fica em `request.tenantId`,
- * `request.actor` (ator nominal) e `request.portalPublic`: o interceptor de
- * tenancy patchado em `app.module.ts` pula a validação de membership do
- * STYNX para essas rotas e o `RequestContextInterceptor` do STYNX core semeia
- * o `RequestContext` a partir de `request.tenantId`/`request.actor.id`.
- * Rotas públicas fora do Portal (webhooks PEC) não mudam.
+ * `resolveHost` de `StynxTenancyModule.forRoot({ publicTenant })` (R-0022
+ * CTG-0003 R-3): tenant das rotas `@PublicTenantRoute()` de `/v1/portal/*` só
+ * pelo Host (OD-S15-01; OD-R22-49) — o cabeçalho `X-Tenant-Id` nunca escolhe o
+ * tenant, só gera conflito na plataforma (traduzido em
+ * `detran-error.filter.ts`, OD-R22-37). Caminho fora do Portal → `undefined`
+ * (a plataforma recusa); Host mapeado com a consulta ligada → tenant do Host;
+ * consulta ligada sem mapeamento → 421 `PORTAL.TENANT_UNRESOLVED`; consulta
+ * desligada no perfil local → `LOCAL_TENANT_ID`; fora disso, o erro de
+ * `DetranTenantResolver.resolveTenant`. Sem estado novo: o diretório continua
+ * carregado só no bootstrap (OD-P22).
  */
-export function seedPortalPublicRequest(
-  request: PortalPublicRequestLike,
+export type PublicTenantHostResolver = (context: {
+  host?: string;
+  path: string;
+}) => string | undefined;
+
+export function detranPortalPublicTenantHost(
   resolver: DetranTenantResolver = new DetranTenantResolver(),
-): void {
-  const path = request.path ?? request.originalUrl ?? request.url ?? '';
-  if (!isPortalRoutePath(path)) return;
-  const tenantId = resolver.resolveTenant({
-    sessionTenantId: headerToString(request.headers['x-tenant-id'])?.trim(),
-    host: portalHostOf(request.headers),
-  });
-  request.tenantId = tenantId;
-  request.actor = { id: PORTAL_PUBLIC_ACTOR_ID };
-  request.portalPublic = { tenantId, actorId: PORTAL_PUBLIC_ACTOR_ID };
+): PublicTenantHostResolver {
+  return ({ host, path }) =>
+    isPortalRoutePath(path)
+      ? resolver.resolveTenant({ host: portalHostOf({ host }) })
+      : undefined;
 }
 
 export class DetranTenantEntitlementPolicy implements TenantEntitlementPolicy {
@@ -708,7 +677,7 @@ export class DetranPersistedAuditSink implements AuditSink {
          )`,
         [
           event.tenantId,
-          uuidOrNull(event.actorId),
+          auditActorOrNull(event.actorId),
           event.actorRole ?? null,
           event.action,
           event.entity,
@@ -720,6 +689,11 @@ export class DetranPersistedAuditSink implements AuditSink {
       );
     });
   }
+}
+
+/** OD-R22-62: o ator nominal das rotas públicas é gravado como ator nulo. */
+function auditActorOrNull(value: string | undefined): string | null {
+  return value === PORTAL_PUBLIC_ACTOR_ID ? null : uuidOrNull(value);
 }
 
 function uuidOrNull(value: string | undefined): string | null {
@@ -847,16 +821,45 @@ export class DetranTenantMembershipVerifier {
 }
 
 /**
- * Rotas públicas do portal (`seedPortalPublicRequest`): tenant resolvido pelo
- * Host/X-Tenant-Id e ator nominal (OD-P27), sem _membership_ por desenho; a
- * tenancy também não é chamada para elas (`bypassTenancyForPortalPublicRequests` em `app.module.ts`).
+ * Rota `@PublicTenantRoute()`: o guard de autenticação do STYNX lê o metadado
+ * `STYNX_PUBLIC_TENANT_ROUTE` do handler/classe e marca
+ * `request.publicTenantRoute = true` antes dos demais guards.
  */
-function isPortalPublicRequest(request: unknown): boolean {
+function isPublicTenantRouteRequest(request: unknown): boolean {
   return (
     typeof request === 'object' &&
     request !== null &&
-    (request as { portalPublic?: unknown }).portalPublic !== undefined
+    (request as { publicTenantRoute?: unknown }).publicTenantRoute === true
   );
+}
+
+/**
+ * Chave da janela em rota pública, no formato do `RateLimitGuard`, só com o
+ * tenant do Host e o principal verificado (gravado pelo guard de autenticação).
+ */
+function publicRouteBucketKey(
+  context: RateLimitDecisionContext,
+  hostTenantId: string,
+): string {
+  const { bucket, scope } = context;
+  const request = context.request as {
+    ip?: string;
+    method?: string;
+    path?: string;
+    originalUrl?: string;
+    url?: string;
+    principal?: { id?: string };
+  };
+  if (bucket === 'ip') return `${scope}:ip:${request.ip ?? 'unknown'}`;
+  if (bucket === 'tenant') return `${scope}:tenant:${hostTenantId}`;
+  if (bucket === 'user')
+    return `${scope}:user:${request.principal?.id ?? 'anonymous'}`;
+  const path = request.path ?? request.originalUrl ?? request.url ?? '/';
+  return `${scope}:route:${hostTenantId}:${request.method ?? 'GET'}:${path.split('?', 1)[0]}`;
+}
+
+function missingPipelineContext(): Error {
+  return new Error('DETRAN durable pipeline requires tenant and actor context');
 }
 
 export class DetranPersistentPipelineStore
@@ -868,7 +871,10 @@ export class DetranPersistentPipelineStore
   private readonly rateLimit: PgRateLimitStore;
   private readonly membership: DetranTenantMembershipVerifier;
 
-  constructor(executor: DetranPipelineSqlExecutor) {
+  constructor(
+    executor: DetranPipelineSqlExecutor,
+    private readonly publicTenantHost: PublicTenantHostResolver = detranPortalPublicTenantHost(),
+  ) {
     this.idempotency = new PgIdempotencyStore({ executor });
     this.rateLimit = new PgRateLimitStore({ executor });
     this.membership = new DetranTenantMembershipVerifier(executor);
@@ -908,7 +914,19 @@ export class DetranPersistentPipelineStore
   }
 
   consume(context: RateLimitDecisionContext): Promise<RateLimitDecision> {
-    return this.runBound(context, () => this.rateLimit.consume(context));
+    // OD-R22-63: a janela é contada no tenant efetivo do escopo (o do Host,
+    // com o ator nominal, em rota `@PublicTenantRoute`). A chave da janela é
+    // refeita junto: a do guard vem do JWT não verificado, e um `tenant_id`
+    // forjado por requisição abriria uma janela nova a cada vez.
+    return this.runBound(context, (scope) =>
+      this.rateLimit.consume({
+        ...context,
+        ...scope,
+        ...(scope.tenantId
+          ? { bucketKey: publicRouteBucketKey(context, scope.tenantId) }
+          : {}),
+      }),
+    );
   }
 
   /**
@@ -921,7 +939,7 @@ export class DetranPersistentPipelineStore
     context: Pick<IdempotencyDecisionContext, 'tenantId' | 'userId'> & {
       request?: unknown;
     },
-    work: () => Promise<T>,
+    work: (scope: { tenantId?: string; userId?: string }) => Promise<T>,
   ): Promise<T> {
     if (!this.requestContext || !this.requestContextMutator) {
       throw new Error('DETRAN pipeline request context is not bound');
@@ -931,16 +949,33 @@ export class DetranPersistentPipelineStore
       : undefined;
     // STYNX initializes request metadata before guards, without tenant identity.
     // Only a complete identity can authorize persistence in the active context.
-    if (active?.tenantId && active.actorId) return work();
-    const { tenantId, userId } = context;
-    if (!tenantId || !userId) {
-      throw new Error(
-        'DETRAN durable pipeline requires tenant and actor context',
+    if (active?.tenantId && active.actorId) return work({});
+    const mutator = this.requestContextMutator;
+    // OD-R22-63: rota `@PublicTenantRoute` antes da tenancy → tenant pelo Host,
+    // com o mesmo `resolveHost` da composição `publicTenant`, e ator nominal,
+    // sem _membership_ (rota pública por desenho). O tenant e o usuário da
+    // decisão são ignorados: o `RateLimitGuard` os lê do JWT sem verificá-lo
+    // quando o guard de autenticação recusou a credencial.
+    if (isPublicTenantRouteRequest(context.request)) {
+      return this.publicTenantOf(context.request).then((hostTenantId) =>
+        mutator.runWithRequestContext(
+          {
+            requestId: active?.requestId ?? generateRequestId(),
+            tenantId: hostTenantId,
+            actorId: PORTAL_PUBLIC_ACTOR_ID,
+            startedAt: active?.startedAt ?? new Date(),
+          },
+          () =>
+            work({ tenantId: hostTenantId, userId: PORTAL_PUBLIC_ACTOR_ID }),
+        ),
       );
     }
-    const portalPublic = isPortalPublicRequest(context.request);
+    const { tenantId, userId } = context;
+    if (!tenantId || !userId) throw missingPipelineContext();
+    // Adenda B15 (ii) / hotfix B6: demais casos só gravam no tenant pedido
+    // depois de confirmar a _membership_ ativa do ator nele.
     return Promise.resolve(
-      this.requestContextMutator.runWithRequestContext(
+      mutator.runWithRequestContext(
         {
           requestId: active?.requestId ?? generateRequestId(),
           tenantId,
@@ -948,12 +983,36 @@ export class DetranPersistentPipelineStore
           startedAt: active?.startedAt ?? new Date(),
         },
         async () => {
-          if (!portalPublic)
-            await this.membership.assertActiveMember(tenantId, userId);
-          return work();
+          await this.membership.assertActiveMember(tenantId, userId);
+          return work({});
         },
       ),
     );
+  }
+
+  /**
+   * O `RateLimitGuard` troca por 503 todo erro do store que não seja
+   * `HttpException`; a recusa DETRAN do Host (421 `PORTAL.TENANT_UNRESOLVED`)
+   * sai como `HttpException` para manter o código do contrato.
+   */
+  private async publicTenantOf(request: unknown): Promise<string> {
+    const { headers, originalUrl, url } = (request ?? {}) as {
+      headers?: Record<string, unknown>;
+      originalUrl?: string;
+      url?: string;
+    };
+    const host = headerToString(headers?.['host']);
+    const path = (originalUrl ?? url ?? '/').split('?', 1)[0] || '/';
+    let tenantId: string | undefined;
+    try {
+      tenantId = this.publicTenantHost({ ...(host ? { host } : {}), path });
+    } catch (error) {
+      if (error instanceof DetranError)
+        throw new HttpException(detranErrorBody(error), error.status);
+      throw error;
+    }
+    if (!tenantId) throw missingPipelineContext();
+    return tenantId;
   }
 }
 

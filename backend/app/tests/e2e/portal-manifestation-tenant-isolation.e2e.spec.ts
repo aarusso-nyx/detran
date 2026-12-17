@@ -27,7 +27,8 @@ import {
  * principal recusado como cidadão identificado — gravando em B um
  * `portal.subject` com o `cpf_hash` do cidadão de A e a manifestação ligada a
  * ele (`anonymous:false`). Regressão: nunca identificado fora do tenant de
- * membership.
+ * membership. Com a tenancy pública do STYNX (WP-S9) o cabeçalho deixou de
+ * escolher o tenant: divergente do Host é 403, e nada é gravado em B.
  *
  * Tenant B = o tenant B de `tools/check-rls-smoke.ts`, criado como owner com
  * `on conflict do nothing` e mantido (o `@Audit` grava `audit.events` em B,
@@ -159,7 +160,7 @@ afterAll(async () => {
 });
 
 describe('Hotfix — isolamento de tenant na manifestação oportunista (§2.8)', () => {
-  it('dado cidadão CIDADAO com membership só no tenant local quando POST manifestations com X-Tenant-Id do tenant B então 201 anônima (OD-P30: nunca 401/403) e nenhum sujeito do cidadão gravado em B', async () => {
+  it('dado cidadão CIDADAO com membership só no tenant local quando POST manifestations com X-Tenant-Id do tenant B então 403 PORTAL.SESSION_TENANT_MISMATCH (OD-R22-37/49) e nem manifestação nem sujeito do cidadão gravados em B', async () => {
     setCitizen(citizen);
     // pré-condição: a mesma credencial é recusada em B numa rota autenticada
     const me = await api()
@@ -167,22 +168,24 @@ describe('Hotfix — isolamento de tenant na manifestação oportunista (§2.8)'
       .set(headers({ 'x-tenant-id': TENANT_B }));
     expect(me.status, JSON.stringify(me.body)).toBe(403);
 
+    const manifestationsInB = async () => {
+      await asOwnerIn(TENANT_B);
+      return (
+        await client.query<{ count: string }>(
+          `select count(*)::text as count from portal.manifestation where tenant_id = $1`,
+          [TENANT_B],
+        )
+      ).rows[0]?.count;
+    };
+    const before = await manifestationsInB();
     const response = await manifest(
       TENANT_B,
       { kind: 'reclamacao', text: 'cruzamento de tenant (hotfix)' },
       { 'x-tenant-id': TENANT_B },
     );
-    expect(response.status, JSON.stringify(response.body)).toBe(201);
-    expect(response.body.anonymous, JSON.stringify(response.body)).toBe(true);
-    const row = await manifestationRow(
-      TENANT_B,
-      response.body.manifestationId as string,
-    );
-    expect(row).toMatchObject({
-      tenant_id: TENANT_B,
-      anonymous: true,
-      subject_id: null,
-    });
+    expect(response.status, JSON.stringify(response.body)).toBe(403);
+    expect(response.body.code).toBe('PORTAL.SESSION_TENANT_MISMATCH');
+    expect(await manifestationsInB()).toBe(before);
     if (!preexistingSubject[TENANT_B]) {
       expect(await subjectIdsOf(TENANT_B, cpfHash(citizen.cpf))).toEqual([]);
     }

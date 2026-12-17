@@ -39,3 +39,11 @@ export const Action = (name: string): MethodDecorator => {
 /** Public routes require their own authentication control (for example HMAC or mTLS). */
 export const Public = (): MethodDecorator & ClassDecorator =>
   SetMetadata(DETRAN_PUBLIC_METADATA_KEY, true);
+
+/**
+ * Tenancy pública do STYNX: o tenant vem só do Host (`publicTenant` do
+ * `AppModule`) e, com `optionalAuth`, um Bearer válido identifica o principal.
+ * Vai junto do `@Public()` DETRAN, que os verificadores leem. Reexportado para
+ * os pacotes do Portal não dependerem de `@stynx-nyx/auth` no manifesto gerado.
+ */
+export { PublicTenantRoute } from '@stynx-nyx/auth';
