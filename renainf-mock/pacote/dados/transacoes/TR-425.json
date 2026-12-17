@@ -1,0 +1,1494 @@
+{
+ "tipo": "TR",
+ "codigo": "425",
+ "titulo": "Transação 425 – Indica Infração Auto Suspensiva RENACH",
+ "pagina_inicial": 122,
+ "secoes": [
+  {
+   "titulo": "Objetivo",
+   "pagina": 122,
+   "itens": [
+    {
+     "texto": "Permitir que os órgãos autuadores mantenham bloqueios de suspensão noRENACH, oriundos de infrações auto suspensivas, utilizando o RENAINF como entrada.",
+     "pagina": 122,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR425-OBJ-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Fluxo de dados",
+   "pagina": 122,
+   "itens": [
+    {
+     "texto": "Para indicar uma infração auto suspensiva no RENACH, a UF origem da transação enviará um EV01 para o RENAINF que validará os dados.",
+     "pagina": 122,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR425-FLX-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Lay-outs",
+   "pagina": 122,
+   "itens": [
+    {
+     "subtitulo": "Envio 425 (EV01)",
+     "pagina": 122
+    },
+    {
+     "texto": "Observações:",
+     "pagina": 123,
+     "nivel_x": 31,
+     "marcador": false
+    },
+    {
+     "texto": "1. Tipo de chave:",
+     "pagina": 123,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR425-NLAY-01"
+    },
+    {
+     "texto": "• 2 – Número de registro - será sempre 2, infração só se aplica a condutor",
+     "pagina": 123,
+     "nivel_x": 55,
+     "marcador": true,
+     "id": "TR425-NLAY-02"
+    },
+    {
+     "texto": "2. Tipo-Atualização",
+     "pagina": 123,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR425-NLAY-03"
+    },
+    {
+     "texto": "• I - Inclusão, S - Substituição, E - Exclusão",
+     "pagina": 123,
+     "nivel_x": 55,
+     "marcador": true,
+     "id": "TR425-NLAY-04"
+    },
+    {
+     "texto": "3. UF-Detran-Bloqueio/RENAJUD",
+     "pagina": 123,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR425-NLAY-05"
+    },
+    {
+     "texto": "• sempre OA",
+     "pagina": 123,
+     "nivel_x": 55,
+     "marcador": true,
+     "id": "TR425-NLAY-06"
+    },
+    {
+     "texto": "4. Motivo de bloqueio",
+     "pagina": 123,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR425-NLAY-07"
+    },
+    {
+     "texto": "• sempre 2 - Suspensão do Direito de Dirigir",
+     "pagina": 123,
+     "nivel_x": 55,
+     "marcador": true,
+     "id": "TR425-NLAY-08"
+    },
+    {
+     "texto": "5. Código do órgão responsável pelo bloqueio",
+     "pagina": 123,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR425-NLAY-09"
+    },
+    {
+     "texto": "• sempre será 91",
+     "pagina": 123,
+     "nivel_x": 55,
+     "marcador": true,
+     "id": "TR425-NLAY-10"
+    },
+    {
+     "texto": "6. Tipo decisão bloqueio",
+     "pagina": 123,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR425-NLAY-11"
+    },
+    {
+     "texto": "• 2 (Decisão administrativa)",
+     "pagina": 123,
+     "nivel_x": 55,
+     "marcador": true,
+     "id": "TR425-NLAY-12"
+    },
+    {
+     "texto": "7. Recolhimento CNH",
+     "pagina": 123,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR425-NLAY-13"
+    },
+    {
+     "texto": "• 1 - Sim",
+     "pagina": 123,
+     "nivel_x": 55,
+     "marcador": true,
+     "id": "TR425-NLAY-14"
+    },
+    {
+     "texto": "• 2 - Não",
+     "pagina": 123,
+     "nivel_x": 55,
+     "marcador": true,
+     "id": "TR425-NLAY-15"
+    },
+    {
+     "texto": "8. UF Detran liberação bloqueio",
+     "pagina": 123,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR425-NLAY-16"
+    },
+    {
+     "texto": "• sempre OA",
+     "pagina": 123,
+     "nivel_x": 55,
+     "marcador": true,
+     "id": "TR425-NLAY-17"
+    },
+    {
+     "texto": "9. Motivo liberação bloqueio",
+     "pagina": 123,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR425-NLAY-18"
+    },
+    {
+     "texto": "• 1 – PENA CUMPRIDA, 2 – PENA ANULADA, 4 – LIBERADO COM RESTRIÇÃO JUDICIAL, 5 – DETERMINAÇÃO JUDICIAL, 7 – ERRO LANÇAMENTO",
+     "pagina": 123,
+     "nivel_x": 55,
+     "marcador": true,
+     "id": "TR425-NLAY-19"
+    },
+    {
+     "texto": "10. Código órgão responsável liberação bloqueio",
+     "pagina": 123,
+     "nivel_x": 25,
+     "marcador": true,
+     "id": "TR425-NLAY-20"
+    },
+    {
+     "texto": "• sempre 91",
+     "pagina": 123,
+     "nivel_x": 55,
+     "marcador": true,
+     "id": "TR425-NLAY-21"
+    },
+    {
+     "texto": "11. Tipo Prazo",
+     "pagina": 123,
+     "nivel_x": 25,
+     "marcador": true,
+     "id": "TR425-NLAY-22"
+    },
+    {
+     "texto": "• 1 – Dias, 2 – Meses e 3 – Anos",
+     "pagina": 123,
+     "nivel_x": 55,
+     "marcador": true,
+     "id": "TR425-NLAY-23"
+    },
+    {
+     "texto": "12. Tipo Prazo Total",
+     "pagina": 123,
+     "nivel_x": 25,
+     "marcador": true,
+     "id": "TR425-NLAY-24"
+    },
+    {
+     "texto": "• 1 – Dias, 2 – Meses e 3 – Anos",
+     "pagina": 123,
+     "nivel_x": 55,
+     "marcador": true,
+     "id": "TR425-NLAY-25"
+    },
+    {
+     "texto": "13. Requisitos de liberação",
+     "pagina": 123,
+     "nivel_x": 25,
+     "marcador": true,
+     "id": "TR425-NLAY-26"
+    },
+    {
+     "texto": "• quando for Curso informar C + código do curso para Exame informar E + Código Exame.",
+     "pagina": 123,
+     "nivel_x": 55,
+     "marcador": true,
+     "id": "TR425-NLAY-27"
+    },
+    {
+     "texto": "14. Documento Gerador Bloqueio",
+     "pagina": 123,
+     "nivel_x": 25,
+     "marcador": true,
+     "id": "TR425-NLAY-28"
+    },
+    {
+     "texto": "• Primeiro caractere diferente de branco.",
+     "pagina": 123,
+     "nivel_x": 55,
+     "marcador": true,
+     "id": "TR425-NLAY-29"
+    },
+    {
+     "texto": "• Não ter mais de um branco consecutivo intermediário.",
+     "pagina": 123,
+     "nivel_x": 55,
+     "marcador": true,
+     "id": "TR425-NLAY-30"
+    },
+    {
+     "texto": "15. Doc.Gerador Liberação Bloqueio",
+     "pagina": 123,
+     "nivel_x": 25,
+     "marcador": true,
+     "id": "TR425-NLAY-31"
+    },
+    {
+     "texto": "• Primeiro caractere diferente de branco.",
+     "pagina": 123,
+     "nivel_x": 55,
+     "marcador": true,
+     "id": "TR425-NLAY-32"
+    },
+    {
+     "texto": "• Não ter mais de um branco consecutivo intermediário.",
+     "pagina": 124,
+     "nivel_x": 55,
+     "marcador": true,
+     "id": "TR425-NLAY-33"
+    },
+    {
+     "texto": "16. Data Início Penalidade Bloqueios",
+     "pagina": 124,
+     "nivel_x": 25,
+     "marcador": true,
+     "id": "TR425-NLAY-34"
+    },
+    {
+     "texto": "• Formato AAAAMMDD.",
+     "pagina": 124,
+     "nivel_x": 55,
+     "marcador": true,
+     "id": "TR425-NLAY-35"
+    },
+    {
+     "texto": "• Se não estiver em cumprimento de penalidade, deverá estar preenchido com noves (indeterminado). Estando em cumprimento de penalidade informar a data de início de cumprimento, referentes aos Bloqueios existentes.",
+     "pagina": 124,
+     "nivel_x": 55,
+     "marcador": true,
+     "id": "TR425-NLAY-36"
+    },
+    {
+     "texto": "• Data-Início-Penalidade-Bloqueios (DIPB): se informada data calendário, não poderá ser superior a data da Transação.",
+     "pagina": 124,
+     "nivel_x": 55,
+     "marcador": true,
+     "id": "TR425-NLAY-37"
+    },
+    {
+     "texto": "• Se estiver apenas sendo informada ou alterada Data-Inicio-Penalidade-Bloqueios (DIPB), informar na transação, além da Parte-Fixa da Identificação do Condutor/Candidato e do Tipo-Evento, somente os atributos: Tipo- Atualização, UF-Detran-Bloqueio e Data-Inicio-Penalidade-Bloqueios. Todos os demais atributos do Bloqueio deverão estar preenchidos com zeros.",
+     "pagina": 124,
+     "nivel_x": 55,
+     "marcador": true,
+     "id": "TR425-NLAY-38"
+    },
+    {
+     "texto": "• Se estiver sendo informada ou alterada Data-Inicio-Penalidade-Bloqueios (DIPB), e também se substituindo atributos de um Bloqueio os atributos deverão estar de acordo com as regras de preenchimento da DIPB e da Substituição de atributos do Bloqueio.",
+     "pagina": 124,
+     "nivel_x": 55,
+     "marcador": true,
+     "id": "TR425-NLAY-39"
+    },
+    {
+     "subtitulo": "Retorno 425 (RT01)",
+     "pagina": 124
+    }
+   ]
+  },
+  {
+   "titulo": "Códigos de retorno de execução - 425",
+   "pagina": 124,
+   "itens": []
+  },
+  {
+   "titulo": "Códigos de retorno RENAINF",
+   "pagina": 124,
+   "itens": [
+    {
+     "tabela": {
+      "cabecalho": [
+       "Código",
+       "Mensagem",
+       "Obs"
+      ],
+      "linhas": [
+       [
+        "000",
+        "Transação ou atualização efetuada",
+        "",
+        124
+       ],
+       [
+        "002",
+        "Erro de negócio RENACH",
+        "",
+        124
+       ],
+       [
+        "151",
+        "Órgão autuador inválido/não informado",
+        "",
+        124
+       ],
+       [
+        "152",
+        "Órgão autuador não cadastrado",
+        "",
+        124
+       ],
+       [
+        "154",
+        "Código de infração inválido/não informado",
+        "",
+        124
+       ],
+       [
+        "157",
+        "UF origem da transação diferente da UF do órgão autuador",
+        "",
+        124
+       ],
+       [
+        "180",
+        "Infração não cadastrada",
+        "",
+        124
+       ],
+       [
+        "255",
+        "Código RENAINF inválido/não informado",
+        "",
+        124
+       ],
+       [
+        "282",
+        "Registro de infrator para infração sem notificação da penalidade",
+        "",
+        124
+       ]
+      ],
+      "pagina": 124,
+      "subtitulo": null
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Códigos de retorno RENACH",
+   "pagina": 124,
+   "itens": [
+    {
+     "tabela": {
+      "cabecalho": [
+       "Código",
+       "Mensagem",
+       "Obs"
+      ],
+      "linhas": [
+       [
+        "000",
+        "Transação ou atualização efetuada",
+        "",
+        124
+       ],
+       [
+        "002",
+        "Campos Obrigatórios Ausentes.",
+        "",
+        124
+       ],
+       [
+        "016",
+        "Inexistência de Número de Registro na Base.",
+        "",
+        124
+       ],
+       [
+        "042",
+        "Liberação já Registrada – Confirme Alteração de Dados.",
+        "",
+        124
+       ],
+       [
+        "226",
+        "Liberação de Bloqueio não permitida.",
+        "",
+        125
+       ],
+       [
+        "376",
+        "Tipo de Evento Inválido ou Ausente.",
+        "",
+        125
+       ],
+       [
+        "377",
+        "Tipo Atualização Evento Inválido ou Ausente.",
+        "",
+        125
+       ],
+       [
+        "378",
+        "Novo Bloqueio Incompatível com Bloqueio Registrado na BCA.",
+        "",
+        125
+       ],
+       [
+        "395",
+        "Evento Já Registrado no Prontuário do Condutor/Candidato.",
+        "",
+        125
+       ],
+       [
+        "403",
+        "Evento Não Cadastrado no Prontuário do Condutor/Candidato.",
+        "",
+        125
+       ],
+       [
+        "404",
+        "Dados não Divergem dos Cadastrados na BINCO/BCA.",
+        "",
+        125
+       ],
+       [
+        "405",
+        "Atributos Divergentes dos Cadastrados na BINCO/BCA.",
+        "",
+        125
+       ],
+       [
+        "406",
+        "Evento Rejeitado – Evento é Pré-Requisito Para CNH Autorizada/Emitida.",
+        "",
+        125
+       ],
+       [
+        "424",
+        "Código Órgão Responsável Fora da Tabela ou Ausente.",
+        "",
+        125
+       ],
+       [
+        "426",
+        "Código Órgão Autuador Fora da Tabela ou Ausente.",
+        "",
+        125
+       ],
+       [
+        "428",
+        "Data Bloqueio Inválida ou Ausente.",
+        "",
+        125
+       ],
+       [
+        "429",
+        "Motivo de Bloqueio Fora da Tabela ou Ausente.",
+        "",
+        125
+       ],
+       [
+        "430",
+        "Número(s) RENAINF ausente",
+        "",
+        125
+       ],
+       [
+        "431",
+        "Tipo Decisão Bloqueio Fora da Tabela.",
+        "",
+        125
+       ],
+       [
+        "432",
+        "Requisitos Liberação Fora da Tabela.",
+        "",
+        125
+       ],
+       [
+        "433",
+        "Prazo Penalidade Inválido ou Ausente.",
+        "",
+        125
+       ],
+       [
+        "434",
+        "Tipo Prazo Fora da Tabela ou Ausente.",
+        "",
+        125
+       ],
+       [
+        "435",
+        "Data Início Penalidade Bloqueios Inválida.",
+        "",
+        125
+       ],
+       [
+        "438",
+        "Data Liberação Bloqueio Inválida ou Ausente.",
+        "",
+        125
+       ],
+       [
+        "439",
+        "Motivo de Liberação Bloqueio Fora da Tabela ou Ausente.",
+        "",
+        125
+       ],
+       [
+        "440",
+        "Código Órgão Responsável Liberação Bloqueio Fora da Tabela ou Ausente.",
+        "",
+        125
+       ],
+       [
+        "441",
+        "Documento Gerador Liberação Bloqueio Ausente.",
+        "",
+        125
+       ],
+       [
+        "442",
+        "Requisitos de Liberação Não Cumpridos.",
+        "",
+        125
+       ],
+       [
+        "443",
+        "Liberação Bloqueio Rejeitada – Data Atual Menor que a Data Fim Penalidade.",
+        "",
+        125
+       ],
+       [
+        "445",
+        "Motivo de Liberação Inválido Para Bloqueio 2 – Suspensão",
+        "",
+        125
+       ],
+       [
+        "474",
+        "Dados de Liberação inválidos para tipo de atualização informado.",
+        "",
+        125
+       ],
+       [
+        "477",
+        "Recolhimento CNH Fora da Tabela ou Ausente.",
+        "",
+        125
+       ],
+       [
+        "480",
+        "Tipo-Prazo-Total Fora da Tabela ou Ausente.",
+        "",
+        125
+       ],
+       [
+        "481",
+        "Prazo-Penalidade-Total Inválido ou Ausente.",
+        "",
+        125
+       ],
+       [
+        "512",
+        "Data Inicio-Penalidade-Bloqueios com Data Calendário no Prontuário, Confirme.",
+        "",
+        125
+       ],
+       [
+        "513",
+        "Data Inicio-Penalidade-Bloqueios Igual Data Inicio-Penalidade-Bloqueios do Prontuário.",
+        "",
+        125
+       ],
+       [
+        "752",
+        "Número de Registro Inválido.",
+        "",
+        125
+       ],
+       [
+        "890",
+        "Tipo da Chave de Pesquisa Inválido.",
+        "",
+        125
+       ]
+      ],
+      "pagina": 124,
+      "subtitulo": null
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Tabela de Cursos",
+   "pagina": 125,
+   "itens": [
+    {
+     "tabela": {
+      "cabecalho": [
+       "Cód",
+       "Curso"
+      ],
+      "linhas": [
+       [
+        "01",
+        "Cargas Perigosas",
+        125
+       ],
+       [
+        "02",
+        "Transporte De Escolares",
+        125
+       ],
+       [
+        "03",
+        "Transporte Coletivo De Passageiros",
+        125
+       ],
+       [
+        "04",
+        "Capacitação – Transporte Veículos De Emergência",
+        125
+       ],
+       [
+        "07",
+        "Capacitação – Transporte Cargas Indivisível",
+        125
+       ],
+       [
+        "08",
+        "Mototaxista",
+        125
+       ],
+       [
+        "09",
+        "Motofretista",
+        125
+       ],
+       [
+        "11",
+        "Atualização – Transporte Produtos Perigosos",
+        125
+       ],
+       [
+        "12",
+        "Atualização – Transporte Escolar",
+        125
+       ],
+       [
+        "13",
+        "Atualização – Transporte Coletivo Passageiros",
+        125
+       ],
+       [
+        "14",
+        "Atualização – Transporte Veículos De Emergência",
+        125
+       ],
+       [
+        "17",
+        "Atualização – Transporte Cargas Indivisível",
+        125
+       ],
+       [
+        "18",
+        "Atualização Mototaxista",
+        126
+       ],
+       [
+        "19",
+        "Atualização Motofretista",
+        126
+       ],
+       [
+        "20",
+        "Reciclagem Para Infratores",
+        126
+       ],
+       [
+        "30",
+        "Atualização Para Renovação Da CNH",
+        126
+       ],
+       [
+        "31",
+        "Aulas Teóricas – Legislação",
+        126
+       ],
+       [
+        "32",
+        "Aulas Práticas 04 Rodas",
+        126
+       ],
+       [
+        "33",
+        "Aulas Práticas 02 Rodas",
+        126
+       ],
+       [
+        "34",
+        "Curso Simulador de Direção Veicular",
+        126
+       ],
+       [
+        "35",
+        "Curso Preventivo de Reciclagem -",
+        126
+       ]
+      ],
+      "pagina": 125,
+      "subtitulo": null
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Tabela de Exames",
+   "pagina": 126,
+   "itens": [
+    {
+     "tabela": {
+      "cabecalho": [
+       "Cód",
+       "Exame"
+      ],
+      "linhas": [
+       [
+        "01",
+        "Prática De Direção Veicular 2 Rodas",
+        126
+       ],
+       [
+        "02",
+        "Prática De Direção Veicular 4 Rodas",
+        126
+       ],
+       [
+        "03",
+        "Aptidão Física E Mental",
+        126
+       ],
+       [
+        "04",
+        "Avaliação Psicológica",
+        126
+       ],
+       [
+        "05",
+        "Teórico Técnico Formação",
+        126
+       ],
+       [
+        "06",
+        "Teórico Técnico Para Atualização",
+        126
+       ],
+       [
+        "07",
+        "Teórico Técnico Para Reciclagem",
+        126
+       ]
+      ],
+      "pagina": 126,
+      "subtitulo": null
+     }
+    }
+   ]
+  }
+ ],
+ "mensagens": [
+  {
+   "id": "TR425-EV01",
+   "titulo": "Envio 425 (EV01)",
+   "secao": "Lay-outs",
+   "pagina": 122,
+   "campos": [
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 37,
+     "obrigatorio": null,
+     "tabelado": null,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 122
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 1,
+     "obrigatorio": null,
+     "tabelado": null,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-Chave",
+     "obs": "2",
+     "grupo": "Identificação do Condutor/Candidato",
+     "pagina": 122
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 11,
+     "obrigatorio": null,
+     "tabelado": null,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número",
+     "obs": null,
+     "grupo": "Identificação do Condutor/Candidato",
+     "pagina": 122
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 1,
+     "obrigatorio": null,
+     "tabelado": null,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Tipo-Evento",
+     "obs": "B",
+     "grupo": "Identificação do Condutor/Candidato",
+     "pagina": 122
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 1,
+     "obrigatorio": null,
+     "tabelado": null,
+     "formato": "A",
+     "decimais": null,
+     "elemento": "Tipo-Atualização",
+     "obs": "I, S ou E",
+     "grupo": "Identificação do Condutor/Candidato",
+     "pagina": 122
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 2,
+     "obrigatorio": null,
+     "tabelado": null,
+     "formato": "A",
+     "decimais": null,
+     "elemento": "UF-Detran-Bloqueio/RENAJUD",
+     "obs": "OA",
+     "grupo": "Identificação do Condutor/Candidato",
+     "pagina": 122
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 8,
+     "obrigatorio": null,
+     "tabelado": null,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-Inicio-Penalidade-Bloqueios",
+     "obs": null,
+     "grupo": "Identificação do Condutor/Candidato",
+     "pagina": 122
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 1,
+     "obrigatorio": null,
+     "tabelado": null,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Motivo-Bloqueio",
+     "obs": "2",
+     "grupo": "Identificação do Condutor/Candidato",
+     "pagina": 122
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 8,
+     "obrigatorio": null,
+     "tabelado": null,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-Bloqueio",
+     "obs": null,
+     "grupo": "Identificação do Condutor/Candidato",
+     "pagina": 122
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 2,
+     "obrigatorio": null,
+     "tabelado": null,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-Órgão-Resp-Bloqueio.",
+     "obs": "91",
+     "grupo": "Identificação do Condutor/Candidato",
+     "pagina": 122
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 30,
+     "obrigatorio": null,
+     "tabelado": null,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Documento-Gerador-Bloqueio",
+     "obs": null,
+     "grupo": "Identificação do Condutor/Candidato",
+     "pagina": 122
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 120,
+     "obrigatorio": null,
+     "tabelado": null,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-RENAINF",
+     "obs": "Até 5 (concatenados)",
+     "grupo": "Identificação do Condutor/Candidato",
+     "pagina": 122
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 1,
+     "obrigatorio": null,
+     "tabelado": null,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-Decisão-Bloqueio",
+     "obs": "2",
+     "grupo": "Identificação do Condutor/Candidato",
+     "pagina": 122
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 1,
+     "obrigatorio": null,
+     "tabelado": null,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Recolhimento-CNH",
+     "obs": "1,2",
+     "grupo": "Identificação do Condutor/Candidato",
+     "pagina": 122
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 30,
+     "obrigatorio": null,
+     "tabelado": null,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Requisitos-Liberação",
+     "obs": null,
+     "grupo": "Identificação do Condutor/Candidato",
+     "pagina": 122
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 5,
+     "obrigatorio": null,
+     "tabelado": null,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Prazo-Penalidade",
+     "obs": null,
+     "grupo": "Identificação do Condutor/Candidato",
+     "pagina": 122
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 1,
+     "obrigatorio": null,
+     "tabelado": null,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-Prazo",
+     "obs": "1,2 ou 3",
+     "grupo": "Identificação do Condutor/Candidato",
+     "pagina": 122
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 5,
+     "obrigatorio": null,
+     "tabelado": null,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Prazo-Penalidade-Total",
+     "obs": null,
+     "grupo": "Identificação do Condutor/Candidato",
+     "pagina": 122
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 1,
+     "obrigatorio": null,
+     "tabelado": null,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-Prazo-Total",
+     "obs": "1,2 ou 3",
+     "grupo": "Identificação do Condutor/Candidato",
+     "pagina": 122
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 2,
+     "obrigatorio": null,
+     "tabelado": null,
+     "formato": "A",
+     "decimais": null,
+     "elemento": "UF-Detran-Liberação-Bloqueio",
+     "obs": "OA",
+     "grupo": "Identificação do Condutor/Candidato",
+     "pagina": 122
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 8,
+     "obrigatorio": null,
+     "tabelado": null,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-Liberação-Bloqueio",
+     "obs": null,
+     "grupo": "Identificação do Condutor/Candidato",
+     "pagina": 122
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 1,
+     "obrigatorio": null,
+     "tabelado": null,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Motivo-Liberação-Bloqueio",
+     "obs": "1, 2, 4, 5, 7",
+     "grupo": "Identificação do Condutor/Candidato",
+     "pagina": 122
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 2,
+     "obrigatorio": null,
+     "tabelado": null,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-Órgão-Resp-Lib-Bloqueio",
+     "obs": "91",
+     "grupo": "Identificação do Condutor/Candidato",
+     "pagina": 122
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 30,
+     "obrigatorio": null,
+     "tabelado": null,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Doc-Gerador-Liberação-Bloqueio",
+     "obs": null,
+     "grupo": "Identificação do Condutor/Candidato",
+     "pagina": 122
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 6,
+     "obrigatorio": null,
+     "tabelado": null,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-Órgão-Autuador",
+     "obs": null,
+     "grupo": "Identificação do Condutor/Candidato",
+     "pagina": 123
+    }
+   ]
+  },
+  {
+   "id": "TR425-RT01",
+   "titulo": "Retorno 425 (RT01)",
+   "secao": "Lay-outs",
+   "pagina": 124,
+   "campos": [
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 37,
+     "obrigatorio": null,
+     "tabelado": null,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 124
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 3,
+     "obrigatorio": null,
+     "tabelado": null,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução-RENAINF",
+     "obs": null,
+     "grupo": null,
+     "pagina": 124
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 3,
+     "obrigatorio": null,
+     "tabelado": null,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução-RENACH",
+     "obs": null,
+     "grupo": null,
+     "pagina": 124
+    }
+   ]
+  }
+ ],
+ "codigos_retorno": [
+  {
+   "codigo": "000",
+   "mensagem": "Transação ou atualização efetuada",
+   "obs": null,
+   "pagina": 124
+  },
+  {
+   "codigo": "002",
+   "mensagem": "Erro de negócio RENACH",
+   "obs": null,
+   "pagina": 124
+  },
+  {
+   "codigo": "151",
+   "mensagem": "Órgão autuador inválido/não informado",
+   "obs": null,
+   "pagina": 124
+  },
+  {
+   "codigo": "152",
+   "mensagem": "Órgão autuador não cadastrado",
+   "obs": null,
+   "pagina": 124
+  },
+  {
+   "codigo": "154",
+   "mensagem": "Código de infração inválido/não informado",
+   "obs": null,
+   "pagina": 124
+  },
+  {
+   "codigo": "157",
+   "mensagem": "UF origem da transação diferente da UF do órgão autuador",
+   "obs": null,
+   "pagina": 124
+  },
+  {
+   "codigo": "180",
+   "mensagem": "Infração não cadastrada",
+   "obs": null,
+   "pagina": 124
+  },
+  {
+   "codigo": "255",
+   "mensagem": "Código RENAINF inválido/não informado",
+   "obs": null,
+   "pagina": 124
+  },
+  {
+   "codigo": "282",
+   "mensagem": "Registro de infrator para infração sem notificação da penalidade",
+   "obs": null,
+   "pagina": 124
+  },
+  {
+   "codigo": "000",
+   "mensagem": "Transação ou atualização efetuada",
+   "obs": null,
+   "pagina": 124
+  },
+  {
+   "codigo": "002",
+   "mensagem": "Campos Obrigatórios Ausentes.",
+   "obs": null,
+   "pagina": 124
+  },
+  {
+   "codigo": "016",
+   "mensagem": "Inexistência de Número de Registro na Base.",
+   "obs": null,
+   "pagina": 124
+  },
+  {
+   "codigo": "042",
+   "mensagem": "Liberação já Registrada – Confirme Alteração de Dados.",
+   "obs": null,
+   "pagina": 124
+  },
+  {
+   "codigo": "226",
+   "mensagem": "Liberação de Bloqueio não permitida.",
+   "obs": null,
+   "pagina": 125
+  },
+  {
+   "codigo": "376",
+   "mensagem": "Tipo de Evento Inválido ou Ausente.",
+   "obs": null,
+   "pagina": 125
+  },
+  {
+   "codigo": "377",
+   "mensagem": "Tipo Atualização Evento Inválido ou Ausente.",
+   "obs": null,
+   "pagina": 125
+  },
+  {
+   "codigo": "378",
+   "mensagem": "Novo Bloqueio Incompatível com Bloqueio Registrado na BCA.",
+   "obs": null,
+   "pagina": 125
+  },
+  {
+   "codigo": "395",
+   "mensagem": "Evento Já Registrado no Prontuário do Condutor/Candidato.",
+   "obs": null,
+   "pagina": 125
+  },
+  {
+   "codigo": "403",
+   "mensagem": "Evento Não Cadastrado no Prontuário do Condutor/Candidato.",
+   "obs": null,
+   "pagina": 125
+  },
+  {
+   "codigo": "404",
+   "mensagem": "Dados não Divergem dos Cadastrados na BINCO/BCA.",
+   "obs": null,
+   "pagina": 125
+  },
+  {
+   "codigo": "405",
+   "mensagem": "Atributos Divergentes dos Cadastrados na BINCO/BCA.",
+   "obs": null,
+   "pagina": 125
+  },
+  {
+   "codigo": "406",
+   "mensagem": "Evento Rejeitado – Evento é Pré-Requisito Para CNH Autorizada/Emitida.",
+   "obs": null,
+   "pagina": 125
+  },
+  {
+   "codigo": "424",
+   "mensagem": "Código Órgão Responsável Fora da Tabela ou Ausente.",
+   "obs": null,
+   "pagina": 125
+  },
+  {
+   "codigo": "426",
+   "mensagem": "Código Órgão Autuador Fora da Tabela ou Ausente.",
+   "obs": null,
+   "pagina": 125
+  },
+  {
+   "codigo": "428",
+   "mensagem": "Data Bloqueio Inválida ou Ausente.",
+   "obs": null,
+   "pagina": 125
+  },
+  {
+   "codigo": "429",
+   "mensagem": "Motivo de Bloqueio Fora da Tabela ou Ausente.",
+   "obs": null,
+   "pagina": 125
+  },
+  {
+   "codigo": "430",
+   "mensagem": "Número(s) RENAINF ausente",
+   "obs": null,
+   "pagina": 125
+  },
+  {
+   "codigo": "431",
+   "mensagem": "Tipo Decisão Bloqueio Fora da Tabela.",
+   "obs": null,
+   "pagina": 125
+  },
+  {
+   "codigo": "432",
+   "mensagem": "Requisitos Liberação Fora da Tabela.",
+   "obs": null,
+   "pagina": 125
+  },
+  {
+   "codigo": "433",
+   "mensagem": "Prazo Penalidade Inválido ou Ausente.",
+   "obs": null,
+   "pagina": 125
+  },
+  {
+   "codigo": "434",
+   "mensagem": "Tipo Prazo Fora da Tabela ou Ausente.",
+   "obs": null,
+   "pagina": 125
+  },
+  {
+   "codigo": "435",
+   "mensagem": "Data Início Penalidade Bloqueios Inválida.",
+   "obs": null,
+   "pagina": 125
+  },
+  {
+   "codigo": "438",
+   "mensagem": "Data Liberação Bloqueio Inválida ou Ausente.",
+   "obs": null,
+   "pagina": 125
+  },
+  {
+   "codigo": "439",
+   "mensagem": "Motivo de Liberação Bloqueio Fora da Tabela ou Ausente.",
+   "obs": null,
+   "pagina": 125
+  },
+  {
+   "codigo": "440",
+   "mensagem": "Código Órgão Responsável Liberação Bloqueio Fora da Tabela ou Ausente.",
+   "obs": null,
+   "pagina": 125
+  },
+  {
+   "codigo": "441",
+   "mensagem": "Documento Gerador Liberação Bloqueio Ausente.",
+   "obs": null,
+   "pagina": 125
+  },
+  {
+   "codigo": "442",
+   "mensagem": "Requisitos de Liberação Não Cumpridos.",
+   "obs": null,
+   "pagina": 125
+  },
+  {
+   "codigo": "443",
+   "mensagem": "Liberação Bloqueio Rejeitada – Data Atual Menor que a Data Fim Penalidade.",
+   "obs": null,
+   "pagina": 125
+  },
+  {
+   "codigo": "445",
+   "mensagem": "Motivo de Liberação Inválido Para Bloqueio 2 – Suspensão",
+   "obs": null,
+   "pagina": 125
+  },
+  {
+   "codigo": "474",
+   "mensagem": "Dados de Liberação inválidos para tipo de atualização informado.",
+   "obs": null,
+   "pagina": 125
+  },
+  {
+   "codigo": "477",
+   "mensagem": "Recolhimento CNH Fora da Tabela ou Ausente.",
+   "obs": null,
+   "pagina": 125
+  },
+  {
+   "codigo": "480",
+   "mensagem": "Tipo-Prazo-Total Fora da Tabela ou Ausente.",
+   "obs": null,
+   "pagina": 125
+  },
+  {
+   "codigo": "481",
+   "mensagem": "Prazo-Penalidade-Total Inválido ou Ausente.",
+   "obs": null,
+   "pagina": 125
+  },
+  {
+   "codigo": "512",
+   "mensagem": "Data Inicio-Penalidade-Bloqueios com Data Calendário no Prontuário, Confirme.",
+   "obs": null,
+   "pagina": 125
+  },
+  {
+   "codigo": "513",
+   "mensagem": "Data Inicio-Penalidade-Bloqueios Igual Data Inicio-Penalidade-Bloqueios do Prontuário.",
+   "obs": null,
+   "pagina": 125
+  },
+  {
+   "codigo": "752",
+   "mensagem": "Número de Registro Inválido.",
+   "obs": null,
+   "pagina": 125
+  },
+  {
+   "codigo": "890",
+   "mensagem": "Tipo da Chave de Pesquisa Inválido.",
+   "obs": null,
+   "pagina": 125
+  }
+ ]
+}

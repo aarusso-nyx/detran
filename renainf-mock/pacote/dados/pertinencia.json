@@ -1,0 +1,564 @@
+{
+ "fonte": "Manual RENAINF (Transacional) v. 11.5.0, p. 250 (matriz) e p. 247-249 (fluxograma). As quatro páginas são IMAGENS no PDF; esta transcrição foi feita por leitura visual das figuras em fonte/figuras/pertinencia_p-247..250.png. Em divergência, vale a figura.",
+ "leitura": "linha = transação comandada; coluna = ÚLTIMO COMANDO REGISTRADO NA BINIT para a infração; S = pertinente, N = não pertinente, S/N = depende de transações anteriores (ver excecoes).",
+ "colunas": [
+  {
+   "letra": "a",
+   "rotulo": "Registro",
+   "comando": "411"
+  },
+  {
+   "letra": "b",
+   "rotulo": "Defesa Trânsito",
+   "comando": "416-01"
+  },
+  {
+   "letra": "c",
+   "rotulo": "Notif. Autuação",
+   "comando": "412"
+  },
+  {
+   "letra": "d",
+   "rotulo": "Cancel. Reg. Infr.",
+   "comando": "420"
+  },
+  {
+   "letra": "e",
+   "rotulo": "Defesa Julgamento",
+   "comando": "416-02"
+  },
+  {
+   "letra": "f",
+   "rotulo": "Defesa Deferida",
+   "comando": "416-03"
+  },
+  {
+   "letra": "g",
+   "rotulo": "Defesa Indeferida",
+   "comando": "416-04"
+  },
+  {
+   "letra": "h",
+   "rotulo": "Notif. Penalidade",
+   "comando": "413"
+  },
+  {
+   "letra": "i",
+   "rotulo": "Pagto Multa",
+   "comando": "414"
+  },
+  {
+   "letra": "j",
+   "rotulo": "Susp. Multa",
+   "comando": "416-06"
+  },
+  {
+   "letra": "k",
+   "rotulo": "Cancel. Multa",
+   "comando": "416-07"
+  },
+  {
+   "letra": "l",
+   "rotulo": "Reativ. Multa",
+   "comando": "416-08"
+  },
+  {
+   "letra": "m",
+   "rotulo": "Recurso Multa",
+   "comando": "416-10"
+  },
+  {
+   "letra": "n",
+   "rotulo": "Recurso Deferido",
+   "comando": "416-11"
+  },
+  {
+   "letra": "o",
+   "rotulo": "Recurso Indeferido",
+   "comando": "416-12"
+  }
+ ],
+ "linhas": [
+  {
+   "letra": "A",
+   "rotulo": "Registro",
+   "comando": "411",
+   "celulas": {
+    "a": "N",
+    "b": "N",
+    "c": "N",
+    "d": "S",
+    "e": "N",
+    "f": "N",
+    "g": "N",
+    "h": "N",
+    "i": "N",
+    "j": "N",
+    "k": "N",
+    "l": "N",
+    "m": "N",
+    "n": "N",
+    "o": "N"
+   }
+  },
+  {
+   "letra": "B",
+   "rotulo": "Defesa Trânsito",
+   "comando": "416-01",
+   "celulas": {
+    "a": "S",
+    "b": "S",
+    "c": "S",
+    "d": "N",
+    "e": "S",
+    "f": "S",
+    "g": "S",
+    "h": "S",
+    "i": "S",
+    "j": "S",
+    "k": "S",
+    "l": "S",
+    "m": "S",
+    "n": "S",
+    "o": "S"
+   }
+  },
+  {
+   "letra": "C",
+   "rotulo": "Notif. Autuação",
+   "comando": "412",
+   "celulas": {
+    "a": "S",
+    "b": "S",
+    "c": "N",
+    "d": "N",
+    "e": "S",
+    "f": "S",
+    "g": "S",
+    "h": "N",
+    "i": "N",
+    "j": "N",
+    "k": "N",
+    "l": "N",
+    "m": "N",
+    "n": "N",
+    "o": "N"
+   }
+  },
+  {
+   "letra": "D",
+   "rotulo": "Canc. Reg. Infr.",
+   "comando": "420",
+   "celulas": {
+    "a": "S",
+    "b": "S",
+    "c": "S/N",
+    "d": "N",
+    "e": "N",
+    "f": "N",
+    "g": "N",
+    "h": "N",
+    "i": "N",
+    "j": "N",
+    "k": "N",
+    "l": "N",
+    "m": "N",
+    "n": "N",
+    "o": "N"
+   }
+  },
+  {
+   "letra": "E",
+   "rotulo": "Defesa Julgamto",
+   "comando": "416-02",
+   "celulas": {
+    "a": "S",
+    "b": "S",
+    "c": "S",
+    "d": "N",
+    "e": "N",
+    "f": "N",
+    "g": "N",
+    "h": "N",
+    "i": "N",
+    "j": "N",
+    "k": "N",
+    "l": "N",
+    "m": "N",
+    "n": "N",
+    "o": "N"
+   }
+  },
+  {
+   "letra": "F",
+   "rotulo": "Defesa Deferida",
+   "comando": "416-03",
+   "celulas": {
+    "a": "N",
+    "b": "N",
+    "c": "N",
+    "d": "N",
+    "e": "S",
+    "f": "N",
+    "g": "N",
+    "h": "N",
+    "i": "N",
+    "j": "N",
+    "k": "N",
+    "l": "N",
+    "m": "N",
+    "n": "N",
+    "o": "N"
+   }
+  },
+  {
+   "letra": "G",
+   "rotulo": "Defesa Indeferida",
+   "comando": "416-04",
+   "celulas": {
+    "a": "N",
+    "b": "N",
+    "c": "N",
+    "d": "N",
+    "e": "S",
+    "f": "N",
+    "g": "N",
+    "h": "N",
+    "i": "N",
+    "j": "N",
+    "k": "N",
+    "l": "N",
+    "m": "N",
+    "n": "N",
+    "o": "N"
+   }
+  },
+  {
+   "letra": "H",
+   "rotulo": "Notif. Penal.",
+   "comando": "413",
+   "celulas": {
+    "a": "N",
+    "b": "S",
+    "c": "S",
+    "d": "N",
+    "e": "N",
+    "f": "N",
+    "g": "S",
+    "h": "N",
+    "i": "N",
+    "j": "N",
+    "k": "N",
+    "l": "N",
+    "m": "N",
+    "n": "N",
+    "o": "N"
+   }
+  },
+  {
+   "letra": "I",
+   "rotulo": "Pagamento",
+   "comando": "414",
+   "celulas": {
+    "a": "N",
+    "b": "S",
+    "c": "N",
+    "d": "N",
+    "e": "N",
+    "f": "N",
+    "g": "N",
+    "h": "S",
+    "i": "S",
+    "j": "S",
+    "k": "S",
+    "l": "S",
+    "m": "S",
+    "n": "S",
+    "o": "S"
+   }
+  },
+  {
+   "letra": "J",
+   "rotulo": "Suspensão (*)",
+   "comando": "416-06",
+   "celulas": {
+    "a": "N",
+    "b": "S",
+    "c": "N",
+    "d": "N",
+    "e": "N",
+    "f": "N",
+    "g": "N",
+    "h": "S",
+    "i": "S",
+    "j": "S",
+    "k": "N",
+    "l": "S",
+    "m": "S",
+    "n": "S",
+    "o": "S"
+   }
+  },
+  {
+   "letra": "K",
+   "rotulo": "Canc. Multa (*)",
+   "comando": "416-07",
+   "celulas": {
+    "a": "N",
+    "b": "S",
+    "c": "N",
+    "d": "N",
+    "e": "N",
+    "f": "N",
+    "g": "N",
+    "h": "S",
+    "i": "S",
+    "j": "S",
+    "k": "S",
+    "l": "S",
+    "m": "S",
+    "n": "S",
+    "o": "S"
+   }
+  },
+  {
+   "letra": "L",
+   "rotulo": "Reativação (*)",
+   "comando": "416-08",
+   "celulas": {
+    "a": "N",
+    "b": "S",
+    "c": "N",
+    "d": "N",
+    "e": "N",
+    "f": "N",
+    "g": "N",
+    "h": "N",
+    "i": "S/N",
+    "j": "S/N",
+    "k": "S/N",
+    "l": "S/N",
+    "m": "S/N",
+    "n": "S/N",
+    "o": "S/N"
+   }
+  },
+  {
+   "letra": "M",
+   "rotulo": "Recurso",
+   "comando": "416-10",
+   "celulas": {
+    "a": "N",
+    "b": "S",
+    "c": "N",
+    "d": "N",
+    "e": "N",
+    "f": "N",
+    "g": "N",
+    "h": "S",
+    "i": "S",
+    "j": "S",
+    "k": "S",
+    "l": "S",
+    "m": "S",
+    "n": "S",
+    "o": "S"
+   }
+  },
+  {
+   "letra": "N",
+   "rotulo": "Recurso Defer.",
+   "comando": "416-11",
+   "celulas": {
+    "a": "N",
+    "b": "S",
+    "c": "N",
+    "d": "N",
+    "e": "N",
+    "f": "N",
+    "g": "N",
+    "h": "N",
+    "i": "S/N",
+    "j": "S/N",
+    "k": "S/N",
+    "l": "S/N",
+    "m": "S/N",
+    "n": "S/N",
+    "o": "S/N"
+   }
+  },
+  {
+   "letra": "O",
+   "rotulo": "Recurso Indef.",
+   "comando": "416-12",
+   "celulas": {
+    "a": "N",
+    "b": "S",
+    "c": "N",
+    "d": "N",
+    "e": "N",
+    "f": "N",
+    "g": "N",
+    "h": "N",
+    "i": "S/N",
+    "j": "S/N",
+    "k": "S/N",
+    "l": "S/N",
+    "m": "S/N",
+    "n": "S/N",
+    "o": "S/N"
+   }
+  },
+  {
+   "letra": "P",
+   "rotulo": "Real Infrator",
+   "comando": "418",
+   "celulas": {
+    "a": "N",
+    "b": "N",
+    "c": "N",
+    "d": "N",
+    "e": "N",
+    "f": "N",
+    "g": "N",
+    "h": "S",
+    "i": "S",
+    "j": "N",
+    "k": "N",
+    "l": "S",
+    "m": "S",
+    "n": "S",
+    "o": "S"
+   }
+  }
+ ],
+ "destaque_exigibilidade": {
+  "regiao_amarela": [
+   "cabeçalhos das colunas h, i, j, k, l",
+   "colunas h-l nas linhas A até L (60 células)",
+   "rótulos das linhas H, I, J, K, L e, nessas linhas, as colunas a, c, d, e, f, g (30 células)"
+  ],
+  "nao_amarelo": [
+   "coluna b nas linhas H-L",
+   "colunas m, n, o em todas as linhas",
+   "linhas M-P inteiras"
+  ],
+  "legenda": "b) As células em destaque alteram o indicador de exigibilidade quando S"
+ },
+ "celula_em_vermelho": {
+  "celula": "Db",
+  "valor": "S",
+  "nota": "única célula em vermelho na figura; o manual não explica (provável alteração recente)."
+ },
+ "excecoes": [
+  {
+   "celulas": "Dc",
+   "S": "Se não houver registro de defesa da autuação para a infração",
+   "N": "Se houver registro de defesa da autuação para a infração"
+  },
+  {
+   "celulas": "Li até Lp",
+   "S": "Se houver suspensão ou cancelamento correspondente ativo",
+   "N": "Se não houver suspensão ou cancelamento correspondente ativo",
+   "nota": "o quadro cita a coluna \"p\", que não existe na matriz (colunas a-o); ler \"Li até Lo\"."
+  },
+  {
+   "celulas": "Ni até Np, Oi até Op",
+   "S": "Se houver recurso correspondente",
+   "N": "Se não houver recurso correspondente",
+   "nota": "idem: ler \"até No/Oo\"."
+  },
+  {
+   "celulas": "Ii",
+   "S": "Se condicionalidade 2, desde que registro diferente",
+   "N": null,
+   "nota": "a célula Ii aparece como S na matriz e também no quadro de exceções; tratar como condicional."
+  }
+ ],
+ "observacoes": [
+  "OBS.: Linhas B, E, F, G, I, J, K, L, M, N, O: Para os comandos de cancelamento de registro por erro, deverá existir registro correspondente ativos (transações 414 e 416)",
+  "(*) Será comandada automaticamente a informação dessas ocorrências à UF de habilitação do Real Infrator quando o mesmo estiver registrado na infração (transação 417)."
+ ],
+ "fluxograma": {
+  "nota": "Resumo do fluxograma das p. 247-249 por comando. Transcrição visual; conferir nas figuras.",
+  "defeitos_da_figura": [
+   "416-06 (p. 247): o losango \"Já Canc.\" tem duas saídas rotuladas \"Não\" e o losango \"Já Notif. Penal.\" não tem saída \"Não\"; a regra abaixo é a leitura coerente com a célula Jk = N",
+   "416-11/12 e 416-03/04 (p. 248) passam pelo MESMO losango \"Existe Recur/Defes. Corresp.\"; a separação em duas regras é interpretação",
+   "411 Registro é uma caixa de processo sem condição; qualquer outro comando após o último losango é rejeitado",
+   "todo o fluxograma da p. 249 está desenhado em vermelho"
+  ],
+  "regras": [
+   {
+    "comando": "420",
+    "aceita_quando": "registro não cancelado, sem Notificação de Penalidade e sem defesa"
+   },
+   {
+    "comando": "412",
+    "aceita_quando": "ainda não há Notificação de Autuação"
+   },
+   {
+    "comando": "413",
+    "aceita_quando": "não há NP; não há defesa deferida nem em julgamento; há Notificação de Autuação"
+   },
+   {
+    "comando": "414",
+    "aceita_quando": "há Notificação de Penalidade"
+   },
+   {
+    "comando": "416-06",
+    "aceita_quando": "multa não cancelada e há Notificação de Penalidade"
+   },
+   {
+    "comando": "416-07",
+    "aceita_quando": "há Notificação de Penalidade"
+   },
+   {
+    "comando": "416-08",
+    "aceita_quando": "há suspensão ou cancelamento ativo"
+   },
+   {
+    "comando": "416-01",
+    "aceita_quando": "sempre"
+   },
+   {
+    "comando": "416-02",
+    "aceita_quando": "não há defesa em julgamento e não há Notificação de Penalidade"
+   },
+   {
+    "comando": "416-10",
+    "aceita_quando": "há Notificação de Penalidade"
+   },
+   {
+    "comando": "416-11/416-12",
+    "aceita_quando": "há recurso correspondente"
+   },
+   {
+    "comando": "416-03/416-04",
+    "aceita_quando": "há defesa correspondente"
+   },
+   {
+    "comando": "418",
+    "aceita_quando": "há Notificação de Autuação, não há NP e a multa não está suspensa nem cancelada"
+   },
+   {
+    "comando": "431",
+    "aceita_quando": "penalidade paga (414) e repasse registrado (430) — transações desativadas"
+   }
+  ]
+ },
+ "exigibilidade": {
+  "fonte": "p. 6",
+  "valores": {
+   "0": "não exigível",
+   "1": "exigível"
+  },
+  "exigivel_quando_todas": [
+   "existe registro de Notificação de Penalidade de multa",
+   "data da consulta > data de vencimento da NP (vencimento para pagamento com desconto)",
+   "não existe registro ativo de pagamento",
+   "não existe ocorrência ativa de suspensão ou cancelamento da multa",
+   "não existe registro ativo de desvinculação de multa"
+  ],
+  "nota": "O RENAINF informa o indicador no momento de cada transação e NÃO emite transação quando a multa se torna exigível só pelo vencimento."
+ }
+}

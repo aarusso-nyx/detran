@@ -1,0 +1,1848 @@
+{
+ "tipo": "TR",
+ "codigo": "402",
+ "titulo": "Transação 402 – Consulta Infrações por Placa",
+ "pagina_inicial": 25,
+ "secoes": [
+  {
+   "titulo": "Objetivo",
+   "pagina": 25,
+   "itens": [
+    {
+     "texto": "Consultar infrações para um veículo na BINIT.",
+     "pagina": 25,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR402-OBJ-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Fluxo de dados",
+   "pagina": 25,
+   "itens": [
+    {
+     "texto": "Para consultar uma infração cadastrada na BINIT, a UF origem da transação enviará um EV01 para a BINIT que validará os dados.",
+     "pagina": 25,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR402-FLX-01"
+    },
+    {
+     "texto": "Havendo inconsistências, a BINIT retornará à UF origem da transação um RT01 com o código de retorno de execução correspondente.",
+     "pagina": 25,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR402-FLX-02"
+    },
+    {
+     "texto": "Se a transação for aceita e for encontrada apenas uma infração, a BINIT retornará um RT02 informando os dados da infração e sua situação atual.",
+     "pagina": 25,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR402-FLX-03"
+    },
+    {
+     "texto": "Se for encontrada mais de uma infração para a placa informada, a BINIT retornará um RT03, com a identificação das infrações, em ordem decrescente de data de infração, ordenadas até o limite máximo de 17 ocorrências.",
+     "pagina": 25,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR402-FLX-04"
+    },
+    {
+     "texto": "Caso existam mais de 17 ocorrências, a BINIT informará as 17 últimas infrações registradas para a placa consultada, e formatará o código de retorno do RT03 com o código 003 – Existem mais registros/ocorrências do que o previsto para essa consulta.",
+     "pagina": 25,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR402-FLX-05"
+    }
+   ]
+  },
+  {
+   "titulo": "Consistências",
+   "pagina": 25,
+   "itens": [
+    {
+     "texto": "• N/A",
+     "pagina": 25,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR402-CONS-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Observações",
+   "pagina": 25,
+   "itens": [
+    {
+     "texto": "Serão informadas as infrações ativas registradas na BINIT para a placa consultada, por ordem decrescente de data da autuação da infração. Caso haja apenas um registro de infração, serão retornados os mesmos dados da consulta 401 – Consulta Infração de Trânsito, com as mesmas informações e ressalvas (vide observações da transação 401).",
+     "pagina": 25,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR402-OBS-01"
+    },
+    {
+     "texto": "Não serão informadas as infrações cujo registro tenha sido cancelado.",
+     "pagina": 25,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR402-OBS-02"
+    },
+    {
+     "texto": "IMPORTANTE: As infrações com multas desvinculadas não são exigíveis de pagamento pela UF de jurisdição do veículo para os serviços que venham a ser solicitados para o veículo (emissão de CRV, CRLV, ou outros), e, portanto, não podem ser exigidas pela UF de jurisdição do veículo.",
+     "pagina": 25,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR402-OBS-03"
+    }
+   ]
+  },
+  {
+   "titulo": "Lay-outs",
+   "pagina": 26,
+   "itens": [
+    {
+     "subtitulo": "Envio 402 (EV01)",
+     "pagina": 26
+    },
+    {
+     "subtitulo": "Retorno 402 (RT01)",
+     "pagina": 26
+    },
+    {
+     "subtitulo": "Retorno 402 (RT02)",
+     "pagina": 26
+    },
+    {
+     "subtitulo": "Retorno 402 (RT03)",
+     "pagina": 28
+    },
+    {
+     "subtitulo": "Observações",
+     "pagina": 28
+    },
+    {
+     "texto": "1) Obrigatório para placa antiga (amarela)",
+     "pagina": 28,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR402-NLAY-01"
+    },
+    {
+     "texto": "2) Opcional",
+     "pagina": 28,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR402-NLAY-02"
+    },
+    {
+     "texto": "3) Campo do grupo que se repete até 17 vezes. O tamanho do RT03 varia de acordo com a quantidade de infrações recuperadas. Uma transação que recupere duas infrações tem o tamanho de 108 bytes, para cada infração recuperada a mais o tamanho é incrementado em 27 byte",
+     "pagina": 28,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR402-NLAY-03"
+    },
+    {
+     "texto": "4) Será acatado um dos formatos permitidos no Sistema Renavam inclusive Placa Mercosul, conforme dicionário de dados",
+     "pagina": 28,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR402-NLAY-04"
+    },
+    {
+     "texto": "• não será permitido consulta com a chave \"SEMPLACA\".",
+     "pagina": 28,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR402-NLAY-05"
+    },
+    {
+     "texto": "5) Serão preenchidos com as informações do Principal Condutor, caso:",
+     "pagina": 29,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR402-NLAY-06"
+    },
+    {
+     "texto": "• Veículo possua Principal Condutor informado",
+     "pagina": 29,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR402-NLAY-07"
+    },
+    {
+     "texto": "• Inexistência de Condutor no AIT",
+     "pagina": 29,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR402-NLAY-08"
+    },
+    {
+     "texto": "• Infração seja de condutores",
+     "pagina": 29,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR402-NLAY-09"
+    },
+    {
+     "texto": "• Infração tenha sido cometida após ou na data registro de Principal Condutor",
+     "pagina": 29,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR402-NLAY-10"
+    }
+   ]
+  },
+  {
+   "titulo": "Códigos de retorno de execução - 402",
+   "pagina": 29,
+   "itens": [
+    {
+     "tabela": {
+      "cabecalho": [
+       "Código",
+       "Mensagem",
+       "Obs"
+      ],
+      "linhas": [
+       [
+        "000",
+        "Transação ou atualização efetuada",
+        "",
+        29
+       ],
+       [
+        "001",
+        "Nenhum registro encontrado",
+        "",
+        29
+       ],
+       [
+        "003",
+        "Existem mais registros/ocorrências do que previsto para esta consulta",
+        "",
+        29
+       ],
+       [
+        "159",
+        "Placa inválida/não informada",
+        "",
+        29
+       ],
+       [
+        "184",
+        "UF de emplacamento inválida/não informada",
+        "",
+        29
+       ],
+       [
+        "209",
+        "Data inicio para consulta inválida",
+        "",
+        29
+       ],
+       [
+        "211",
+        "Data fim para consulta inválida",
+        "",
+        29
+       ],
+       [
+        "217",
+        "UF de emplacamento obrigatória para veiculo de placa antiga",
+        "",
+        29
+       ],
+       [
+        "245",
+        "Data início para consulta maior que data corrente",
+        "",
+        29
+       ],
+       [
+        "246",
+        "Data fim para consulta maior que data corrente",
+        "",
+        29
+       ],
+       [
+        "247",
+        "Data início para consulta maior que data fim para consulta",
+        "",
+        29
+       ],
+       [
+        "248",
+        "Data início para consulta ou data fim para consulta não informada",
+        "",
+        29
+       ],
+       [
+        "328",
+        "Situação de exigibilidade inválida.",
+        "",
+        29
+       ],
+       [
+        "329",
+        "Não foi encontrada infração exigível para esse veículo",
+        "",
+        29
+       ],
+       [
+        "339",
+        "Há mais infrações que o suportado pela consulta. Refinar critérios de pesquisa.",
+        "1",
+        29
+       ]
+      ],
+      "pagina": 29,
+      "subtitulo": null
+     }
+    },
+    {
+     "subtitulo": "Observações",
+     "pagina": 29
+    },
+    {
+     "texto": "1) Existem mais de 100 infrações para a placa de veículo pesquisada",
+     "pagina": 29,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR402-NCOD-01"
+    }
+   ]
+  }
+ ],
+ "mensagens": [
+  {
+   "id": "TR402-EV01",
+   "titulo": "Envio 402 (EV01)",
+   "secao": "Lay-outs",
+   "pagina": 26,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 26
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 47,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Placa-veiculo",
+     "obs": "4",
+     "grupo": null,
+     "pagina": 26
+    },
+    {
+     "pos_ini": 48,
+     "pos_fim": 49,
+     "tamanho": 2,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-emplacamento-informada",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 26
+    },
+    {
+     "pos_ini": 50,
+     "pos_fim": 57,
+     "tamanho": 8,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-início-consulta (AAAAMMDD)",
+     "obs": "2",
+     "grupo": null,
+     "pagina": 26
+    },
+    {
+     "pos_ini": 58,
+     "pos_fim": 65,
+     "tamanho": 8,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-fim-consulta (AAAAMMDD)",
+     "obs": "2",
+     "grupo": null,
+     "pagina": 26
+    },
+    {
+     "pos_ini": 66,
+     "pos_fim": 66,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Situação-exigibilidade",
+     "obs": null,
+     "grupo": null,
+     "pagina": 26
+    }
+   ]
+  },
+  {
+   "id": "TR402-RT01",
+   "titulo": "Retorno 402 (RT01)",
+   "secao": "Lay-outs",
+   "pagina": 26,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 26
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 26
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 50,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Placa-veiculo",
+     "obs": "4",
+     "grupo": null,
+     "pagina": 26
+    },
+    {
+     "pos_ini": 51,
+     "pos_fim": 52,
+     "tamanho": 2,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-emplacamento-informada",
+     "obs": null,
+     "grupo": null,
+     "pagina": 26
+    },
+    {
+     "pos_ini": 53,
+     "pos_fim": 60,
+     "tamanho": 8,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-início-consulta (AAAAMMDD)",
+     "obs": null,
+     "grupo": null,
+     "pagina": 26
+    },
+    {
+     "pos_ini": 61,
+     "pos_fim": 68,
+     "tamanho": 8,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-fim-consulta (AAAAMMDD)",
+     "obs": null,
+     "grupo": null,
+     "pagina": 26
+    },
+    {
+     "pos_ini": 69,
+     "pos_fim": 69,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Situação-exigibilidade",
+     "obs": null,
+     "grupo": null,
+     "pagina": 26
+    }
+   ]
+  },
+  {
+   "id": "TR402-RT02",
+   "titulo": "Retorno 402 (RT02)",
+   "secao": "Lay-outs",
+   "pagina": 26,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 26
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 26
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 51,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-RENAINF",
+     "obs": null,
+     "grupo": null,
+     "pagina": 26
+    },
+    {
+     "pos_ini": 52,
+     "pos_fim": 57,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-cadastramento-infração-t6",
+     "obs": null,
+     "grupo": null,
+     "pagina": 26
+    },
+    {
+     "pos_ini": 58,
+     "pos_fim": 63,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 26
+    },
+    {
+     "pos_ini": 64,
+     "pos_fim": 73,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 26
+    },
+    {
+     "pos_ini": 74,
+     "pos_fim": 77,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 26
+    },
+    {
+     "pos_ini": 78,
+     "pos_fim": 78,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-desdobramento-infração",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 26
+    },
+    {
+     "pos_ini": 79,
+     "pos_fim": 80,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-órgão-autuador",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 26
+    },
+    {
+     "pos_ini": 81,
+     "pos_fim": 90,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Placa-veículo",
+     "obs": "4",
+     "grupo": "Dados do AIT",
+     "pagina": 26
+    },
+    {
+     "pos_ini": 91,
+     "pos_fim": 92,
+     "tamanho": 2,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-emplacamento-informada",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 26
+    },
+    {
+     "pos_ini": 93,
+     "pos_fim": 94,
+     "tamanho": 2,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-país",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 26
+    },
+    {
+     "pos_ini": 95,
+     "pos_fim": 95,
+     "tamanho": 1,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-assinatura-auto",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 26
+    },
+    {
+     "pos_ini": 96,
+     "pos_fim": 96,
+     "tamanho": 1,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Modelo-CH-condutor",
+     "obs": "5",
+     "grupo": "Dados do AIT",
+     "pagina": 26
+    },
+    {
+     "pos_ini": 97,
+     "pos_fim": 107,
+     "tamanho": 11,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Número-registro-CH-condutor",
+     "obs": "5",
+     "grupo": "Dados do AIT",
+     "pagina": 26
+    },
+    {
+     "pos_ini": 108,
+     "pos_fim": 109,
+     "tamanho": 2,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Local-expedição-CH-condutor",
+     "obs": "5",
+     "grupo": "Dados do AIT",
+     "pagina": 26
+    },
+    {
+     "pos_ini": 110,
+     "pos_fim": 139,
+     "tamanho": 30,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Local-ocorrência-infração",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 26
+    },
+    {
+     "pos_ini": 140,
+     "pos_fim": 145,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-infração-t6",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 26
+    },
+    {
+     "pos_ini": 146,
+     "pos_fim": 149,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Hora-infração (HHMM)",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 26
+    },
+    {
+     "pos_ini": 150,
+     "pos_fim": 153,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-município-infração",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 26
+    },
+    {
+     "pos_ini": 154,
+     "pos_fim": 154,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-auto-infração",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 26
+    },
+    {
+     "pos_ini": 155,
+     "pos_fim": 162,
+     "tamanho": 8,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Medição-real",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 26
+    },
+    {
+     "pos_ini": 163,
+     "pos_fim": 170,
+     "tamanho": 8,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Limite-permitido",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 26
+    },
+    {
+     "pos_ini": 171,
+     "pos_fim": 178,
+     "tamanho": 8,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Medição-considerada",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 26
+    },
+    {
+     "pos_ini": 179,
+     "pos_fim": 180,
+     "tamanho": 2,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Unidade-medida",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 181,
+     "pos_fim": 187,
+     "tamanho": 7,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Valor-integral-infração",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 188,
+     "pos_fim": 188,
+     "tamanho": 1,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-documento-condutor-não-habilitado",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 189,
+     "pos_fim": 202,
+     "tamanho": 14,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-documento-condutor-não-habilitado",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 203,
+     "pos_fim": 204,
+     "tamanho": 2,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-jurisdição-veículo",
+     "obs": null,
+     "grupo": "Dados do veículo autuado",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 205,
+     "pos_fim": 208,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-município-emplacamento",
+     "obs": null,
+     "grupo": "Dados do veículo autuado",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 209,
+     "pos_fim": 214,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-marca-modelo",
+     "obs": null,
+     "grupo": "Dados do veículo autuado",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 215,
+     "pos_fim": 225,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-RENAVAM",
+     "obs": null,
+     "grupo": "Dados do veículo autuado",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 226,
+     "pos_fim": 227,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-tipo-veículo",
+     "obs": null,
+     "grupo": "Dados do veículo autuado",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 228,
+     "pos_fim": 228,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-espécie-veículo",
+     "obs": null,
+     "grupo": "Dados do veículo autuado",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 229,
+     "pos_fim": 231,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-carroceria-veículo",
+     "obs": null,
+     "grupo": "Dados do veículo autuado",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 232,
+     "pos_fim": 233,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-categoria-veículo",
+     "obs": null,
+     "grupo": "Dados do veículo autuado",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 234,
+     "pos_fim": 235,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-cor-veículo",
+     "obs": null,
+     "grupo": "Dados do veículo autuado",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 236,
+     "pos_fim": 237,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-restrição-1",
+     "obs": null,
+     "grupo": "Dados do veículo autuado",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 238,
+     "pos_fim": 239,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-restrição-2",
+     "obs": null,
+     "grupo": "Dados do veículo autuado",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 240,
+     "pos_fim": 241,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-restrição-3",
+     "obs": null,
+     "grupo": "Dados do veículo autuado",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 242,
+     "pos_fim": 243,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-restrição-4",
+     "obs": null,
+     "grupo": "Dados do veículo autuado",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 244,
+     "pos_fim": 244,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-restrição-RENAJUD",
+     "obs": null,
+     "grupo": "Dados do veículo autuado",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 245,
+     "pos_fim": 245,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-restrição-RENAVAM",
+     "obs": null,
+     "grupo": "Dados do veículo autuado",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 246,
+     "pos_fim": 246,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-roubo-furto-RENAVAM",
+     "obs": null,
+     "grupo": "Dados do veículo autuado",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 247,
+     "pos_fim": 247,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Origem-possuidor-veículo",
+     "obs": null,
+     "grupo": "Dados do veículo autuado",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 248,
+     "pos_fim": 248,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-documento-possuidor",
+     "obs": null,
+     "grupo": "Dados do veículo autuado",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 249,
+     "pos_fim": 262,
+     "tamanho": 14,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-identificação-possuidor",
+     "obs": null,
+     "grupo": "Dados do Possuidor",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 263,
+     "pos_fim": 302,
+     "tamanho": 40,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Nome-possuidor",
+     "obs": null,
+     "grupo": "Dados do Possuidor",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 303,
+     "pos_fim": 308,
+     "tamanho": 6,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-emissão-notificação-t6",
+     "obs": null,
+     "grupo": "Dados da notificação de autuação",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 309,
+     "pos_fim": 314,
+     "tamanho": 6,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-limite-defesa-autuação-t6",
+     "obs": null,
+     "grupo": "Dados da notificação de autuação",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 315,
+     "pos_fim": 320,
+     "tamanho": 6,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-aceite-UF-jurisdição-t6",
+     "obs": null,
+     "grupo": "Dados da notificação de autuação",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 321,
+     "pos_fim": 321,
+     "tamanho": 1,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-notificação-por-edital",
+     "obs": null,
+     "grupo": "Dados da notificação de autuação",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 322,
+     "pos_fim": 327,
+     "tamanho": 6,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-notificação-por-edital-t6",
+     "obs": null,
+     "grupo": "Dados da notificação de autuação",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 328,
+     "pos_fim": 337,
+     "tamanho": 10,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Número-notificação",
+     "obs": null,
+     "grupo": "Dados da notificação de penalidade",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 338,
+     "pos_fim": 343,
+     "tamanho": 6,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-emissão-notificação-t6",
+     "obs": null,
+     "grupo": "Dados da notificação de penalidade",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 344,
+     "pos_fim": 349,
+     "tamanho": 6,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-vencimento-notificação-t6",
+     "obs": null,
+     "grupo": "Dados da notificação de penalidade",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 350,
+     "pos_fim": 355,
+     "tamanho": 6,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-aceite-UF-jurisdição-t6",
+     "obs": null,
+     "grupo": "Dados da notificação de penalidade",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 356,
+     "pos_fim": 356,
+     "tamanho": 1,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-penalidade",
+     "obs": null,
+     "grupo": "Dados da notificação de penalidade",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 357,
+     "pos_fim": 357,
+     "tamanho": 1,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-notificação-por-edital",
+     "obs": null,
+     "grupo": "Dados da notificação de penalidade",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 358,
+     "pos_fim": 363,
+     "tamanho": 6,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-notificação-por-edital-t6",
+     "obs": null,
+     "grupo": "Dados da notificação de penalidade",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 364,
+     "pos_fim": 365,
+     "tamanho": 2,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-pagamento",
+     "obs": null,
+     "grupo": "Dados do pagamento",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 366,
+     "pos_fim": 371,
+     "tamanho": 6,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-pagamento-infração-t6",
+     "obs": null,
+     "grupo": "Dados do pagamento",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 372,
+     "pos_fim": 378,
+     "tamanho": 7,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Valor-multa-pago",
+     "obs": null,
+     "grupo": "Dados do pagamento",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 379,
+     "pos_fim": 384,
+     "tamanho": 6,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-registro-pagamento-t6",
+     "obs": null,
+     "grupo": "Dados do pagamento",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 385,
+     "pos_fim": 386,
+     "tamanho": 2,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Quantidade-pagamentos",
+     "obs": null,
+     "grupo": "Dados do pagamento",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 387,
+     "pos_fim": 388,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-ocorrência",
+     "obs": null,
+     "grupo": "Dados da suspensão/cancelamento",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 389,
+     "pos_fim": 389,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Origem-ocorrência",
+     "obs": null,
+     "grupo": "Dados da suspensão/cancelamento",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 390,
+     "pos_fim": 409,
+     "tamanho": 20,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-processo",
+     "obs": null,
+     "grupo": "Dados da suspensão/cancelamento",
+     "pagina": 27
+    },
+    {
+     "pos_ini": 410,
+     "pos_fim": 415,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-ocorrência-t6",
+     "obs": null,
+     "grupo": "Dados da suspensão/cancelamento",
+     "pagina": 28
+    },
+    {
+     "pos_ini": 416,
+     "pos_fim": 421,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-registro-ocorrência-t6",
+     "obs": null,
+     "grupo": "Dados da suspensão/cancelamento",
+     "pagina": 28
+    },
+    {
+     "pos_ini": 422,
+     "pos_fim": 461,
+     "tamanho": 40,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Nome-infrator",
+     "obs": null,
+     "grupo": "Dados do Infrator (Tr 418)",
+     "pagina": 28
+    },
+    {
+     "pos_ini": 462,
+     "pos_fim": 462,
+     "tamanho": 1,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Modelo-CH-infrator",
+     "obs": null,
+     "grupo": "Dados do Infrator (Tr 418)",
+     "pagina": 28
+    },
+    {
+     "pos_ini": 463,
+     "pos_fim": 473,
+     "tamanho": 11,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Número-registro-CH-infrator",
+     "obs": null,
+     "grupo": "Dados do Infrator (Tr 418)",
+     "pagina": 28
+    },
+    {
+     "pos_ini": 474,
+     "pos_fim": 475,
+     "tamanho": 2,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-expedição-CNH-infrator",
+     "obs": null,
+     "grupo": "Dados do Infrator (Tr 418)",
+     "pagina": 28
+    },
+    {
+     "pos_ini": 476,
+     "pos_fim": 481,
+     "tamanho": 6,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-apresentação-t6",
+     "obs": null,
+     "grupo": "Dados do Infrator (Tr 418)",
+     "pagina": 28
+    },
+    {
+     "pos_ini": 482,
+     "pos_fim": 485,
+     "tamanho": 4,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Status-análise-pontuação",
+     "obs": null,
+     "grupo": "Dados da Indicação de Pontuação Automática",
+     "pagina": 28
+    },
+    {
+     "pos_ini": 486,
+     "pos_fim": 486,
+     "tamanho": 1,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Modelo-CH-infrator",
+     "obs": null,
+     "grupo": "Dados da Indicação de Pontuação Automática",
+     "pagina": 28
+    },
+    {
+     "pos_ini": 487,
+     "pos_fim": 497,
+     "tamanho": 11,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Número-registro-CNH-infrator",
+     "obs": null,
+     "grupo": "Dados da Indicação de Pontuação Automática",
+     "pagina": 28
+    },
+    {
+     "pos_ini": 498,
+     "pos_fim": 499,
+     "tamanho": 2,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-expedição-CNH-infrator",
+     "obs": null,
+     "grupo": "Dados da Indicação de Pontuação Automática",
+     "pagina": 28
+    },
+    {
+     "pos_ini": 500,
+     "pos_fim": 505,
+     "tamanho": 6,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-indicação-PA-t6",
+     "obs": null,
+     "grupo": "Dados da Indicação de Pontuação Automática",
+     "pagina": 28
+    },
+    {
+     "pos_ini": 506,
+     "pos_fim": 507,
+     "tamanho": 2,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-origem-desvinculação",
+     "obs": null,
+     "grupo": "Dados da Desvinculação da Multa",
+     "pagina": 28
+    },
+    {
+     "pos_ini": 508,
+     "pos_fim": 508,
+     "tamanho": 1,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Motivo-desvinculação",
+     "obs": null,
+     "grupo": "Dados da Desvinculação da Multa",
+     "pagina": 28
+    },
+    {
+     "pos_ini": 509,
+     "pos_fim": 514,
+     "tamanho": 6,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-solicitação-desvinculação-t6",
+     "obs": null,
+     "grupo": "Dados da Desvinculação da Multa",
+     "pagina": 28
+    },
+    {
+     "pos_ini": 515,
+     "pos_fim": 520,
+     "tamanho": 6,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-aceite-UF-relacionada-t6",
+     "obs": null,
+     "grupo": "Dados da Desvinculação da Multa",
+     "pagina": 28
+    },
+    {
+     "pos_ini": 521,
+     "pos_fim": 521,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-Exigibilidade",
+     "obs": null,
+     "grupo": "Indicador de Exigibilidade",
+     "pagina": 28
+    }
+   ]
+  },
+  {
+   "id": "TR402-RT03",
+   "titulo": "Retorno 402 (RT03)",
+   "secao": "Lay-outs",
+   "pagina": 28,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 28
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 28
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 42,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Quantidade-ocorrências",
+     "obs": null,
+     "grupo": null,
+     "pagina": 28
+    },
+    {
+     "pos_ini": 43,
+     "pos_fim": 52,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Placa-veiculo",
+     "obs": "4",
+     "grupo": null,
+     "pagina": 28
+    },
+    {
+     "pos_ini": 53,
+     "pos_fim": 54,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-emplacamento-informada",
+     "obs": null,
+     "grupo": null,
+     "pagina": 28
+    },
+    {
+     "pos_ini": 55,
+     "pos_fim": 60,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": "3",
+     "grupo": null,
+     "pagina": 28
+    },
+    {
+     "pos_ini": 61,
+     "pos_fim": 70,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": "3",
+     "grupo": null,
+     "pagina": 28
+    },
+    {
+     "pos_ini": 71,
+     "pos_fim": 74,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": "3",
+     "grupo": null,
+     "pagina": 28
+    },
+    {
+     "pos_ini": 75,
+     "pos_fim": 80,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-infração-t6",
+     "obs": "3",
+     "grupo": null,
+     "pagina": 28
+    },
+    {
+     "pos_ini": 81,
+     "pos_fim": 81,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-exigibilidade",
+     "obs": "3",
+     "grupo": null,
+     "pagina": 28
+    }
+   ]
+  }
+ ],
+ "codigos_retorno": [
+  {
+   "codigo": "000",
+   "mensagem": "Transação ou atualização efetuada",
+   "obs": null,
+   "pagina": 29
+  },
+  {
+   "codigo": "001",
+   "mensagem": "Nenhum registro encontrado",
+   "obs": null,
+   "pagina": 29
+  },
+  {
+   "codigo": "003",
+   "mensagem": "Existem mais registros/ocorrências do que previsto para esta consulta",
+   "obs": null,
+   "pagina": 29
+  },
+  {
+   "codigo": "159",
+   "mensagem": "Placa inválida/não informada",
+   "obs": null,
+   "pagina": 29
+  },
+  {
+   "codigo": "184",
+   "mensagem": "UF de emplacamento inválida/não informada",
+   "obs": null,
+   "pagina": 29
+  },
+  {
+   "codigo": "209",
+   "mensagem": "Data inicio para consulta inválida",
+   "obs": null,
+   "pagina": 29
+  },
+  {
+   "codigo": "211",
+   "mensagem": "Data fim para consulta inválida",
+   "obs": null,
+   "pagina": 29
+  },
+  {
+   "codigo": "217",
+   "mensagem": "UF de emplacamento obrigatória para veiculo de placa antiga",
+   "obs": null,
+   "pagina": 29
+  },
+  {
+   "codigo": "245",
+   "mensagem": "Data início para consulta maior que data corrente",
+   "obs": null,
+   "pagina": 29
+  },
+  {
+   "codigo": "246",
+   "mensagem": "Data fim para consulta maior que data corrente",
+   "obs": null,
+   "pagina": 29
+  },
+  {
+   "codigo": "247",
+   "mensagem": "Data início para consulta maior que data fim para consulta",
+   "obs": null,
+   "pagina": 29
+  },
+  {
+   "codigo": "248",
+   "mensagem": "Data início para consulta ou data fim para consulta não informada",
+   "obs": null,
+   "pagina": 29
+  },
+  {
+   "codigo": "328",
+   "mensagem": "Situação de exigibilidade inválida.",
+   "obs": null,
+   "pagina": 29
+  },
+  {
+   "codigo": "329",
+   "mensagem": "Não foi encontrada infração exigível para esse veículo",
+   "obs": null,
+   "pagina": 29
+  },
+  {
+   "codigo": "339",
+   "mensagem": "Há mais infrações que o suportado pela consulta. Refinar critérios de pesquisa.",
+   "obs": "1",
+   "pagina": 29
+  }
+ ]
+}

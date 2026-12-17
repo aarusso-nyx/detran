@@ -1,0 +1,633 @@
+{
+ "tipo": "TR",
+ "codigo": "434",
+ "titulo": "Transação 434 – Atualiza Dados da Notificação de Autuação Pendencia de Homologação",
+ "pagina_inicial": 139,
+ "secoes": [
+  {
+   "titulo": "",
+   "pagina": 139,
+   "itens": [
+    {
+     "texto": "Nova transação 434! - Versão 10.7 do Manual RENAINF",
+     "pagina": 139,
+     "nivel_x": 57,
+     "marcador": false,
+     "id": "TR434-NOUT-01"
+    },
+    {
+     "texto": "TR 434 – Implementa nova transação 434 que atualiza dados da Notificação de Autuação (Atualiza TR 412).",
+     "pagina": 139,
+     "nivel_x": 39,
+     "marcador": false,
+     "id": "TR434-NOUT-02"
+    }
+   ]
+  },
+  {
+   "titulo": "Objetivo",
+   "pagina": 139,
+   "itens": [
+    {
+     "texto": "Possibilita ao Órgão Autuador atualizar dados de uma Notificação de Autuação já existente na BINIT.",
+     "pagina": 139,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR434-OBJ-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Fluxo de Dados",
+   "pagina": 139,
+   "itens": [
+    {
+     "texto": "Ao solicitar atualização dos dados da Notificação de Autuação de uma Infração de Trânsito, a UF do órgão autuador enviará um EV01 para a BINIT que validará os dados.",
+     "pagina": 139,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR434-FLX-01"
+    },
+    {
+     "texto": "Havendo inconsistências, a BINIT retornará à UF do órgão autuador um RT01 com o código de retorno de execução correspondente.",
+     "pagina": 139,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR434-FLX-02"
+    },
+    {
+     "texto": "Se a transação for aceita, a BINIT atualizará os dados da notificação da autuação no registro da infração e retornará um RT02 com código de retorno 000 – Transação efetuada para a UF do órgão autuador.",
+     "pagina": 139,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR434-FLX-03"
+    },
+    {
+     "texto": "Após o envio da TR 434, a UF do órgão autuador deve encaminhar uma TR 421 informando os novos prazos.",
+     "pagina": 139,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR434-FLX-04"
+    }
+   ]
+  },
+  {
+   "titulo": "Consistências",
+   "pagina": 139,
+   "itens": [
+    {
+     "texto": "• A UF de origem da transação deve ser a UF do órgão autuador.",
+     "pagina": 139,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR434-CONS-01"
+    },
+    {
+     "texto": "• Deve existir uma TR 412 para a infração e não existir TR 413 para a mesma.",
+     "pagina": 139,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR434-CONS-02"
+    },
+    {
+     "texto": "• Todos os dados serão consistidos quanto à obrigatoriedade e existência em tabela, quando tabelados.",
+     "pagina": 139,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR434-CONS-03"
+    },
+    {
+     "texto": "• A data limite da defesa da autuação deve ser maior ou igual à data de emissão da notificação de autuação mais 15 dias.",
+     "pagina": 139,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR434-CONS-04"
+    }
+   ]
+  },
+  {
+   "titulo": "Observações",
+   "pagina": 139,
+   "itens": [
+    {
+     "texto": "• N/C",
+     "pagina": 139,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR434-OBS-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Lay-outs",
+   "pagina": 140,
+   "itens": [
+    {
+     "subtitulo": "Envio 434 (EV01)",
+     "pagina": 140
+    },
+    {
+     "subtitulo": "Retorno 434 (RT01)",
+     "pagina": 140
+    },
+    {
+     "subtitulo": "Retorno 434 (RT02)",
+     "pagina": 140
+    },
+    {
+     "texto": "Observação:",
+     "pagina": 140,
+     "nivel_x": 31,
+     "marcador": false
+    },
+    {
+     "texto": "• N/C",
+     "pagina": 140,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR434-NLAY-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Tabela de código de Retorno",
+   "pagina": 141,
+   "itens": [
+    {
+     "tabela": {
+      "cabecalho": [
+       "Código",
+       "Mensagem",
+       "Obs"
+      ],
+      "linhas": [
+       [
+        "000",
+        "Transação ou atualização efetuada",
+        "",
+        141
+       ],
+       [
+        "157",
+        "UF origem da transação diferente da UF do órgão autuador",
+        "",
+        141
+       ],
+       [
+        "180",
+        "Infração não cadastrada",
+        "",
+        141
+       ],
+       [
+        "182",
+        "Data da emissão da notificação inválida/não informada",
+        "",
+        141
+       ],
+       [
+        "255",
+        "Código RENAINF inválido/não informado",
+        "",
+        141
+       ],
+       [
+        "269",
+        "Data limite da defesa da autuação inválida/não informada",
+        "",
+        141
+       ],
+       [
+        "258",
+        "Notificação de penalidade já registrada para essa infração",
+        "",
+        141
+       ],
+       [
+        "321",
+        "Data de emissão da notificação de autuação >= data limite de defesa",
+        "",
+        141
+       ],
+       [
+        "374",
+        "Infração sem notificação de autuação",
+        "",
+        141
+       ]
+      ],
+      "pagina": 141,
+      "subtitulo": null
+     }
+    }
+   ]
+  }
+ ],
+ "mensagens": [
+  {
+   "id": "TR434-EV01",
+   "titulo": "Envio 434 (EV01)",
+   "secao": "Lay-outs",
+   "pagina": 140,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 140
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 48,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-RENAINF",
+     "obs": null,
+     "grupo": null,
+     "pagina": 140
+    },
+    {
+     "pos_ini": 49,
+     "pos_fim": 56,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-emissão-notificação-412",
+     "obs": null,
+     "grupo": null,
+     "pagina": 140
+    },
+    {
+     "pos_ini": 57,
+     "pos_fim": null,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-limite-defesa-autuação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 140
+    },
+    {
+     "pos_ini": 65,
+     "pos_fim": 65,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Origem-possuidor-veículo",
+     "obs": null,
+     "grupo": "Dados do Possuidor",
+     "pagina": 140
+    },
+    {
+     "pos_ini": 66,
+     "pos_fim": 66,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-documento-possuidor",
+     "obs": null,
+     "grupo": "Dados do Possuidor",
+     "pagina": 140
+    },
+    {
+     "pos_ini": 67,
+     "pos_fim": 80,
+     "tamanho": 14,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-identificação-possuidor",
+     "obs": null,
+     "grupo": "Dados do Possuidor",
+     "pagina": 140
+    },
+    {
+     "pos_ini": 81,
+     "pos_fim": 120,
+     "tamanho": 40,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Nome-possuidor",
+     "obs": null,
+     "grupo": "Dados do Possuidor",
+     "pagina": 140
+    },
+    {
+     "pos_ini": 121,
+     "pos_fim": 150,
+     "tamanho": 30,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Nome-logradouro-possuidor",
+     "obs": null,
+     "grupo": "Dados do Possuidor",
+     "pagina": 140
+    },
+    {
+     "pos_ini": 151,
+     "pos_fim": 155,
+     "tamanho": 5,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-imóvel-possuidor",
+     "obs": null,
+     "grupo": "Dados do Possuidor",
+     "pagina": 140
+    },
+    {
+     "pos_ini": 156,
+     "pos_fim": 175,
+     "tamanho": 20,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Complemento-imóvel-possuidor",
+     "obs": null,
+     "grupo": "Dados do Possuidor",
+     "pagina": 140
+    },
+    {
+     "pos_ini": 176,
+     "pos_fim": 195,
+     "tamanho": 20,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Bairro-imóvel-possuidor",
+     "obs": null,
+     "grupo": "Dados do Possuidor",
+     "pagina": 140
+    },
+    {
+     "pos_ini": 196,
+     "pos_fim": 199,
+     "tamanho": 4,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-município-possuidor",
+     "obs": null,
+     "grupo": "Dados do Possuidor",
+     "pagina": 140
+    },
+    {
+     "pos_ini": 200,
+     "pos_fim": 201,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-imóvel-possuidor",
+     "obs": null,
+     "grupo": "Dados do Possuidor",
+     "pagina": 140
+    },
+    {
+     "pos_ini": 202,
+     "pos_fim": 209,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "CEP-imóvel-possuidor",
+     "obs": null,
+     "grupo": "Dados do Possuidor",
+     "pagina": 140
+    },
+    {
+     "pos_ini": 210,
+     "pos_fim": 210,
+     "tamanho": 1,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Modelo-CNH-possuidor",
+     "obs": null,
+     "grupo": "Dados do Possuidor",
+     "pagina": 140
+    },
+    {
+     "pos_ini": 211,
+     "pos_fim": 221,
+     "tamanho": 11,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Número-registro-CNH-possuidor",
+     "obs": null,
+     "grupo": "Dados do Possuidor",
+     "pagina": 140
+    },
+    {
+     "pos_ini": 222,
+     "pos_fim": 223,
+     "tamanho": 2,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-expedição-CNH-possuidor",
+     "obs": null,
+     "grupo": "Dados do Possuidor",
+     "pagina": 140
+    }
+   ]
+  },
+  {
+   "id": "TR434-RT01",
+   "titulo": "Retorno 434 (RT01)",
+   "secao": "Lay-outs",
+   "pagina": 140,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 140
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 140
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 51,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-RENAINF",
+     "obs": null,
+     "grupo": null,
+     "pagina": 140
+    }
+   ]
+  },
+  {
+   "id": "TR434-RT02",
+   "titulo": "Retorno 434 (RT02)",
+   "secao": "Lay-outs",
+   "pagina": 140,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 140
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 140
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 51,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-RENAINF",
+     "obs": null,
+     "grupo": null,
+     "pagina": 140
+    },
+    {
+     "pos_ini": 52,
+     "pos_fim": 52,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-exigibilidade",
+     "obs": null,
+     "grupo": null,
+     "pagina": 140
+    }
+   ]
+  }
+ ],
+ "codigos_retorno": [
+  {
+   "codigo": "000",
+   "mensagem": "Transação ou atualização efetuada",
+   "obs": null,
+   "pagina": 141
+  },
+  {
+   "codigo": "157",
+   "mensagem": "UF origem da transação diferente da UF do órgão autuador",
+   "obs": null,
+   "pagina": 141
+  },
+  {
+   "codigo": "180",
+   "mensagem": "Infração não cadastrada",
+   "obs": null,
+   "pagina": 141
+  },
+  {
+   "codigo": "182",
+   "mensagem": "Data da emissão da notificação inválida/não informada",
+   "obs": null,
+   "pagina": 141
+  },
+  {
+   "codigo": "255",
+   "mensagem": "Código RENAINF inválido/não informado",
+   "obs": null,
+   "pagina": 141
+  },
+  {
+   "codigo": "269",
+   "mensagem": "Data limite da defesa da autuação inválida/não informada",
+   "obs": null,
+   "pagina": 141
+  },
+  {
+   "codigo": "258",
+   "mensagem": "Notificação de penalidade já registrada para essa infração",
+   "obs": null,
+   "pagina": 141
+  },
+  {
+   "codigo": "321",
+   "mensagem": "Data de emissão da notificação de autuação >= data limite de defesa",
+   "obs": null,
+   "pagina": 141
+  },
+  {
+   "codigo": "374",
+   "mensagem": "Infração sem notificação de autuação",
+   "obs": null,
+   "pagina": 141
+  }
+ ]
+}

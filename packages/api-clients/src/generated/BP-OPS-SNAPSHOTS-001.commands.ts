@@ -296,16 +296,17 @@ export interface operations {
           };
         };
       };
-      /** @description Replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
-      422: {
+      /** @description Idempotency-Key reutilizada com corpo diferente. */
+      409: {
         headers: {
           [name: string]: unknown;
         };
         content: {
           'application/json': {
-            code: string;
+            /** @enum {string} */
+            code: 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
-            status: 422;
+            status: 409;
             message: string;
             messageKey?: string;
             requestId?: string;

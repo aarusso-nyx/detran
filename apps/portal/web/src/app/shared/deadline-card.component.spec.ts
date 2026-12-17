@@ -105,3 +105,30 @@ describe('DeadlineCardComponent — a11y (C-3a-99)', () => {
     },
   );
 });
+
+// WP-S8 (stynx-3x): o prazo é data civil; o dia mostrado não depende do fuso do navegador.
+describe('DeadlineCardComponent — data civil', () => {
+  const previousZone = process.env['TZ'];
+  afterEach(() => {
+    if (previousZone === undefined) delete process.env['TZ'];
+    else process.env['TZ'] = previousZone;
+  });
+
+  it.each(['UTC', 'America/Sao_Paulo', 'America/Manaus'])(
+    'dado navegador em %s e dueOn 2026-01-01 então mostra 01/01/2026',
+    async (zone) => {
+      process.env['TZ'] = zone;
+      const fixture = await setup();
+      fixture.componentRef.setInput('dueOn', '2026-01-01');
+      fixture.componentRef.setInput('ownedBy', 'citizen');
+      fixture.componentRef.setInput(
+        'labelKey',
+        'portal.screens.t11.field.prazo',
+      );
+      fixture.detectChanges();
+      const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+      expect(text).toMatch(/01\/01\/2026|1 de jan/);
+      expect(text).not.toContain('2025');
+    },
+  );
+});

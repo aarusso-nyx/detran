@@ -1,0 +1,989 @@
+{
+ "tipo": "TR",
+ "codigo": "418",
+ "titulo": "Transação 418 – Informa Real Infrator",
+ "pagina_inicial": 100,
+ "secoes": [
+  {
+   "titulo": "Objetivo",
+   "pagina": 100,
+   "itens": [
+    {
+     "texto": "Informar o Real Infrator de uma infração de trânsito.",
+     "pagina": 100,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR418-OBJ-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Fluxo de dados",
+   "pagina": 100,
+   "itens": [
+    {
+     "subtitulo": "Fluxo 1: Indicação via Órgão Autuador",
+     "pagina": 100
+    },
+    {
+     "subtitulo": "Fluxo 2: Indicação via CDT/Portal Denatran",
+     "pagina": 100
+    },
+    {
+     "texto": "A indicação de Real Infrator possui dois fluxos. Fluxo 1 quando a informação parte do órgão autuador e fluxo 2 quando a informação é originada através da CDT/Portal Denatran.",
+     "pagina": 100,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR418-FLX-01"
+    },
+    {
+     "texto": "Fluxo 1: Ao solicitar o registro do real infrator de uma Infração de Trânsito, a UF do órgão autuador enviará um EV01 para a BINIT que validará os dados.",
+     "pagina": 100,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR418-FLX-02"
+    },
+    {
+     "texto": "Havendo inconsistências, a BINIT retornará à UF do órgão autuador um RT01 com o código de retorno de execução correspondente.",
+     "pagina": 100,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR418-FLX-03"
+    },
+    {
+     "texto": "Se a transação for aceita, a BINIT atualizará os dados do real infrator, retornará um RT02 com código de retorno 000 à UF do órgão autuador e, enviará à UF de Jurisdição do veículo o EV02, que deverá responder como RT01/ RT02.",
+     "pagina": 100,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR418-FLX-04"
+    },
+    {
+     "texto": "Fluxo 2: Quando o usuário da CDT/Portal Denatran fizer a indicação de Real Infrator, a BINIT será sensibilizada para disparar a transação 418 para Órgão Autuador responsável pela infração.",
+     "pagina": 100,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR418-FLX-05"
+    },
+    {
+     "texto": "O EV01 da transação 418 é gerado automaticamente quando o usuário realiza a indicação do Real Infrator via CDT/ Portal Denatran e encaminhado para a UF do Órgão Autuador e para a UF de Jurisdição do Veículo.",
+     "pagina": 100,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR418-FLX-06"
+    },
+    {
+     "texto": "As UFs confirmarão a recepção da transação para a BINIT através do RT02.",
+     "pagina": 100,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR418-FLX-07"
+    }
+   ]
+  },
+  {
+   "titulo": "Consistências",
+   "pagina": 101,
+   "itens": [
+    {
+     "texto": "• A UF de origem da transação deve ser a UF do órgão autuador.",
+     "pagina": 101,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR418-CONS-01"
+    },
+    {
+     "texto": "• Todos os dados serão consistidos quanto à obrigatoriedade e existência em tabela, quando tabelados.",
+     "pagina": 101,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR418-CONS-02"
+    },
+    {
+     "texto": "• O registro e cancelamento do real infrator (TR 418) via órgão autuador será aceito no período compreendido entre o registro da notificação de autuação e a geração do arquivo com informações da multa para pontuação do infrator.",
+     "pagina": 101,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR418-CONS-03"
+    },
+    {
+     "texto": "• O prazo para indicação/cancelamento de real infrator deve considerar 30 (trinta) dias, contado da notificação da autuação (ART 257 do CTB, § 7º ) ou 30 (trinta) dias após a inclusão da informação no sistema eletrônico, no caso notificação por meio eletrônico (ART 5o, § 5º da Resolução 622-2016).",
+     "pagina": 101,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR418-CONS-04"
+    },
+    {
+     "texto": "• Quando o prazo citado acima foi expirado, o DETRAN conseguirá enviar uma 418 quando houver uma AUTORIZAÇÃO ESPECIAL registrada no sistema por pessoa autorizada pelo DENATRAN.",
+     "pagina": 101,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR418-CONS-05"
+    },
+    {
+     "texto": "• Por motivo da Pandemia do COVID 19, serão aceitas a prorrogação da indicação do Real Infrator das infrações de 2020 para até 31/12/2020. Não será acatado para infrações já pontuadas.",
+     "pagina": 101,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR418-CONS-06"
+    },
+    {
+     "texto": "• Esta transação só pode ser usada para infrações com data de vencimento da notificação de penalidade maior ou igual a 01/06/2008, quando este novo procedimento foi implantado.",
+     "pagina": 101,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR418-CONS-07"
+    },
+    {
+     "texto": "• Só será aceito o registro do real infrator para multa de responsabilidade do condutor, que não possua o condutor no registro da infração de trânsito.",
+     "pagina": 101,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR418-CONS-08"
+    },
+    {
+     "texto": "• Para as CNH modelo 2 – RENACH, caso a UF de expedição da CNH informada na transação seja diferente da UF atual da CNH na Base Índice de Condutores (BINCO), será assumida a UF atual. A transação será aceita e retornará um RT02 com o código de retorno 251 – Registro e Pontuação de Infrator efetuado. UF de habilitação atual diferente da UF de expedição da CNH.",
+     "pagina": 101,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR418-CONS-09"
+    },
+    {
+     "texto": "• Para a indicação de Carteira de Habilitação Estrangeira, deverá ser informado o modelo 3, conforme Tabela de Modelo de Carteira de Habilitação.",
+     "pagina": 101,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR418-CONS-10"
+    }
+   ]
+  },
+  {
+   "titulo": "Lay-outs",
+   "pagina": 101,
+   "itens": [
+    {
+     "subtitulo": "Envio 418 (EV01/EV02)",
+     "pagina": 101
+    },
+    {
+     "subtitulo": "Retorno 418 (RT01)",
+     "pagina": 102
+    },
+    {
+     "subtitulo": "Retorno 418 (RT02)",
+     "pagina": 102
+    },
+    {
+     "subtitulo": "Observação:",
+     "pagina": 102
+    },
+    {
+     "texto": "1- Quando o Código da Infração for 6831-0, Excesso de Peso, esse campo não deverá ser preenchido.",
+     "pagina": 102,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR418-NLAY-01"
+    },
+    {
+     "texto": "2- Quando o Código da Infração for 6831-0, Excesso de Peso, será permitido apenas CPF ou CNPJ.",
+     "pagina": 102,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR418-NLAY-02"
+    },
+    {
+     "texto": "3- Quando o Código da Infração for 6831-0, Excesso de Peso, esses campos serão obrigatórios, e serão relativos ao Embarcador/Transportador.",
+     "pagina": 102,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR418-NLAY-03"
+    },
+    {
+     "texto": "4- Não será permitido quando o Código de Infração for \"7820-0\"",
+     "pagina": 102,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR418-NLAY-04"
+    }
+   ]
+  },
+  {
+   "titulo": "Códigos de retorno de execução – 418",
+   "pagina": 102,
+   "itens": [
+    {
+     "tabela": {
+      "cabecalho": [
+       "Código",
+       "Mensagem",
+       "Obs"
+      ],
+      "linhas": [
+       [
+        "000",
+        "Transação ou atualização efetuada",
+        "",
+        102
+       ],
+       [
+        "151",
+        "Órgão autuador inválido/não informado",
+        "",
+        102
+       ],
+       [
+        "152",
+        "Órgão autuador não cadastrado",
+        "",
+        102
+       ],
+       [
+        "153",
+        "Número do auto de infração não informado",
+        "",
+        102
+       ],
+       [
+        "154",
+        "Código de infração inválido/não informado",
+        "",
+        102
+       ],
+       [
+        "155",
+        "Código de infração não cadastrado",
+        "",
+        102
+       ],
+       [
+        "156",
+        "UF do órgão autuador inválida/não informada",
+        "",
+        102
+       ],
+       [
+        "157",
+        "UF origem da transação diferente da UF do órgão autuador",
+        "",
+        102
+       ],
+       [
+        "180",
+        "Infração não cadastrada",
+        "",
+        102
+       ],
+       [
+        "187",
+        "Tipo de lançamento inválido/não informado",
+        "",
+        102
+       ],
+       [
+        "199",
+        "Nome do infrator não informado",
+        "",
+        102
+       ],
+       [
+        "203",
+        "Modelo da Carteira de Habilitação do infrator não informado",
+        "",
+        102
+       ],
+       [
+        "204",
+        "Número de registro da CNH do infrator não informado",
+        "",
+        103
+       ],
+       [
+        "205",
+        "UF de expedição da CNH do infrator inválida/não informada",
+        "",
+        103
+       ],
+       [
+        "206",
+        "Data da apresentação inválida/não informada",
+        "",
+        103
+       ],
+       [
+        "231",
+        "Número de registro do condutor/infrator não existe na BINCO",
+        "",
+        103
+       ],
+       [
+        "235",
+        "Registro de infrator em duplicata",
+        "",
+        103
+       ],
+       [
+        "251",
+        "Registro de Infrator efetuado. UF de habilitação atual diferente da UF de expedição da CNH",
+        "",
+        103
+       ],
+       [
+        "271",
+        "Cancelamento de registro não existente no RENAINF",
+        "",
+        103
+       ],
+       [
+        "342",
+        "Registro de real infrator para infração sem notificação de autuação",
+        "",
+        103
+       ],
+       [
+        "343",
+        "Prazo vencido para registro/exclusão do real infrator no RENAINF",
+        "",
+        103
+       ],
+       [
+        "344",
+        "Infração de proprietário/arrendatário",
+        "",
+        103
+       ],
+       [
+        "363",
+        "Tipo de documento do condutor não habilitado inválido / não informado",
+        "",
+        103
+       ],
+       [
+        "364",
+        "Número do documento do condutor não habilitado inválido / não informado",
+        "",
+        103
+       ],
+       [
+        "378",
+        "Não é possível registrar infrator em infração com condutor registrado no AIT",
+        "",
+        103
+       ],
+       [
+        "397",
+        "Modelo-CNH-Infrator igual 4, Tipo-Documento-Condutor-Não-Habilitado e NúmeroDocumento-Condutor-Não-",
+        "",
+        103
+       ],
+       [
+        "",
+        "Habilitado são obrigatórios",
+        "",
+        103
+       ],
+       [
+        "411",
+        "Infração fora de vigência",
+        "",
+        103
+       ],
+       [
+        "419",
+        "Dados divergentes entre a Transação e Autorização Especial",
+        "",
+        103
+       ]
+      ],
+      "pagina": 102,
+      "subtitulo": null
+     }
+    }
+   ]
+  }
+ ],
+ "mensagens": [
+  {
+   "id": "TR418-EV01-EV02",
+   "titulo": "Envio 418 (EV01/EV02)",
+   "secao": "Lay-outs",
+   "pagina": 101,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 101
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 43,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 101
+    },
+    {
+     "pos_ini": 44,
+     "pos_fim": 53,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 101
+    },
+    {
+     "pos_ini": 54,
+     "pos_fim": 57,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": "4",
+     "grupo": null,
+     "pagina": 101
+    },
+    {
+     "pos_ini": 58,
+     "pos_fim": 59,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-órgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 101
+    },
+    {
+     "pos_ini": 60,
+     "pos_fim": 99,
+     "tamanho": 40,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Nome-infrator",
+     "obs": null,
+     "grupo": null,
+     "pagina": 101
+    },
+    {
+     "pos_ini": 100,
+     "pos_fim": 100,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Modelo-CH-infrator",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 101
+    },
+    {
+     "pos_ini": 101,
+     "pos_fim": 111,
+     "tamanho": 11,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Número-registro-CH-infrator",
+     "obs": null,
+     "grupo": null,
+     "pagina": 101
+    },
+    {
+     "pos_ini": 112,
+     "pos_fim": 113,
+     "tamanho": 2,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-expedição-CNH-infrator",
+     "obs": null,
+     "grupo": null,
+     "pagina": 101
+    },
+    {
+     "pos_ini": 114,
+     "pos_fim": 121,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-apresentação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 101
+    },
+    {
+     "pos_ini": 122,
+     "pos_fim": 122,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-lançamento",
+     "obs": null,
+     "grupo": null,
+     "pagina": 101
+    },
+    {
+     "pos_ini": 123,
+     "pos_fim": 123,
+     "tamanho": 1,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-Documento-Condutor-Não- Habilitado",
+     "obs": "2, 3",
+     "grupo": null,
+     "pagina": 101
+    },
+    {
+     "pos_ini": 124,
+     "pos_fim": 137,
+     "tamanho": 14,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-Documento-Condutor-Não- Habilitado",
+     "obs": "3",
+     "grupo": null,
+     "pagina": 101
+    }
+   ]
+  },
+  {
+   "id": "TR418-RT01",
+   "titulo": "Retorno 418 (RT01)",
+   "secao": "Lay-outs",
+   "pagina": 102,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 102
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 102
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 46,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 102
+    },
+    {
+     "pos_ini": 47,
+     "pos_fim": 56,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 102
+    },
+    {
+     "pos_ini": 57,
+     "pos_fim": 60,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 102
+    },
+    {
+     "pos_ini": 61,
+     "pos_fim": 62,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-órgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 102
+    },
+    {
+     "pos_ini": 63,
+     "pos_fim": 102,
+     "tamanho": 40,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Nome-infrator",
+     "obs": null,
+     "grupo": null,
+     "pagina": 102
+    },
+    {
+     "pos_ini": 103,
+     "pos_fim": 103,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Modelo-CH-infrator",
+     "obs": null,
+     "grupo": null,
+     "pagina": 102
+    },
+    {
+     "pos_ini": 104,
+     "pos_fim": 114,
+     "tamanho": 11,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Número-registro-CH-infrator",
+     "obs": null,
+     "grupo": null,
+     "pagina": 102
+    },
+    {
+     "pos_ini": 115,
+     "pos_fim": 116,
+     "tamanho": 2,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-expedição-CNH-infrator",
+     "obs": null,
+     "grupo": null,
+     "pagina": 102
+    },
+    {
+     "pos_ini": 117,
+     "pos_fim": 124,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-apresentação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 102
+    },
+    {
+     "pos_ini": 125,
+     "pos_fim": 125,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-lançamento",
+     "obs": null,
+     "grupo": null,
+     "pagina": 102
+    }
+   ]
+  },
+  {
+   "id": "TR418-RT02",
+   "titulo": "Retorno 418 (RT02)",
+   "secao": "Lay-outs",
+   "pagina": 102,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 102
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 102
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 46,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 102
+    },
+    {
+     "pos_ini": 47,
+     "pos_fim": 56,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 102
+    },
+    {
+     "pos_ini": 57,
+     "pos_fim": 60,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 102
+    }
+   ]
+  }
+ ],
+ "codigos_retorno": [
+  {
+   "codigo": "000",
+   "mensagem": "Transação ou atualização efetuada",
+   "obs": null,
+   "pagina": 102
+  },
+  {
+   "codigo": "151",
+   "mensagem": "Órgão autuador inválido/não informado",
+   "obs": null,
+   "pagina": 102
+  },
+  {
+   "codigo": "152",
+   "mensagem": "Órgão autuador não cadastrado",
+   "obs": null,
+   "pagina": 102
+  },
+  {
+   "codigo": "153",
+   "mensagem": "Número do auto de infração não informado",
+   "obs": null,
+   "pagina": 102
+  },
+  {
+   "codigo": "154",
+   "mensagem": "Código de infração inválido/não informado",
+   "obs": null,
+   "pagina": 102
+  },
+  {
+   "codigo": "155",
+   "mensagem": "Código de infração não cadastrado",
+   "obs": null,
+   "pagina": 102
+  },
+  {
+   "codigo": "156",
+   "mensagem": "UF do órgão autuador inválida/não informada",
+   "obs": null,
+   "pagina": 102
+  },
+  {
+   "codigo": "157",
+   "mensagem": "UF origem da transação diferente da UF do órgão autuador",
+   "obs": null,
+   "pagina": 102
+  },
+  {
+   "codigo": "180",
+   "mensagem": "Infração não cadastrada",
+   "obs": null,
+   "pagina": 102
+  },
+  {
+   "codigo": "187",
+   "mensagem": "Tipo de lançamento inválido/não informado",
+   "obs": null,
+   "pagina": 102
+  },
+  {
+   "codigo": "199",
+   "mensagem": "Nome do infrator não informado",
+   "obs": null,
+   "pagina": 102
+  },
+  {
+   "codigo": "203",
+   "mensagem": "Modelo da Carteira de Habilitação do infrator não informado",
+   "obs": null,
+   "pagina": 102
+  },
+  {
+   "codigo": "204",
+   "mensagem": "Número de registro da CNH do infrator não informado",
+   "obs": null,
+   "pagina": 103
+  },
+  {
+   "codigo": "205",
+   "mensagem": "UF de expedição da CNH do infrator inválida/não informada",
+   "obs": null,
+   "pagina": 103
+  },
+  {
+   "codigo": "206",
+   "mensagem": "Data da apresentação inválida/não informada",
+   "obs": null,
+   "pagina": 103
+  },
+  {
+   "codigo": "231",
+   "mensagem": "Número de registro do condutor/infrator não existe na BINCO",
+   "obs": null,
+   "pagina": 103
+  },
+  {
+   "codigo": "235",
+   "mensagem": "Registro de infrator em duplicata",
+   "obs": null,
+   "pagina": 103
+  },
+  {
+   "codigo": "251",
+   "mensagem": "Registro de Infrator efetuado. UF de habilitação atual diferente da UF de expedição da CNH",
+   "obs": null,
+   "pagina": 103
+  },
+  {
+   "codigo": "271",
+   "mensagem": "Cancelamento de registro não existente no RENAINF",
+   "obs": null,
+   "pagina": 103
+  },
+  {
+   "codigo": "342",
+   "mensagem": "Registro de real infrator para infração sem notificação de autuação",
+   "obs": null,
+   "pagina": 103
+  },
+  {
+   "codigo": "343",
+   "mensagem": "Prazo vencido para registro/exclusão do real infrator no RENAINF",
+   "obs": null,
+   "pagina": 103
+  },
+  {
+   "codigo": "344",
+   "mensagem": "Infração de proprietário/arrendatário",
+   "obs": null,
+   "pagina": 103
+  },
+  {
+   "codigo": "363",
+   "mensagem": "Tipo de documento do condutor não habilitado inválido / não informado",
+   "obs": null,
+   "pagina": 103
+  },
+  {
+   "codigo": "364",
+   "mensagem": "Número do documento do condutor não habilitado inválido / não informado",
+   "obs": null,
+   "pagina": 103
+  },
+  {
+   "codigo": "378",
+   "mensagem": "Não é possível registrar infrator em infração com condutor registrado no AIT",
+   "obs": null,
+   "pagina": 103
+  },
+  {
+   "codigo": "397",
+   "mensagem": "Modelo-CNH-Infrator igual 4, Tipo-Documento-Condutor-Não-Habilitado e NúmeroDocumento-Condutor-Não- Habilitado são obrigatórios",
+   "obs": null,
+   "pagina": 103
+  },
+  {
+   "codigo": "411",
+   "mensagem": "Infração fora de vigência",
+   "obs": null,
+   "pagina": 103
+  },
+  {
+   "codigo": "419",
+   "mensagem": "Dados divergentes entre a Transação e Autorização Especial",
+   "obs": null,
+   "pagina": 103
+  }
+ ]
+}

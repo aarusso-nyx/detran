@@ -1,0 +1,663 @@
+{
+ "tipo": "ARQ",
+ "codigo": "IMG",
+ "titulo": "Arquivo com Imagens de Infrações",
+ "pagina_inicial": 165,
+ "secoes": [
+  {
+   "titulo": "Objetivo",
+   "pagina": 165,
+   "itens": [
+    {
+     "texto": "Gravar no sistema Renainf as imagens das infrações quando existirem.",
+     "pagina": 165,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "ARQ-IMG-OBJ-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Fluxo de dados",
+   "pagina": 165,
+   "itens": [
+    {
+     "texto": "Os arquivos serão transmitidos pela UF do Orgão Autuador utilizando a ferramenta AutoSCP (SFG).",
+     "pagina": 165,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "ARQ-IMG-FLX-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Consistências",
+   "pagina": 165,
+   "itens": [
+    {
+     "texto": "1. As imagens deverão ser enviadas após o registro da infração no sistema Renainf (transação 411)",
+     "pagina": 165,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "ARQ-IMG-CONS-01"
+    },
+    {
+     "texto": "2. Cada infração poderá ter até três (3) imagens",
+     "pagina": 165,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "ARQ-IMG-CONS-02"
+    },
+    {
+     "texto": "3. A foto 1 é a principal foto da infração.",
+     "pagina": 165,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "ARQ-IMG-CONS-03"
+    },
+    {
+     "texto": "4. Na transação 411, o Auto de Infração com imagem deverá ser registrado com o tipo-auto-infração 3 – Eletrônico com Imagem",
+     "pagina": 165,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "ARQ-IMG-CONS-04"
+    },
+    {
+     "texto": "5. Os arquivos poderão ser enviados em dois formatos: JSON ou CSV.",
+     "pagina": 165,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "ARQ-IMG-CONS-05"
+    },
+    {
+     "texto": "6. No arquivo com formato CSV, deve-se utilizar o caractere vírgula como separador dos campos do layout descrito a seguir.",
+     "pagina": 165,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "ARQ-IMG-CONS-06"
+    },
+    {
+     "texto": "7. Tamanho máximo de 100MB por arquivo. Caso exceda, poderá não ser enviado o arquivo de retorno.(Este item é apenas para informar o erro que ocorre no processo batch, e retorna um erro apenas.)",
+     "pagina": 165,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "ARQ-IMG-CONS-07"
+    }
+   ]
+  },
+  {
+   "titulo": "Lay-outs",
+   "pagina": 165,
+   "itens": []
+  },
+  {
+   "titulo": "Observações",
+   "pagina": 165,
+   "itens": [
+    {
+     "texto": "1. Nome do Arquivo",
+     "pagina": 165,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "ARQ-IMG-OBS-01"
+    },
+    {
+     "texto": "K3244.X33211UF.DAAMMDD.VHHMM.TIMG.R0000",
+     "pagina": 165,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "ARQ-IMG-OBS-02"
+    },
+    {
+     "texto": "Onde:",
+     "pagina": 165,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "ARQ-IMG-OBS-03"
+    },
+    {
+     "texto": "K3244 : Constante para o arquivo de envio X : Ambiente (P - Produção, H – Homologação). 33211 : Constante, é o código de serviço. UF : Sigla da UF do Detran, ou sigla do órgão autuador.",
+     "pagina": 165,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "ARQ-IMG-OBS-04"
+    },
+    {
+     "texto": "D : Constante para o arquivo de envio AAMMDD : Data formato Ano, Mês e Dia V : Constante para o arquivo de envio HHMM : Hora formato hora e minuto TIMG : Constante, identificando que se trata de um arquivo de imagens de infração. 0000 : Número de referência DETRAN.",
+     "pagina": 166,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "ARQ-IMG-OBS-05"
+    }
+   ]
+  },
+  {
+   "titulo": "Leiaute de envio do arquivo CSV",
+   "pagina": 166,
+   "itens": [
+    {
+     "texto": "Obs.:   1 – Seguencial, para primeira imagen 1, para segunda 2 e para terceira 3.",
+     "pagina": 166,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "ARQ-IMG-NLAY-01"
+    },
+    {
+     "texto": "2 – Número-Renainf poderá ser informado com 00000000000.",
+     "pagina": 166,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "ARQ-IMG-NLAY-02"
+    }
+   ]
+  },
+  {
+   "titulo": "Leiaute de Retorno do arquivo CSV",
+   "pagina": 166,
+   "itens": [
+    {
+     "texto": "Obs.:   1 – Poderá se repetir dependendo da quantidade de erros com a infração",
+     "pagina": 166,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "ARQ-IMG-NLAY-03"
+    },
+    {
+     "texto": "Exemplo de Envio de Arquivo (formato JSON):",
+     "pagina": 166,
+     "nivel_x": 42,
+     "marcador": false,
+     "id": "ARQ-IMG-NLAY-04"
+    },
+    {
+     "texto": "{ \"infracoes\": [ {",
+     "pagina": 166,
+     "nivel_x": 43,
+     "marcador": false,
+     "id": "ARQ-IMG-NLAY-05"
+    },
+    {
+     "texto": "\"codigoOrgaoAutuador\": \"000100\", \"numeroAutoInfracao\": \"RBT0000001\", \"codigoInfracao\": \"5177\", \"renainf\": \"00290792410\", \"fotos\": [ {",
+     "pagina": 166,
+     "nivel_x": 57,
+     "marcador": false,
+     "id": "ARQ-IMG-NLAY-06"
+    },
+    {
+     "texto": "\"tipoFoto\": \"1\", \"fotoBase64\": \"/9j/4AAQSkZJRgABAQEASABIAAD/4QCARXhpZgAA\" }, { \"tipoFoto\": \"2\", \"fotoBase64\": \"/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAMCAgMCAg==\" }",
+     "pagina": 166,
+     "nivel_x": 67,
+     "marcador": false,
+     "id": "ARQ-IMG-NLAY-07"
+    },
+    {
+     "texto": "]",
+     "pagina": 167,
+     "nivel_x": 57,
+     "marcador": false,
+     "id": "ARQ-IMG-NLAY-08"
+    },
+    {
+     "texto": "}, { \"codigoOrgaoAutuador\": \"000100\", \"numeroAutoInfracao\": \"RBT0000002\", \"codigoInfracao\": \"5002\", \"renainf\": \"00290792428\", \"fotos\": [",
+     "pagina": 167,
+     "nivel_x": 52,
+     "marcador": false,
+     "id": "ARQ-IMG-NLAY-09"
+    },
+    {
+     "texto": "{ \"tipoFoto\": \"1\", \"fotoBase64\": \"/9j/4AAQSkZJRgABAQEASABIAAD/4QCARXhpZgAA\" }, { \"tipoFoto\": \"2\", \"fotoBase64\": \"/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAMCAgMCAg==\" }",
+     "pagina": 167,
+     "nivel_x": 62,
+     "marcador": false,
+     "id": "ARQ-IMG-NLAY-10"
+    },
+    {
+     "texto": "]",
+     "pagina": 167,
+     "nivel_x": 57,
+     "marcador": false,
+     "id": "ARQ-IMG-NLAY-11"
+    },
+    {
+     "texto": "}",
+     "pagina": 167,
+     "nivel_x": 52,
+     "marcador": false,
+     "id": "ARQ-IMG-NLAY-12"
+    },
+    {
+     "texto": "]",
+     "pagina": 167,
+     "nivel_x": 47,
+     "marcador": false,
+     "id": "ARQ-IMG-NLAY-13"
+    },
+    {
+     "texto": "}",
+     "pagina": 167,
+     "nivel_x": 43,
+     "marcador": false,
+     "id": "ARQ-IMG-NLAY-14"
+    },
+    {
+     "texto": "Exemplo de Arquivo de Resposta (formato JSON):",
+     "pagina": 167,
+     "nivel_x": 42,
+     "marcador": false,
+     "id": "ARQ-IMG-NLAY-15"
+    },
+    {
+     "texto": "{ \"infracoes\": [ {",
+     "pagina": 167,
+     "nivel_x": 43,
+     "marcador": false,
+     "id": "ARQ-IMG-NLAY-16"
+    },
+    {
+     "texto": "\"codigoOrgaoAutuador\": \"000100\", \"numeroAutoInfracao\": \"RBT0000001\", \"codigoInfracao\": \"5177\", \"renainf\": \"00290792410\", \"codigosRetorno\": [\"151\", \"154\"] }, { \"codigoOrgaoAutuador\": \"000100\", \"numeroAutoInfracao\": \"RBT0000002\", \"codigoInfracao\": \"5002\", \"renainf\": \"00290792428\", \"codigosRetorno\": [\"151\", \"154\"] }",
+     "pagina": 167,
+     "nivel_x": 57,
+     "marcador": false,
+     "id": "ARQ-IMG-NLAY-17"
+    },
+    {
+     "texto": "]",
+     "pagina": 167,
+     "nivel_x": 47,
+     "marcador": false,
+     "id": "ARQ-IMG-NLAY-18"
+    },
+    {
+     "texto": "}",
+     "pagina": 167,
+     "nivel_x": 43,
+     "marcador": false,
+     "id": "ARQ-IMG-NLAY-19"
+    }
+   ]
+  },
+  {
+   "titulo": "Tabela Códigos de Retorno",
+   "pagina": 167,
+   "itens": [
+    {
+     "tabela": {
+      "cabecalho": [
+       "Código",
+       "Mensagem",
+       "Obs."
+      ],
+      "linhas": [
+       [
+        "151",
+        "Órgão Autuador inválido ou não Informado",
+        "",
+        167
+       ],
+       [
+        "154",
+        "Código de Infração Invalido ou não informado",
+        "",
+        167
+       ],
+       [
+        "180",
+        "Infração não cadastrada",
+        "",
+        167
+       ],
+       [
+        "181",
+        "Notificação já emitida por este órgão",
+        "1",
+        167
+       ],
+       [
+        "444",
+        "Tipo-Foto Inválido",
+        "",
+        168
+       ],
+       [
+        "445",
+        "Foto-Base64 inválida",
+        "",
+        168
+       ],
+       [
+        "446",
+        "Foto já existente",
+        "",
+        168
+       ],
+       [
+        "448",
+        "Renainf inválido",
+        "",
+        168
+       ],
+       [
+        "449",
+        "Número do Auto de Infração inválido",
+        "",
+        168
+       ],
+       [
+        "450",
+        "Infração possui tipo de foto repetido",
+        "",
+        168
+       ],
+       [
+        "451",
+        "Nenhuma foto enviada",
+        "",
+        168
+       ],
+       [
+        "ERR",
+        "Erro de Comunicação",
+        "2",
+        168
+       ]
+      ],
+      "pagina": 167,
+      "subtitulo": null
+     }
+    },
+    {
+     "subtitulo": "Observação",
+     "pagina": 168
+    },
+    {
+     "texto": "1 - Não permitir recebimento de fotos/imagens com NOTIFICAÇÃO JÁ EMITIDA. 2 - Ocorrido um erro interno de comunicação, enviar novamente.",
+     "pagina": 168,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "ARQ-IMG-NCOD-01"
+    }
+   ]
+  }
+ ],
+ "mensagens": [
+  {
+   "id": "ARQ-IMG-LEIAUTE-DE-ENVIO-DO-ARQUIVO-CSV",
+   "titulo": "Leiaute de envio do arquivo CSV",
+   "secao": "Leiaute de envio do arquivo CSV",
+   "pagina": 166,
+   "campos": [
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 166
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 166
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 166
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 11,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Número-Renainf",
+     "obs": "2",
+     "grupo": null,
+     "pagina": 166
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-Foto",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 166
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": null,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "FotoBase64",
+     "obs": null,
+     "grupo": null,
+     "pagina": 166
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 1,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-Foto",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 166
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": null,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "FotoBase64",
+     "obs": null,
+     "grupo": null,
+     "pagina": 166
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 1,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-Foto",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 166
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": null,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "FotoBase64",
+     "obs": null,
+     "grupo": null,
+     "pagina": 166
+    }
+   ]
+  },
+  {
+   "id": "ARQ-IMG-LEIAUTE-DE-RETORNO-DO-ARQUIVO-CSV",
+   "titulo": "Leiaute de Retorno do arquivo CSV",
+   "secao": "Leiaute de Retorno do arquivo CSV",
+   "pagina": 166,
+   "campos": [
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 166
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 166
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 166
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 11,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Número-Renainf",
+     "obs": null,
+     "grupo": null,
+     "pagina": 166
+    },
+    {
+     "pos_ini": null,
+     "pos_fim": null,
+     "tamanho": 3,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "",
+     "decimais": null,
+     "elemento": "Código-Retorno-Execução",
+     "obs": "1",
+     "grupo": "Códigos de Retorno",
+     "pagina": 166
+    }
+   ]
+  }
+ ],
+ "codigos_retorno": [
+  {
+   "codigo": "151",
+   "mensagem": "Órgão Autuador inválido ou não Informado",
+   "obs": null,
+   "pagina": 167
+  },
+  {
+   "codigo": "154",
+   "mensagem": "Código de Infração Invalido ou não informado",
+   "obs": null,
+   "pagina": 167
+  },
+  {
+   "codigo": "180",
+   "mensagem": "Infração não cadastrada",
+   "obs": null,
+   "pagina": 167
+  },
+  {
+   "codigo": "181",
+   "mensagem": "Notificação já emitida por este órgão",
+   "obs": "1",
+   "pagina": 167
+  },
+  {
+   "codigo": "444",
+   "mensagem": "Tipo-Foto Inválido",
+   "obs": null,
+   "pagina": 168
+  },
+  {
+   "codigo": "445",
+   "mensagem": "Foto-Base64 inválida",
+   "obs": null,
+   "pagina": 168
+  },
+  {
+   "codigo": "446",
+   "mensagem": "Foto já existente",
+   "obs": null,
+   "pagina": 168
+  },
+  {
+   "codigo": "448",
+   "mensagem": "Renainf inválido",
+   "obs": null,
+   "pagina": 168
+  },
+  {
+   "codigo": "449",
+   "mensagem": "Número do Auto de Infração inválido",
+   "obs": null,
+   "pagina": 168
+  },
+  {
+   "codigo": "450",
+   "mensagem": "Infração possui tipo de foto repetido",
+   "obs": null,
+   "pagina": 168
+  },
+  {
+   "codigo": "451",
+   "mensagem": "Nenhuma foto enviada ERR Erro de Comunicação 2",
+   "obs": null,
+   "pagina": 168
+  }
+ ]
+}

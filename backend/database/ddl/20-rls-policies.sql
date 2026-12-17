@@ -5,6 +5,8 @@ SELECT auth.create_rls_policy('auth', 'memberships');
 SELECT auth.create_rls_policy('auth', 'groups');
 SELECT auth.create_rls_policy('auth', 'sessions');
 SELECT auth.create_rls_policy('auth', 'sessions_default');
+SELECT auth.ensure_sessions_partition(clock_timestamp());
+SELECT auth.ensure_sessions_partition(clock_timestamp() + interval '1 month');
 SELECT auth.create_rls_policy('auth', 'invitations');
 SELECT auth.create_rls_policy('audit', 'events');
 SELECT auth.create_rls_policy('audit', 'events_default');
@@ -43,6 +45,8 @@ GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA auth, audit, storage, integration
 REVOKE ALL ON FUNCTION auth.set_current_tenant(uuid) FROM PUBLIC, role_app_backend;
 REVOKE ALL ON FUNCTION auth.create_rls_policy(text, text) FROM PUBLIC, role_app_backend;
 REVOKE ALL ON FUNCTION auth.install_tenant_triggers() FROM PUBLIC, role_app_backend;
+REVOKE ALL ON FUNCTION auth.ensure_sessions_partition(timestamptz) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION auth.ensure_sessions_partition(timestamptz) TO role_app_backend;
 REVOKE ALL ON FUNCTION audit.write(uuid, uuid, text, text, text, uuid, jsonb, inet, uuid, uuid) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION audit.write(uuid, uuid, text, text, text, uuid, jsonb, inet, uuid, uuid) TO role_app_backend;
 REVOKE ALL ON FUNCTION audit.verify_chain(uuid) FROM PUBLIC;

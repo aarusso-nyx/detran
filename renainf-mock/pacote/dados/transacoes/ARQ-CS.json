@@ -1,0 +1,382 @@
+{
+ "tipo": "ARQ",
+ "codigo": "CS",
+ "titulo": "Arquivo com Informações de Multas canceladas por falta de Notificação de Autuação - CS.",
+ "pagina_inicial": 161,
+ "secoes": [
+  {
+   "titulo": "Objetivo",
+   "pagina": 161,
+   "itens": [
+    {
+     "texto": "Cancelar e gerar arquivo periodicamente da base de dados do RENAINF as infrações que estão sem registro de notificação de autuação por mais de 120 dias",
+     "pagina": 161,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "ARQ-CS-OBJ-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Fluxo de dados",
+   "pagina": 161,
+   "itens": [
+    {
+     "texto": "Os arquivos serão transmitidos aos DETRANS de jurisdição utilizando a ferramenta AutoSCP (SFG).",
+     "pagina": 161,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "ARQ-CS-FLX-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Consistências",
+   "pagina": 161,
+   "itens": [
+    {
+     "texto": "Para cada Auto de infração sem Notificação de Autuação (Data NA igual 00000000), serão feitas as críticas abaixo, caso a infração atenda a todas as críticas a mesma será cancelada.",
+     "pagina": 161,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "ARQ-CS-CONS-01"
+    },
+    {
+     "texto": "• O Auto está incompleto;",
+     "pagina": 161,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "ARQ-CS-CONS-02"
+    },
+    {
+     "texto": "• O Auto está duplicado;",
+     "pagina": 161,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "ARQ-CS-CONS-03"
+    },
+    {
+     "texto": "• A UF do Órgão Autuador está correta;",
+     "pagina": 161,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "ARQ-CS-CONS-04"
+    },
+    {
+     "texto": "• A data de atuação da infração está em formato correto;",
+     "pagina": 161,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "ARQ-CS-CONS-05"
+    },
+    {
+     "texto": "• A autuação foi feita a mais de 120 dias;",
+     "pagina": 161,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "ARQ-CS-CONS-06"
+    },
+    {
+     "texto": "• O Auto de infração realmente está sem NA.",
+     "pagina": 161,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "ARQ-CS-CONS-07"
+    }
+   ]
+  },
+  {
+   "titulo": "Observações",
+   "pagina": 161,
+   "itens": [
+    {
+     "texto": "• O arquivo tem formato Texto (txt).",
+     "pagina": 161,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "ARQ-CS-OBS-01"
+    },
+    {
+     "texto": "• Padrão de nomes de arquivos Homologação: K3249.K29822XX.HAAMMDD.CS Produção: K3249.K29822XX.PAAMMDD.CS",
+     "pagina": 161,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "ARQ-CS-OBS-02"
+    },
+    {
+     "texto": "• o processamento de Cancelamento de infração 7730-2 está suspenso a partir de abril/2026 pela Deliberação FreeFlow 277/2026",
+     "pagina": 161,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "ARQ-CS-OBS-03"
+    }
+   ]
+  },
+  {
+   "titulo": "Leiaute de envio do arquivo",
+   "pagina": 162,
+   "itens": [
+    {
+     "subtitulo": "Layout Registro HEADER",
+     "pagina": 162
+    },
+    {
+     "subtitulo": "Layout Registro TRAILER",
+     "pagina": 162
+    },
+    {
+     "subtitulo": "Layout Registro – Dados Registros Cobrança",
+     "pagina": 162
+    }
+   ]
+  }
+ ],
+ "mensagens": [
+  {
+   "id": "ARQ-CS-LAYOUT-REGISTRO-HEADER",
+   "titulo": "Layout Registro HEADER",
+   "secao": "Leiaute de envio do arquivo",
+   "pagina": 162,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 1,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Tipo-Registro (0=Header)",
+     "obs": null,
+     "grupo": null,
+     "pagina": 162
+    },
+    {
+     "pos_ini": 2,
+     "pos_fim": 33,
+     "tamanho": 32,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Identificação-Arquivo",
+     "obs": null,
+     "grupo": null,
+     "pagina": 162
+    },
+    {
+     "pos_ini": 34,
+     "pos_fim": 51,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Filler (brancos)",
+     "obs": null,
+     "grupo": null,
+     "pagina": 162
+    }
+   ]
+  },
+  {
+   "id": "ARQ-CS-LAYOUT-REGISTRO-TRAILER",
+   "titulo": "Layout Registro TRAILER",
+   "secao": "Leiaute de envio do arquivo",
+   "pagina": 162,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 1,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Tipo-Registro (9 = Trailer)",
+     "obs": null,
+     "grupo": null,
+     "pagina": 162
+    },
+    {
+     "pos_ini": 2,
+     "pos_fim": 33,
+     "tamanho": 32,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Identificação-arquivo",
+     "obs": null,
+     "grupo": null,
+     "pagina": 162
+    },
+    {
+     "pos_ini": 34,
+     "pos_fim": 41,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Total-registros-Cancelados",
+     "obs": null,
+     "grupo": null,
+     "pagina": 162
+    },
+    {
+     "pos_ini": 42,
+     "pos_fim": 49,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Total-registros- tipo 1",
+     "obs": null,
+     "grupo": null,
+     "pagina": 162
+    },
+    {
+     "pos_ini": 50,
+     "pos_fim": 59,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Filler (brancos)",
+     "obs": null,
+     "grupo": null,
+     "pagina": 162
+    }
+   ]
+  },
+  {
+   "id": "ARQ-CS-LAYOUT-REGISTRO-DADOS-REGISTROS-COBRANCA",
+   "titulo": "Layout Registro – Dados Registros Cobrança",
+   "secao": "Leiaute de envio do arquivo",
+   "pagina": 162,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 1,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-Registro",
+     "obs": null,
+     "grupo": null,
+     "pagina": 162
+    },
+    {
+     "pos_ini": 2,
+     "pos_fim": 36,
+     "tamanho": 35,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Identificação-arquivo",
+     "obs": null,
+     "grupo": null,
+     "pagina": 162
+    },
+    {
+     "pos_ini": 37,
+     "pos_fim": 42,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-órgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 162
+    },
+    {
+     "pos_ini": 43,
+     "pos_fim": 52,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 162
+    },
+    {
+     "pos_ini": 53,
+     "pos_fim": 56,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 162
+    },
+    {
+     "pos_ini": 57,
+     "pos_fim": 58,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "UF-Órgão-Autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 162
+    },
+    {
+     "pos_ini": 59,
+     "pos_fim": 68,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Placa",
+     "obs": null,
+     "grupo": null,
+     "pagina": 162
+    },
+    {
+     "pos_ini": 69,
+     "pos_fim": 70,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-Jurisdição",
+     "obs": null,
+     "grupo": null,
+     "pagina": 162
+    },
+    {
+     "pos_ini": 71,
+     "pos_fim": 78,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-Execução (AAAAMMDD)",
+     "obs": null,
+     "grupo": null,
+     "pagina": 162
+    }
+   ]
+  }
+ ],
+ "codigos_retorno": []
+}
