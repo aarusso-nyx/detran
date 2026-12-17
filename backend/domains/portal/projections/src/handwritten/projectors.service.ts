@@ -14,7 +14,7 @@
 import { Inject, Injectable, Optional } from '@nestjs/common';
 import { RequestContext } from '@stynx-nyx/core';
 import { Database } from '@stynx-nyx/data';
-import { withTenantContext } from '@detran/shared';
+import { TRANSMISSION_TOPICS, withTenantContext } from '@detran/shared';
 import {
   PORTAL_DEFAULT_TIME_ZONE,
   PortalClock,
@@ -250,6 +250,11 @@ function isCanonicalBoatRow(row: OutboxRow): boolean {
   const domainEvent = boatDomainEventOf(row.payload);
   if (!domainEvent) return true;
   if (domainEvent === 'SINISTRO_RECEBIDO_SINCRONIZACAO') {
+    return row.topic === domainEvent || row.topic === 'crash.changed';
+  }
+  // A linha nomeada da transmissão vive no outbox do STYNX (ADR-0073); aqui o
+  // fato chega só pelo envelope técnico.
+  if ((TRANSMISSION_TOPICS as readonly string[]).includes(domainEvent)) {
     return row.topic === domainEvent || row.topic === 'crash.changed';
   }
   return row.topic === domainEvent && !BOAT_TECHNICAL_TOPICS.has(row.topic);

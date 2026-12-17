@@ -98,6 +98,9 @@ SELECT integration.reconcile_delivery_connection(
   restaurar o snapshot. Depois dele, o snapshot perderia envios já feitos, e a correção é para frente.
 - **Ordem por agregado.** O pacote entrega em ordem os itens do mesmo laudo ou sinistro e tópico. Um
   item em erro segura os seguintes do mesmo agregado, o que antes não acontecia.
+- **Projeções e SSE não mudam de fonte.** Os quatro streams e as projeções seguem em
+  `integration.outbox`. O envelope `crash.changed` continua sendo gravado ali, e a projeção do portal
+  passa a reconhecer por ele o fato da transmissão pendente.
 - **Uma tentativa ambígua continua possível.** Se o provedor aceitar e a confirmação não chegar, o
   reenvio usa a mesma chave de idempotência e a mesma conexão. A deduplicação final é do provedor.
 - O identificador da conexão é calculado da configuração atual. Quando as conexões da ADR-0064 virarem
