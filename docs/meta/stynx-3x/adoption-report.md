@@ -1,39 +1,41 @@
 # STYNX 3.x — relatório de adoção (WP-S14)
 
 **Papel:** Architect. **Orquestra:** [`stynx-3x`](../agents/orchestra/stynx-3x.md), WP-S14.
-**Base lida:** `main` em `d1a79dea`. Data: 2026-12-17.
-**Estado:** níveis A e B concluídos. No nível C, tenancy pública e SSE concluídos; **outbox (WP-S11)
-pendente de merge**. Este relatório só fecha a orquestra depois que a [seção do outbox](#outbox--pendente)
-for finalizada.
+**Base lida:** `main` em `d1a79dea`; seção do outbox e pendências do SSE atualizadas sobre `7988df6f`.
+Data: 2026-12-17.
+**Estado:** orquestra concluída. Níveis A e B completos; no nível C, tenancy pública, SSE e outbox. S12
+e S13 ficaram fora por decisão do Owner (Q5, Q6). Este texto entra no mesmo PR que a ADR-0073.
 
 É a entrada do guia de migração 1.5 → 3.x que o STYNX escreve no próprio repositório e do re-baseline
 dos pedidos #317, #318 e #320 (ADR-PROGRAM-0001, D2 e D3).
 
 ## Resultado
 
-O detran saiu do STYNX 1.5.3 para o 3.2.0: 24 pacotes `@stynx-nyx/*` em 59 manifests, todos no mesmo
-pin (`tools/stynx-version.json`). Os contornos locais de tenancy pública, idempotência e
-enquadramento SSE saíram.
+O detran saiu do STYNX 1.5.3 para o 3.2.0: 24 pacotes `@stynx-nyx/*` em 59 manifests de `main`, todos
+no mesmo pin (`tools/stynx-version.json`). Os contornos locais de tenancy pública, idempotência e
+enquadramento SSE saíram, e as transmissões RENACH e RENAEST passaram ao outbox do STYNX.
 
-| WP  | Entrega                                                      | PR           | Registro                                                                                                  | Estado       |
-| --- | ------------------------------------------------------------ | ------------ | --------------------------------------------------------------------------------------------------------- | ------------ |
-| S0  | Pin 3.1.0, login não-owner, `X-Request-Id`, health público   | #246         | [ADR-0067](../adr/ADR-0067-stynx-3x-adoption.md)                                                          | mesclado     |
-| S1  | Pin 3.2.0                                                    | #252         | ADR-0067, emenda                                                                                          | mesclado     |
-| S2  | Inventário de contornos                                      | #253         | [workarounds.md](workarounds.md)                                                                          | mesclado     |
-| S3  | Prova do 403 para tenant inexistente                         | #253         | `tenant-directory.e2e.spec.ts`                                                                            | mesclado     |
-| S4  | Idempotência: 409 com código do domínio, 4xx não é repetido  | #256         | [ADR-0069](../adr/ADR-0069-idempotency-409-and-client-error-retry.md)                                     | mesclado     |
-| S5  | Inventário de chamadores sem `X-Request-Id`                  | #253         | [workarounds.md](workarounds.md)                                                                          | mesclado     |
-| S6  | `migration-linter` em observação                             | #254         | [migration-lint-report.md](migration-lint-report.md)                                                      | mesclado     |
-| S7  | Avaliação da CLI e das configurações                         | #259         | [cli-evaluation.md](cli-evaluation.md)                                                                    | mesclado     |
-| S8  | Textos pt-BR, datas civis nos apps e na API, "hoje" do órgão | #260, #262   | [ADR-0070](../adr/ADR-0070-postgres-date-as-civil-date-text.md), [civil-dates-api.md](civil-dates-api.md) | mesclado     |
-| S9  | Tenancy pública do Portal                                    | #263         | ADR-0067, emenda                                                                                          | mesclado     |
-| S10 | Quatro streams SSE no `StynxEventStreamService`              | #264         | [ADR-0072](../adr/ADR-0072-sse-on-stynx-event-stream.md)                                                  | mesclado     |
-| S11 | Transmissões nacionais no outbox do STYNX                    | ainda sem PR | ADR-0073                                                                                                  | **pendente** |
-| S12 | Offline-sync (#317)                                          | —            | Q5: onda W5 da convergência                                                                               | fora         |
-| S13 | Assinatura LTA (#318)                                        | —            | Q6: espera provedor e custódia (OD-C3-001)                                                                | fora         |
-| —   | Partições de `auth.sessions`; envelope de erro de domínio    | #255, #258   | [workarounds.md](workarounds.md), item 17; OD-T62                                                         | mesclado     |
+| WP  | Entrega                                                      | PR           | Registro                                                                                                  | Estado   |
+| --- | ------------------------------------------------------------ | ------------ | --------------------------------------------------------------------------------------------------------- | -------- |
+| S0  | Pin 3.1.0, login não-owner, `X-Request-Id`, health público   | #246         | [ADR-0067](../adr/ADR-0067-stynx-3x-adoption.md)                                                          | mesclado |
+| S1  | Pin 3.2.0                                                    | #252         | ADR-0067, emenda                                                                                          | mesclado |
+| S2  | Inventário de contornos                                      | #253         | [workarounds.md](workarounds.md)                                                                          | mesclado |
+| S3  | Prova do 403 para tenant inexistente                         | #253         | `tenant-directory.e2e.spec.ts`                                                                            | mesclado |
+| S4  | Idempotência: 409 com código do domínio, 4xx não é repetido  | #256         | [ADR-0069](../adr/ADR-0069-idempotency-409-and-client-error-retry.md)                                     | mesclado |
+| S5  | Inventário de chamadores sem `X-Request-Id`                  | #253         | [workarounds.md](workarounds.md)                                                                          | mesclado |
+| S6  | `migration-linter` em observação                             | #254         | [migration-lint-report.md](migration-lint-report.md)                                                      | mesclado |
+| S7  | Avaliação da CLI e das configurações                         | #259         | [cli-evaluation.md](cli-evaluation.md)                                                                    | mesclado |
+| S8  | Textos pt-BR, datas civis nos apps e na API, "hoje" do órgão | #260, #262   | [ADR-0070](../adr/ADR-0070-postgres-date-as-civil-date-text.md), [civil-dates-api.md](civil-dates-api.md) | mesclado |
+| S9  | Tenancy pública do Portal                                    | #263         | ADR-0067, emenda                                                                                          | mesclado |
+| S10 | Quatro streams SSE no `StynxEventStreamService`              | #264         | [ADR-0072](../adr/ADR-0072-sse-on-stynx-event-stream.md)                                                  | mesclado |
+| S11 | Transmissões nacionais no outbox do STYNX                    | PR do outbox | [ADR-0073](../adr/ADR-0073-national-transmissions-on-stynx-outbox.md)                                     | mesclado |
+| S12 | Offline-sync (#317)                                          | —            | Q5: onda W5 da convergência                                                                               | fora     |
+| S13 | Assinatura LTA (#318)                                        | —            | Q6: espera provedor e custódia (OD-C3-001)                                                                | fora     |
+| —   | Partições de `auth.sessions`; envelope de erro de domínio    | #255, #258   | [workarounds.md](workarounds.md), item 17; OD-T62                                                         | mesclado |
 
-Os PRs #249, #255, #256, #257 e #260 entraram pelo PR de integração #261; #262 e #264, pelo #265.
+Os PRs #249, #255, #256, #257 e #260 entraram pelo PR de integração #261; #262 e #264, pelo #265. O
+#266 trouxe as pendências do SSE (filtro por caso visível no RAIT, token no TEAT web) e a mudança do CI
+pós-merge ([ADR-0074](../adr/ADR-0074-post-merge-ci-reuses-the-pull-request-run.md)).
 
 ## O que mudou para quem consome a API
 
@@ -60,7 +62,11 @@ Os demais efeitos no SSE estão na ADR-0072. As regras que estavam inertes por c
    como dono do banco.
 3. Garantir que todo cliente fora deste repositório, como o Expo do TYX Talão, envie `X-Request-Id` em
    UUIDv7. Um coletor de `/metrics` também recebe 400 sem ele.
-4. Outbox: seguir o procedimento da ADR-0073 quando ela entrar.
+4. **Outbox, na primeira implantação com a ADR-0073:** parar todas as instâncias da versão anterior e
+   esperar quinze minutos, fazer snapshot do banco, aplicar o DDL declarando em
+   `detran.legacy_senatran_connection` a conexão que estava em uso, conferir no log a linha
+   `transmission cutover` e só então subir a nova versão. O procedimento completo está na ADR-0073.
+   Voltar à versão anterior só restaurando o snapshot, e só antes do primeiro envio novo.
 
 ## Divergências entre o plano e o que foi encontrado
 
@@ -73,28 +79,45 @@ Os demais efeitos no SSE estão na ADR-0072. As regras que estavam inertes por c
 - **Sessões.** Faltava `auth.ensure_sessions_partition` no DDL; `POST /sessions` respondia 500 fora dos
   perfis locais desde antes do 3.x (#255).
 
-## Outbox — pendente
+## Outbox
 
-O WP-S11 está implementado em branch própria e ainda não foi mesclado; o merge depende da aprovação
-explícita do Owner, porque transfere dados no banco. Nada nesta seção vale para `main` ainda. A decisão
-ficará na ADR-0073 e a mudança do CI que vai no mesmo PR, na ADR-0074.
+O Owner aprovou o merge em 2026-12-17 ("Outbox aprovado"), depois de receber o que é transferido no
+banco, o que não se desfaz e o caminho de rollback. A decisão é a
+[ADR-0073](../adr/ADR-0073-national-transmissions-on-stynx-outbox.md).
 
-A finalizar depois do merge: número do PR, resultado da verificação e o que foi transferido. O #320 só
-pode receber o aceite do detran nesse momento.
+- **Migrado.** Os tópicos `ch.renach.exam-result`, `SINISTRO_TRANSMISSAO_PENDENTE` e
+  `SINISTRO_RETIFICACAO_PENDENTE` vão para o `@stynx-nyx/outbox` 3.2.0, com os destinos `renach` e
+  `renaest`. Os domínios enfileiram por uma porta, `TRANSMISSION_OUTBOX`, e não conhecem o provedor.
+- **SEFAZ não tinha o que migrar.** O plano a listava, mas o backend só consulta pagamento, de forma
+  síncrona. Nenhuma fila foi criada para ela.
+- **Fica onde estava.** Os eventos internos, de que dependem os quatro streams SSE e as projeções,
+  continuam em `integration.outbox`.
+- **Transferência.** Cada pendência vira um evento com o mesmo id, chave, payload, estado e tentativas.
+  As linhas antigas ficam congeladas, nunca apagadas. Itens já tentados e não confirmados ficam presos
+  até alguém declarar a conexão usada, para não reenviar a outra base nacional (ADR-0064 §5).
+- **Ensaio.** Num banco descartável, 3.000 itens de dois tenants, em todos os estados, foram movidos sem
+  linha ausente ou diferente; uma segunda aplicação não moveu nada.
+- **Sem volta simples.** A versão anterior não enfileira nem despacha esses tópicos. Antes do primeiro
+  envio novo, voltar é restaurar o snapshot; depois dele, a correção é para frente.
+- **Comportamento novo.** Um item em erro segura os seguintes do mesmo laudo ou sinistro e tópico.
+
+O lado detran do pedido #320 está entregue.
 
 ## O que continua aberto
 
-| Item                                                                                                                    | Onde está registrado                        |
-| ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| Analista e relator do RAIT recebem por SSE eventos de casos que não são deles; falta o predicado de pool (OD-R22-53)    | ADR-0072, Consequências                     |
-| O TEAT web usa `EventSource` nativo, que não envia o token; fora dos perfis locais deve receber 401 (lido, não testado) | [workarounds.md](workarounds.md), WP-S5     |
-| 409 do PEC sem código de catálogo                                                                                       | OD-S4-001                                   |
-| 403 `TENANT_ACCESS_DENIED` sem `code` e `status` no corpo                                                               | OD-T62                                      |
-| CH, parâmetros fora do RAIT e transmissão RENAEST ainda comparam vigências com o dia em UTC                             | [civil-dates-api.md](civil-dates-api.md)    |
-| 85 operações do código fora de qualquer contrato, 80 delas do PEC                                                       | [cli-evaluation.md](cli-evaluation.md)      |
-| Quais regras e opções do STYNX tornar obrigatórias (Q7)                                                                 | [cli-evaluation.md](cli-evaluation.md) e S6 |
-| Retenção das partições de sessão: o prazo é decisão do Owner                                                            | [workarounds.md](workarounds.md), item 17   |
-| `inf/rait-worklist` continua próprio; adotar a worklist do STYNX ficou fora do escopo aprovado                          | [workarounds.md](workarounds.md), item 16   |
+| Item                                                                                                        | Onde está registrado                        |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| `?caseId=` e `?sessionId=` do stream do RAIT continuam ignorados                                            | ADR-0072, Consequências                     |
+| Transação que confirma tarde pode não aparecer num stream SSE aberto; a fonte continua `integration.outbox` | ADR-0072, Consequências                     |
+| Entrada do `GET /v1/ops/stream` em `mintWhenAbsent`, que o TEAT web não usa mais                            | ADR-0072, Consequências                     |
+| Emissão de guia e restituição na SEFAZ não têm comando; quando tiverem, entram como destino do outbox       | ADR-0073, Contexto                          |
+| 409 do PEC sem código de catálogo                                                                           | OD-S4-001                                   |
+| 403 `TENANT_ACCESS_DENIED` sem `code` e `status` no corpo                                                   | OD-T62                                      |
+| CH, parâmetros fora do RAIT e transmissão RENAEST ainda comparam vigências com o dia em UTC                 | [civil-dates-api.md](civil-dates-api.md)    |
+| 85 operações do código fora de qualquer contrato, 80 delas do PEC                                           | [cli-evaluation.md](cli-evaluation.md)      |
+| Quais regras e opções do STYNX tornar obrigatórias (Q7)                                                     | [cli-evaluation.md](cli-evaluation.md) e S6 |
+| Retenção das partições de sessão: o prazo é decisão do Owner                                                | [workarounds.md](workarounds.md), item 17   |
+| `inf/rait-worklist` continua próprio; adotar a worklist do STYNX ficou fora do escopo aprovado              | [workarounds.md](workarounds.md), item 16   |
 
 ## Entrada para o guia de migração 1.5 → 3.x
 
@@ -129,16 +152,17 @@ O detran não edita o repositório STYNX (AGENTS.md, regra 1). Nenhuma issue foi
 
 ## Pedidos do programa
 
-Conferidos em 2026-12-17; os quatro continuam abertos no STYNX.
+Conferidos em 2026-12-17; os quatro continuam abertos no STYNX. Fechar ou comentar lá cabe ao Owner.
 
 | Pedido | Situação do lado detran                       |
 | ------ | --------------------------------------------- |
 | #317   | aceite na W5 da convergência, com o TYX Talão |
 | #318   | espera provedor e custódia                    |
-| #320   | aceite depois do merge do WP-S11              |
+| #320   | lado detran entregue (ADR-0073)               |
 | #319   | rastreador dos três; fecha por último         |
 
 ## Verificação
 
-Os checks obrigatórios ficaram verdes no #261, no #263 e no #265, que levou #262 e #264. O CI da `main`
-em `d1a79dea` ainda rodava quando este relatório foi escrito. O WP-S14 só altera documentação.
+Os checks obrigatórios ficaram verdes no #261, no #263, no #265, que levou #262 e #264, e no #266. O
+outbox entra pelo próprio PR, com os checks obrigatórios verdes como condição de merge. O WP-S14 só
+altera documentação.
