@@ -1,0 +1,264 @@
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url(./fonts/IBMPlexSans-Regular.woff2) format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url(./fonts/IBMPlexSans-Medium.woff2) format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url(./fonts/IBMPlexSans-SemiBold.woff2) format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url(./fonts/IBMPlexSans-Bold.woff2) format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url(./fonts/IBMPlexMono-Regular.woff2) format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+.tyx {
+  font: var(--tyx-size-body)/1.5 var(--tyx-sans);
+  background: var(--tyx-bg);
+  color: var(--tyx-text);
+  color-scheme: light;
+}
+.tyx[data-theme='dark'] {
+  color-scheme: dark;
+}
+.tyx-base :where(*, *::after, *::before) {
+  box-sizing: border-box;
+}
+.tyx-base :where(a) {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+.tyx-base :where(h1, h2, h3, p) {
+  margin: 0 0 1rem;
+  overflow-wrap: anywhere;
+}
+.tyx-base :where(h1, h2, h3) {
+  line-height: 1.2;
+}
+.tyx-base :where(h2) {
+  font-size: var(--tyx-size-title);
+}
+.tyx-base :where(h3) {
+  font-size: var(--tyx-size-subtitle);
+  font-weight: 600;
+}
+.tyx-base :where(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+}
+.tyx-base :where(button, select) {
+  cursor: pointer;
+}
+.tyx-field :where(input:not([type='checkbox'], [type='radio'], [type='range']), select, textarea),
+.tyx-base :where(input:not([type='checkbox'], [type='radio'], [type='range']), select, textarea) {
+  min-height: var(--tyx-field-height);
+  border: 1px solid var(--tyx-field-border);
+  border-radius: var(--tyx-radius-sm);
+  background: var(--tyx-surface);
+  padding: var(--tyx-space-1) var(--tyx-space-3);
+  min-width: 0;
+  max-width: 100%;
+}
+.tyx-base :where(input)::placeholder {
+  color: var(--tyx-muted);
+  opacity: 1;
+}
+.tyx-field :where([aria-invalid='true']),
+.tyx-base :where([aria-invalid='true']) {
+  border-color: var(--tyx-field-error);
+}
+.tyx-base :where(button:disabled) {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+.tyx-base :where(code, kbd, pre) {
+  font: 400 0.92em/1.6 var(--tyx-mono);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.tyx :focus-visible {
+  outline: var(--tyx-focus-width) solid var(--tyx-focus);
+  outline-offset: var(--tyx-focus-offset);
+}
+.tyx-base :where([hidden]) {
+  display: none !important;
+}
+:is(.tyx-panel, .tyx-btn, .tyx-field, .tyx-field > *) {
+  box-sizing: border-box;
+}
+.tyx-btn,
+.tyx-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.tyx-btn {
+  display: inline-flex;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--tyx-border);
+  border-radius: var(--tyx-radius-sm);
+  background: var(--tyx-surface);
+  color: var(--tyx-text);
+  font-weight: var(--tyx-button-weight);
+  min-height: var(--tyx-button-height);
+  text-decoration: none;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+.tyx-btn.primary {
+  background: var(--tyx-button-bg);
+  color: var(--tyx-button-ink);
+  border-color: transparent;
+}
+.tyx-btn:enabled:hover,
+.tyx-btn[href]:hover {
+  box-shadow: inset 0 0 0 1px currentColor;
+  text-decoration: underline;
+}
+.tyx-field {
+  display: grid;
+  gap: 0.375rem;
+  font-weight: 500;
+  min-width: 0;
+}
+.tyx-field :where(input, select, textarea) {
+  color: var(--tyx-text);
+  font: inherit;
+  width: 100%;
+  font-weight: 400;
+}
+.tyx-layout {
+  display: grid;
+  grid-template-columns: repeat(var(--tyx-grid-columns), minmax(0, 1fr));
+  gap: var(--tyx-grid-gutter);
+  max-width: var(--tyx-grid-max);
+}
+.tyx-panel {
+  color: var(--tyx-text);
+  background: var(--tyx-surface);
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--tyx-line);
+  border-radius: var(--tyx-radius);
+  min-width: 0;
+}
+.tyx-note {
+  --notice: var(--tyx-notice-text);
+  border-inline-start: 0.3rem solid var(--notice);
+  padding: 1rem;
+  background: var(--tyx-surface);
+  color: var(--tyx-text);
+  overflow-wrap: anywhere;
+}
+.tyx-note .notice-icon {
+  width: 1.375rem;
+  height: 1.375rem;
+  vertical-align: middle;
+  margin-inline-end: var(--tyx-space-2);
+  color: var(--notice);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tyx-note progress {
+  display: block;
+  max-width: 100%;
+  margin-block-start: var(--tyx-space-2);
+  accent-color: var(--notice);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tyx-note progress { display: none; }
+}
+.tyx-note strong {
+  color: var(--notice);
+}
+.tyx-note.error {
+  --notice: var(--tyx-error);
+}
+.tyx-note.warning {
+  --notice: var(--tyx-warning);
+}
+.tyx-note.success {
+  --notice: var(--tyx-success);
+}
+.tyx-note > .tyx-btn {
+  display: block;
+  margin-top: 0.75rem;
+}
+.tyx-dialog {
+  width: min(29rem, 92%);
+  box-shadow: var(--tyx-dialog-shadow);
+  border-radius: var(--tyx-dialog-radius);
+}
+.tyx-dialog::backdrop {
+  background: rgb(2 23 30 / 60%);
+}
+.tyx-dialog .tyx-actions {
+  margin-top: 1.5rem;
+  justify-content: flex-end;
+}
+.tyx-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9375rem;
+}
+.tyx-table :is(td, th) {
+  padding: var(--tyx-cell-block) var(--tyx-cell-padding);
+  border-bottom: 1px solid var(--tyx-line);
+  height: var(--tyx-table-row-min);
+}
+.tyx-table thead {
+  background: var(--tyx-table-heading-bg);
+  font-size: 0.875rem;
+}
+.tyx-table th {
+  font-weight: 600;
+}
+.tyx-table tbody tr:hover {
+  background: var(--tyx-tint);
+}
+.tyx-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tyx-base *, .tyx-btn, .tyx-note * {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media (forced-colors: active) {
+  .tyx :focus-visible {
+    outline: 3px solid Highlight;
+  }
+  .tyx-btn {
+    border: 1px solid ButtonText !important;
+  }
+}

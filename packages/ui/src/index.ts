@@ -5,6 +5,16 @@ export * from './lib/detran-breadcrumbs.component.js';
 export * from './lib/detran-feedback.component.js';
 export * from './lib/theme.js';
 export {
+  tokens as TYX_TOKENS,
+  type TyxApp,
+  type TyxCentral,
+  type TyxDensity,
+  type TyxOrg,
+  type TyxTheme,
+} from './lib/tyx/tyx-tokens.js';
+export * from './lib/tyx/tyx-products.js';
+export * from './lib/tyx/tyx-angular.js';
+export {
   EmptyStateComponent,
   StynxBannerComponent,
   StynxLoadingSpinnerComponent,

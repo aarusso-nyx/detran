@@ -13,7 +13,11 @@ import {
   inject,
 } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { DetranAppShellComponent, StynxTranslatePipe } from '@detran/ui';
+import {
+  DetranAppShellComponent,
+  StynxTranslatePipe,
+  TyxScopeDirective,
+} from '@detran/ui';
 import {
   DASHBOARD_ROUTE_MANIFEST,
   i18nSegmentOf,
@@ -114,58 +118,61 @@ export function navigationFor(session: {
     RouterLink,
     RouterLinkActive,
     StynxTranslatePipe,
+    TyxScopeDirective,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <a class="dash-skip-link" [attr.href]="'#' + CONTENT_ID">{{
-      SKIP_KEY | stynxTranslate
-    }}</a>
-    <detran-app-shell
-      [applicationName]="BRAND_KEY | stynxTranslate"
-      [homeLink]="HOME_LINK"
-      [navigation]="EMPTY_NAVIGATION"
-    >
-      <div detran-topbar-actions>
-        @if (active()) {
-          <button type="button" (click)="logout()">
-            {{ LOGOUT_KEY | stynxTranslate }}
-          </button>
-        }
-      </div>
-      <div detran-sidenav-footer>
-        <nav [attr.aria-label]="NAV_MAIN_KEY | stynxTranslate">
-          @for (group of groups(); track group.key) {
-            <section [attr.data-nav-group]="group.key">
-              <h2>{{ group.labelKey | stynxTranslate }}</h2>
-              <ul>
-                @for (item of group.items; track item.id) {
-                  <li>
-                    <a
-                      [routerLink]="item.link"
-                      routerLinkActive="dash-nav-active"
-                      ariaCurrentWhenActive="page"
-                      [attr.data-nav-item]="item.id"
-                      >{{ item.labelKey | stynxTranslate }}</a
-                    >
-                  </li>
-                }
-              </ul>
-            </section>
-          }
-        </nav>
-      </div>
-      <h1 class="dash-brand-heading">{{ BRAND_KEY | stynxTranslate }}</h1>
-      <div
-        role="status"
-        aria-live="polite"
-        [attr.aria-label]="LIVE_REGION_KEY | stynxTranslate"
+    <div tyxScope="central">
+      <a class="dash-skip-link" [attr.href]="'#' + CONTENT_ID">{{
+        SKIP_KEY | stynxTranslate
+      }}</a>
+      <detran-app-shell
+        [applicationName]="BRAND_KEY | stynxTranslate"
+        [homeLink]="HOME_LINK"
+        [navigation]="EMPTY_NAVIGATION"
       >
-        @if (sse.polling()) {
-          {{ UNAVAILABLE_KEY | stynxTranslate }}
-        }
-      </div>
-      <div [attr.id]="CONTENT_ID"></div>
-    </detran-app-shell>
+        <div detran-topbar-actions>
+          @if (active()) {
+            <button type="button" (click)="logout()">
+              {{ LOGOUT_KEY | stynxTranslate }}
+            </button>
+          }
+        </div>
+        <div detran-sidenav-footer>
+          <nav [attr.aria-label]="NAV_MAIN_KEY | stynxTranslate">
+            @for (group of groups(); track group.key) {
+              <section [attr.data-nav-group]="group.key">
+                <h2>{{ group.labelKey | stynxTranslate }}</h2>
+                <ul>
+                  @for (item of group.items; track item.id) {
+                    <li>
+                      <a
+                        [routerLink]="item.link"
+                        routerLinkActive="dash-nav-active"
+                        ariaCurrentWhenActive="page"
+                        [attr.data-nav-item]="item.id"
+                        >{{ item.labelKey | stynxTranslate }}</a
+                      >
+                    </li>
+                  }
+                </ul>
+              </section>
+            }
+          </nav>
+        </div>
+        <h1 class="dash-brand-heading">{{ BRAND_KEY | stynxTranslate }}</h1>
+        <div
+          role="status"
+          aria-live="polite"
+          [attr.aria-label]="LIVE_REGION_KEY | stynxTranslate"
+        >
+          @if (sse.polling()) {
+            {{ UNAVAILABLE_KEY | stynxTranslate }}
+          }
+        </div>
+        <div [attr.id]="CONTENT_ID"></div>
+      </detran-app-shell>
+    </div>
   `,
 })
 export class DashboardShellComponent {

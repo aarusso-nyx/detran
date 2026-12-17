@@ -197,10 +197,10 @@ describe('C-07 — tsconfig.app.json cobre a entrada de prévia', () => {
 });
 
 describe('C-03 — src/index.preview.html', () => {
-  it('dado src/index.preview.html quando lido então contém <rait-preview-root>, o título "Console RAIT — PRÉVIA" e o mesmo runtime-config.js de index.html', () => {
+  it('dado src/index.preview.html quando lido então contém <rait-preview-root>, o título "TYX Pauta — PRÉVIA" e o mesmo runtime-config.js de index.html', () => {
     const text = readFileSync(join(APP_SRC_ROOT, 'index.preview.html'), 'utf8');
     expect(text).toContain('<rait-preview-root>');
-    expect(text).toContain('<title>Console RAIT — PRÉVIA</title>');
+    expect(text).toContain('<title>TYX Pauta — PRÉVIA</title>');
     expect(text).toContain('<script src="runtime-config.js">');
     expect(readFileSync(join(APP_SRC_ROOT, 'index.html'), 'utf8')).toContain(
       '<script src="runtime-config.js">',
