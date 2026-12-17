@@ -42,7 +42,7 @@ cada WP vira um PR comum, com os checks do `package.json` raiz e os checks obrig
 | 2    | `stynx-web`         | WP-S8             | `stynx-320-pin`, merge do #248   | Opus 5.5 | `packages/ui`, `apps/*/web`                                                                |
 | 3    | `stynx-tenancy-sse` | WP-S9, S10        | `stynx-runtime`                  | Sol 6    | `app.module.ts`, `backend/app/src/*-stream.service.ts`, `backend/domains/portal/*`         |
 | 3    | `stynx-outbox`      | WP-S11            | `stynx-runtime`, `stynx-tooling` | Opus 5.5 | transmissões RENACH/RENAEST/SEFAZ, DDL de outbox, `packages/senatran-adapter` (só chamada) |
-| 4    | `stynx-offline`     | WP-S12            | `stynx-outbox`; decisão Q5       | Sol 6    | `backend/domains/ops/offline-sync`, contrato do TYX Campo (ADR-0068)                       |
+| 4    | `stynx-offline`     | WP-S12            | `stynx-outbox`; decisão Q5       | Sol 6    | `backend/domains/ops/offline-sync`, contrato do TYX Talão (ADR-0068)                       |
 | 4    | `stynx-signature`   | WP-S13            | decisão Q6 (provedor/custódia)   | Opus 5.5 | `@stynx-nyx/signature`, `pdf`, PEC/BOAT documentos                                         |
 | 5    | `stynx-close`       | WP-S14            | ondas 0–3 (4 se aprovada)        | Opus 5.5 | `docs/meta/*`, `waves.md`                                                                  |
 
@@ -85,7 +85,7 @@ Gates: `pnpm check`, `pnpm ci:backend-kernel:local`, `pnpm test:invariants`, CI.
   público: atualiza `docs/framework/schemas` e os clientes em `packages/api-clients`.
 - **WP-S5 — health, request id e i18n.** Engineer. Revisar a lista de rotas de
   `mintWhenAbsent` contra o inventário de chamadores externos (webhooks, `EventSource`, apps móveis,
-  incluindo o Expo do TYX Campo); tirar shims de health e de sondagem de locale que o 3.1.0 tornou
+  incluindo o Expo do TYX Talão); tirar shims de health e de sondagem de locale que o 3.1.0 tornou
   desnecessários.
 
 ### Onda 2 — `stynx-tooling` (nível B, ferramentas)
@@ -123,7 +123,7 @@ Gates: `pnpm check`, `pnpm ci:backend-kernel:local`, `pnpm test:invariants`, CI.
 ### Onda 4 — capacidades com dependência externa (condicionais)
 
 - **WP-S12 — offline-sync CTG9 (#317).** Troca `ops/offline-sync` por `@stynx-nyx/offline-sync`
-  (migrações 0004–0008, numeração CTG9, importação verificada). Toca o contrato do TYX Campo (Expo,
+  (migrações 0004–0008, numeração CTG9, importação verificada). Toca o contrato do TYX Talão (Expo,
   ADR-0068) e a onda W5 da convergência. Ver Q5.
 - **WP-S13 — assinatura LTA (#318).** Âncoras TSA de arquivo e prontidão B-LTA por perfil. Depende
   de provedor e custódia reais (OD-C3-001); sem isso não há aceite. Ver Q6.
@@ -157,7 +157,7 @@ Linha no histórico de `waves.md`; libera as absorções.
 | Q2  | Escopo desta orquestra: níveis A+B, ou A+B+C                                        | _A+B mais S9–S11 (tenancy, SSE, outbox): são caminho de requisição que os ports do TEAT e do PECAM vão usar; portar antes evita portar duas vezes._ |
 | Q3  | OD-T45: reuso de chave de idempotência com corpo diferente responde 409 ou 422      | _409 com código do catálogo: é o padrão HTTP para conflito de estado e o STYNX agora suporta sem contorno._                                         |
 | Q4  | `persistClientErrors: false` (retry corrigido após 4xx passa a executar)            | _Sim: é o defeito que motivou a opção; o comportamento atual bloqueia correção legítima._                                                           |
-| Q5  | Offline-sync (S12) nesta orquestra ou dentro da W5 da convergência (TYX Campo)      | _Dentro da W5: o contrato do Expo é o consumidor real e decide a forma._                                                                            |
+| Q5  | Offline-sync (S12) nesta orquestra ou dentro da W5 da convergência (TYX Talão)      | _Dentro da W5: o contrato do Expo é o consumidor real e decide a forma._                                                                            |
 | Q6  | Assinatura LTA (S13) espera provedor/custódia (OD-C3-001)?                          | _Sim, fica fora até haver provedor; o #318 continua aberto no STYNX._                                                                               |
 | Q7  | Tornar `migration-linter`, `eslint-config` e `tsconfig` do STYNX gates obrigatórios | _Só depois do relatório do S6/S7, regra por regra._                                                                                                 |
 
@@ -167,7 +167,7 @@ Linha no histórico de `waves.md`; libera as absorções.
   nuvem; duas frentes nunca mudam `package.json` ao mesmo tempo.
 - **Colisão com PRs abertos.** #248 trava `packages/ui`; #244 e #249 usam o mesmo número de ADR
   (0064) e um dos dois precisa renumerar antes do merge.
-- **Clientes que não mandam `X-Request-Id`.** O Expo do TYX Campo e integrações externas novas falham
+- **Clientes que não mandam `X-Request-Id`.** O Expo do TYX Talão e integrações externas novas falham
   com 400 até entrarem na lista de `mintWhenAbsent` ou mandarem o header.
 - **Salvamento da R-0022.** São 85 commits sobre uma base antiga e com DEVAI; só cherry-pick de fatia
   com teste próprio.
