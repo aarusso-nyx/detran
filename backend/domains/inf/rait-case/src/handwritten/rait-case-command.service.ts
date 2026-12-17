@@ -1995,7 +1995,17 @@ export class RaitCaseCommandService {
         [context.tenantId, current.id, 'T-DEC'],
       ),
     )[0];
-    if (!deadline || String(deadline.due_on) < today())
+    // rait-deadline-engine.md §5: "hoje" é a data civil no fuso do tenant.
+    const tenant = rows(
+      await tx.query<{ timezone: string | null }>(
+        'select timezone from auth.tenants where id = $1 for share',
+        [context.tenantId],
+      ),
+    )[0];
+    if (!tenant?.timezone?.trim())
+      fail('RAIT.PARAMETER_SOURCE_PENDING', 422, {}, context.requestId);
+    const decisionOn = instantLocalDate(new Date(), tenant!.timezone!);
+    if (!deadline || civilDate(deadline.due_on) < decisionOn)
       fail(
         'RAIT.EXTINCTION_DECISION_LATE',
         422,

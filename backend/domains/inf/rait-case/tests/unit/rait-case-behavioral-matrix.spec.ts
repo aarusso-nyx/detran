@@ -276,6 +276,9 @@ function baseTables(caseRow: CaseScenario): Tables {
   };
 }
 
+/** Fuso do tenant lido pelos comandos (`auth.tenants.timezone`). */
+const tenantTimezone = { value: 'America/Manaus' };
+
 /**
  * This port recognizes query intent and parameter position, never fixture ids.
  * It intentionally has no business guards: those must come from the plant.
@@ -406,6 +409,8 @@ function scenarioPort(
             .map((row) => ({ ...row })),
         };
       }
+      if (sql.startsWith('select timezone from auth.tenants'))
+        return { rows: [{ timezone: tenantTimezone.value }] };
       if (/\bfrom inf\.rait_schedule\b/.test(sql)) {
         const expectedKind = sql.includes("kind = 'escala_semanal'")
           ? 'escala_semanal'
@@ -1900,6 +1905,44 @@ describe('CTG-0001 emenda — confiança, F-J-0, jurisdição e precedência', (
     );
     expect(subject.engine.computeDue).not.toHaveBeenCalled();
   });
+
+  // ADR-0070: T-DEC vence em data civil; "hoje" é o dia no fuso do tenant, não em UTC.
+  it.each([
+    ['America/Manaus', '2026-12-29T02:00:00.000Z', false],
+    ['America/Manaus', '2026-12-29T03:59:59.000Z', false],
+    ['America/Manaus', '2026-12-29T04:00:00.000Z', true],
+    ['America/Sao_Paulo', '2026-12-29T02:59:59.000Z', false],
+    ['America/Sao_Paulo', '2026-12-29T03:00:00.000Z', true],
+  ])(
+    'dado T-DEC com due_on 2026-12-28 em %s quando decide ocorre em %s então vencido=%s',
+    async (timezone, instant, late) => {
+      vi.setSystemTime(new Date(instant));
+      tenantTimezone.value = timezone;
+      try {
+        const subject = await caseSubject(
+          'PRONTO_P_DECISAO',
+          'defesa_previa',
+          'rait-signing-authority',
+        );
+        const outcome = await subject.service
+          .execute(
+            input('decide', CASE, {
+              decisionKind: 'indeferida',
+              grounds: 'fundamentação canônica',
+              signatureRef: 'opaque-reference',
+            }),
+          )
+          .then(
+            () => undefined,
+            (error: { code?: string }) => error.code,
+          );
+        if (late) expect(outcome).toBe('RAIT.EXTINCTION_DECISION_LATE');
+        else expect(outcome).not.toBe('RAIT.EXTINCTION_DECISION_LATE');
+      } finally {
+        tenantTimezone.value = 'America/Manaus';
+      }
+    },
+  );
 
   it('dado instância incompatível e fundamentos ausentes quando decide é solicitado então a espécie/instância precede fundamentos', async () => {
     const subject = await caseSubject(

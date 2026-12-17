@@ -1029,7 +1029,10 @@ export class RaitWorklistCommandService {
     await this.requireRapporteur(tx, context, item.member_id);
     if (item.accepted_at || item.declined_at)
       fail('RAIT.BATCH_STATE_INVALID', 409);
-    if (!item.claim_due_on || item.claim_due_on < (await this.today(tx)))
+    if (
+      !item.claim_due_on ||
+      item.claim_due_on < (await this.today(tx, context.tenantId))
+    )
       fail('RAIT.BATCH_CLAIM_EXPIRED', 409);
     const accepted = rows<Record<string, unknown>>(
       await tx.query(
@@ -1065,7 +1068,7 @@ export class RaitWorklistCommandService {
       expectedFrom: 'DISTRIBUIDO',
       idempotencyKey: input.headers['Idempotency-Key'],
     });
-    const today = await this.today(tx);
+    const today = await this.today(tx, context.tenantId);
     await this.deadlines.create(tx).arm({
       tenantId: context.tenantId,
       ownerKind: 'case',
@@ -1112,7 +1115,10 @@ export class RaitWorklistCommandService {
     await this.requireRapporteur(tx, context, item.member_id);
     if (item.accepted_at || item.declined_at)
       fail('RAIT.BATCH_STATE_INVALID', 409);
-    if (!item.claim_due_on || item.claim_due_on < (await this.today(tx)))
+    if (
+      !item.claim_due_on ||
+      item.claim_due_on < (await this.today(tx, context.tenantId))
+    )
       fail('RAIT.BATCH_CLAIM_EXPIRED', 409);
     await tx.query(
       `insert into inf.rait_impediment
@@ -1143,7 +1149,11 @@ export class RaitWorklistCommandService {
     if (!replacement) fail('RAIT.BATCH_NO_ELIGIBLE_MEMBERS', 422);
     const deadline = await this.deadlines
       .create(tx)
-      .computeDue('T-CLAIM', await this.today(tx), context.tenantId);
+      .computeDue(
+        'T-CLAIM',
+        await this.today(tx, context.tenantId),
+        context.tenantId,
+      );
     const reassigned = rows<Record<string, unknown>>(
       await tx.query(
         `update inf.rait_batch_item set member_id = $1, claim_due_on = $2,
@@ -1246,7 +1256,7 @@ export class RaitWorklistCommandService {
         leftHash.localeCompare(rightHash) || left.id.localeCompare(right.id)
       );
     });
-    const today = await this.today(tx);
+    const today = await this.today(tx, context.tenantId);
     const claimDue = await this.deadlines
       .create(tx)
       .computeDue('T-CLAIM', today, context.tenantId);
@@ -1475,9 +1485,13 @@ export class RaitWorklistCommandService {
     if (!member) fail('RAIT.FORBIDDEN_ACTION', 403);
   }
 
-  private async today(tx: Tx): Promise<string> {
+  /** Data civil no fuso do tenant (rait-deadline-engine.md §5). */
+  private async today(tx: Tx, tenantId: string): Promise<string> {
     const value = rows<{ today: string }>(
-      await tx.query('select current_date::text as today'),
+      await tx.query(
+        'select (clock_timestamp() at time zone timezone)::date::text as today from auth.tenants where id = $1',
+        [tenantId],
+      ),
     )[0]?.today;
     if (!value || !isCivilDate(value))
       fail('RAIT.PARAMETER_SOURCE_PENDING', 422);
