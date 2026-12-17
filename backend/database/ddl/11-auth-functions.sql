@@ -60,6 +60,72 @@ BEGIN
 END
 $$;
 
+-- Ported from @stynx-nyx/data 3.2.0, migration 0023_auth_sessions_partitions: the
+-- STYNX session mirror calls it before every insert into auth.sessions. It runs
+-- as the owner because role_app_backend cannot create tables, and only accepts
+-- months in a bounded window, so the caller cannot create arbitrary partitions.
+-- Differences from STYNX:
+--   * each partition gets the tenant_isolation policy, because DDL 20 grants every
+--     table in this schema to role_app_backend and RLS is per partition when a
+--     partition is read directly;
+--   * auth.sessions_default is kept, so a month that already has rows there cannot
+--     become a partition; those sessions stay in the default partition;
+--   * months are cut in UTC, so connections in different time zones agree.
+CREATE OR REPLACE FUNCTION auth.ensure_sessions_partition(reference_time timestamptz)
+RETURNS text
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, auth
+SET timezone = 'UTC'
+AS $$
+DECLARE
+  current_month date := date_trunc('month', clock_timestamp())::date;
+  partition_start date;
+  partition_end date;
+  partition_name text;
+BEGIN
+  IF reference_time IS NULL THEN
+    RAISE EXCEPTION 'auth.sessions partition reference time is required'
+      USING ERRCODE = '22004';
+  END IF;
+
+  partition_start := date_trunc('month', reference_time)::date;
+  IF partition_start < (current_month - interval '12 months')::date
+     OR partition_start > (current_month + interval '1 month')::date THEN
+    RAISE EXCEPTION 'auth.sessions partition month % is outside the maintained window', partition_start
+      USING ERRCODE = '22023';
+  END IF;
+
+  partition_name := format('sessions_%s', to_char(partition_start, 'YYYY_MM'));
+  IF to_regclass(format('auth.%I', partition_name)) IS NOT NULL THEN
+    RETURN partition_name;
+  END IF;
+
+  -- Concurrent first logins in a new month must not race on CREATE TABLE:
+  -- serialize per partition and re-check once the lock is held.
+  PERFORM pg_catalog.pg_advisory_xact_lock(
+    pg_catalog.hashtextextended('auth.sessions:' || partition_name, 0)
+  );
+  IF to_regclass(format('auth.%I', partition_name)) IS NOT NULL THEN
+    RETURN partition_name;
+  END IF;
+
+  partition_end := (partition_start + interval '1 month')::date;
+  BEGIN
+    EXECUTE format(
+      'CREATE TABLE IF NOT EXISTS auth.%I PARTITION OF auth.sessions FOR VALUES FROM (%L) TO (%L)',
+      partition_name,
+      partition_start,
+      partition_end
+    );
+  EXCEPTION WHEN check_violation THEN
+    RETURN 'sessions_default';
+  END;
+  PERFORM auth.create_rls_policy('auth', partition_name);
+  RETURN partition_name;
+END
+$$;
+
 CREATE OR REPLACE FUNCTION auth.install_tenant_triggers()
 RETURNS void
 LANGUAGE plpgsql
