@@ -24,7 +24,7 @@
   tipada dos detalhes A2 permanece obrigatória. Só preparação paralela S3 foi aprovada.
 - **Descartado (DT-137):** risco/legado/contexto/claim atômico S2, do PR #211, fechado sem
   merge em 2026-12-16. Não portar de novo sem pedido do Owner. O `claim-next` segue por
-  prioridade legal e data de protocolo; a relação com [RN-RAIT-141] está em OD-S14-001.
+  prioridade legal e data de protocolo; a [RN-RAIT-141] foi alinhada a essa ordem (DT-138).
 - **Registros superados:** banners de candidato S1/PR203 ainda pendente e decisões
   D1–D11 abertas são históricos; decisões aprovadas não são reabertas.
 - **Dependências adiadas:** bindings/identidade, ladders executáveis, inventário e
@@ -178,7 +178,6 @@ Resultado e lista completa: [relatório de adoção](../stynx-3x/adoption-report
 - [ ] **SSE do RAIT por pool:** analista e relator recebem eventos de casos que não são deles
       (OD-R22-53) (added 2026-12-17).
 - [ ] **Token no SSE do TEAT web:** o `EventSource` nativo não envia o bearer (added 2026-12-17).
-- [ ] **Ordem da fila do RAIT:** responder OD-S14-001 (added 2026-12-17).
 
 ## Follow-up R-0033 — sensor browser Portal (2026-10-18)
 

@@ -245,8 +245,20 @@ orders it only by legal priority and protocol date.
 3. **S3 is not released by this decision.** Its entry condition was the integration of S2, which will
    no longer happen through #211. Resuming S3 needs a new entry condition.
 
-**Reading to confirm.** [RN-RAIT-141](../../framework/product/domains/inf/rait/rules/RN-RAIT-141.md)
-puts the prescription-risk flag before legal priority. This entry reads "ordenamento canônico" as the
-order in `main`, because that is the order the answered summary described, and does not amend the
-rule. Whether the risk key is suspended or only not implemented yet is OD-S14-001 in the
-[decision register](../knowledge-base/open-decisions-rait.md).
+The written rule still had prescription risk as its first key at that point; DT-138 settles it.
+
+## DT-138 — prescription risk leaves the queue order for now (2026-12-17)
+
+Owner decision. Asked whether prescription risk stays in
+[RN-RAIT-141](../../framework/product/domains/inf/rait/rules/RN-RAIT-141.md) as the first criterion, to
+be implemented later, or leaves the rule for now, he answered:
+
+> tiramos da regra, por enquanto
+
+1. **The single queue order is legal priority, then `protocolled_at`, then `id`.** The rule, its
+   workflow and screens now say so, and they match `claim-next` in `main`. No code changes.
+2. **Only the order changes.** Risk clocks, flags, alerts and incidents stay, as do the mandatory entry
+   of `ALERTA_N3` and `CRITICO` cases in the session agenda and the typed reason `risco_prescricao`.
+3. **Consequence.** A case close to prescription does not move ahead in the queue by itself. It depends
+   on the alerts and on a motivated reassignment.
+4. It amends the first criterion of ADR-0037 and closes OD-S14-001. Only the Owner brings it back.

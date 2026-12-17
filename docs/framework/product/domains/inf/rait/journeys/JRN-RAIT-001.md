@@ -22,8 +22,8 @@ o prazo virar contra o cidadão ou contra o órgão.
    qualquer lista: casos vencendo em 5 dias, casos em diligência com prazo expirando, casos parados
    há mais de X dias sem toque. A fila em si é secundária a esse resumo — o desenho evita que ela
    precise "adivinhar" o que é urgente rolando uma lista longa.
-2. **Claim.** Ela clica em "puxar próximo" (fila por ordem de vencimento, não por ordem de chegada
-   — [WF-RAIT-001]); o caso passa a `DISTRIBUIDO(analista)` e some da fila coletiva, evitando dois
+2. **Claim.** Ela clica em "puxar próximo" (fila na ordem única: prioridade legal e, depois,
+   ordem cronológica — [RN-RAIT-141]); o caso passa a `DISTRIBUIDO(analista)` e some da fila coletiva, evitando dois
    analistas trabalharem o mesmo processo.
 3. **Triagem de admissibilidade.** Tela estruturada com os quatro critérios de [RN-RAIT-001] como
    checklist (tempestividade calculada automaticamente pelo motor de prazos [RN-RAIT-005];
