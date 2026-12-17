@@ -429,7 +429,7 @@ export interface operations {
           };
         };
       };
-      /** @description Já existe reserva ativa para o device+shift, ou idempotency_key já usada com pedido diferente. */
+      /** @description Já existe reserva ativa para o device+shift, ou idempotency_key já usada com pedido diferente, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -451,7 +451,7 @@ export interface operations {
           };
         };
       };
-      /** @description Faixa esgotada para o tamanho pedido, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
+      /** @description Faixa esgotada para o tamanho pedido. */
       422: {
         headers: {
           [name: string]: unknown;
@@ -608,7 +608,27 @@ export interface operations {
           };
         };
       };
-      /** @description Reserva fora de reserved (transição inválida), ou já integralmente consumida, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
+      /** @description Idempotency-Key reutilizada com corpo diferente. */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @enum {string} */
+            code: 'TEAT.IDEMPOTENCY_REPLAY';
+            /** @constant */
+            status: 409;
+            message: string;
+            messageKey?: string;
+            requestId?: string;
+            context?: {
+              [key: string]: unknown;
+            };
+          };
+        };
+      };
+      /** @description Reserva fora de reserved (transição inválida), ou já integralmente consumida. */
       422: {
         headers: {
           [name: string]: unknown;
@@ -763,7 +783,27 @@ export interface operations {
           };
         };
       };
-      /** @description Reserva fora de reserved/expired (transição inválida), ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
+      /** @description Idempotency-Key reutilizada com corpo diferente. */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @enum {string} */
+            code: 'TEAT.IDEMPOTENCY_REPLAY';
+            /** @constant */
+            status: 409;
+            message: string;
+            messageKey?: string;
+            requestId?: string;
+            context?: {
+              [key: string]: unknown;
+            };
+          };
+        };
+      };
+      /** @description Reserva fora de reserved/expired (transição inválida). */
       422: {
         headers: {
           [name: string]: unknown;
@@ -918,7 +958,27 @@ export interface operations {
           };
         };
       };
-      /** @description Reserva fora de reserved/expired (transição inválida), ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
+      /** @description Idempotency-Key reutilizada com corpo diferente. */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @enum {string} */
+            code: 'TEAT.IDEMPOTENCY_REPLAY';
+            /** @constant */
+            status: 409;
+            message: string;
+            messageKey?: string;
+            requestId?: string;
+            context?: {
+              [key: string]: unknown;
+            };
+          };
+        };
+      };
+      /** @description Reserva fora de reserved/expired (transição inválida). */
       422: {
         headers: {
           [name: string]: unknown;
@@ -1088,7 +1148,27 @@ export interface operations {
           };
         };
       };
-      /** @description claimed_numbers fora do intervalo da reserva, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
+      /** @description Idempotency-Key reutilizada com corpo diferente. */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @enum {string} */
+            code: 'TEAT.IDEMPOTENCY_REPLAY';
+            /** @constant */
+            status: 409;
+            message: string;
+            messageKey?: string;
+            requestId?: string;
+            context?: {
+              [key: string]: unknown;
+            };
+          };
+        };
+      };
+      /** @description claimed_numbers fora do intervalo da reserva. */
       422: {
         headers: {
           [name: string]: unknown;
@@ -2031,7 +2111,7 @@ export interface operations {
           };
         };
       };
-      /** @description resolution_action fora de allowed_resolution_actions do conflito. */
+      /** @description resolution_action fora de allowed_resolution_actions do conflito, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -2039,7 +2119,7 @@ export interface operations {
         content: {
           'application/json': {
             /** @enum {string} */
-            code: 'TEAT.SYNC_ITEM_CONFLICT';
+            code: 'TEAT.SYNC_ITEM_CONFLICT' | 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
             status: 409;
             message: string;
@@ -2051,7 +2131,7 @@ export interface operations {
           };
         };
       };
-      /** @description Forma do payload inválida, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
+      /** @description Forma do payload inválida. */
       422: {
         headers: {
           [name: string]: unknown;

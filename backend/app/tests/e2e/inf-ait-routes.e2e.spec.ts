@@ -693,7 +693,8 @@ describe('CTG-0001 §4 — If-Match, papéis mínimos e rotas novas do AIT (TASK
  * `backend/app/tests/e2e/pec-idempotency.e2e.spec.ts`, lido como padrão):
  * repetição idêntica (mesma chave, mesmo corpo) devolve a mesma resposta
  * gravada com header `idempotency-replayed: true`; mesma chave com corpo
- * divergente → 422 (não 409 — o catálogo diverge do kernel, OD-T45).
+ * divergente → 409 `TEAT.IDEMPOTENCY_REPLAY` (ADR-0069, fecha OD-T45); um 4xx
+ * não é gravado, então o reenvio corrigido com a mesma chave executa.
  * Diferente do restante do arquivo, estes testes mandam a MESMA
  * `idempotency-key` nas duas chamadas de cada caso (por design — é a chave
  * repetida que aciona o replay).
@@ -753,7 +754,7 @@ describe('CTG-0001 §13 item 6 — Idempotency-Key: replay e corpo divergente (f
     return id;
   }
 
-  it('dado finalize repetido com a mesma Idempotency-Key e o mesmo corpo então devolve a mesma resposta com header idempotency-replayed: true; com corpo divergente então 422', async () => {
+  it('dado finalize repetido com a mesma Idempotency-Key e o mesmo corpo então devolve a mesma resposta com header idempotency-replayed: true; com corpo divergente então 409 TEAT.IDEMPOTENCY_REPLAY', async () => {
     process.env.DETRAN_LOCAL_ROLES = 'field-agent';
     const id = await createFinalizableDraft();
     const key = randomUUID();
@@ -781,10 +782,14 @@ describe('CTG-0001 §13 item 6 — Idempotency-Key: replay e corpo divergente (f
       .post(`/v1/inf/ait/aits/${id}/finalize`)
       .set(sharedHeaders)
       .send({ reason: 'motivo diferente' });
-    expect(mismatch.status, JSON.stringify(mismatch.body)).toBe(422);
+    expect(mismatch.status, JSON.stringify(mismatch.body)).toBe(409);
+    expect(mismatch.body).toMatchObject({
+      code: 'TEAT.IDEMPOTENCY_REPLAY',
+      context: { key },
+    });
   });
 
-  it('dado POST cancel-requests repetido com a mesma Idempotency-Key e o mesmo corpo então devolve a mesma resposta com header idempotency-replayed: true; com corpo divergente então 422', async () => {
+  it('dado POST cancel-requests repetido com a mesma Idempotency-Key e o mesmo corpo então devolve a mesma resposta com header idempotency-replayed: true; com corpo divergente então 409 TEAT.IDEMPOTENCY_REPLAY', async () => {
     process.env.DETRAN_LOCAL_ROLES = 'field-agent';
     const aitId = await createDraft('RASCUNHO_OFFLINE');
     const key = randomUUID();
@@ -821,6 +826,38 @@ describe('CTG-0001 §13 item 6 — Idempotency-Key: replay e corpo divergente (f
       .post('/v1/inf/ait/cancel-requests')
       .set(sharedHeaders)
       .send({ ...body, justification: 'motivo diferente' });
-    expect(mismatch.status, JSON.stringify(mismatch.body)).toBe(422);
+    expect(mismatch.status, JSON.stringify(mismatch.body)).toBe(409);
+    expect(mismatch.body).toMatchObject({
+      code: 'TEAT.IDEMPOTENCY_REPLAY',
+      context: { key },
+    });
+  });
+
+  it('dado finalize recusado com 412 quando reenvia com a mesma Idempotency-Key e o If-Match corrigido então executa', async () => {
+    process.env.DETRAN_LOCAL_ROLES = 'field-agent';
+    const id = await createFinalizableDraft();
+    const finalize = (version: string) =>
+      request(app.getHttpServer())
+        .post(`/v1/inf/ait/aits/${id}/finalize`)
+        .set({
+          authorization: 'Bearer local',
+          'x-tenant-id': tenantId,
+          'idempotency-key': sameKey,
+          'if-match': version,
+        })
+        .send({ reason: 'lavratura concluída' });
+    const sameKey = randomUUID();
+
+    const refused = await finalize('1');
+    expect(refused.status, JSON.stringify(refused.body)).toBe(412);
+
+    const corrected = await finalize('4');
+    expect(corrected.status, JSON.stringify(corrected.body)).toBe(200);
+    expect(corrected.headers['idempotency-replayed']).toBeUndefined();
+
+    const replay = await finalize('4');
+    expect(replay.status, JSON.stringify(replay.body)).toBe(200);
+    expect(replay.headers['idempotency-replayed']).toBe('true');
+    expect(replay.body).toEqual(corrected.body);
   });
 });

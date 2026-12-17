@@ -1,0 +1,1984 @@
+{
+ "tipo": "TR",
+ "codigo": "412",
+ "titulo": "Transação 412 – Registra Notificação da Autuação",
+ "pagina_inicial": 70,
+ "secoes": [
+  {
+   "titulo": "",
+   "pagina": 70,
+   "itens": [
+    {
+     "texto": "Versão 11.4 do Manual de Usuário DETRAN",
+     "pagina": 70,
+     "nivel_x": 57,
+     "marcador": false,
+     "id": "TR412-NOUT-01"
+    },
+    {
+     "texto": "• Deliberação FreeFlow 277/2026.",
+     "pagina": 70,
+     "nivel_x": 53,
+     "marcador": true,
+     "id": "TR412-NOUT-02"
+    }
+   ]
+  },
+  {
+   "titulo": "Objetivo",
+   "pagina": 70,
+   "itens": [
+    {
+     "texto": "Registrar os dados da Notificação de Autuação de uma Infração de Trânsito, e informar os dados desta Infração de Trânsito e de sua Notificação de Autuação à UF de Jurisdição do Veículo.",
+     "pagina": 70,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR412-OBJ-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Fluxo de dados",
+   "pagina": 70,
+   "itens": [
+    {
+     "texto": "Ao solicitar o registro da Notificação de Autuação de uma Infração de Trânsito, a UF do órgão autuador enviará um EV01 para a BINIT que validará os dados.",
+     "pagina": 70,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR412-FLX-01"
+    },
+    {
+     "texto": "Havendo inconsistências, a BINIT retornará à UF do órgão autuador um RT01 com o código de retorno de execução correspondente.",
+     "pagina": 70,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR412-FLX-02"
+    },
+    {
+     "texto": "Se a transação for aceita, a BINIT atualizará os dados da notificação da autuação no registro da infração e retornará um RT02 com código de retorno 000 – Transação efetuada para a UF do órgão autuador e acionara o SNE para envio de mensagem ao usuário sobre a Notificação de Autuaçao.",
+     "pagina": 70,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR412-FLX-03"
+    },
+    {
+     "texto": "A BINIT informará os dados da infração e da notificação à UF de jurisdição do veículo através de um EV02. Por sua vez a UF de jurisdição do veículo confirmará a recepção para a BINIT através de um RT03.",
+     "pagina": 70,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR412-FLX-04"
+    },
+    {
+     "texto": "Não será gerado o EV02 quando a infração for estadual, ou seja, UF do Órgão Autuador for igual a UF de Jurisdição, exceto quando o órgão autuador integrar-se diretamente ao Renainf mediante autorização do órgão máximo executivo de trânsito.",
+     "pagina": 70,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR412-FLX-05"
+    }
+   ]
+  },
+  {
+   "titulo": "Consistências",
+   "pagina": 70,
+   "itens": [
+    {
+     "texto": "• A UF de origem da transação deve ser a UF do órgão autuador.",
+     "pagina": 70,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR412-CONS-01"
+    },
+    {
+     "texto": "• Todos os dados serão consistidos quanto à obrigatoriedade e existência em tabela, quando tabelados.",
+     "pagina": 70,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR412-CONS-02"
+    },
+    {
+     "texto": "• Não é permitido o registro de uma notificação de autuação em duplicidade.",
+     "pagina": 70,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR412-CONS-03"
+    },
+    {
+     "texto": "• A data limite da defesa da autuação deve ser maior ou igual à data de emissão da notificação de autuação mais 15 dias.",
+     "pagina": 70,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR412-CONS-04"
+    }
+   ]
+  },
+  {
+   "titulo": "Observações",
+   "pagina": 71,
+   "itens": [
+    {
+     "texto": "Os dados da infração e da notificação da autuação são encaminhados à UF de jurisdição do veículo somente nesta transação, para infrações interestaduais (UF do Órgão Autuador diferente da UF de Jurisdição)",
+     "pagina": 71,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR412-OBS-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Lay-outs",
+   "pagina": 71,
+   "itens": [
+    {
+     "subtitulo": "Envio 412 (EV01)",
+     "pagina": 71
+    },
+    {
+     "subtitulo": "Envio 412 (EV02)",
+     "pagina": 71
+    },
+    {
+     "subtitulo": "Envio 412 (EV02) – continuação",
+     "pagina": 72
+    },
+    {
+     "texto": "Observações:",
+     "pagina": 72,
+     "nivel_x": 31,
+     "marcador": false
+    },
+    {
+     "texto": "1. Será retornado um dos formatos permitidos no sistema RENAVAM, inclusive Placa Mercosul e \"SEMPLACA\" (apenas para código de infração 7820-0), conforme dicionário de dados.",
+     "pagina": 72,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR412-NLAY-01"
+    },
+    {
+     "texto": "2. Serão preenchidos com as informações do Principal Condutor, caso:",
+     "pagina": 73,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR412-NLAY-02"
+    },
+    {
+     "texto": "• Veículo possua Principal Condutor informado",
+     "pagina": 73,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR412-NLAY-03"
+    },
+    {
+     "texto": "• Inexistência de Condutor no AIT",
+     "pagina": 73,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR412-NLAY-04"
+    },
+    {
+     "texto": "• Infração seja de condutores",
+     "pagina": 73,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR412-NLAY-05"
+    },
+    {
+     "texto": "• Infração tenha sido cometida após ou na data do registro de Principal Condutor",
+     "pagina": 73,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR412-NLAY-06"
+    },
+    {
+     "texto": "3. Caso código de infração for 7820-0 deverá ser informado 0.",
+     "pagina": 73,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR412-NLAY-07"
+    },
+    {
+     "subtitulo": "Retorno 412 (RT01)",
+     "pagina": 73
+    },
+    {
+     "subtitulo": "Retorno 412 (RT02)",
+     "pagina": 73
+    },
+    {
+     "texto": "Observações:",
+     "pagina": 74,
+     "nivel_x": 31,
+     "marcador": false
+    },
+    {
+     "texto": "3 – Retorna:",
+     "pagina": 74,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR412-NLAY-08"
+    },
+    {
+     "texto": "• 0 - Para documento SEM opção ao SNE",
+     "pagina": 74,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR412-NLAY-09"
+    },
+    {
+     "texto": "• 1 - Para documento COM opção ao SNE",
+     "pagina": 74,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR412-NLAY-10"
+    },
+    {
+     "texto": "• 2 – Para documento com CANCELAMENTO de opção ao SNE",
+     "pagina": 74,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR412-NLAY-11"
+    },
+    {
+     "texto": "4 – Retorna:",
+     "pagina": 74,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR412-NLAY-12"
+    },
+    {
+     "texto": "• “00000000” documento SEM opção ao SNE",
+     "pagina": 74,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR412-NLAY-13"
+    },
+    {
+     "texto": "• Retorna data válida para documentos com opção ou cancelamento de opção ao SNE.",
+     "pagina": 74,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR412-NLAY-14"
+    },
+    {
+     "texto": "5 – Informa se a adesão do Órgão Autuador ao SNE está ativa:",
+     "pagina": 74,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR412-NLAY-15"
+    },
+    {
+     "texto": "• 0 – Não",
+     "pagina": 74,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR412-NLAY-16"
+    },
+    {
+     "texto": "• 1 – Sim",
+     "pagina": 74,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR412-NLAY-17"
+    },
+    {
+     "texto": "6 - Serão preenchidos com as informações do Principal Condutor, caso:",
+     "pagina": 74,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR412-NLAY-18"
+    },
+    {
+     "texto": "• Veículo possua Principal Condutor informado",
+     "pagina": 74,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR412-NLAY-19"
+    },
+    {
+     "texto": "• Inexistência de Condutor no AIT",
+     "pagina": 74,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR412-NLAY-20"
+    },
+    {
+     "texto": "• Infração seja de condutores",
+     "pagina": 74,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR412-NLAY-21"
+    },
+    {
+     "texto": "• Infração tenha sido cometida após ou na data do registro de Principal Condutor",
+     "pagina": 74,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR412-NLAY-22"
+    },
+    {
+     "texto": "7 – Caso o Código da Infração seja 6831-0, Excesso de Peso, e o Embarcador/Transportador tenha sido informado/ indicado, será retornado a Adesão do Embarcador/Transportador.",
+     "pagina": 74,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR412-NLAY-23"
+    },
+    {
+     "subtitulo": "Retorno 412 (RT03)",
+     "pagina": 74
+    }
+   ]
+  },
+  {
+   "titulo": "Códigos de retorno de execução - 412",
+   "pagina": 75,
+   "itens": [
+    {
+     "tabela": {
+      "cabecalho": [
+       "Código",
+       "Mensagem",
+       "Obs"
+      ],
+      "linhas": [
+       [
+        "",
+        "Transação ou atualização efetuada",
+        "1",
+        75
+       ],
+       [
+        "041",
+        "Veículo não cadastrado na BIN",
+        "",
+        75
+       ],
+       [
+        "151",
+        "Órgão autuador inválido/não informado",
+        "",
+        75
+       ],
+       [
+        "152",
+        "Órgão autuador não cadastrado",
+        "",
+        75
+       ],
+       [
+        "153",
+        "Número do auto de infração não informado",
+        "",
+        75
+       ],
+       [
+        "154",
+        "Código de infração inválido/não informado",
+        "",
+        75
+       ],
+       [
+        "155",
+        "Código de infração não cadastrado",
+        "",
+        75
+       ],
+       [
+        "156",
+        "UF do órgão autuador inválida/não informada",
+        "",
+        75
+       ],
+       [
+        "157",
+        "UF origem da transação diferente da UF do órgão autuador",
+        "",
+        75
+       ],
+       [
+        "180",
+        "Infração não cadastrada",
+        "",
+        75
+       ],
+       [
+        "182",
+        "Data da emissão da notificação inválida/não informada",
+        "",
+        75
+       ],
+       [
+        "233",
+        "UF do órgão autuador informada difere da UF do órgão autuador cadastrada na infração ou na Tabela de Órgãos",
+        "",
+        75
+       ],
+       [
+        "",
+        "Autuadores",
+        "",
+        75
+       ],
+       [
+        "255",
+        "Código RENAINF inválido/não informado",
+        "",
+        75
+       ],
+       [
+        "266",
+        "Notificação de autuação já registrada para essa infração.",
+        "2",
+        75
+       ],
+       [
+        "269",
+        "Data limite da defesa da autuação inválida/não informada",
+        "",
+        75
+       ],
+       [
+        "321",
+        "Data de emissão da notificação de autuação/data limite de defesa",
+        "",
+        75
+       ],
+       [
+        "452",
+        "Registro recusado conforme Deliberação FreeFlow 277/2026",
+        "",
+        75
+       ]
+      ],
+      "pagina": 75,
+      "subtitulo": null
+     }
+    },
+    {
+     "texto": "Observações",
+     "pagina": 75,
+     "nivel_x": 31,
+     "marcador": false
+    },
+    {
+     "texto": "1 – Código de retorno esperado da UF de jurisdição.",
+     "pagina": 75,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR412-NCOD-01"
+    },
+    {
+     "texto": "2 – Se a UF de jurisdição do veículo responder com este código de retorno da execução, a transação será finalizada e a data de aceite na BINIT será atualizada.",
+     "pagina": 75,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR412-NCOD-02"
+    }
+   ]
+  }
+ ],
+ "mensagens": [
+  {
+   "id": "TR412-EV01",
+   "titulo": "Envio 412 (EV01)",
+   "secao": "Lay-outs",
+   "pagina": 71,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 71
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 43,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 71
+    },
+    {
+     "pos_ini": 44,
+     "pos_fim": 53,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 71
+    },
+    {
+     "pos_ini": 54,
+     "pos_fim": 57,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 71
+    },
+    {
+     "pos_ini": 58,
+     "pos_fim": 59,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-órgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 71
+    },
+    {
+     "pos_ini": 60,
+     "pos_fim": 70,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-RENAINF",
+     "obs": null,
+     "grupo": null,
+     "pagina": 71
+    },
+    {
+     "pos_ini": 71,
+     "pos_fim": 78,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-emissão-notificação-412",
+     "obs": null,
+     "grupo": null,
+     "pagina": 71
+    },
+    {
+     "pos_ini": 79,
+     "pos_fim": 86,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-limite-defesa-autuação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 71
+    }
+   ]
+  },
+  {
+   "id": "TR412-EV02",
+   "titulo": "Envio 412 (EV02)",
+   "secao": "Lay-outs",
+   "pagina": 71,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 71
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 48,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-RENAINF",
+     "obs": null,
+     "grupo": "Código RENAINF",
+     "pagina": 71
+    },
+    {
+     "pos_ini": 49,
+     "pos_fim": 56,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-cadastramento-infração",
+     "obs": null,
+     "grupo": "Código RENAINF",
+     "pagina": 71
+    },
+    {
+     "pos_ini": 57,
+     "pos_fim": 62,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 71
+    },
+    {
+     "pos_ini": 63,
+     "pos_fim": 72,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 71
+    },
+    {
+     "pos_ini": 73,
+     "pos_fim": 76,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 71
+    },
+    {
+     "pos_ini": 77,
+     "pos_fim": 77,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-desdobramento-infração",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 71
+    },
+    {
+     "pos_ini": 78,
+     "pos_fim": 79,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-órgão-autuador",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 71
+    },
+    {
+     "pos_ini": 80,
+     "pos_fim": 89,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Placa-veiculo",
+     "obs": "1",
+     "grupo": "Dados do AIT",
+     "pagina": 71
+    },
+    {
+     "pos_ini": 90,
+     "pos_fim": 91,
+     "tamanho": 2,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-emplacamento-informada",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 71
+    },
+    {
+     "pos_ini": 92,
+     "pos_fim": 93,
+     "tamanho": 2,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-país-veículo",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 71
+    },
+    {
+     "pos_ini": 94,
+     "pos_fim": 94,
+     "tamanho": 1,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-assinatura-auto",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 71
+    },
+    {
+     "pos_ini": 95,
+     "pos_fim": 95,
+     "tamanho": 1,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Modelo-CH-condutor",
+     "obs": "2",
+     "grupo": "Dados do AIT",
+     "pagina": 71
+    },
+    {
+     "pos_ini": 96,
+     "pos_fim": 106,
+     "tamanho": 11,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Número-registro-CH-condutor",
+     "obs": "2",
+     "grupo": "Dados do AIT",
+     "pagina": 71
+    },
+    {
+     "pos_ini": 107,
+     "pos_fim": 108,
+     "tamanho": 2,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Local-expedição-CH-condutor",
+     "obs": "2",
+     "grupo": "Dados do AIT",
+     "pagina": 71
+    },
+    {
+     "pos_ini": 109,
+     "pos_fim": 188,
+     "tamanho": 80,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Local-ocorrência-infração",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 71
+    },
+    {
+     "pos_ini": 189,
+     "pos_fim": 196,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-infração (AAAAMMDD)",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 71
+    },
+    {
+     "pos_ini": 197,
+     "pos_fim": 200,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Hora-infração (HHMM)",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 71
+    },
+    {
+     "pos_ini": 201,
+     "pos_fim": 204,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-município-infração",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 71
+    },
+    {
+     "pos_ini": 205,
+     "pos_fim": 205,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-auto-infração",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 71
+    },
+    {
+     "pos_ini": 206,
+     "pos_fim": 213,
+     "tamanho": 8,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Medição-real",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 71
+    },
+    {
+     "pos_ini": 214,
+     "pos_fim": 221,
+     "tamanho": 8,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Limite-permitido",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 71
+    },
+    {
+     "pos_ini": 222,
+     "pos_fim": 229,
+     "tamanho": 8,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Medição-considerada",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 71
+    },
+    {
+     "pos_ini": 230,
+     "pos_fim": 231,
+     "tamanho": 2,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Unidade-medida",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 72
+    },
+    {
+     "pos_ini": 232,
+     "pos_fim": 238,
+     "tamanho": 7,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Valor-integral-infração",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 72
+    },
+    {
+     "pos_ini": 239,
+     "pos_fim": 239,
+     "tamanho": 1,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-documento-condutor-nãohabilitado",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 72
+    },
+    {
+     "pos_ini": 240,
+     "pos_fim": 253,
+     "tamanho": 14,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-documento-condutornão-habilitado",
+     "obs": null,
+     "grupo": "Dados do AIT",
+     "pagina": 72
+    },
+    {
+     "pos_ini": 254,
+     "pos_fim": 255,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-jurisdição-veículo",
+     "obs": null,
+     "grupo": "Dados do Veículo",
+     "pagina": 72
+    },
+    {
+     "pos_ini": 256,
+     "pos_fim": 259,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-município-emplacamento",
+     "obs": null,
+     "grupo": "Dados do Veículo",
+     "pagina": 72
+    },
+    {
+     "pos_ini": 260,
+     "pos_fim": 265,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-marca-modelo",
+     "obs": null,
+     "grupo": "Dados do Veículo",
+     "pagina": 72
+    },
+    {
+     "pos_ini": 266,
+     "pos_fim": 276,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-RENAVAM",
+     "obs": null,
+     "grupo": "Dados do Veículo",
+     "pagina": 72
+    },
+    {
+     "pos_ini": 277,
+     "pos_fim": 278,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-tipo-veículo",
+     "obs": null,
+     "grupo": "Dados do Veículo",
+     "pagina": 72
+    },
+    {
+     "pos_ini": 279,
+     "pos_fim": 279,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-espécie-veículo",
+     "obs": null,
+     "grupo": "Dados do Veículo",
+     "pagina": 72
+    },
+    {
+     "pos_ini": 280,
+     "pos_fim": 282,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-carroceria-veículo",
+     "obs": null,
+     "grupo": "Dados do Veículo",
+     "pagina": 72
+    },
+    {
+     "pos_ini": 283,
+     "pos_fim": 284,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-categoria-veículo",
+     "obs": null,
+     "grupo": "Dados do Veículo",
+     "pagina": 72
+    },
+    {
+     "pos_ini": 285,
+     "pos_fim": 286,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-cor-veículo",
+     "obs": null,
+     "grupo": "Dados do Veículo",
+     "pagina": 72
+    },
+    {
+     "pos_ini": 287,
+     "pos_fim": 288,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-restrição-1",
+     "obs": null,
+     "grupo": "Dados do Veículo",
+     "pagina": 72
+    },
+    {
+     "pos_ini": 289,
+     "pos_fim": 290,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-restrição-2",
+     "obs": null,
+     "grupo": "Dados do Veículo",
+     "pagina": 72
+    },
+    {
+     "pos_ini": 291,
+     "pos_fim": 292,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-restrição-3",
+     "obs": null,
+     "grupo": "Dados do Veículo",
+     "pagina": 72
+    },
+    {
+     "pos_ini": 293,
+     "pos_fim": 294,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-restrição-4",
+     "obs": null,
+     "grupo": "Dados do Veículo",
+     "pagina": 72
+    },
+    {
+     "pos_ini": 295,
+     "pos_fim": 295,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-restrição-RENAJUD",
+     "obs": null,
+     "grupo": "Dados do Veículo",
+     "pagina": 72
+    },
+    {
+     "pos_ini": 296,
+     "pos_fim": 296,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-restrição-RENAVAM",
+     "obs": null,
+     "grupo": "Dados do Veículo",
+     "pagina": 72
+    },
+    {
+     "pos_ini": 297,
+     "pos_fim": 297,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Origem-possuidor-veículo",
+     "obs": "3",
+     "grupo": "Dados do Possuidor/Responsável a Época",
+     "pagina": 72
+    },
+    {
+     "pos_ini": 298,
+     "pos_fim": 298,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-documento-possuidor",
+     "obs": null,
+     "grupo": "Dados do Possuidor/Responsável a Época",
+     "pagina": 72
+    },
+    {
+     "pos_ini": 299,
+     "pos_fim": 312,
+     "tamanho": 14,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-identificação-possuidor",
+     "obs": null,
+     "grupo": "Dados do Possuidor/Responsável a Época",
+     "pagina": 72
+    },
+    {
+     "pos_ini": 313,
+     "pos_fim": 352,
+     "tamanho": 40,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Nome-possuidor",
+     "obs": null,
+     "grupo": "Dados do Possuidor/Responsável a Época",
+     "pagina": 72
+    },
+    {
+     "pos_ini": 353,
+     "pos_fim": 382,
+     "tamanho": 30,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Nome-logradouro-possuidor",
+     "obs": null,
+     "grupo": "Dados do Possuidor/Responsável a Época",
+     "pagina": 72
+    },
+    {
+     "pos_ini": 383,
+     "pos_fim": 387,
+     "tamanho": 5,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-imóvel-possuidor",
+     "obs": null,
+     "grupo": "Dados do Possuidor/Responsável a Época",
+     "pagina": 72
+    },
+    {
+     "pos_ini": 388,
+     "pos_fim": 407,
+     "tamanho": 20,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Complemento-imóvel-possuidor",
+     "obs": null,
+     "grupo": "Dados do Possuidor/Responsável a Época",
+     "pagina": 72
+    },
+    {
+     "pos_ini": 408,
+     "pos_fim": 427,
+     "tamanho": 20,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Bairro-imóvel-possuidor",
+     "obs": null,
+     "grupo": "Dados do Possuidor/Responsável a Época",
+     "pagina": 72
+    },
+    {
+     "pos_ini": 428,
+     "pos_fim": 431,
+     "tamanho": 4,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-município-possuidor",
+     "obs": null,
+     "grupo": "Dados do Possuidor/Responsável a Época",
+     "pagina": 72
+    },
+    {
+     "pos_ini": 432,
+     "pos_fim": 433,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-imóvel-possuidor",
+     "obs": null,
+     "grupo": "Dados do Possuidor/Responsável a Época",
+     "pagina": 72
+    },
+    {
+     "pos_ini": 434,
+     "pos_fim": 441,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "CEP-imóvel-possuidor",
+     "obs": null,
+     "grupo": "Dados do Possuidor/Responsável a Época",
+     "pagina": 72
+    },
+    {
+     "pos_ini": 442,
+     "pos_fim": 442,
+     "tamanho": 1,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Modelo-CNH-possuidor",
+     "obs": null,
+     "grupo": "Dados do Possuidor/Responsável a Época",
+     "pagina": 72
+    },
+    {
+     "pos_ini": 443,
+     "pos_fim": 453,
+     "tamanho": 11,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Número-registro-CNH-possuidor",
+     "obs": null,
+     "grupo": "Dados do Possuidor/Responsável a Época",
+     "pagina": 72
+    },
+    {
+     "pos_ini": 454,
+     "pos_fim": 455,
+     "tamanho": 2,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-expedição-CNH-possuidor",
+     "obs": null,
+     "grupo": "Dados do Possuidor/Responsável a Época",
+     "pagina": 72
+    },
+    {
+     "pos_ini": 456,
+     "pos_fim": 463,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-emissão-notificação-412",
+     "obs": null,
+     "grupo": "Dados da Notificação de Autuação",
+     "pagina": 72
+    },
+    {
+     "pos_ini": 464,
+     "pos_fim": 471,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-limite-defesa-autuação",
+     "obs": null,
+     "grupo": "Dados da Notificação de Autuação",
+     "pagina": 72
+    },
+    {
+     "pos_ini": 472,
+     "pos_fim": 472,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-exigibilida",
+     "obs": null,
+     "grupo": "Indicador de Exigibilidade",
+     "pagina": 72
+    },
+    {
+     "pos_ini": 473,
+     "pos_fim": 516,
+     "tamanho": 44,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Nome-CH-Condutor",
+     "obs": "2",
+     "grupo": "Indicador de Exigibilidade",
+     "pagina": 72
+    }
+   ]
+  },
+  {
+   "id": "TR412-RT01",
+   "titulo": "Retorno 412 (RT01)",
+   "secao": "Lay-outs",
+   "pagina": 73,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 73
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 73
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 46,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 73
+    },
+    {
+     "pos_ini": 47,
+     "pos_fim": 56,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 73
+    },
+    {
+     "pos_ini": 57,
+     "pos_fim": 60,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 73
+    },
+    {
+     "pos_ini": 61,
+     "pos_fim": 62,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-órgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 73
+    },
+    {
+     "pos_ini": 63,
+     "pos_fim": 73,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-RENAINF",
+     "obs": null,
+     "grupo": null,
+     "pagina": 73
+    },
+    {
+     "pos_ini": 74,
+     "pos_fim": 81,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-emissão-notificação-412",
+     "obs": null,
+     "grupo": null,
+     "pagina": 73
+    },
+    {
+     "pos_ini": 82,
+     "pos_fim": 89,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-limite-defesa-autuação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 73
+    }
+   ]
+  },
+  {
+   "id": "TR412-RT02",
+   "titulo": "Retorno 412 (RT02)",
+   "secao": "Lay-outs",
+   "pagina": 73,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 73
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 73
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 46,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 73
+    },
+    {
+     "pos_ini": 47,
+     "pos_fim": 56,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 73
+    },
+    {
+     "pos_ini": 57,
+     "pos_fim": 60,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 73
+    },
+    {
+     "pos_ini": 61,
+     "pos_fim": 61,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-exigibilidade",
+     "obs": null,
+     "grupo": null,
+     "pagina": 73
+    },
+    {
+     "pos_ini": 62,
+     "pos_fim": 62,
+     "tamanho": 1,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Modelo-CH-condutor",
+     "obs": "6",
+     "grupo": null,
+     "pagina": 73
+    },
+    {
+     "pos_ini": 63,
+     "pos_fim": 73,
+     "tamanho": 11,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Número-registro-CH-condutor",
+     "obs": "6",
+     "grupo": null,
+     "pagina": 73
+    },
+    {
+     "pos_ini": 74,
+     "pos_fim": 75,
+     "tamanho": 2,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Local-expedição-CH-condutor",
+     "obs": "6",
+     "grupo": null,
+     "pagina": 73
+    },
+    {
+     "pos_ini": 76,
+     "pos_fim": 119,
+     "tamanho": 44,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Nome-CH-Condutor",
+     "obs": "6",
+     "grupo": null,
+     "pagina": 73
+    },
+    {
+     "pos_ini": 120,
+     "pos_fim": 120,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-adesão-Possuidor-SNE",
+     "obs": "3",
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 73
+    },
+    {
+     "pos_ini": 121,
+     "pos_fim": 128,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-adesão-Possuidor-SNE",
+     "obs": "4",
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 73
+    },
+    {
+     "pos_ini": 129,
+     "pos_fim": 132,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Hora-Adesão-Possuidor-SNE",
+     "obs": null,
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 73
+    },
+    {
+     "pos_ini": 133,
+     "pos_fim": 133,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-adesão-Possuidor-Epoca-SNE",
+     "obs": null,
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 73
+    },
+    {
+     "pos_ini": 134,
+     "pos_fim": 141,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-adesão-Possuidor-Epoca-SNE",
+     "obs": null,
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 73
+    },
+    {
+     "pos_ini": 142,
+     "pos_fim": 145,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Hora-Adesão-Possuidor-Epoca-SNE",
+     "obs": null,
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 73
+    },
+    {
+     "pos_ini": 146,
+     "pos_fim": 146,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-adesão-PC-SNE",
+     "obs": null,
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 73
+    },
+    {
+     "pos_ini": 147,
+     "pos_fim": 154,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-adesão-PC-SNE",
+     "obs": null,
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 73
+    },
+    {
+     "pos_ini": 155,
+     "pos_fim": 158,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Hora-Adesão-PC-SNE",
+     "obs": null,
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 73
+    },
+    {
+     "pos_ini": 159,
+     "pos_fim": 159,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-adesão-Infrator-Abordado/ Indicado-SNE",
+     "obs": "7",
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 73
+    },
+    {
+     "pos_ini": 160,
+     "pos_fim": 167,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-adesão-Infrator-Abordado/ Indicado- SNE",
+     "obs": "7",
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 73
+    },
+    {
+     "pos_ini": 168,
+     "pos_fim": 171,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Hora-Adesão-Infrator-Abordado/Indicado- SNE",
+     "obs": "7",
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 74
+    },
+    {
+     "pos_ini": 172,
+     "pos_fim": 172,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-Adesão-OA-SNE",
+     "obs": "5",
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 74
+    }
+   ]
+  },
+  {
+   "id": "TR412-RT03",
+   "titulo": "Retorno 412 (RT03)",
+   "secao": "Lay-outs",
+   "pagina": 74,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 74
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 74
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 46,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 74
+    },
+    {
+     "pos_ini": 47,
+     "pos_fim": 56,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 74
+    },
+    {
+     "pos_ini": 57,
+     "pos_fim": 60,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 74
+    }
+   ]
+  }
+ ],
+ "codigos_retorno": [
+  {
+   "codigo": "041",
+   "mensagem": "Veículo não cadastrado na BIN",
+   "obs": null,
+   "pagina": 75
+  },
+  {
+   "codigo": "151",
+   "mensagem": "Órgão autuador inválido/não informado",
+   "obs": null,
+   "pagina": 75
+  },
+  {
+   "codigo": "152",
+   "mensagem": "Órgão autuador não cadastrado",
+   "obs": null,
+   "pagina": 75
+  },
+  {
+   "codigo": "153",
+   "mensagem": "Número do auto de infração não informado",
+   "obs": null,
+   "pagina": 75
+  },
+  {
+   "codigo": "154",
+   "mensagem": "Código de infração inválido/não informado",
+   "obs": null,
+   "pagina": 75
+  },
+  {
+   "codigo": "155",
+   "mensagem": "Código de infração não cadastrado",
+   "obs": null,
+   "pagina": 75
+  },
+  {
+   "codigo": "156",
+   "mensagem": "UF do órgão autuador inválida/não informada",
+   "obs": null,
+   "pagina": 75
+  },
+  {
+   "codigo": "157",
+   "mensagem": "UF origem da transação diferente da UF do órgão autuador",
+   "obs": null,
+   "pagina": 75
+  },
+  {
+   "codigo": "180",
+   "mensagem": "Infração não cadastrada",
+   "obs": null,
+   "pagina": 75
+  },
+  {
+   "codigo": "182",
+   "mensagem": "Data da emissão da notificação inválida/não informada",
+   "obs": null,
+   "pagina": 75
+  },
+  {
+   "codigo": "233",
+   "mensagem": "UF do órgão autuador informada difere da UF do órgão autuador cadastrada na infração ou na Tabela de Órgãos Autuadores",
+   "obs": null,
+   "pagina": 75
+  },
+  {
+   "codigo": "255",
+   "mensagem": "Código RENAINF inválido/não informado",
+   "obs": null,
+   "pagina": 75
+  },
+  {
+   "codigo": "266",
+   "mensagem": "Notificação de autuação já registrada para essa infração.",
+   "obs": "2",
+   "pagina": 75
+  },
+  {
+   "codigo": "269",
+   "mensagem": "Data limite da defesa da autuação inválida/não informada",
+   "obs": null,
+   "pagina": 75
+  },
+  {
+   "codigo": "321",
+   "mensagem": "Data de emissão da notificação de autuação/data limite de defesa",
+   "obs": null,
+   "pagina": 75
+  },
+  {
+   "codigo": "452",
+   "mensagem": "Registro recusado conforme Deliberação FreeFlow 277/2026",
+   "obs": null,
+   "pagina": 75
+  }
+ ]
+}
