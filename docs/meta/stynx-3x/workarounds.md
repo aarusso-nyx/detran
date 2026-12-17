@@ -62,3 +62,13 @@ Nas rotas da lista, um cabeçalho presente e malformado continua recusado com 40
   transporte é do WP-S10.
 - **Métricas.** Um coletor que não envia UUIDv7 recebe 400 em `/metrics`. Liberar a rota ou
   configurar o coletor é decisão de operação, a tomar quando houver um coletor.
+
+## WP-S8 — data civil na API
+
+**Papel:** Engineer. **Base:** `main` em `f461f3d8`. Data: 2026-12-16.
+A correção do `stynxIntlDate` (item 9) só vale para `AAAA-MM-DD`, e a API mandava instante: 133 dos
+135 campos `format: date` com valor. O backend passa a entregar a coluna `date` como texto
+([ADR-0070](../adr/ADR-0070-postgres-date-as-civil-date-text.md)). O STYNX 3.2.0 não tem opção para o
+conversor de tipos do `pg`, por isso ele é instalado em `backend/app/src/pg-civil-date.ts`; sai se o
+STYNX passar a oferecer a opção. Medição por rota e guardas afetadas:
+[civil-dates-api.md](civil-dates-api.md).
