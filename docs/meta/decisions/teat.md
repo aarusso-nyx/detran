@@ -50,10 +50,11 @@ origin module freezes on the day its detran port merges; from then on new work o
 lands in detran only (ADR-0004). Modules not yet ported keep evolving at origin. No origin repo is
 archived without the Owner's explicit OK.
 
-## DT-135 — TYX Campo stays on the Expo field app (2026-12-16)
+## DT-135 — TYX Talão (formerly TYX Campo) stays on the Expo field app (2026-12-16)
 
 Owner decision (plan O2). The field app `teat-mobile-expo` (Expo/React Native, OTA served by the
-backend) remains the TYX Campo app. The convergence makes detran's backend serve its contract
+backend) remains the TYX Talão app (named TYX Campo when decided; renamed by the Owner the same
+day, when the field app was also split into TYX Talão and TYX Informe, ADR-0066). The convergence makes detran's backend serve its contract
 (`/v1/mobile-*`, offline sync, offline provisioning, OTA) instead of taking `apps/teat/mobile`
 (Angular/Capacitor homologation build, ADR-0033) to production. Revisit only after the backend
 convergence. Architecture record:

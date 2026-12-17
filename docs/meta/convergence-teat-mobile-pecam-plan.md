@@ -119,14 +119,18 @@ sintéticos (ADR-0033); o caminho de produção está fechado (issues #108–#11
 
 ## 3. Mapa de produtos TYX (nomes de exibição)
 
-Conforme o mapeamento que a frente TYX registra no `detran` (ADR-0063, em andamento): retaguarda
-web do TEAT → **TYX Central**; app de campo → **TYX Campo**; RAIT → **TYX Pauta**; pec/pecam →
-**TYX Clínica**; Portal → **TYX Portal**; BOAT → **TYX Informe**. Diretórios e pacotes não são
-renomeados nesta frente; apps novos usam o nome de produto e a chave de rota (`central`, `pauta`,
-`campo`, `informe`, `atlas`, `portal`, `clinica`).
+Conforme o glossário que a frente TYX registra no `detran` (ADR-0066,
+`docs/framework/glossary/tyx-products.md`, PR #248) e as decisões do Owner de 2026-12-16:
+retaguarda web do TEAT e DASHBOARD → **TYX Central**; app de campo do TEAT → dividido em **TYX
+Talão** (autuação, antes "TYX Campo") e **TYX Informe** (registro de sinistro, junto com o BOAT);
+RAIT → **TYX Pauta**; pec/pecam → **TYX Clínica**; Portal → **TYX Portal**. Diretórios e pacotes
+não são renomeados nesta frente; apps novos usam o nome de produto e a chave de rota (`central`,
+`pauta`, `campo` para o Talão até o kit TYX publicar a renomeação, `informe`, `atlas`, `portal`,
+`clinica`).
 
 Nota: o pedido original fala em "teat, rait ⇒ TYX Campo, TYX Pauta"; pelo mapeamento acima a
-retaguarda web vai para Central e só o app vai para Campo.
+retaguarda web vai para Central e só o app vai para Talão (e, na parte de sinistro, para Informe).
+O Talão não registra sinistro.
 
 ## 4. Regras do detran que o port tem de impor (não são decisões em aberto)
 
@@ -148,13 +152,14 @@ retaguarda web vai para Central e só o app vai para Campo.
 
 ## 5. Decisões do Owner necessárias
 
-| #   | Questão                                                                                             | Opções                                                                                                                                      | Recomendação (opinião)                                                                                                                                           |
-| --- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| O1  | Congelamento do `detran-teat` e do `pecam` enquanto o port acontece                                 | (a) congelar tudo já; (b) congelar por módulo quando o port do módulo entra; (c) rodar em paralelo e ressincronizar                         | **Decidido (Owner, 2026-12-16, DT-134): (b).** Cada módulo congela na origem no merge do seu port; o trabalho novo do módulo passa para o detran.                |
-| O2  | App de campo (TYX Campo): Expo/React Native atual ou Angular/Capacitor do detran                    | (a) manter o Expo e o detran servir o contrato dele; (b) evoluir o `apps/teat/mobile` Angular e aposentar o Expo                            | **Decidido (Owner, 2026-12-16, DT-135, ADR-0068): (a).** O Expo segue como TYX Campo; o detran serve o contrato dele.                                            |
-| O3  | Base de cada módulo duplicado (RAIT/Pauta, Portal, AIT, campo): qual implementação prevalece        | (a) a do detran, completando com a origem; (b) a da origem, adaptada ao kernel do detran; (c) decidir por módulo pela paridade com o corpus | _(c), com a regra-padrão "prevalece quem cobre mais UC/RN com teste"; pelos números, appeals, integrations, offline e mobile-operations tendem a vir da origem._ |
-| O4  | Topologia multi-órgão: um ambiente por órgão (teat ADR-0013) ou tenants num banco (detran ADR-0002) | (a) adotar ADR-0013 no detran (RLS continua como 2ª barreira); (b) manter multi-tenant compartilhado                                        | _(a) é compatível com ADR-0002 dentro do ambiente e só muda a implantação; precisa de ADR no detran._                                                            |
-| O5  | Acesso ao `teat-mobile-expo`                                                                        | —                                                                                                                                           | **Resolvido (2026-12-16):** o repositório é `aarusso-nyx/teat-mobile-expo` e está acessível.                                                                     |
+| #   | Questão                                                                                             | Opções                                                                                                                                                                                                                                       | Recomendação (opinião)                                                                                                                                           |
+| --- | --------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| O1  | Congelamento do `detran-teat` e do `pecam` enquanto o port acontece                                 | (a) congelar tudo já; (b) congelar por módulo quando o port do módulo entra; (c) rodar em paralelo e ressincronizar                                                                                                                          | **Decidido (Owner, 2026-12-16, DT-134): (b).** Cada módulo congela na origem no merge do seu port; o trabalho novo do módulo passa para o detran.                |
+| O2  | App de campo (TYX Talão): Expo/React Native atual ou Angular/Capacitor do detran                    | (a) manter o Expo e o detran servir o contrato dele; (b) evoluir o `apps/teat/mobile` Angular e aposentar o Expo                                                                                                                             | **Decidido (Owner, 2026-12-16, DT-135, ADR-0068): (a).** O Expo segue como TYX Talão; o detran serve o contrato dele.                                            |
+| O3  | Base de cada módulo duplicado (RAIT/Pauta, Portal, AIT, campo): qual implementação prevalece        | (a) a do detran, completando com a origem; (b) a da origem, adaptada ao kernel do detran; (c) decidir por módulo pela paridade com o corpus                                                                                                  | _(c), com a regra-padrão "prevalece quem cobre mais UC/RN com teste"; pelos números, appeals, integrations, offline e mobile-operations tendem a vir da origem._ |
+| O4  | Topologia multi-órgão: um ambiente por órgão (teat ADR-0013) ou tenants num banco (detran ADR-0002) | (a) adotar ADR-0013 no detran (RLS continua como 2ª barreira); (b) manter multi-tenant compartilhado                                                                                                                                         | _(a) é compatível com ADR-0002 dentro do ambiente e só muda a implantação; precisa de ADR no detran._                                                            |
+| O5  | Acesso ao `teat-mobile-expo`                                                                        | —                                                                                                                                                                                                                                            | **Resolvido (2026-12-16):** o repositório é `aarusso-nyx/teat-mobile-expo` e está acessível.                                                                     |
+| O6  | Divisão do app de campo em TYX Talão e TYX Informe (Owner, 2026-12-16): como entregar               | (a) dois apps (dois APKs) do mesmo repositório Expo, com o runtime offline/sync/provisionamento compartilhado; (b) o Informe nasce de outra base (BOAT) e o Expo perde o fluxo de sinistro; (c) um só APK com módulos habilitados por perfil | _(a): o runtime crítico (store cifrado, fila, numeração, OTA) já é comum aos dois fluxos; (c) contraria a decisão de ter dois produtos. Pendente._               |
 
 ## 6. Plano em ondas
 
@@ -164,15 +169,15 @@ DDL, testes, decisões D-0xx absorvidas) em `docs/meta/convergence/<módulo>.md`
 
 | Onda | Escopo                                                                                                                                                                                                                                    | Depende de      |
 | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
-| W0   | Este plano; decisões O1–O5; adoção do STYNX ≥ 3.1 (frente 1); contrato de driver/adapter (frente 3)                                                                                                                                       | —               |
+| W0   | Este plano; decisões O1–O6; adoção do STYNX ≥ 3.1 (frente 1); contrato de driver/adapter (frente 3)                                                                                                                                       | —               |
 | W1   | Inventário mecânico gerado por script ([convergence/](convergence/README.md): rotas, tabelas, ids do corpus, decisões por módulo, contrato do app Expo). A paridade por capacidade é feita no relatório de cada port, nas ondas seguintes | W0              |
 | W2   | Fundação: `agency-context` (instalação, órgão em contexto, marca → tokens TYX), `auditgov`, `snapshots`, `shared` (tenant scope, idempotência D-050)                                                                                      | W1              |
 | W3   | Integrações: GETRAN-AM, RENAINF EV01, fichas de conexão e cofre como drivers do `senatran-adapter` (junto com frentes 2 e 3)                                                                                                              | W2, frente 3    |
 | W4   | Núcleo de fiscalização: `normative`, `ait` (D-088…D-090), `alcohol`, `measures`, `evidence`                                                                                                                                               | W2, W3          |
-| W5   | Campo: `ops-mobile-operations`, `offline-sync`, provisionamento KMS (D-084…D-087), OTA; contrato do TYX Campo                                                                                                                             | W4              |
+| W5   | Talão: `ops-mobile-operations`, `offline-sync`, provisionamento KMS (D-084…D-087), OTA; contrato do TYX Talão                                                                                                                             | W4              |
 | W6   | TYX Pauta e Portal: `appeals` (266 rotas) contra `inf/rait-*` e `portal/*`, por capacidade                                                                                                                                                | W4, O3          |
-| W7   | `crash` → `est/crash` (TYX Informe), `reporting-bi` → dashboard/Atlas                                                                                                                                                                     | W4              |
-| W8   | Frentes web: retaguarda → TYX Central (`apps/teat/web`), console RAIT → TYX Pauta, Portal                                                                                                                                                 | W4–W6, frente 5 |
+| W7   | `crash` → `est/crash` (TYX Informe, incl. o registro de sinistro que sai do app de campo, conforme O6), `reporting-bi` → dashboard/Atlas                                                                                                  | W4, O6          |
+| W8   | Frentes web: retaguarda e dashboard → TYX Central (`apps/teat/web`, `apps/dashboard`), console RAIT → TYX Pauta, Portal                                                                                                                   | W4–W6, frente 5 |
 | W9   | pecam → `ch` (backend) e TYX Clínica em `apps/pec/web` (Angular)                                                                                                                                                                          | W2, W3          |
 | W10  | Assinatura de paridade, congelamento formal, migração dos ambientes de stage (teat AWS, pecam EC2), arquivamento com OK do Antonio                                                                                                        | todas           |
 

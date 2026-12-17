@@ -1,0 +1,855 @@
+{
+ "tipo": "TR",
+ "codigo": "433",
+ "titulo": "Transação 433 – Consulta Situação Veículo no Adesão ao SNE",
+ "pagina_inicial": 136,
+ "secoes": [
+  {
+   "titulo": "Objetivo",
+   "pagina": 136,
+   "itens": [
+    {
+     "texto": "Consultar no sistema Renainf a Situação Atual e Histórico de Adesão do veículo ao Sistema de Notificação Eletrônica –SNE",
+     "pagina": 136,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR433-OBJ-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Fluxo de Dados",
+   "pagina": 136,
+   "itens": [
+    {
+     "texto": "Para consultar o histórico de adesão do veículo ao SNE, a UF origem da transação enviará um EV01 para a BINIT que validará os dados.",
+     "pagina": 136,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR433-FLX-01"
+    },
+    {
+     "texto": "Havendo inconsistências, a BINIT retornará à UF origem da transação um RT01 com o código de retorno de execução correspondente.",
+     "pagina": 136,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR433-FLX-02"
+    },
+    {
+     "texto": "Se a transação for aceita, a BINIT retornará um RT02 informando os dados de adesão do veículo ao SNE.",
+     "pagina": 136,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR433-FLX-03"
+    },
+    {
+     "texto": "Caso existam mais de XX registros de histórico, a BINIT informará os XX registros mais atuais por ordem de data da situação no RT02 com o código 003 – Existem mais informações do que o previsto para essa consulta.",
+     "pagina": 136,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR433-FLX-04"
+    },
+    {
+     "texto": "Caso seja informada a Chave do Auto de Infração (Código-Órgão-Autuador, Número-auto-infação, Código-infração) o RT03 trará a adesão dos envolvidos.",
+     "pagina": 136,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR433-FLX-05"
+    }
+   ]
+  },
+  {
+   "titulo": "Consistências",
+   "pagina": 136,
+   "itens": [
+    {
+     "texto": "1. N/A",
+     "pagina": 136,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR433-CONS-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Observações",
+   "pagina": 136,
+   "itens": [
+    {
+     "texto": "• A transação 433 poderá ser enviada por qualquer UF, independentemente dela ser a UF de Jurisdição do Veículo.",
+     "pagina": 136,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR433-OBS-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Lay-outs",
+   "pagina": 136,
+   "itens": [
+    {
+     "subtitulo": "Envio 433 (EV01)",
+     "pagina": 136
+    },
+    {
+     "subtitulo": "Retorno 433 (RT01)",
+     "pagina": 137
+    },
+    {
+     "subtitulo": "Retorno 433 (RT02)",
+     "pagina": 137
+    },
+    {
+     "subtitulo": "Retorno 433 (RT03)",
+     "pagina": 137
+    },
+    {
+     "subtitulo": "Observação:",
+     "pagina": 138
+    },
+    {
+     "texto": "1. Campos que se repetem (até 10 vezes) conforme quantidade de histórico",
+     "pagina": 138,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR433-NLAY-01"
+    },
+    {
+     "texto": "2. Situação: 0 = Inativo, 1 = Ativo e 2 = Cancelado",
+     "pagina": 138,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR433-NLAY-02"
+    },
+    {
+     "texto": "3. Origem Situação (somente para situação igual 2 Cancelado) : 1 = CDT, 2 = PORTAL, 3 = Comunicação de Venda e 4 - APES Migração Fusão",
+     "pagina": 138,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR433-NLAY-03"
+    },
+    {
+     "texto": "4. Pode ser preenchido com o CPF ou CNPJ para o qual se quer consultar a adesão ao SNE. Não deve ser preenchido se Placa-Veículo for informada Chave do Auto de Infração (Código-Órgão-Autuador, Número-auto-infação, Código- infração) for informada e é obrigatório caso ela não seja.",
+     "pagina": 138,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR433-NLAY-04"
+    },
+    {
+     "texto": "5. Se preenchidos esses campos o retorno será todas as adesões SNE relacionadas a Infração informada.",
+     "pagina": 138,
+     "nivel_x": 32,
+     "marcador": true,
+     "id": "TR433-NLAY-05"
+    },
+    {
+     "texto": "6. Informa se a adesão do Órgão Autuador ao SNE estar ativa:",
+     "pagina": 138,
+     "nivel_x": 32,
+     "marcador": true,
+     "id": "TR433-NLAY-06"
+    },
+    {
+     "texto": "• 0 – Não",
+     "pagina": 138,
+     "nivel_x": 45,
+     "marcador": true,
+     "id": "TR433-NLAY-07"
+    },
+    {
+     "texto": "• 1 – Sim",
+     "pagina": 138,
+     "nivel_x": 45,
+     "marcador": true,
+     "id": "TR433-NLAY-08"
+    },
+    {
+     "texto": "7. Caso o Código da Infração seja 6831-0, Excesso de Peso, e o Embarcador/Transportador tenha sido informado/ indicado, será retornado a Adesão do Embarcador/Transportador.",
+     "pagina": 138,
+     "nivel_x": 32,
+     "marcador": true,
+     "id": "TR433-NLAY-09"
+    }
+   ]
+  },
+  {
+   "titulo": "Tabela de código de Retorno",
+   "pagina": 138,
+   "itens": [
+    {
+     "tabela": {
+      "cabecalho": [
+       "Código",
+       "Mensagem",
+       "Obs"
+      ],
+      "linhas": [
+       [
+        "000",
+        "Transação ou atualização efetuada",
+        "",
+        138
+       ],
+       [
+        "001",
+        "Nenhum registro encontrado",
+        "",
+        138
+       ],
+       [
+        "003",
+        "Existem mais registros/ocorrências do que previsto para esta consulta",
+        "",
+        138
+       ],
+       [
+        "159",
+        "Placa inválida/não informada",
+        "",
+        138
+       ],
+       [
+        "223",
+        "Argumento de pesquisa inválido/não informado",
+        "1",
+        138
+       ],
+       [
+        "316",
+        "Dois argumentos de pesquisa informados.",
+        "2",
+        138
+       ]
+      ],
+      "pagina": 138,
+      "subtitulo": null
+     }
+    },
+    {
+     "subtitulo": "Observações",
+     "pagina": 138
+    },
+    {
+     "texto": "1. Número-documento inválido ou, pelo menos, um dos argumentos deve ser informado, Placa-Veículo ou Número- documento ou Chave do Auto de Infração (Código-Órgão-Autuador, Número-auto-infação, Código-infração).",
+     "pagina": 138,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR433-NOUT-01"
+    },
+    {
+     "texto": "2. Somente um dos argumentos deve ser informado, ou Placa-Veículo ou Número-documento ou Chave do Auto de Infração (Código-Órgão-Autuador, Número-auto-infação, Código-infração)",
+     "pagina": 138,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR433-NOUT-02"
+    }
+   ]
+  }
+ ],
+ "mensagens": [
+  {
+   "id": "TR433-EV01",
+   "titulo": "Envio 433 (EV01)",
+   "secao": "Lay-outs",
+   "pagina": 136,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 136
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 47,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Placa-Veiculo",
+     "obs": null,
+     "grupo": null,
+     "pagina": 136
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 51,
+     "tamanho": 14,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-documento",
+     "obs": "4",
+     "grupo": null,
+     "pagina": 136
+    },
+    {
+     "pos_ini": 52,
+     "pos_fim": 57,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-Órgão-Autuador",
+     "obs": "5",
+     "grupo": null,
+     "pagina": 136
+    },
+    {
+     "pos_ini": 58,
+     "pos_fim": 67,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": "5",
+     "grupo": null,
+     "pagina": 137
+    },
+    {
+     "pos_ini": 68,
+     "pos_fim": 71,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": "5",
+     "grupo": null,
+     "pagina": 137
+    }
+   ]
+  },
+  {
+   "id": "TR433-RT01",
+   "titulo": "Retorno 433 (RT01)",
+   "secao": "Lay-outs",
+   "pagina": 137,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 137
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 137
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 50,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Placa-Veículo",
+     "obs": null,
+     "grupo": null,
+     "pagina": 137
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 54,
+     "tamanho": 14,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-documento",
+     "obs": null,
+     "grupo": null,
+     "pagina": 137
+    },
+    {
+     "pos_ini": 55,
+     "pos_fim": 60,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-Órgão-Autuador",
+     "obs": "5",
+     "grupo": null,
+     "pagina": 137
+    },
+    {
+     "pos_ini": 61,
+     "pos_fim": 70,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": "5",
+     "grupo": null,
+     "pagina": 137
+    },
+    {
+     "pos_ini": 71,
+     "pos_fim": 74,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": "5",
+     "grupo": null,
+     "pagina": 137
+    }
+   ]
+  },
+  {
+   "id": "TR433-RT02",
+   "titulo": "Retorno 433 (RT02)",
+   "secao": "Lay-outs",
+   "pagina": 137,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 137
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 137
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 41,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Situação-Atual",
+     "obs": "2",
+     "grupo": null,
+     "pagina": 137
+    },
+    {
+     "pos_ini": 42,
+     "pos_fim": 55,
+     "tamanho": 14,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-Adesao-Situação-Atual",
+     "obs": null,
+     "grupo": null,
+     "pagina": 137
+    },
+    {
+     "pos_ini": 56,
+     "pos_fim": 56,
+     "tamanho": 1,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Origem-Adesao-Situação-Atual",
+     "obs": "3",
+     "grupo": null,
+     "pagina": 137
+    },
+    {
+     "pos_ini": 57,
+     "pos_fim": 70,
+     "tamanho": 14,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-CancelSituação-Atual",
+     "obs": null,
+     "grupo": null,
+     "pagina": 137
+    },
+    {
+     "pos_ini": 71,
+     "pos_fim": 71,
+     "tamanho": 1,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Origem-Cancel-Situação-Atual",
+     "obs": "3",
+     "grupo": null,
+     "pagina": 137
+    },
+    {
+     "pos_ini": 72,
+     "pos_fim": 73,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Quantidade-Histórico",
+     "obs": null,
+     "grupo": null,
+     "pagina": 137
+    },
+    {
+     "pos_ini": 74,
+     "pos_fim": 74,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Situacao",
+     "obs": "1, 2",
+     "grupo": "Histórico",
+     "pagina": 137
+    },
+    {
+     "pos_ini": 75,
+     "pos_fim": 88,
+     "tamanho": 14,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-Adesão",
+     "obs": "1",
+     "grupo": "Histórico",
+     "pagina": 137
+    },
+    {
+     "pos_ini": 89,
+     "pos_fim": 89,
+     "tamanho": 1,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Origem-adesao",
+     "obs": "1, 3",
+     "grupo": "Histórico",
+     "pagina": 137
+    },
+    {
+     "pos_ini": 90,
+     "pos_fim": 103,
+     "tamanho": 14,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-Cancelamento",
+     "obs": "1",
+     "grupo": "Histórico",
+     "pagina": 137
+    },
+    {
+     "pos_ini": 104,
+     "pos_fim": 104,
+     "tamanho": 1,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Origem-Cancelamento",
+     "obs": "1, 3",
+     "grupo": "Histórico",
+     "pagina": 137
+    }
+   ]
+  },
+  {
+   "id": "TR433-RT03",
+   "titulo": "Retorno 433 (RT03)",
+   "secao": "Lay-outs",
+   "pagina": 137,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 137
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 137
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 41,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-adesão-Possuidor-SNE",
+     "obs": null,
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 137
+    },
+    {
+     "pos_ini": 42,
+     "pos_fim": 49,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-adesão-Possuidor-SNE",
+     "obs": null,
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 137
+    },
+    {
+     "pos_ini": 50,
+     "pos_fim": 53,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Hora-Adesão-Possuidor-SNE",
+     "obs": null,
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 137
+    },
+    {
+     "pos_ini": 54,
+     "pos_fim": 54,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-adesão-Possuidor-Epoca-SNE",
+     "obs": null,
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 137
+    },
+    {
+     "pos_ini": 55,
+     "pos_fim": 62,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-adesão-Possuidor-Epoca-SNE",
+     "obs": null,
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 137
+    },
+    {
+     "pos_ini": 63,
+     "pos_fim": 66,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Hora-Adesão-Possuidor-Epoca-SNE",
+     "obs": null,
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 137
+    },
+    {
+     "pos_ini": 67,
+     "pos_fim": 67,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-adesão-PC-SNE",
+     "obs": null,
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 137
+    },
+    {
+     "pos_ini": 68,
+     "pos_fim": 75,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-adesão-PC-SNE",
+     "obs": null,
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 137
+    },
+    {
+     "pos_ini": 76,
+     "pos_fim": 79,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Hora-Adesão-PC-SNE",
+     "obs": null,
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 137
+    },
+    {
+     "pos_ini": 80,
+     "pos_fim": 80,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-adesão-InfratorAbordado/Indicado- SNE",
+     "obs": "7",
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 137
+    },
+    {
+     "pos_ini": 81,
+     "pos_fim": 88,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-adesão-Infrator-Abordado/ Indicado- SNE",
+     "obs": "7",
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 138
+    },
+    {
+     "pos_ini": 89,
+     "pos_fim": 92,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Hora-Adesão-Infrator-Abordado/ Indicado- SNE",
+     "obs": "7",
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 138
+    },
+    {
+     "pos_ini": 93,
+     "pos_fim": 93,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-Adesão-OA-SNE",
+     "obs": "6",
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 138
+    }
+   ]
+  }
+ ],
+ "codigos_retorno": [
+  {
+   "codigo": "000",
+   "mensagem": "Transação ou atualização efetuada",
+   "obs": null,
+   "pagina": 138
+  },
+  {
+   "codigo": "001",
+   "mensagem": "Nenhum registro encontrado",
+   "obs": null,
+   "pagina": 138
+  },
+  {
+   "codigo": "003",
+   "mensagem": "Existem mais registros/ocorrências do que previsto para esta consulta",
+   "obs": null,
+   "pagina": 138
+  },
+  {
+   "codigo": "159",
+   "mensagem": "Placa inválida/não informada",
+   "obs": null,
+   "pagina": 138
+  },
+  {
+   "codigo": "223",
+   "mensagem": "Argumento de pesquisa inválido/não informado",
+   "obs": "1",
+   "pagina": 138
+  },
+  {
+   "codigo": "316",
+   "mensagem": "Dois argumentos de pesquisa informados.",
+   "obs": "2",
+   "pagina": 138
+  }
+ ]
+}

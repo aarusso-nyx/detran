@@ -256,7 +256,7 @@
             }
           },
           "409": {
-            "description": "AIT fora de RASCUNHO_OFFLINE, ou conteúdo legal já finalizado.",
+            "description": "AIT fora de RASCUNHO_OFFLINE, ou conteúdo legal já finalizado, ou Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -266,7 +266,11 @@
                   "properties": {
                     "code": {
                       "type": "string",
-                      "enum": ["TEAT.AIT_IMMUTABLE", "TEAT.AIT_STATE_INVALID"]
+                      "enum": [
+                        "TEAT.AIT_IMMUTABLE",
+                        "TEAT.AIT_STATE_INVALID",
+                        "TEAT.IDEMPOTENCY_REPLAY"
+                      ]
                     },
                     "status": {
                       "type": "integer",
@@ -306,41 +310,6 @@
                     "status": {
                       "type": "integer",
                       "const": 412
-                    },
-                    "message": {
-                      "type": "string"
-                    },
-                    "messageKey": {
-                      "type": "string"
-                    },
-                    "requestId": {
-                      "type": "string"
-                    },
-                    "context": {
-                      "type": "object",
-                      "additionalProperties": true
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": ["code", "status", "message"],
-                  "additionalProperties": false,
-                  "properties": {
-                    "code": {
-                      "type": "string"
-                    },
-                    "status": {
-                      "type": "integer",
-                      "const": 422
                     },
                     "message": {
                       "type": "string"
@@ -674,7 +643,7 @@
             }
           },
           "409": {
-            "description": "AIT fora de RASCUNHO_OFFLINE, ou conteúdo legal já finalizado.",
+            "description": "AIT fora de RASCUNHO_OFFLINE, ou conteúdo legal já finalizado, ou Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -684,7 +653,11 @@
                   "properties": {
                     "code": {
                       "type": "string",
-                      "enum": ["TEAT.AIT_IMMUTABLE", "TEAT.AIT_STATE_INVALID"]
+                      "enum": [
+                        "TEAT.AIT_IMMUTABLE",
+                        "TEAT.AIT_STATE_INVALID",
+                        "TEAT.IDEMPOTENCY_REPLAY"
+                      ]
                     },
                     "status": {
                       "type": "integer",
@@ -724,41 +697,6 @@
                     "status": {
                       "type": "integer",
                       "const": 412
-                    },
-                    "message": {
-                      "type": "string"
-                    },
-                    "messageKey": {
-                      "type": "string"
-                    },
-                    "requestId": {
-                      "type": "string"
-                    },
-                    "context": {
-                      "type": "object",
-                      "additionalProperties": true
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": ["code", "status", "message"],
-                  "additionalProperties": false,
-                  "properties": {
-                    "code": {
-                      "type": "string"
-                    },
-                    "status": {
-                      "type": "integer",
-                      "const": 422
                     },
                     "message": {
                       "type": "string"
@@ -1091,7 +1029,7 @@
             }
           },
           "409": {
-            "description": "AIT fora de RASCUNHO_OFFLINE ou FINALIZADO_LOCAL.",
+            "description": "AIT fora de RASCUNHO_OFFLINE ou FINALIZADO_LOCAL, ou Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1101,7 +1039,10 @@
                   "properties": {
                     "code": {
                       "type": "string",
-                      "enum": ["TEAT.AIT_STATE_INVALID"]
+                      "enum": [
+                        "TEAT.AIT_STATE_INVALID",
+                        "TEAT.IDEMPOTENCY_REPLAY"
+                      ]
                     },
                     "status": {
                       "type": "integer",
@@ -1141,41 +1082,6 @@
                     "status": {
                       "type": "integer",
                       "const": 412
-                    },
-                    "message": {
-                      "type": "string"
-                    },
-                    "messageKey": {
-                      "type": "string"
-                    },
-                    "requestId": {
-                      "type": "string"
-                    },
-                    "context": {
-                      "type": "object",
-                      "additionalProperties": true
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": ["code", "status", "message"],
-                  "additionalProperties": false,
-                  "properties": {
-                    "code": {
-                      "type": "string"
-                    },
-                    "status": {
-                      "type": "integer",
-                      "const": 422
                     },
                     "message": {
                       "type": "string"
@@ -1520,7 +1426,7 @@
             }
           },
           "409": {
-            "description": "AIT fora de RASCUNHO_OFFLINE.",
+            "description": "AIT fora de RASCUNHO_OFFLINE, ou Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1530,7 +1436,10 @@
                   "properties": {
                     "code": {
                       "type": "string",
-                      "enum": ["TEAT.AIT_STATE_INVALID"]
+                      "enum": [
+                        "TEAT.AIT_STATE_INVALID",
+                        "TEAT.IDEMPOTENCY_REPLAY"
+                      ]
                     },
                     "status": {
                       "type": "integer",
@@ -1590,8 +1499,7 @@
             }
           },
           "422": {
-            "description": "Regra bloqueante da lavratura, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
+            "description": "Regra bloqueante da lavratura.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1946,7 +1854,7 @@
             }
           },
           "409": {
-            "description": "AIT fora de FINALIZADO_LOCAL ou ENFILEIRADO.",
+            "description": "AIT fora de FINALIZADO_LOCAL ou ENFILEIRADO, ou Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1956,7 +1864,10 @@
                   "properties": {
                     "code": {
                       "type": "string",
-                      "enum": ["TEAT.AIT_STATE_INVALID"]
+                      "enum": [
+                        "TEAT.AIT_STATE_INVALID",
+                        "TEAT.IDEMPOTENCY_REPLAY"
+                      ]
                     },
                     "status": {
                       "type": "integer",
@@ -2016,8 +1927,7 @@
             }
           },
           "422": {
-            "description": "Reimpressão fora do dia da lavratura, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
+            "description": "Reimpressão fora do dia da lavratura.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2353,7 +2263,7 @@
             }
           },
           "409": {
-            "description": "AIT fora de FINALIZADO_LOCAL.",
+            "description": "AIT fora de FINALIZADO_LOCAL, ou Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2363,7 +2273,10 @@
                   "properties": {
                     "code": {
                       "type": "string",
-                      "enum": ["TEAT.AIT_STATE_INVALID"]
+                      "enum": [
+                        "TEAT.AIT_STATE_INVALID",
+                        "TEAT.IDEMPOTENCY_REPLAY"
+                      ]
                     },
                     "status": {
                       "type": "integer",
@@ -2403,41 +2316,6 @@
                     "status": {
                       "type": "integer",
                       "const": 412
-                    },
-                    "message": {
-                      "type": "string"
-                    },
-                    "messageKey": {
-                      "type": "string"
-                    },
-                    "requestId": {
-                      "type": "string"
-                    },
-                    "context": {
-                      "type": "object",
-                      "additionalProperties": true
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": ["code", "status", "message"],
-                  "additionalProperties": false,
-                  "properties": {
-                    "code": {
-                      "type": "string"
-                    },
-                    "status": {
-                      "type": "integer",
-                      "const": 422
                     },
                     "message": {
                       "type": "string"
@@ -2767,7 +2645,7 @@
             }
           },
           "409": {
-            "description": "Protocolo já usado no tenant, ou AIT fora de ENFILEIRADO/TRANSMITIDO.",
+            "description": "Protocolo já usado no tenant, ou AIT fora de ENFILEIRADO/TRANSMITIDO, ou Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2779,7 +2657,8 @@
                       "type": "string",
                       "enum": [
                         "TEAT.AIT_RECEIPT_PROTOCOL_DUPLICATE",
-                        "TEAT.AIT_STATE_INVALID"
+                        "TEAT.AIT_STATE_INVALID",
+                        "TEAT.IDEMPOTENCY_REPLAY"
                       ]
                     },
                     "status": {
@@ -2820,41 +2699,6 @@
                     "status": {
                       "type": "integer",
                       "const": 412
-                    },
-                    "message": {
-                      "type": "string"
-                    },
-                    "messageKey": {
-                      "type": "string"
-                    },
-                    "requestId": {
-                      "type": "string"
-                    },
-                    "context": {
-                      "type": "object",
-                      "additionalProperties": true
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": ["code", "status", "message"],
-                  "additionalProperties": false,
-                  "properties": {
-                    "code": {
-                      "type": "string"
-                    },
-                    "status": {
-                      "type": "integer",
-                      "const": 422
                     },
                     "message": {
                       "type": "string"
@@ -3183,7 +3027,7 @@
             }
           },
           "409": {
-            "description": "AIT fora de SUSPEITO_CONCORRENCIA.",
+            "description": "AIT fora de SUSPEITO_CONCORRENCIA, ou Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3193,7 +3037,10 @@
                   "properties": {
                     "code": {
                       "type": "string",
-                      "enum": ["TEAT.AIT_STATE_INVALID"]
+                      "enum": [
+                        "TEAT.AIT_STATE_INVALID",
+                        "TEAT.IDEMPOTENCY_REPLAY"
+                      ]
                     },
                     "status": {
                       "type": "integer",
@@ -3253,8 +3100,7 @@
             }
           },
           "422": {
-            "description": "Motivo da decisão ausente, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
+            "description": "Motivo da decisão ausente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3590,7 +3436,7 @@
             }
           },
           "409": {
-            "description": "AIT fora de VALIDANDO/REJEITADO.",
+            "description": "AIT fora de VALIDANDO/REJEITADO, ou Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3600,7 +3446,10 @@
                   "properties": {
                     "code": {
                       "type": "string",
-                      "enum": ["TEAT.AIT_STATE_INVALID"]
+                      "enum": [
+                        "TEAT.AIT_STATE_INVALID",
+                        "TEAT.IDEMPOTENCY_REPLAY"
+                      ]
                     },
                     "status": {
                       "type": "integer",
@@ -3660,8 +3509,7 @@
             }
           },
           "422": {
-            "description": "Solicitação sem justificativa, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
+            "description": "Solicitação sem justificativa.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4003,7 +3851,7 @@
             }
           },
           "409": {
-            "description": "AIT fora de PENDENTE_CORRECAO.",
+            "description": "AIT fora de PENDENTE_CORRECAO, ou Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4013,7 +3861,10 @@
                   "properties": {
                     "code": {
                       "type": "string",
-                      "enum": ["TEAT.AIT_STATE_INVALID"]
+                      "enum": [
+                        "TEAT.AIT_STATE_INVALID",
+                        "TEAT.IDEMPOTENCY_REPLAY"
+                      ]
                     },
                     "status": {
                       "type": "integer",
@@ -4073,8 +3924,7 @@
             }
           },
           "422": {
-            "description": "Campo não saneável, ou correção sem justificativa, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
+            "description": "Campo não saneável, ou correção sem justificativa.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4434,7 +4284,7 @@
             }
           },
           "409": {
-            "description": "AIT fora de PENDENTE_CORRECAO.",
+            "description": "AIT fora de PENDENTE_CORRECAO, ou Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4444,7 +4294,10 @@
                   "properties": {
                     "code": {
                       "type": "string",
-                      "enum": ["TEAT.AIT_STATE_INVALID"]
+                      "enum": [
+                        "TEAT.AIT_STATE_INVALID",
+                        "TEAT.IDEMPOTENCY_REPLAY"
+                      ]
                     },
                     "status": {
                       "type": "integer",
@@ -4484,41 +4337,6 @@
                     "status": {
                       "type": "integer",
                       "const": 412
-                    },
-                    "message": {
-                      "type": "string"
-                    },
-                    "messageKey": {
-                      "type": "string"
-                    },
-                    "requestId": {
-                      "type": "string"
-                    },
-                    "context": {
-                      "type": "object",
-                      "additionalProperties": true
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": ["code", "status", "message"],
-                  "additionalProperties": false,
-                  "properties": {
-                    "code": {
-                      "type": "string"
-                    },
-                    "status": {
-                      "type": "integer",
-                      "const": 422
                     },
                     "message": {
                       "type": "string"
@@ -4840,7 +4658,7 @@
             }
           },
           "409": {
-            "description": "AIT em apuração de concorrência, ou fora de RECEBIDO/VALIDANDO/CORRIGIDO.",
+            "description": "AIT em apuração de concorrência, ou fora de RECEBIDO/VALIDANDO/CORRIGIDO, ou Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4852,7 +4670,8 @@
                       "type": "string",
                       "enum": [
                         "TEAT.AIT_CONCURRENCY_PENDING_REVIEW",
-                        "TEAT.AIT_STATE_INVALID"
+                        "TEAT.AIT_STATE_INVALID",
+                        "TEAT.IDEMPOTENCY_REPLAY"
                       ]
                     },
                     "status": {
@@ -4893,41 +4712,6 @@
                     "status": {
                       "type": "integer",
                       "const": 412
-                    },
-                    "message": {
-                      "type": "string"
-                    },
-                    "messageKey": {
-                      "type": "string"
-                    },
-                    "requestId": {
-                      "type": "string"
-                    },
-                    "context": {
-                      "type": "object",
-                      "additionalProperties": true
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": ["code", "status", "message"],
-                  "additionalProperties": false,
-                  "properties": {
-                    "code": {
-                      "type": "string"
-                    },
-                    "status": {
-                      "type": "integer",
-                      "const": 422
                     },
                     "message": {
                       "type": "string"
@@ -5249,7 +5033,7 @@
             }
           },
           "409": {
-            "description": "AIT em apuração de concorrência, ou fora de RECEBIDO/VALIDANDO/PENDENTE_CORRECAO.",
+            "description": "AIT em apuração de concorrência, ou fora de RECEBIDO/VALIDANDO/PENDENTE_CORRECAO, ou Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -5261,7 +5045,8 @@
                       "type": "string",
                       "enum": [
                         "TEAT.AIT_CONCURRENCY_PENDING_REVIEW",
-                        "TEAT.AIT_STATE_INVALID"
+                        "TEAT.AIT_STATE_INVALID",
+                        "TEAT.IDEMPOTENCY_REPLAY"
                       ]
                     },
                     "status": {
@@ -5322,8 +5107,7 @@
             }
           },
           "422": {
-            "description": "Rejeição sem motivo, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
+            "description": "Rejeição sem motivo.",
             "content": {
               "application/json": {
                 "schema": {
@@ -5659,7 +5443,7 @@
             }
           },
           "409": {
-            "description": "AIT fora de PROCESSADO.",
+            "description": "AIT fora de PROCESSADO, ou Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -5669,7 +5453,10 @@
                   "properties": {
                     "code": {
                       "type": "string",
-                      "enum": ["TEAT.AIT_STATE_INVALID"]
+                      "enum": [
+                        "TEAT.AIT_STATE_INVALID",
+                        "TEAT.IDEMPOTENCY_REPLAY"
+                      ]
                     },
                     "status": {
                       "type": "integer",
@@ -5729,8 +5516,7 @@
             }
           },
           "422": {
-            "description": "Motivo do arquivamento ausente, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
+            "description": "Motivo do arquivamento ausente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -6105,7 +5891,7 @@
             }
           },
           "409": {
-            "description": "AIT fora do pré-estado do kind, ou idempotencyKey do corpo já usada com payload diferente.",
+            "description": "AIT fora do pré-estado do kind, ou idempotencyKey do corpo já usada com payload diferente, ou Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -6143,8 +5929,7 @@
             }
           },
           "422": {
-            "description": "Forma do payload inválida, ou addressedTo divergente do kind, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
+            "description": "Forma do payload inválida, ou addressedTo divergente do kind.",
             "content": {
               "application/json": {
                 "schema": {
@@ -6441,7 +6226,7 @@
             }
           },
           "409": {
-            "description": "Pedido já decidido, ou fora de requested.",
+            "description": "Pedido já decidido, ou fora de requested, ou Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -6453,47 +6238,13 @@
                       "type": "string",
                       "enum": [
                         "TEAT.AIT_CANCEL_ALREADY_DECIDED",
-                        "TEAT.AIT_STATE_INVALID"
+                        "TEAT.AIT_STATE_INVALID",
+                        "TEAT.IDEMPOTENCY_REPLAY"
                       ]
                     },
                     "status": {
                       "type": "integer",
                       "const": 409
-                    },
-                    "message": {
-                      "type": "string"
-                    },
-                    "messageKey": {
-                      "type": "string"
-                    },
-                    "requestId": {
-                      "type": "string"
-                    },
-                    "context": {
-                      "type": "object",
-                      "additionalProperties": true
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": ["code", "status", "message"],
-                  "additionalProperties": false,
-                  "properties": {
-                    "code": {
-                      "type": "string"
-                    },
-                    "status": {
-                      "type": "integer",
-                      "const": 422
                     },
                     "message": {
                       "type": "string"
@@ -6798,7 +6549,7 @@
             }
           },
           "409": {
-            "description": "Pedido já decidido, ou fora de requested/under_review.",
+            "description": "Pedido já decidido, ou fora de requested/under_review, ou Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -6810,7 +6561,8 @@
                       "type": "string",
                       "enum": [
                         "TEAT.AIT_CANCEL_ALREADY_DECIDED",
-                        "TEAT.AIT_STATE_INVALID"
+                        "TEAT.AIT_STATE_INVALID",
+                        "TEAT.IDEMPOTENCY_REPLAY"
                       ]
                     },
                     "status": {
@@ -6836,8 +6588,7 @@
             }
           },
           "422": {
-            "description": "decision_note ausente, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
+            "description": "decision_note ausente.",
             "content": {
               "application/json": {
                 "schema": {

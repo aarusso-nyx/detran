@@ -47,7 +47,7 @@ const createdFramingIds: string[] = [];
 
 /**
  * O kernel aplica `@Idempotent()` a toda ação não-leitura (CTG-0001 §13
- * item 6): corpo divergente sob a mesma `Idempotency-Key` devolve 422. Cada
+ * item 6): corpo divergente sob a mesma `Idempotency-Key` devolve 409. Cada
  * requisição leva uma chave nova.
  */
 function headers(role: string): Record<string, string> {

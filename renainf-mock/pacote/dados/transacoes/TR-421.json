@@ -1,0 +1,1271 @@
+{
+ "tipo": "TR",
+ "codigo": "421",
+ "titulo": "Transação 421 – Alteração de prazos e/ou Notificação por Edital",
+ "pagina_inicial": 109,
+ "secoes": [
+  {
+   "titulo": "Objetivo",
+   "pagina": 109,
+   "itens": [
+    {
+     "texto": "Alterar prazo para interposição de defesa ou prazo de vencimento da notificação de penalidade, e/ou registra notificação de autuação ou notificação de penalidade por edital.",
+     "pagina": 109,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR421-OBJ-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Fluxo de dados",
+   "pagina": 109,
+   "itens": [
+    {
+     "texto": "Para alterar o prazo para interposição de defesa da Notificação de Autuação, ou para alterar o prazo de vencimento de uma Notificação de Penalidade da Infração de Trânsito, ou registrar a notificação de autuação ou notificação de penalidade por edital, a UF do órgão autuador enviará um EV01 para a BINIT que validará os dados.",
+     "pagina": 109,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR421-FLX-01"
+    },
+    {
+     "texto": "Havendo inconsistências, a BINIT retornará à UF do órgão autuador um RT01 com o código de retorno de execução correspondente.",
+     "pagina": 109,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR421-FLX-02"
+    },
+    {
+     "texto": "Se a transação for aceita, a BINIT atualizará a nova data no registro da infração e retornará um RT02 com código de retorno 000 – Transação efetuada para a UF do órgão autuador.",
+     "pagina": 109,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR421-FLX-03"
+    },
+    {
+     "texto": "A BINIT informará a alteração da data à UF de jurisdição do veículo, quando integrada, através de um EV02. Por sua vez a UF de jurisdição do veículo confirmará a recepção para a BINIT através de um RT03.",
+     "pagina": 109,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR421-FLX-04"
+    }
+   ]
+  },
+  {
+   "titulo": "Consistências",
+   "pagina": 109,
+   "itens": [
+    {
+     "texto": "1. A UF de origem da transação deve ser a UF do órgão autuador.",
+     "pagina": 109,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR421-CONS-01"
+    },
+    {
+     "texto": "2. A alteração do prazo para interposição de defesa, quando já houver registro da notificação de penalidade, só será permitida se a infração estiver suspensa.",
+     "pagina": 109,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR421-CONS-02"
+    },
+    {
+     "texto": "3. O registro de notificação de autuação por edital, ou notificação de penalidade por edital só será aceito se houver o registro anterior da notificação da autuação normal (transação 412) ou notificação da penalidade normal (transação 413), respectivamente.",
+     "pagina": 109,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR421-CONS-03"
+    },
+    {
+     "texto": "4. Não será aceita alteração de prazo de vencimento de uma notificação de penalidade ou registro de notificação de penalidade por edital para infração que possua registro de notificação de penalidade de advertência por escrito.",
+     "pagina": 109,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR421-CONS-04"
+    },
+    {
+     "texto": "5. Não será permitido o registro de notificação da autuação por edital ou notificação de penalidade por edital para infração que já possua esse registro.",
+     "pagina": 109,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR421-CONS-05"
+    },
+    {
+     "texto": "6. Não será acatada quando a pontuação já estiver gerada para infração.",
+     "pagina": 109,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR421-CONS-06"
+    }
+   ]
+  },
+  {
+   "titulo": "Lay-outs",
+   "pagina": 110,
+   "itens": [
+    {
+     "subtitulo": "Envio 421 (EV01/EV02)",
+     "pagina": 110
+    },
+    {
+     "subtitulo": "Retorno 421 (RT01)",
+     "pagina": 110
+    },
+    {
+     "subtitulo": "Retorno 421 (RT02/RT03)",
+     "pagina": 110
+    },
+    {
+     "texto": "Observações",
+     "pagina": 111,
+     "nivel_x": 26,
+     "marcador": false
+    },
+    {
+     "texto": "1. Campo obrigatório quando o indicador-notificação-por-edital = 2 – Sim, e obrigatoriamente sem informação quando o indicador-notificação-por-edital = 1 – Não.",
+     "pagina": 111,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR421-NLAY-01"
+    },
+    {
+     "texto": "2. Retorna:",
+     "pagina": 111,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR421-NLAY-02"
+    },
+    {
+     "texto": "• 0 - Para veículo SEM opção ao SNE",
+     "pagina": 111,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR421-NLAY-03"
+    },
+    {
+     "texto": "• 1 - Para veículo COM opção ao SNE",
+     "pagina": 111,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR421-NLAY-04"
+    },
+    {
+     "texto": "• 2 – Para veículo com CANCELAMENTO de opção ao SNE",
+     "pagina": 111,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR421-NLAY-05"
+    },
+    {
+     "texto": "3. Retorna:",
+     "pagina": 111,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR421-NLAY-06"
+    },
+    {
+     "texto": "• “00000000” veículo SEM opção ao SNE",
+     "pagina": 111,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR421-NLAY-07"
+    },
+    {
+     "texto": "• Retorna data válida para veículos com opção ou cancelamento de opção ao SNE.",
+     "pagina": 111,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR421-NLAY-08"
+    },
+    {
+     "texto": "4. Informa se a adesão do Órgão Autuador ao SNE estar ativa:",
+     "pagina": 111,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR421-NLAY-09"
+    },
+    {
+     "texto": "• 0 – Não",
+     "pagina": 111,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR421-NLAY-10"
+    },
+    {
+     "texto": "• 1 – Sim",
+     "pagina": 111,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR421-NLAY-11"
+    },
+    {
+     "texto": "5. Será acatado nas seguintes condições:",
+     "pagina": 111,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR421-NLAY-12"
+    },
+    {
+     "texto": "• Infração Ativa no Renainf (não cancelada) ;",
+     "pagina": 111,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR421-NLAY-13"
+    },
+    {
+     "texto": "• Valor coerente com a tabela de infrações;",
+     "pagina": 111,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR421-NLAY-14"
+    },
+    {
+     "texto": "• Infração sem pagamento ativo (não cancelado)",
+     "pagina": 111,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR421-NLAY-15"
+    },
+    {
+     "texto": "6. Será criticado conforme regra a abaixo:",
+     "pagina": 111,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR421-NLAY-16"
+    },
+    {
+     "texto": "• Se valor igual a 1 o campo Novo-prazo-NA-NP será obrigatório e o valor será considerado para a Data Limite da Defesa",
+     "pagina": 111,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR421-NLAY-17"
+    },
+    {
+     "texto": "• Se valor igual a 2 o campo Novo-prazo-NA-NP será obrigatório e o valor será considerado para a Data Vencimento da Notificação de Penalidade",
+     "pagina": 111,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR421-NLAY-18"
+    },
+    {
+     "texto": "• Se o valor igual a 3 o Campo Novo-prazo-NA-NP deverá está preenchidos com zeros “00000000” e o campo novo valor infração será obrigatório.",
+     "pagina": 111,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR421-NLAY-19"
+    },
+    {
+     "texto": "7. Caso o Código da Infração seja 6831-0, Excesso de Peso, e o Embarcador/Transportador tenha sido informado/ indicado, será retornado a Adesão do Embarcador/Transportador.",
+     "pagina": 112,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR421-NLAY-20"
+    }
+   ]
+  },
+  {
+   "titulo": "Códigos de retorno de execução - 421",
+   "pagina": 112,
+   "itens": [
+    {
+     "tabela": {
+      "cabecalho": [
+       "Código",
+       "Mensagem",
+       "Obs"
+      ],
+      "linhas": [
+       [
+        "000",
+        "Transação ou atualização efetuada",
+        "1",
+        112
+       ],
+       [
+        "151",
+        "Órgão autuador inválido/não informado",
+        "",
+        112
+       ],
+       [
+        "152",
+        "Órgão autuador não cadastrado",
+        "",
+        112
+       ],
+       [
+        "153",
+        "Número do auto de infração não informado",
+        "",
+        112
+       ],
+       [
+        "154",
+        "Código de infração inválido/não informado",
+        "",
+        112
+       ],
+       [
+        "155",
+        "Código de infração não cadastrado",
+        "",
+        112
+       ],
+       [
+        "156",
+        "UF do órgão autuador inválida/não informada",
+        "",
+        112
+       ],
+       [
+        "157",
+        "UF origem da transação diferente da UF do órgão autuador",
+        "",
+        112
+       ],
+       [
+        "178",
+        "Valor de Infração não informado",
+        "",
+        112
+       ],
+       [
+        "180",
+        "Infração não cadastrada",
+        "",
+        112
+       ],
+       [
+        "233",
+        "UF do órgão autuador informada difere da UF do órgão autuador cadastrada na infração ou na Tabela de Órgãos",
+        "",
+        112
+       ],
+       [
+        "",
+        "Autuadores",
+        "",
+        112
+       ],
+       [
+        "255",
+        "Código RENAINF inválido/não informado",
+        "",
+        112
+       ],
+       [
+        "308",
+        "Registro de pagamento para infração já registrada como paga",
+        "",
+        112
+       ],
+       [
+        "309",
+        "Existe uma Ocorrência 20 ativa para este auto",
+        "",
+        112
+       ],
+       [
+        "331",
+        "Novo prazo inválido/não informado",
+        "",
+        112
+       ],
+       [
+        "332",
+        "Novo prazo limite da defesa menor que a data de emissão da autuação",
+        "",
+        112
+       ],
+       [
+        "333",
+        "Alteração do prazo para notificação não registrada na BINIT",
+        "",
+        112
+       ],
+       [
+        "334",
+        "Novo prazo do vencimento da notificação menor do que a data de emissão da autuação",
+        "",
+        112
+       ],
+       [
+        "335",
+        "Novo prazo limite da defesa para infração com notificação de penalidade ativa",
+        "",
+        112
+       ],
+       [
+        "336",
+        "Novo prazo é menor ou igual ao já existente",
+        "",
+        112
+       ],
+       [
+        "337",
+        "Alteração de prazo para infração que já esta paga / pontuada",
+        "",
+        112
+       ],
+       [
+        "338",
+        "Indicador de alteração da data inválido/não informado",
+        "",
+        112
+       ],
+       [
+        "382",
+        "Indicador de notificação por edital inválido / não informado",
+        "",
+        112
+       ],
+       [
+        "383",
+        "Data de notificação por edital inválida / não informada",
+        "",
+        112
+       ],
+       [
+        "384",
+        "Notificação de autuação ou de penalidade por edital já registrada para essa infração",
+        "",
+        112
+       ],
+       [
+        "385",
+        "Notificação de autuação ou de penalidade por edital sem registro anterior de notificação de autuação ou de",
+        "",
+        112
+       ],
+       [
+        "",
+        "penalidade normal",
+        "",
+        112
+       ],
+       [
+        "386",
+        "Data de notificação por edital anterior a data de emissão da notificação normal",
+        "",
+        112
+       ],
+       [
+        "412",
+        "Valor da infração fora da faixa",
+        "",
+        112
+       ]
+      ],
+      "pagina": 112,
+      "subtitulo": null
+     }
+    },
+    {
+     "subtitulo": "Observações",
+     "pagina": 112
+    },
+    {
+     "texto": "1. Código de retorno esperado da UF relacionada à infração.",
+     "pagina": 112,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR421-NCOD-01"
+    }
+   ]
+  }
+ ],
+ "mensagens": [
+  {
+   "id": "TR421-EV01-EV02",
+   "titulo": "Envio 421 (EV01/EV02)",
+   "secao": "Lay-outs",
+   "pagina": 110,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 110
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 43,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 110
+    },
+    {
+     "pos_ini": 44,
+     "pos_fim": 53,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 110
+    },
+    {
+     "pos_ini": 54,
+     "pos_fim": 57,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 110
+    },
+    {
+     "pos_ini": 58,
+     "pos_fim": 59,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-órgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 110
+    },
+    {
+     "pos_ini": 60,
+     "pos_fim": 70,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-RENAINF",
+     "obs": null,
+     "grupo": null,
+     "pagina": 110
+    },
+    {
+     "pos_ini": 71,
+     "pos_fim": 71,
+     "tamanho": 1,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-alteração-data-NA-NP-VA",
+     "obs": "6",
+     "grupo": null,
+     "pagina": 110
+    },
+    {
+     "pos_ini": 72,
+     "pos_fim": 79,
+     "tamanho": 8,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Novo-prazo-NA-NP",
+     "obs": null,
+     "grupo": null,
+     "pagina": 110
+    },
+    {
+     "pos_ini": 80,
+     "pos_fim": 80,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-notificação-por-edital",
+     "obs": null,
+     "grupo": null,
+     "pagina": 110
+    },
+    {
+     "pos_ini": 81,
+     "pos_fim": 88,
+     "tamanho": 8,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-notificação-por-edital",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 110
+    },
+    {
+     "pos_ini": 89,
+     "pos_fim": 95,
+     "tamanho": 7,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Novo-Valor-Infração",
+     "obs": "5",
+     "grupo": null,
+     "pagina": 110
+    }
+   ]
+  },
+  {
+   "id": "TR421-RT01",
+   "titulo": "Retorno 421 (RT01)",
+   "secao": "Lay-outs",
+   "pagina": 110,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 110
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 110
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 46,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 110
+    },
+    {
+     "pos_ini": 47,
+     "pos_fim": 56,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 110
+    },
+    {
+     "pos_ini": 57,
+     "pos_fim": 60,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 110
+    },
+    {
+     "pos_ini": 61,
+     "pos_fim": 62,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-órgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 110
+    },
+    {
+     "pos_ini": 63,
+     "pos_fim": 73,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-RENAINF",
+     "obs": null,
+     "grupo": null,
+     "pagina": 110
+    },
+    {
+     "pos_ini": 74,
+     "pos_fim": 74,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-alteração-data-NA-NP-VA",
+     "obs": null,
+     "grupo": null,
+     "pagina": 110
+    },
+    {
+     "pos_ini": 75,
+     "pos_fim": 82,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Novo-prazo-NA-NP",
+     "obs": null,
+     "grupo": null,
+     "pagina": 110
+    },
+    {
+     "pos_ini": 83,
+     "pos_fim": 83,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-notificação-por-edital",
+     "obs": null,
+     "grupo": null,
+     "pagina": 110
+    },
+    {
+     "pos_ini": 84,
+     "pos_fim": 91,
+     "tamanho": 8,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-notificação-por-edital",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 110
+    },
+    {
+     "pos_ini": 92,
+     "pos_fim": 98,
+     "tamanho": 7,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Novo-Valor-Infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 110
+    }
+   ]
+  },
+  {
+   "id": "TR421-RT02-RT03",
+   "titulo": "Retorno 421 (RT02/RT03)",
+   "secao": "Lay-outs",
+   "pagina": 110,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 110
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 110
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 46,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 110
+    },
+    {
+     "pos_ini": 47,
+     "pos_fim": 56,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 110
+    },
+    {
+     "pos_ini": 57,
+     "pos_fim": 60,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 110
+    },
+    {
+     "pos_ini": 61,
+     "pos_fim": 71,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-RENAINF",
+     "obs": null,
+     "grupo": null,
+     "pagina": 110
+    },
+    {
+     "pos_ini": 72,
+     "pos_fim": 72,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-adesão-SNE",
+     "obs": "2",
+     "grupo": null,
+     "pagina": 110
+    },
+    {
+     "pos_ini": 73,
+     "pos_fim": 80,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-adesão-SNE",
+     "obs": "3",
+     "grupo": null,
+     "pagina": 110
+    },
+    {
+     "pos_ini": 81,
+     "pos_fim": 84,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Hora-adesão-SNE",
+     "obs": null,
+     "grupo": null,
+     "pagina": 110
+    },
+    {
+     "pos_ini": 84,
+     "pos_fim": 84,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-Adesão-OA-SNE",
+     "obs": "4",
+     "grupo": null,
+     "pagina": 110
+    },
+    {
+     "pos_ini": 72,
+     "pos_fim": 72,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-adesão-Possuidor-SNE",
+     "obs": "2",
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 110
+    },
+    {
+     "pos_ini": 73,
+     "pos_fim": 80,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-adesão-Possuidor-SNE",
+     "obs": "3",
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 110
+    },
+    {
+     "pos_ini": 81,
+     "pos_fim": 84,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Hora-Adesão-Possuidor-SNE",
+     "obs": null,
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 110
+    },
+    {
+     "pos_ini": 85,
+     "pos_fim": 85,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-adesão-PossuidorEpoca-SNE",
+     "obs": null,
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 111
+    },
+    {
+     "pos_ini": 86,
+     "pos_fim": 93,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-adesão-Possuidor-EpocaSNE",
+     "obs": null,
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 111
+    },
+    {
+     "pos_ini": 94,
+     "pos_fim": 97,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Hora-Adesão-Possuidor-EpocaSNE",
+     "obs": null,
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 111
+    },
+    {
+     "pos_ini": 98,
+     "pos_fim": 98,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-adesão-PC-SNE",
+     "obs": null,
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 111
+    },
+    {
+     "pos_ini": 99,
+     "pos_fim": 106,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-adesão-PC-SNE",
+     "obs": null,
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 111
+    },
+    {
+     "pos_ini": 107,
+     "pos_fim": 110,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Hora-Adesão-PC-SNE",
+     "obs": null,
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 111
+    },
+    {
+     "pos_ini": 111,
+     "pos_fim": 111,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-adesão-InfratorAbordado/Indicado- SNE",
+     "obs": "7",
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 111
+    },
+    {
+     "pos_ini": 112,
+     "pos_fim": 119,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-adesão-Infrator-Abordado/ Indicado- SNE",
+     "obs": "7",
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 111
+    },
+    {
+     "pos_ini": 120,
+     "pos_fim": 123,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Hora-Adesão-Infrator-Abordado/ Indicado- SNE",
+     "obs": "7",
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 111
+    },
+    {
+     "pos_ini": 124,
+     "pos_fim": 124,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-Adesão-OA-SNE",
+     "obs": "4",
+     "grupo": "Indicadores de Adesão ao SNE",
+     "pagina": 111
+    }
+   ]
+  }
+ ],
+ "codigos_retorno": [
+  {
+   "codigo": "000",
+   "mensagem": "Transação ou atualização efetuada",
+   "obs": "1",
+   "pagina": 112
+  },
+  {
+   "codigo": "151",
+   "mensagem": "Órgão autuador inválido/não informado",
+   "obs": null,
+   "pagina": 112
+  },
+  {
+   "codigo": "152",
+   "mensagem": "Órgão autuador não cadastrado",
+   "obs": null,
+   "pagina": 112
+  },
+  {
+   "codigo": "153",
+   "mensagem": "Número do auto de infração não informado",
+   "obs": null,
+   "pagina": 112
+  },
+  {
+   "codigo": "154",
+   "mensagem": "Código de infração inválido/não informado",
+   "obs": null,
+   "pagina": 112
+  },
+  {
+   "codigo": "155",
+   "mensagem": "Código de infração não cadastrado",
+   "obs": null,
+   "pagina": 112
+  },
+  {
+   "codigo": "156",
+   "mensagem": "UF do órgão autuador inválida/não informada",
+   "obs": null,
+   "pagina": 112
+  },
+  {
+   "codigo": "157",
+   "mensagem": "UF origem da transação diferente da UF do órgão autuador",
+   "obs": null,
+   "pagina": 112
+  },
+  {
+   "codigo": "178",
+   "mensagem": "Valor de Infração não informado",
+   "obs": null,
+   "pagina": 112
+  },
+  {
+   "codigo": "180",
+   "mensagem": "Infração não cadastrada",
+   "obs": null,
+   "pagina": 112
+  },
+  {
+   "codigo": "233",
+   "mensagem": "UF do órgão autuador informada difere da UF do órgão autuador cadastrada na infração ou na Tabela de Órgãos Autuadores",
+   "obs": null,
+   "pagina": 112
+  },
+  {
+   "codigo": "255",
+   "mensagem": "Código RENAINF inválido/não informado",
+   "obs": null,
+   "pagina": 112
+  },
+  {
+   "codigo": "308",
+   "mensagem": "Registro de pagamento para infração já registrada como paga",
+   "obs": null,
+   "pagina": 112
+  },
+  {
+   "codigo": "309",
+   "mensagem": "Existe uma Ocorrência 20 ativa para este auto",
+   "obs": null,
+   "pagina": 112
+  },
+  {
+   "codigo": "331",
+   "mensagem": "Novo prazo inválido/não informado",
+   "obs": null,
+   "pagina": 112
+  },
+  {
+   "codigo": "332",
+   "mensagem": "Novo prazo limite da defesa menor que a data de emissão da autuação",
+   "obs": null,
+   "pagina": 112
+  },
+  {
+   "codigo": "333",
+   "mensagem": "Alteração do prazo para notificação não registrada na BINIT",
+   "obs": null,
+   "pagina": 112
+  },
+  {
+   "codigo": "334",
+   "mensagem": "Novo prazo do vencimento da notificação menor do que a data de emissão da autuação",
+   "obs": null,
+   "pagina": 112
+  },
+  {
+   "codigo": "335",
+   "mensagem": "Novo prazo limite da defesa para infração com notificação de penalidade ativa",
+   "obs": null,
+   "pagina": 112
+  },
+  {
+   "codigo": "336",
+   "mensagem": "Novo prazo é menor ou igual ao já existente",
+   "obs": null,
+   "pagina": 112
+  },
+  {
+   "codigo": "337",
+   "mensagem": "Alteração de prazo para infração que já esta paga / pontuada",
+   "obs": null,
+   "pagina": 112
+  },
+  {
+   "codigo": "338",
+   "mensagem": "Indicador de alteração da data inválido/não informado",
+   "obs": null,
+   "pagina": 112
+  },
+  {
+   "codigo": "382",
+   "mensagem": "Indicador de notificação por edital inválido / não informado",
+   "obs": null,
+   "pagina": 112
+  },
+  {
+   "codigo": "383",
+   "mensagem": "Data de notificação por edital inválida / não informada",
+   "obs": null,
+   "pagina": 112
+  },
+  {
+   "codigo": "384",
+   "mensagem": "Notificação de autuação ou de penalidade por edital já registrada para essa infração",
+   "obs": null,
+   "pagina": 112
+  },
+  {
+   "codigo": "385",
+   "mensagem": "Notificação de autuação ou de penalidade por edital sem registro anterior de notificação de autuação ou de penalidade normal",
+   "obs": null,
+   "pagina": 112
+  },
+  {
+   "codigo": "386",
+   "mensagem": "Data de notificação por edital anterior a data de emissão da notificação normal",
+   "obs": null,
+   "pagina": 112
+  },
+  {
+   "codigo": "412",
+   "mensagem": "Valor da infração fora da faixa",
+   "obs": null,
+   "pagina": 112
+  }
+ ]
+}

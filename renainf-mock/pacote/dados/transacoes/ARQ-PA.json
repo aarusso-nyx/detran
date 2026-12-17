@@ -1,0 +1,585 @@
+{
+ "tipo": "ARQ",
+ "codigo": "PA",
+ "titulo": "Arquivo com Informações da Multa para Pontuação do Infrator - PA",
+ "pagina_inicial": 150,
+ "secoes": [
+  {
+   "titulo": "Objetivo",
+   "pagina": 150,
+   "itens": [
+    {
+     "texto": "Informar a existência de multa de trânsito à UF de habilitação do infrator para registro na base de dados estadual e pontuação.",
+     "pagina": 150,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "ARQ-PA-OBJ-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Fluxo de dados",
+   "pagina": 150,
+   "itens": [
+    {
+     "texto": "Os arquivos contêm as informações das multas RENAINF que se tornaram aptas para pontuação ou cancelamento da pontuação, Os arquivos serão transmitidos aos DETRANS de habilitação, diariamente, utilizando a ferramenta AutoSCP.",
+     "pagina": 150,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "ARQ-PA-FLX-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Consistências",
+   "pagina": 150,
+   "itens": [
+    {
+     "texto": "• A multa para constar neste arquivo não pode estar suspensa ou cancelada e deve ter decorrido o prazo de vencimento da notificação de penalidade mais 30 dias.",
+     "pagina": 150,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "ARQ-PA-CONS-01"
+    },
+    {
+     "texto": "• O registro de informação da infração para pontuação será gerado para os condutores cadastrados na BINCO (modelo de habilitação com foto) e também para os condutores possuidores de PGU (modelo sem foto).",
+     "pagina": 150,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "ARQ-PA-CONS-02"
+    }
+   ]
+  },
+  {
+   "titulo": "Observações",
+   "pagina": 150,
+   "itens": [
+    {
+     "texto": "• O arquivo tem formato Texto (txt).",
+     "pagina": 150,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "ARQ-PA-OBS-01"
+    },
+    {
+     "texto": "• Padrão de nomes de arquivos Homologação: K3249.K29822XX.HAAMMDD.PA Produção: K3249.K29822XX.PAAMMDD.PA",
+     "pagina": 150,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "ARQ-PA-OBS-02"
+    },
+    {
+     "texto": "• o processamento de Pontuação Automática de infração 7730-2 está suspenso a partir de abril/2026 pela Deliberação FreeFlow 277/2026, mas manteremos o processamento para reanálise da pontuação",
+     "pagina": 150,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "ARQ-PA-OBS-03"
+    }
+   ]
+  },
+  {
+   "titulo": "Lay-outs",
+   "pagina": 150,
+   "itens": [
+    {
+     "subtitulo": "Arquivo Informações da Infração",
+     "pagina": 150
+    },
+    {
+     "subtitulo": "Layout Registro HEADER",
+     "pagina": 150
+    },
+    {
+     "subtitulo": "Layout Registro TRAILER",
+     "pagina": 151
+    },
+    {
+     "subtitulo": "Layout Registro – Dados da Multa",
+     "pagina": 151
+    }
+   ]
+  }
+ ],
+ "mensagens": [
+  {
+   "id": "ARQ-PA-LAYOUT-REGISTRO-HEADER",
+   "titulo": "Layout Registro HEADER",
+   "secao": "Lay-outs",
+   "pagina": 150,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 1,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Tipo-Registro (0=Header)",
+     "obs": null,
+     "grupo": null,
+     "pagina": 150
+    },
+    {
+     "pos_ini": 2,
+     "pos_fim": 33,
+     "tamanho": 32,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Identificação-Arquivo",
+     "obs": null,
+     "grupo": null,
+     "pagina": 150
+    },
+    {
+     "pos_ini": 34,
+     "pos_fim": 272,
+     "tamanho": 239,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Filler (brancos)",
+     "obs": null,
+     "grupo": null,
+     "pagina": 151
+    }
+   ]
+  },
+  {
+   "id": "ARQ-PA-LAYOUT-REGISTRO-TRAILER",
+   "titulo": "Layout Registro TRAILER",
+   "secao": "Lay-outs",
+   "pagina": 151,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 1,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Tipo-Registro (9 = Trailer)",
+     "obs": null,
+     "grupo": null,
+     "pagina": 151
+    },
+    {
+     "pos_ini": 2,
+     "pos_fim": 33,
+     "tamanho": 32,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Identificação-Arquivo",
+     "obs": null,
+     "grupo": null,
+     "pagina": 151
+    },
+    {
+     "pos_ini": 34,
+     "pos_fim": 41,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Total-registros-tipo 1",
+     "obs": null,
+     "grupo": null,
+     "pagina": 151
+    },
+    {
+     "pos_ini": 42,
+     "pos_fim": 49,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Total-registros-tipo 2",
+     "obs": null,
+     "grupo": null,
+     "pagina": 151
+    },
+    {
+     "pos_ini": 50,
+     "pos_fim": 57,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Total-registros",
+     "obs": null,
+     "grupo": null,
+     "pagina": 151
+    },
+    {
+     "pos_ini": 58,
+     "pos_fim": 272,
+     "tamanho": 215,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Filler (brancos)",
+     "obs": null,
+     "grupo": null,
+     "pagina": 151
+    }
+   ]
+  },
+  {
+   "id": "ARQ-PA-LAYOUT-REGISTRO-DADOS-DA-MULTA",
+   "titulo": "Layout Registro – Dados da Multa",
+   "secao": "Lay-outs",
+   "pagina": 151,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 1,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Tipo-Registro (1 = Inclusão; 2 = exclusão; 3 Informação)",
+     "obs": "-",
+     "grupo": null,
+     "pagina": 151
+    },
+    {
+     "pos_ini": 2,
+     "pos_fim": 33,
+     "tamanho": 32,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Identificação-Arquivo",
+     "obs": null,
+     "grupo": null,
+     "pagina": 151
+    },
+    {
+     "pos_ini": 34,
+     "pos_fim": 39,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 151
+    },
+    {
+     "pos_ini": 40,
+     "pos_fim": 49,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 151
+    },
+    {
+     "pos_ini": 50,
+     "pos_fim": 53,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 151
+    },
+    {
+     "pos_ini": 54,
+     "pos_fim": 54,
+     "tamanho": 1,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "filler",
+     "obs": null,
+     "grupo": null,
+     "pagina": 151
+    },
+    {
+     "pos_ini": 55,
+     "pos_fim": 56,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-órgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 151
+    },
+    {
+     "pos_ini": 57,
+     "pos_fim": 64,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-validade (AAAAMMDD)",
+     "obs": null,
+     "grupo": null,
+     "pagina": 151
+    },
+    {
+     "pos_ini": 65,
+     "pos_fim": 74,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Placa-veiculo",
+     "obs": "2",
+     "grupo": null,
+     "pagina": 151
+    },
+    {
+     "pos_ini": 75,
+     "pos_fim": 76,
+     "tamanho": 2,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-jurisdição-veículo",
+     "obs": null,
+     "grupo": null,
+     "pagina": 151
+    },
+    {
+     "pos_ini": 77,
+     "pos_fim": 156,
+     "tamanho": 80,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Local-ocorrência-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 151
+    },
+    {
+     "pos_ini": 157,
+     "pos_fim": 164,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-infração (AAAAMMDD)",
+     "obs": null,
+     "grupo": null,
+     "pagina": 151
+    },
+    {
+     "pos_ini": 165,
+     "pos_fim": 168,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Hora-infração (HHMM)",
+     "obs": null,
+     "grupo": null,
+     "pagina": 151
+    },
+    {
+     "pos_ini": 169,
+     "pos_fim": 172,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-município-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 151
+    },
+    {
+     "pos_ini": 173,
+     "pos_fim": 173,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-auto-Infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 151
+    },
+    {
+     "pos_ini": 174,
+     "pos_fim": 182,
+     "tamanho": 9,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Medição-real",
+     "obs": null,
+     "grupo": null,
+     "pagina": 151
+    },
+    {
+     "pos_ini": 183,
+     "pos_fim": 191,
+     "tamanho": 9,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Limite-permitido",
+     "obs": null,
+     "grupo": null,
+     "pagina": 151
+    },
+    {
+     "pos_ini": 192,
+     "pos_fim": 200,
+     "tamanho": 9,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Medição-considerada",
+     "obs": null,
+     "grupo": null,
+     "pagina": 151
+    },
+    {
+     "pos_ini": 201,
+     "pos_fim": 202,
+     "tamanho": 2,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Unidade-medida",
+     "obs": null,
+     "grupo": null,
+     "pagina": 151
+    },
+    {
+     "pos_ini": 203,
+     "pos_fim": 209,
+     "tamanho": 7,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Valor-auto-integral-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 151
+    },
+    {
+     "pos_ini": 210,
+     "pos_fim": 210,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-pontuação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 151
+    },
+    {
+     "pos_ini": 211,
+     "pos_fim": 250,
+     "tamanho": 40,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Nome-infrator",
+     "obs": null,
+     "grupo": null,
+     "pagina": 151
+    },
+    {
+     "pos_ini": 251,
+     "pos_fim": 251,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Modelo-habilitação-infrator",
+     "obs": null,
+     "grupo": null,
+     "pagina": 151
+    },
+    {
+     "pos_ini": 252,
+     "pos_fim": 262,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Número-registro-CNH-infrator",
+     "obs": null,
+     "grupo": null,
+     "pagina": 151
+    },
+    {
+     "pos_ini": 263,
+     "pos_fim": 264,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-expedição-CNH-infrator",
+     "obs": null,
+     "grupo": null,
+     "pagina": 151
+    },
+    {
+     "pos_ini": 265,
+     "pos_fim": 272,
+     "tamanho": 8,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-apresentação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 151
+    }
+   ]
+  }
+ ],
+ "codigos_retorno": []
+}

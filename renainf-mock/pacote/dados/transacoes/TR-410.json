@@ -1,0 +1,969 @@
+{
+ "tipo": "TR",
+ "codigo": "410",
+ "titulo": "Transação 410 – Solicita Reenvio de Transação",
+ "pagina_inicial": 56,
+ "secoes": [
+  {
+   "titulo": "Objetivo",
+   "pagina": 56,
+   "itens": [
+    {
+     "texto": "Consultar ou propagar os dados de uma transação anteriormente registrada e propagada pela BINIT.",
+     "pagina": 56,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR410-OBJ-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Fluxo de dados",
+   "pagina": 56,
+   "itens": [
+    {
+     "texto": "Para consultar ou propagar uma transação originada pela BINIT, a UF origem da transação enviará um EV01 para a BINIT que validará os dados.",
+     "pagina": 56,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR410-FLX-01"
+    },
+    {
+     "texto": "Havendo inconsistências, a BINIT retornará à UF origem da transação um RT01 com o código de retorno de execução correspondente.",
+     "pagina": 56,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR410-FLX-02"
+    },
+    {
+     "texto": "Se a transação for a aceita, a BNIT enviará a transação solicitada para a UF Destino Transação e após enviará o RT02 da transação 410 para o DETRAN Solicitante contendo o retorno da UF Destino Transação.",
+     "pagina": 56,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR410-FLX-03"
+    },
+    {
+     "texto": "Caso a UF Destino Transação não responda a transação enviada, a BNIT enviará RT01 para a UF Solicitante Transação com o código de retorno 085.",
+     "pagina": 56,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR410-FLX-04"
+    },
+    {
+     "texto": "Caso a UFOrigem Transação e a UF Destino Transação sejam as mesmas, o processo de envio e retorno das transações será o mesmo, ou seja, a BNNIT aguardará o retorno da Transação Solicitada e somente após enviará o RT02 ou RT01 para a UFOrigem Transação.",
+     "pagina": 56,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR410-FLX-05"
+    },
+    {
+     "texto": "Quando a data de aceite estiver em branco na BNIT e for o caso, a mesma será atualizada quando da resposta da transação solicitada pela UF Destino Transação.",
+     "pagina": 56,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR410-FLX-06"
+    }
+   ]
+  },
+  {
+   "titulo": "Consistências",
+   "pagina": 56,
+   "itens": [
+    {
+     "texto": "• A transação a ser reenviada tem que estar registrada na BINIT.",
+     "pagina": 56,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR410-CONS-01"
+    },
+    {
+     "texto": "• Transações que podem ser reenviadas: 412, 413, 414, 415, 416, 418, 419, 420, 421 e 422.",
+     "pagina": 56,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR410-CONS-02"
+    },
+    {
+     "texto": "• Para as transações 412, 413, 415, 418, 419, 420, 421 e 422 o campo Ocorrência transação deve estar preenchido com 0 (zero).",
+     "pagina": 56,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR410-CONS-03"
+    },
+    {
+     "texto": "• Para as transações 414, 416 o campo Ocorrência-Transação deve ser diferente de 0 (zero) e deve ser informada a ocorrência a ser enviada.",
+     "pagina": 56,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR410-CONS-04"
+    },
+    {
+     "texto": "• Para a transação 421 deve ser informado o campo IND-ALTERACAO-DATA-NA-NP. Para as demais transações, este campo deve estar preenchido com 0 (zero), conforme tabela de origem e destino da transação 410.",
+     "pagina": 56,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR410-CONS-05"
+    },
+    {
+     "texto": "• A UF de Destino da transação a ser reenviada, pode ser a UF origem da transação ou outra UF informada (relacionada a infração).",
+     "pagina": 57,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR410-CONS-06"
+    }
+   ]
+  },
+  {
+   "titulo": "Observações",
+   "pagina": 57,
+   "itens": [
+    {
+     "texto": "• Para as transações 412, 413, 414, 416, 418, 420, 421 e 422 será reenviado o EV02;",
+     "pagina": 57,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR410-OBS-01"
+    },
+    {
+     "texto": "• Para a transação 419 e 432 será reenviado o EV01;",
+     "pagina": 57,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR410-OBS-02"
+    },
+    {
+     "texto": "• Para a transação 415 serão reenviados o EV01 e EV02.",
+     "pagina": 57,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR410-OBS-03"
+    },
+    {
+     "texto": "• Os campos dinâmicos apresentarão o valor atual:",
+     "pagina": 57,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR410-OBS-04"
+    },
+    {
+     "texto": "• Indicador-Exigibilidade (todas as transações em que constar): Indicador de exigibiidade no momento da 410",
+     "pagina": 57,
+     "nivel_x": 55,
+     "marcador": true,
+     "id": "TR410-OBS-05"
+    },
+    {
+     "texto": "• Data-Geração-Registro e Hora-Geração-Registro (transação 415): Data e hora atuais.",
+     "pagina": 57,
+     "nivel_x": 55,
+     "marcador": true,
+     "id": "TR410-OBS-06"
+    },
+    {
+     "texto": "• Data-atualização-cadastral (transação 419) : Data atual",
+     "pagina": 57,
+     "nivel_x": 55,
+     "marcador": true,
+     "id": "TR410-OBS-07"
+    },
+    {
+     "texto": "• Para as transações que possuem tipo de lançamento será reenviada a última situação registrada na BINIT.",
+     "pagina": 57,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR410-OBS-08"
+    },
+    {
+     "texto": "• Para as transações 421 e 422 será reenviada a última posição para a transação solicitada.",
+     "pagina": 57,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR410-OBS-09"
+    },
+    {
+     "texto": "• Caso a transação reenviada ainda não possua data de aceite na BINIT, a mesma será registrada quando o codigo de retorno de execução da 410 for igual 000.",
+     "pagina": 57,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR410-OBS-10"
+    }
+   ]
+  },
+  {
+   "titulo": "Lay-outs",
+   "pagina": 57,
+   "itens": [
+    {
+     "subtitulo": "Envio 410 (EV01)",
+     "pagina": 57
+    },
+    {
+     "texto": "Observação:",
+     "pagina": 57,
+     "nivel_x": 31,
+     "marcador": false
+    },
+    {
+     "texto": "1. Ocorrência-Transação a ser reenviada, para as transações 414 e 416",
+     "pagina": 57,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR410-NLAY-01"
+    },
+    {
+     "texto": "2. Campos obrigatórios para reenvio das transações 412, 413, 414, 415, 416, 419, 420, 421 e 422",
+     "pagina": 57,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR410-NLAY-02"
+    },
+    {
+     "texto": "3. Campos obrigatórios para reenvio da transação 432",
+     "pagina": 57,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR410-NLAY-03"
+    },
+    {
+     "subtitulo": "Retorno 410 (RT01)",
+     "pagina": 58
+    },
+    {
+     "texto": "Observação: 1 - Código de Retorno Execução diferente de 000",
+     "pagina": 58,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR410-NLAY-04"
+    },
+    {
+     "subtitulo": "Retorno 410 (RT02)",
+     "pagina": 58
+    },
+    {
+     "texto": "Observação: 1 - Código de retorno igual 000",
+     "pagina": 58,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR410-NLAY-05"
+    }
+   ]
+  },
+  {
+   "titulo": "Tabela Origem e Destino da transação 410",
+   "pagina": 58,
+   "itens": [
+    {
+     "tabela": {
+      "cabecalho": [
+       "Transação",
+       "Origem",
+       "Destino"
+      ],
+      "linhas": [
+       [
+        "412 UF Órgão Autuador, UF Jurisdição",
+        "UF Jurisdição",
+        "",
+        58
+       ],
+       [
+        "413 UF Órgão Autuador, UF Jurisdição",
+        "UF Jurisdição",
+        "",
+        58
+       ],
+       [
+        "414 UF Órgão Autuador, UF Jurisdição,",
+        "UF Pagamento UF relacionada (diferente",
+        "da UF de pagamento)",
+        58
+       ],
+       [
+        "415 UF Jurisdição Nova, UF Jurisdição",
+        "Antiga, UF Órgão Autuador UF Jurisdição Nova,",
+        "UF Jurisdição Antiga",
+        58
+       ],
+       [
+        "416 UF Órgão Autuador, UF Relacionada,",
+        "UF Jurisdição UF Relacionada (diferente",
+        "da UF de Ocorrência)",
+        58
+       ],
+       [
+        "418 UF Órgão Autuador",
+        "UF Órgão Autuador",
+        "e UF Jurisdição",
+        58
+       ],
+       [
+        "419 UF Órgão Autuador",
+        "UF Órgão Autuador",
+        "",
+        58
+       ],
+       [
+        "420 UF Órgão Autuador, UF Jurisdição",
+        "UF Jurisdição",
+        "",
+        58
+       ],
+       [
+        "421 UF Órgão Autuador, UF Jurisdição",
+        "UF Jurisdição",
+        "",
+        58
+       ],
+       [
+        "422 UF Órgão Autuador, UF Jurisdição",
+        "UF Relacionada (diferente",
+        "da UF de disvinculação)",
+        58
+       ],
+       [
+        "432 UF Órgão Arrecadação, UF",
+        "Órgão Favorecido UF Órgão Arrecadação,",
+        "UF Órgão Favorecido",
+        58
+       ]
+      ],
+      "pagina": 58,
+      "subtitulo": null
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Códigos de retorno de execução - 410",
+   "pagina": 59,
+   "itens": [
+    {
+     "tabela": {
+      "cabecalho": [
+       "Código",
+       "Mensagem",
+       "Obs"
+      ],
+      "linhas": [
+       [
+        "000",
+        "Transação ou atualização efetuada",
+        "",
+        59
+       ],
+       [
+        "085",
+        "Não foi possível conexão com a UF de destino",
+        "",
+        59
+       ],
+       [
+        "151",
+        "Órgão autuador inválido/não informado",
+        "",
+        59
+       ],
+       [
+        "153",
+        "Número do auto de infração não informado",
+        "",
+        59
+       ],
+       [
+        "154",
+        "Código de infração inválido/não informado",
+        "",
+        59
+       ],
+       [
+        "180",
+        "Infração não cadastrada",
+        "",
+        59
+       ],
+       [
+        "338",
+        "Indicador de alteração da data inválido/não informado",
+        "",
+        59
+       ],
+       [
+        "399",
+        "UF Origem Transação não está autorizada a solicitar restart da infração",
+        "",
+        59
+       ],
+       [
+        "400",
+        "UF destino transação inválida ou não informada",
+        "",
+        59
+       ],
+       [
+        "401",
+        "UF Destino da transação não relacionada a infração",
+        "",
+        59
+       ],
+       [
+        "402",
+        "Código da transação invalido ou não informado",
+        "",
+        59
+       ],
+       [
+        "403",
+        "Transação ainda não enviada para a BINIT",
+        "",
+        59
+       ],
+       [
+        "404",
+        "Ocorrência inválida para a transação",
+        "",
+        59
+       ]
+      ],
+      "pagina": 59,
+      "subtitulo": null
+     }
+    }
+   ]
+  }
+ ],
+ "mensagens": [
+  {
+   "id": "TR410-EV01",
+   "titulo": "Envio 410 (EV01)",
+   "secao": "Lay-outs",
+   "pagina": 57,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": "2,3",
+     "grupo": null,
+     "pagina": 57
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 43,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-Órgão-Autuador",
+     "obs": "2",
+     "grupo": null,
+     "pagina": 57
+    },
+    {
+     "pos_ini": 44,
+     "pos_fim": 53,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-Auto-Infração",
+     "obs": "2",
+     "grupo": null,
+     "pagina": 57
+    },
+    {
+     "pos_ini": 54,
+     "pos_fim": 57,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-Infração",
+     "obs": "2",
+     "grupo": null,
+     "pagina": 57
+    },
+    {
+     "pos_ini": 58,
+     "pos_fim": 59,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-Destino-Transacao",
+     "obs": "2,3",
+     "grupo": null,
+     "pagina": 57
+    },
+    {
+     "pos_ini": 60,
+     "pos_fim": 62,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código- Transação",
+     "obs": "2,3",
+     "grupo": null,
+     "pagina": 57
+    },
+    {
+     "pos_ini": 63,
+     "pos_fim": 64,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Ocorrência-Transação",
+     "obs": "1,2",
+     "grupo": null,
+     "pagina": 57
+    },
+    {
+     "pos_ini": 65,
+     "pos_fim": 65,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Ind-Alteracao-data-NA-NP",
+     "obs": "2",
+     "grupo": null,
+     "pagina": 57
+    },
+    {
+     "pos_ini": 66,
+     "pos_fim": 71,
+     "tamanho": 6,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Código-Órgão-Favorecido",
+     "obs": "3",
+     "grupo": null,
+     "pagina": 57
+    },
+    {
+     "pos_ini": 72,
+     "pos_fim": 81,
+     "tamanho": 10,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Identificação-repasse",
+     "obs": "3",
+     "grupo": null,
+     "pagina": 57
+    }
+   ]
+  },
+  {
+   "id": "TR410-RT01",
+   "titulo": "Retorno 410 (RT01)",
+   "secao": "Lay-outs",
+   "pagina": 58,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 58
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 58
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 46,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-Órgão-Autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 58
+    },
+    {
+     "pos_ini": 47,
+     "pos_fim": 56,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-Auto-Infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 58
+    },
+    {
+     "pos_ini": 57,
+     "pos_fim": 60,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-Infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 58
+    },
+    {
+     "pos_ini": 61,
+     "pos_fim": 62,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-Destino-Transacao",
+     "obs": null,
+     "grupo": null,
+     "pagina": 58
+    },
+    {
+     "pos_ini": 63,
+     "pos_fim": 65,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código- Transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 58
+    },
+    {
+     "pos_ini": 66,
+     "pos_fim": 67,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Ocorrência-Transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 58
+    },
+    {
+     "pos_ini": 68,
+     "pos_fim": 68,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Ind-Alteracao-data-NA-NP",
+     "obs": null,
+     "grupo": null,
+     "pagina": 58
+    },
+    {
+     "pos_ini": 69,
+     "pos_fim": 74,
+     "tamanho": 6,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Código-Órgão-Favorecido",
+     "obs": null,
+     "grupo": null,
+     "pagina": 58
+    },
+    {
+     "pos_ini": 75,
+     "pos_fim": 84,
+     "tamanho": 10,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Identificação-repasse",
+     "obs": null,
+     "grupo": null,
+     "pagina": 58
+    }
+   ]
+  },
+  {
+   "id": "TR410-RT02",
+   "titulo": "Retorno 410 (RT02)",
+   "secao": "Lay-outs",
+   "pagina": 58,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 58
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 58
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 46,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-Órgão-Autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 58
+    },
+    {
+     "pos_ini": 47,
+     "pos_fim": 56,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-Auto-Infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 58
+    },
+    {
+     "pos_ini": 57,
+     "pos_fim": 60,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-Infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 58
+    },
+    {
+     "pos_ini": 61,
+     "pos_fim": 62,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-Destino-Transacao",
+     "obs": null,
+     "grupo": null,
+     "pagina": 58
+    },
+    {
+     "pos_ini": 63,
+     "pos_fim": 65,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código- Transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 58
+    },
+    {
+     "pos_ini": 66,
+     "pos_fim": 67,
+     "tamanho": 2,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Ocorrência-Transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 58
+    },
+    {
+     "pos_ini": 68,
+     "pos_fim": 68,
+     "tamanho": 1,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Ind-Alteracao-data-NA-NP",
+     "obs": null,
+     "grupo": null,
+     "pagina": 58
+    },
+    {
+     "pos_ini": 69,
+     "pos_fim": 74,
+     "tamanho": 3,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-Órgão-Favorecido",
+     "obs": null,
+     "grupo": null,
+     "pagina": 58
+    },
+    {
+     "pos_ini": 75,
+     "pos_fim": 84,
+     "tamanho": 10,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Identificação Repasse",
+     "obs": null,
+     "grupo": null,
+     "pagina": 58
+    },
+    {
+     "pos_ini": 85,
+     "pos_fim": 87,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução-UF-Destino",
+     "obs": null,
+     "grupo": null,
+     "pagina": 58
+    }
+   ]
+  }
+ ],
+ "codigos_retorno": [
+  {
+   "codigo": "000",
+   "mensagem": "Transação ou atualização efetuada",
+   "obs": null,
+   "pagina": 59
+  },
+  {
+   "codigo": "085",
+   "mensagem": "Não foi possível conexão com a UF de destino",
+   "obs": null,
+   "pagina": 59
+  },
+  {
+   "codigo": "151",
+   "mensagem": "Órgão autuador inválido/não informado",
+   "obs": null,
+   "pagina": 59
+  },
+  {
+   "codigo": "153",
+   "mensagem": "Número do auto de infração não informado",
+   "obs": null,
+   "pagina": 59
+  },
+  {
+   "codigo": "154",
+   "mensagem": "Código de infração inválido/não informado",
+   "obs": null,
+   "pagina": 59
+  },
+  {
+   "codigo": "180",
+   "mensagem": "Infração não cadastrada",
+   "obs": null,
+   "pagina": 59
+  },
+  {
+   "codigo": "338",
+   "mensagem": "Indicador de alteração da data inválido/não informado",
+   "obs": null,
+   "pagina": 59
+  },
+  {
+   "codigo": "399",
+   "mensagem": "UF Origem Transação não está autorizada a solicitar restart da infração",
+   "obs": null,
+   "pagina": 59
+  },
+  {
+   "codigo": "400",
+   "mensagem": "UF destino transação inválida ou não informada",
+   "obs": null,
+   "pagina": 59
+  },
+  {
+   "codigo": "401",
+   "mensagem": "UF Destino da transação não relacionada a infração",
+   "obs": null,
+   "pagina": 59
+  },
+  {
+   "codigo": "402",
+   "mensagem": "Código da transação invalido ou não informado",
+   "obs": null,
+   "pagina": 59
+  },
+  {
+   "codigo": "403",
+   "mensagem": "Transação ainda não enviada para a BINIT",
+   "obs": null,
+   "pagina": 59
+  },
+  {
+   "codigo": "404",
+   "mensagem": "Ocorrência inválida para a transação",
+   "obs": null,
+   "pagina": 59
+  }
+ ]
+}
