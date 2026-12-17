@@ -5,7 +5,8 @@
 // de atalhos (`?`). O link "pular para o conteúdo" é o primeiro elemento focável e aponta para
 // `#detran-content` (o `<main>` do kit — A5 a). Registra `go-dashboard`, `go-queue` e `help`
 // no `ShortcutService`. Todo texto visível sai do catálogo (`rait.shell.*`, `rait.nav.*`,
-// `rait.instance.*`, `rait.role.*`, `rait.states.*`, `rait.a11y.*`).
+// `rait.instance.*`, `rait.role.*`, `rait.states.*`, `rait.a11y.*`). O conjunto fica sob o
+// escopo visual TYX Pauta (`tyxScope`, ADR-0066); o tema do escopo segue o mesmo sinal `theme`.
 import {
   ChangeDetectionStrategy,
   Component,
@@ -21,6 +22,7 @@ import {
   StynxBannerComponent,
   StynxI18nService,
   StynxTranslatePipe,
+  TyxScopeDirective,
   setDetranTheme,
   type DetranNavItem,
   type DetranTheme,
@@ -175,72 +177,78 @@ function readStoredTheme(storage: Storage | null): DetranTheme | null {
     ShortcutHelpComponent,
     StynxBannerComponent,
     StynxTranslatePipe,
+    TyxScopeDirective,
   ],
   providers: provideRaitI18nFallback(),
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <a class="rait-skip-link" [href]="contentAnchor">{{
-      skipKey | stynxTranslate
-    }}</a>
-    <detran-app-shell
-      [applicationName]="appNameKey | stynxTranslate"
-      [homeLink]="homeLink"
-      [navigation]="navigation()"
-    >
-      <div detran-topbar-actions class="rait-topbar-actions">
-        <form role="search" class="rait-search" (submit)="onSearch($event)">
-          <input
-            type="search"
-            name="q"
-            autocomplete="off"
-            [attr.aria-label]="searchKey | stynxTranslate"
-            [attr.placeholder]="searchPlaceholderKey | stynxTranslate"
-            [value]="query()"
-            (input)="onQueryInput($event)"
-          />
-          <button type="submit">{{ searchKey | stynxTranslate }}</button>
-        </form>
-        <button
-          type="button"
-          class="rait-theme-toggle"
-          [attr.aria-label]="themeToggleKey | stynxTranslate"
-          [attr.aria-pressed]="theme() === 'dark'"
-          (click)="toggleTheme()"
-        >
-          <span aria-hidden="true">◐</span>
-        </button>
-        <a
-          class="rait-account"
-          [routerLink]="accountLink"
-          [attr.aria-label]="accountKey | stynxTranslate"
-          [attr.title]="rolesLabel()"
-        >
-          <span aria-hidden="true">●</span>
-        </a>
-        <button
-          type="button"
-          class="rait-shortcuts-toggle"
-          [attr.aria-label]="shortcutsTitleKey | stynxTranslate"
-          [attr.aria-expanded]="helpOpen()"
-          (click)="helpOpen.set(!helpOpen())"
-        >
-          <span aria-hidden="true">?</span>
-        </button>
-      </div>
-      @if (searchResult(); as result) {
-        @if (result.kind === 'unavailable') {
-          <stynx-banner
-            tone="warning"
-            [message]="unavailableKey | stynxTranslate"
-          />
-        } @else if (result.kind === 'none') {
-          <stynx-banner tone="info" [message]="notFoundKey | stynxTranslate" />
+    <div tyxScope="pauta" [tyxTheme]="theme()">
+      <a class="rait-skip-link" [href]="contentAnchor">{{
+        skipKey | stynxTranslate
+      }}</a>
+      <detran-app-shell
+        [applicationName]="appNameKey | stynxTranslate"
+        [homeLink]="homeLink"
+        [navigation]="navigation()"
+      >
+        <div detran-topbar-actions class="rait-topbar-actions">
+          <form role="search" class="rait-search" (submit)="onSearch($event)">
+            <input
+              type="search"
+              name="q"
+              autocomplete="off"
+              [attr.aria-label]="searchKey | stynxTranslate"
+              [attr.placeholder]="searchPlaceholderKey | stynxTranslate"
+              [value]="query()"
+              (input)="onQueryInput($event)"
+            />
+            <button type="submit">{{ searchKey | stynxTranslate }}</button>
+          </form>
+          <button
+            type="button"
+            class="rait-theme-toggle"
+            [attr.aria-label]="themeToggleKey | stynxTranslate"
+            [attr.aria-pressed]="theme() === 'dark'"
+            (click)="toggleTheme()"
+          >
+            <span aria-hidden="true">◐</span>
+          </button>
+          <a
+            class="rait-account"
+            [routerLink]="accountLink"
+            [attr.aria-label]="accountKey | stynxTranslate"
+            [attr.title]="rolesLabel()"
+          >
+            <span aria-hidden="true">●</span>
+          </a>
+          <button
+            type="button"
+            class="rait-shortcuts-toggle"
+            [attr.aria-label]="shortcutsTitleKey | stynxTranslate"
+            [attr.aria-expanded]="helpOpen()"
+            (click)="helpOpen.set(!helpOpen())"
+          >
+            <span aria-hidden="true">?</span>
+          </button>
+        </div>
+        @if (searchResult(); as result) {
+          @if (result.kind === 'unavailable') {
+            <stynx-banner
+              tone="warning"
+              [message]="unavailableKey | stynxTranslate"
+            />
+          } @else if (result.kind === 'none') {
+            <stynx-banner
+              tone="info"
+              [message]="notFoundKey | stynxTranslate"
+            />
+          }
         }
+      </detran-app-shell>
+      @if (helpOpen()) {
+        <rait-shortcut-help (closed)="helpOpen.set(false)" />
       }
-    </detran-app-shell>
-    @if (helpOpen()) {
-      <rait-shortcut-help (closed)="helpOpen.set(false)" />
-    }
+    </div>
   `,
   styles: `
     .rait-skip-link {

@@ -1,0 +1,214 @@
+/* Depois de @detran/ui/styles e dos tokens TYX. Só o host optante e seus filhos. */
+.tyx.tyx-bridge {
+  --detran-color-primary: var(--tyx-action);
+  --detran-color-primary-strong: var(--tyx-action);
+  --detran-color-accent: var(--tyx-brand-ink);
+  --detran-color-surface: var(--tyx-surface);
+  --detran-color-surface-muted: var(--tyx-bg);
+  --detran-color-text: var(--tyx-text);
+  --detran-color-danger: var(--tyx-error);
+  --detran-border-color: var(--tyx-border);
+  --detran-shadow: var(--tyx-shadow);
+  --mat-sys-surface: var(--tyx-surface);
+  --mat-sys-surface-container-low: var(--tyx-surface);
+  --mat-sys-surface-container-high: var(--tyx-tint);
+  --mat-sys-on-surface: var(--tyx-text);
+  --mat-sys-on-surface-variant: var(--tyx-muted);
+  --mat-sys-outline: var(--tyx-border);
+  --mat-sys-outline-variant: var(--tyx-border);
+  --mat-sys-primary: var(--tyx-action);
+  --mat-sys-tertiary: var(--tyx-warning);
+  --mat-sys-error: var(--tyx-error);
+  --mat-sys-error-container: var(--tyx-surface);
+  --mat-sys-on-error-container: var(--tyx-text);
+  --stynx-color-primary: var(--tyx-action);
+  --stynx-color-danger: var(--tyx-error);
+  --stynx-radius: var(--tyx-radius);
+  font-family: var(--tyx-sans);
+  color: var(--tyx-text);
+  background: var(--tyx-bg);
+}
+.tyx-bridge .detran-topbar {
+  background: var(--tyx-brand-bg);
+  color: var(--tyx-brand-ink);
+  gap: var(--tyx-space-3);
+  flex-wrap: wrap;
+  padding-block: var(--tyx-space-2);
+}
+.tyx-bridge[data-app='portal'] .detran-topbar {
+  background: var(--tyx-org-bg, var(--tyx-action));
+  color: var(--tyx-org-ink, var(--tyx-on-action));
+}
+.tyx-bridge .detran-sidenav {
+  min-width: 0;
+}
+.tyx-bridge .detran-content {
+  padding: var(--tyx-grid-gutter);
+}
+.tyx-bridge .tyx-grid-scroll {
+  overflow: auto;
+  background: var(--tyx-surface);
+}
+.tyx-bridge .stynx-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--tyx-surface);
+  text-align: left;
+}
+.tyx-bridge :is(.stynx-table, .tyx-table) :is(td, th) {
+  box-sizing: border-box;
+}
+.tyx-bridge .stynx-table :is(td, th) {
+  height: var(--tyx-table-row-min);
+  padding: 0 var(--tyx-cell-padding);
+  border-bottom: 1px solid var(--tyx-line);
+}
+.tyx-bridge .stynx-table th {
+  background: var(--tyx-table-heading-bg);
+}
+.tyx-bridge .stynx-pagination {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--tyx-space-3);
+  margin-top: var(--tyx-space-4);
+}
+.tyx-bridge :is(tyx-grid, .detran-topbar) button {
+  background: var(--tyx-button-bg);
+  color: var(--tyx-button-ink);
+  font: inherit;
+  box-sizing: border-box;
+  min-height: var(--tyx-button-height);
+  padding: var(--tyx-space-1) var(--tyx-space-4);
+  border: 1px solid transparent;
+  border-radius: var(--tyx-radius);
+  cursor: pointer;
+}
+/* Na barra, o botão inverte o par da marca. A cor de ação do tema pode
+   coincidir com o fundo da barra e apagar o contorno do botão. */
+.tyx-bridge .detran-topbar button {
+  background: var(--tyx-brand-ink);
+  color: var(--tyx-brand-bg);
+}
+.tyx-bridge[data-app='portal'] .detran-topbar button {
+  background: var(--tyx-org-ink, var(--tyx-on-action));
+  color: var(--tyx-org-bg, var(--tyx-action));
+}
+.tyx-bridge tyx-grid button:disabled {
+  background: var(--tyx-tint);
+  color: var(--tyx-muted);
+  cursor: default;
+}
+.tyx-bridge :focus-visible {
+  outline: var(--tyx-focus-width) solid var(--tyx-focus);
+  outline-offset: var(--tyx-focus-offset);
+}
+.tyx-bridge .detran-topbar button:focus-visible {
+  outline-color: var(--tyx-brand-ink);
+}
+.tyx-bridge[data-app='portal'] .detran-topbar button:focus-visible {
+  outline-color: var(--tyx-org-ink, var(--tyx-on-action));
+}
+
+/* O portal cidadão tem shell próprio. Preserve a tinta e o fundo do órgão
+   mesmo quando o tema escuro usar ações claras no conteúdo. */
+.tyx.tyx-bridge[data-app='portal'] .portal-header {
+  color: var(--tyx-org-ink, var(--tyx-on-action));
+  background: var(--tyx-org-bg, var(--tyx-action));
+}
+.tyx.tyx-bridge[data-app='portal'] .portal-header .portal-nav a:is(:hover, .portal-nav-active) {
+  color: var(--tyx-org-bg, var(--tyx-action));
+  background: var(--tyx-org-ink, var(--tyx-on-action));
+}
+.tyx.tyx-bridge[data-app='portal'] .portal-header :focus-visible {
+  outline-color: var(--tyx-org-ink, var(--tyx-on-action));
+}
+.tyx-bridge .detran-topbar [detran-topbar-actions] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tyx-space-2);
+}
+.tyx-bridge .detran-topbar input {
+  color: var(--tyx-text);
+}
+.tyx-bridge .detran-topbar :focus-visible {
+  outline-color: var(--tyx-brand-ink);
+}
+.tyx-bridge .stynx-pagination button:disabled {
+  opacity: 1;
+}
+
+/* O STYNX compõe o fundo de avisos e notificações com branco fixo e usa a cor
+   de texto do tema. No tema escuro, o texto claro ficava sobre fundo claro.
+   O tom passa para a borda, o título e o ícone, como em .tyx-note. */
+.tyx.tyx-bridge :is(.stynx-banner, .stynx-toast),
+.tyx.tyx-bridge :is(.stynx-banner, .stynx-toast)[data-tone] {
+  --tyx-bridge-tone: var(--tyx-notice-text);
+  background: var(--tyx-surface);
+  color: var(--tyx-text);
+  border: 1px solid var(--tyx-line);
+  border-inline-start: 0.3rem solid var(--tyx-bridge-tone);
+  border-radius: var(--tyx-radius);
+}
+.tyx.tyx-bridge :is(.stynx-banner, .stynx-toast)[data-tone='error'] {
+  --tyx-bridge-tone: var(--tyx-error);
+}
+.tyx.tyx-bridge :is(.stynx-banner, .stynx-toast)[data-tone='warning'] {
+  --tyx-bridge-tone: var(--tyx-warning);
+}
+.tyx.tyx-bridge :is(.stynx-banner, .stynx-toast)[data-tone='success'] {
+  --tyx-bridge-tone: var(--tyx-success);
+}
+.tyx.tyx-bridge .stynx-banner :is(strong, stynx-icon) {
+  color: var(--tyx-bridge-tone);
+}
+
+.tyx-bridge .tyx-skip {
+  position: fixed;
+  z-index: 10;
+  top: 1rem;
+  left: 1rem;
+  transform: translateY(-150%);
+  background: var(--tyx-surface);
+  color: var(--tyx-action);
+  padding: var(--tyx-space-3);
+}
+.tyx-bridge .tyx-skip:focus { transform: none; }
+.tyx-bridge .tyx-tools {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--tyx-space-4);
+  min-inline-size: 0;
+  padding: var(--tyx-space-4);
+  border: 1px solid var(--tyx-line);
+  background: var(--tyx-surface);
+  border-radius: var(--tyx-radius);
+}
+.tyx-bridge .tyx-tools :is(tyx-field, .tyx-field, tyx-app-switcher) {
+  min-width: 0;
+  max-width: 100%;
+  flex: 1 1 11rem;
+}
+.tyx-bridge .tyx-tools :is(select, input) { margin: 0; }
+.tyx-bridge tyx-field small:empty { display: none; }
+.tyx-bridge .tyx-field-error { color: var(--tyx-error); }
+.tyx-bridge .tyx-total { color: var(--tyx-muted); }
+.tyx-bridge .tyx-dialog { overflow-wrap: anywhere; }
+.tyx-bridge tyx-notice button { margin-block: var(--tyx-space-2); }
+.tyx-bridge tyx-grid .tyx-row-action {
+  color: var(--tyx-action);
+  background: transparent;
+  min-height: 1.875rem;
+  padding: 0 var(--tyx-space-1);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.tyx-bridge .tyx-row-action:focus-visible { outline-offset: -2px; }
+.tyx-bridge tyx-grid tbody th { font-family: var(--tyx-mono); }
+.tyx-bridge .tyx-grid-scroll:focus-visible { outline-offset: -3px; }
+@media (pointer: coarse) {
+  .tyx-bridge :is(.tyx-tools select, .tyx-tools input:not([type=checkbox]), tyx-grid button, .tyx-btn) {
+    min-height: 2.75rem;
+  }
+}
