@@ -18,7 +18,7 @@ uma decisão ou um teste a acrescentar.
 | 6   | `/healthz` e `/readyz` públicos sob guard global (#429); `readinessDetails`                                                        | Feito no #246 (`detranHealthOptions`, `'omit'` fora dos perfis locais).                                                                                                                                                                                                                                                                                                    | —            |
 | 7   | `X-Request-Id` obrigatório (SM-15); `requestId.mintWhenAbsent`                                                                     | #246 libera 3 rotas (webhooks RENACH e toxicologia, SSE do TEAT web). Falta confrontar com os demais chamadores: os outros 3 streams SSE, apps móveis e o Expo do TYX Talão (ADR-0068).                                                                                                                                                                                    | S5, S10      |
 | 8   | Contexto de tenant montado antes dos guards                                                                                        | #246 retirou o ramo de ordenação do shim; resta `bypassTenancyForPortalPublicRequests` em `app.module.ts`.                                                                                                                                                                                                                                                                 | S9           |
-| 9   | `stynxIntlDate` deslocava `YYYY-MM-DD` um dia a oeste de UTC                                                                       | Nenhum contorno local encontrado nos apps (o `-04:00` de `apps/rait/web/src/app/preview/adapters/preview-reader.ts` converte fixtures da prévia, não contorna o pipe). Falta teste de data civil nos componentes que usam o pipe (ex.: `apps/portal/web/.../digital-document-card.component.ts`).                                                                          | S8           |
+| 9   | `stynxIntlDate` deslocava `YYYY-MM-DD` um dia a oeste de UTC                                                                       | Nada a remover: nenhum app contornava o pipe. `fixtureDateTime` (`preview-reader.ts`) fica: converte fixtures da prévia (D-06), não contorna o pipe. Coberto por teste em UTC, -03:00 e -04:00 no kit, no RAIT e no portal. Resta a API, que manda data civil como instante: ver WP-S8 abaixo.                                                                             | S8           |
 | 10  | `stynx migrate --migrations-dir` (#423)                                                                                            | O detran aplica DDL próprio por `backend/database/apply.sh` (69 arquivos, ordem fixa) e não usa migrações de plataforma do STYNX. Sem contorno; S7 avalia se vale trocar.                                                                                                                                                                                                  | S7           |
 | 11  | `nestjs-cls` linkado em duplicidade (pec)                                                                                          | Só aparece em `backend/domains/dashboard/monitor/tests/support/real-database.ts`, resolvido a partir do pacote `core` (`requireFromCore`). Sem contorno de runtime.                                                                                                                                                                                                        | —            |
 | 12  | Outbox STYNX (#320: papel SQL configurável, destinos nomeados, `RETIRED`)                                                          | Transmissões próprias: `pec-renach-transmission.service.ts`, `boat-renaest-transmission.service.ts`, `teat-integrations.service.ts` em `backend/app/src/`.                                                                                                                                                                                                                 | S11          |
@@ -63,3 +63,27 @@ Nas rotas da lista, um cabeçalho presente e malformado continua recusado com 40
   transporte é do WP-S10.
 - **Métricas.** Um coletor que não envia UUIDv7 recebe 400 em `/metrics`. Liberar a rota ou
   configurar o coletor é decisão de operação, a tomar quando houver um coletor.
+
+## WP-S8 — data civil e textos do STYNX nos apps web
+
+**Papel:** Engineer-frontend. **Base:** `main` em `f461f3d8` (STYNX 3.2.0). Data: 2026-12-16.
+
+**Data civil no pipe.** `stynxIntlDate` mostra `2026-01-01` como 01/01/2026 em UTC,
+`America/Sao_Paulo` e `America/Manaus` (`packages/ui/test/civil-date.spec.ts` e os specs de
+`deadline-chip` no RAIT e `deadline-card` no portal).
+
+**Pendência — a API não manda `AAAA-MM-DD`.** Os contratos declaram `due_on` e `ceiling_on` como
+`format: date`, mas `GET /v1/inf/rait/deadlines` e `GET /v1/inf/rait/clocks` respondem com
+instante: `"due_on": "2026-12-28T00:00:00.000Z"` com o processo em UTC e
+`"2026-12-28T04:00:00.000Z"` em `America/Manaus`. O driver `pg` converte a coluna `date` em `Date`
+na meia-noite do processo. Com a API em UTC, um navegador em -03:00 ou -04:00 mostra
+**27/12/2026**, um dia antes do prazo legal. O pipe trata instante como instante, e está certo; a
+correção é do backend (entregar a coluna `date` como texto), não um contorno nos apps. As demais
+rotas com colunas `date` não foram medidas.
+
+**`provideStynxDefaults`.** Há uma só chamada, em `provideDetranAuthenticatedApp`
+(`packages/ui/src/lib/bootstrap.ts`), e as opções que os apps passam conferem com os tipos do
+3.2.0. Os catálogos dos apps são ICU válido, mas nenhum trazia as chaves que os componentes STYNX
+traduzem, e a tela mostrava `ui.pagination.next` ou `ui.confirmDialog.cancel` no lugar do texto. O
+kit agora junta os catálogos pt-BR dos pacotes STYNX por baixo do catálogo do app, que continua
+prevalecendo. "Próxima" e "Página" ficam no kit porque o 3.2.0 os publica sem acento.

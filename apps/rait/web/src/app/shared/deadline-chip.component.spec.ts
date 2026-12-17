@@ -98,3 +98,27 @@ describe('DeadlineChip — a11y (C-2B-59)', () => {
     await expectA11yStateInvariants(fixture.nativeElement);
   });
 });
+
+// WP-S8 (stynx-3x): o prazo é data civil; o dia mostrado não depende do fuso do navegador.
+describe('DeadlineChipComponent — data civil', () => {
+  const previousZone = process.env['TZ'];
+  afterEach(() => {
+    if (previousZone === undefined) delete process.env['TZ'];
+    else process.env['TZ'] = previousZone;
+  });
+
+  it.each(['UTC', 'America/Sao_Paulo', 'America/Manaus'])(
+    'dado navegador em %s e dueOn 2026-01-01 então mostra 01/01/2026',
+    async (zone) => {
+      process.env['TZ'] = zone;
+      const fixture = await render({
+        timerCode: 'T-DEC',
+        dueOn: '2026-01-01',
+        legalBasis: 'CTB art. 282 §6º',
+        kind: 'legal',
+      });
+      const due = (fixture.nativeElement as HTMLElement).querySelector('time');
+      expect(due?.textContent?.trim()).toBe('01/01/2026');
+    },
+  );
+});
