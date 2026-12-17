@@ -125,15 +125,16 @@ export function loadSenatranConfig(
 
 /**
  * Stable identity of the resolved SENATRAN connection (ADR-0064 §5): driver,
- * provider and endpoint, without credentials. Two values that differ may reach
- * different national bases, so an item first sent through one is never retried
- * through the other.
+ * provider and endpoint (scheme, host, non-default port and path), without
+ * credentials. Two values that differ may reach different national bases, so an
+ * item first sent through one is never retried through the other. `URL` already
+ * lowercases the scheme and host and drops the scheme's default port.
  */
 export function senatranConnectionId(
   config: Pick<SenatranClientConfig, 'provider' | 'baseUrl'>,
 ): string {
-  const { host, pathname } = new URL(config.baseUrl);
-  return `senatran-rest@1/${config.provider}/${host}${pathname.replace(/\/+$/u, '')}`;
+  const { protocol, host, pathname } = new URL(config.baseUrl);
+  return `senatran-rest@1/${config.provider}/${protocol}//${host}${pathname.replace(/\/+$/u, '')}`;
 }
 
 export function featureEnvName(surface: SenatranSurface): string {

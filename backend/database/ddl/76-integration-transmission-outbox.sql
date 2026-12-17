@@ -7,7 +7,7 @@
 --
 -- Conexão da entrega já iniciada (ADR-0064 §5): quem aplica declara qual
 -- conexão SENATRAN estava em uso, por exemplo
---   PGOPTIONS='-c detran.legacy_senatran_connection=senatran-rest@1/real/host'
+--   PGOPTIONS='-c detran.legacy_senatran_connection=senatran-rest@1/real/https://host/path'
 -- Sem a declaração, todo item já tentado fica preso em `legacy:unrecorded` e só
 -- sai com `integration.reconcile_delivery_connection`.
 
