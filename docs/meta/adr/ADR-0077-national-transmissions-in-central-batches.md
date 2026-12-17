@@ -116,8 +116,9 @@ O RENAINF ainda não passa pelo outbox: `AitLifecycleService.publishViaRenainf` 
     fica no Postgres, na transação do domínio. O relay (reclamar, montar o lote, chamar o provedor,
     gravar o resultado) roda num processo próprio: a mesma imagem e o mesmo código do backend, com
     outro ponto de entrada. Esse processo não serve HTTP. A API não despacha. As consequências:
-    - só o processo despachante recebe as credenciais e a configuração de saída do SENATRAN, então
-      lista de IPs ou mTLS do provedor valem só para ele;
+    - só o processo despachante envia transmissões. A API continua com o adapter para as leituras
+      síncronas que já faz (Portal, consultas de campo). Se o provedor separar credenciais ou origem
+      de escrita, a de escrita fica só no despachante;
     - ele escala e falha sem afetar a API;
     - ele começa pela agenda (do orquestrador ou da plataforma) e pelos pedidos de execução gravados
       pela Central (decisão 5);
@@ -131,8 +132,7 @@ O RENAINF ainda não passa pelo outbox: `AitLifecycleService.publishViaRenainf` 
   e `BoatRenaestJobService` são substituídos pelo despacho da Central. O callback HMAC do RENACH
   continua.
 - **A implantação ganha um segundo processo.** O runbook passa a descrever o processo despachante,
-  a sua agenda e o seu acesso de saída; a API deixa de precisar da configuração de envio do
-  SENATRAN.
+  a sua agenda e o seu acesso de saída; a API mantém o acesso de leitura ao SENATRAN.
 - **O SEFAZ fica fora até ter escrita.** A ADR-0073 já registrava que não há transmissão SEFAZ. Uma
   emissão de guia pedida pelo cidadão não combina com lote. Se ela vai ou não para o outbox é a
   OD-A77-005.
