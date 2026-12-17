@@ -657,7 +657,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** SSE de alert.changed, alert.escalated, duty.changed, source.freshness, integration.health; 429 sem envelope DetranError quando o limite de 5 conexoes simultaneas por usuario e excedido (corpo manual {status,message}, dashboard-stream.controller.ts -- nao documentado como resposta 4xx aqui por nao carregar 'code' do catalogo, CTG-0002 Sec.3.8, Sec.11). */
+    /** SSE de alert.changed, alert.escalated, duty.changed, source.freshness, integration.health; 429 sem envelope DetranError quando o limite de 5 conexoes simultaneas por usuario e excedido (sem corpo, com Retry-After e X-Stynx-Error-Code: SSE_CONNECTION_LIMIT, ADR-0072 -- nao documentado como resposta 4xx aqui por nao carregar 'code' do catalogo, CTG-0002 Sec.3.8, Sec.11). */
     get: operations['dashboardStreamGet'];
     put?: never;
     post?: never;
