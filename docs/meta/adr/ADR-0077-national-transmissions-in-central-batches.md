@@ -74,7 +74,7 @@ O RENAINF ainda não passa pelo outbox: `AitLifecycleService.publishViaRenainf` 
    são reenviados.
 4. **A Central despacha.** O despacho é da instalação, não do tenant. Ele roda num job de fundo, fora
    do caminho da requisição, com a reclamação confiável do pacote (`dispatchEventsDue`), que atravessa
-   tenants. Isso não muda a regra da ADR-0002 (no caminho da requisição, nunca contexto de sistema com
+   tenants, no processo despachante da decisão 12. Isso não muda a regra da ADR-0002 (no caminho da requisição, nunca contexto de sistema com
    papel dono). Para ler a origem de cada item e gravar os efeitos de domínio, o despachante entra no
    contexto do tenant do item, com o ator técnico da instalação.
 5. **Agenda e ação de usuário.** Cada destino tem uma agenda:
@@ -112,18 +112,33 @@ O RENAINF ainda não passa pelo outbox: `AitLifecycleService.publishViaRenainf` 
     `t0`, a divisão em _chunks_ por registros e bytes, a porta de envio em lote com resultado por
     item e o registro da tentativa por _chunk_ entram no `@stynx-nyx/outbox`. Até lá, o detran não
     monta uma segunda fila ao lado do pacote.
+12. **O despachante é um processo à parte, do mesmo artefato** (Owner, 2026-12-17, opção B). O box
+    fica no Postgres, na transação do domínio. O relay (reclamar, montar o lote, chamar o provedor,
+    gravar o resultado) roda num processo próprio: a mesma imagem e o mesmo código do backend, com
+    outro ponto de entrada. Esse processo não serve HTTP. A API não despacha. As consequências:
+    - só o processo despachante recebe as credenciais e a configuração de saída do SENATRAN, então
+      lista de IPs ou mTLS do provedor valem só para ele;
+    - ele escala e falha sem afetar a API;
+    - ele começa pela agenda (do orquestrador ou da plataforma) e pelos pedidos de execução gravados
+      pela Central (decisão 5);
+    - pausar o despacho é não executar o processo.
+
+    A ADR-0002 continua com um só deployable: um artefato e um banco, com dois papéis de processo.
 
 ## Consequências
 
 - **Somem o endpoint por tenant e o timer próprio do RENAEST.** `POST /v1/ch/transmissions/dispatch`
   e `BoatRenaestJobService` são substituídos pelo despacho da Central. O callback HMAC do RENACH
   continua.
+- **A implantação ganha um segundo processo.** O runbook passa a descrever o processo despachante,
+  a sua agenda e o seu acesso de saída; a API deixa de precisar da configuração de envio do
+  SENATRAN.
 - **O SEFAZ fica fora até ter escrita.** A ADR-0073 já registrava que não há transmissão SEFAZ. Uma
   emissão de guia pedida pelo cidadão não combina com lote. Se ela vai ou não para o outbox é a
   OD-A77-005.
 - **O STYNX precisa de uma versão nova.** A decisão 11 vira um pedido ao `@stynx-nyx/outbox`, com
   ADR própria no repositório do STYNX. O detran só implementa as decisões 2, 3 e 6 depois dessa
-  publicação. As decisões 4, 5, 8, 9 e 10 podem vir antes, ainda com envio item a item dentro de cada
+  publicação. As decisões 4, 5, 8, 9, 10 e 12 podem vir antes, ainda com envio item a item dentro de cada
   execução.
 - **A ordem por agregado atrasa retificações do RENAEST** em até um período, porque o original
   precisa ser confirmado antes.
@@ -141,6 +156,16 @@ O RENAINF ainda não passa pelo outbox: `AitLifecycleService.publishViaRenainf` 
 - **Um evento de outbox por lote** (o domínio acumula numa tabela, o fechamento gera um único evento
   "lote do período"). Perde a idempotência e a ordem por item que o pacote já dá. Também força cada
   destino a reinventar o acúmulo.
+- **Relay nativo AWS (SQS, Lambda, API Gateway).** O SQS não entra numa transação do Postgres, então o
+  box continuaria no banco de qualquer jeito, e o SQS seria uma segunda fonte de estado a reconciliar
+  com telas, alertas, nova tentativa, reconciliação de conexão, RLS e auditoria. O lote "tudo até
+  `t0`" não existe no SQS. A ordem por agregado exigiria FIFO com grupo por agregado, e a
+  deduplicação de 5 minutos do FIFO não substitui a idempotência do banco. A Lambda acrescentaria RDS
+  Proxy e LocalStack sem ganho para volumes diários e mensais. Só vale reavaliar com destinos de alto
+  volume e baixa latência, ou com vários consumidores do mesmo evento, e mesmo assim depois do relay,
+  nunca no lugar do box.
+- **Relay dentro do processo da API.** Mistura a saída ao SENATRAN e as suas credenciais com o
+  tráfego das telas, e pausar o despacho vira configuração da API.
 - **Manter a transferência por precaução.** Custa um procedimento manual e gatilhos de congelamento
   para um caso que o Owner confirmou que não existe.
 
