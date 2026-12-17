@@ -1,10 +1,11 @@
 // `/v1/portal/manifestations` — manifestação da Lei 13.460 (work/rounds/
 // R-0009/contracts/CTG-0002.md §2.6, §2.8; plan R-0009 M13, M19, M20, adenda
 // A4(b)). `POST` é público com identidade OPORTUNISTA (H.51 "anônimo para
-// manifestar"): o guard de autenticação do app tenta autenticar quando há
-// `Authorization` e prossegue anônimo se falhar; aqui, principal presente com
-// claims válidas e papel CIDADAO → sujeito identificado, senão anônimo —
-// nunca 401/403. As três rotas autenticadas levam `@UseGuards(PortalCitizenGuard)`
+// manifestar"): com `@PublicTenantRoute({ optionalAuth: true })` o guard do
+// STYNX autentica quando há um `Bearer` válido e prossegue anônimo se não há;
+// aqui, principal presente com claims válidas e papel CIDADAO → sujeito
+// identificado, senão anônimo — nunca 401/403, salvo o conflito de tenant
+// (Host × cabeçalho ou _claim_: 403, OD-R22-37/47). As três rotas autenticadas levam `@UseGuards(PortalCitizenGuard)`
 // por método (a classe não pode, porque `POST` é público).
 import {
   Body,
@@ -26,6 +27,7 @@ import {
   Audit,
   NoIdempotent,
   Public,
+  PublicTenantRoute,
   Resource,
   canonicalRoles,
   etagOf,
@@ -68,7 +70,7 @@ const REPLAYED_HEADER = 'Idempotency-Replayed';
  * papel CIDADAO e pertencente ao tenant efetivo da requisição → identificado;
  * qualquer outra situação (inclusive tenant ausente) → anônimo. A checagem de
  * tenant é defesa em profundidade (hotfix 2026-09-29): um principal de outro
- * tenant nunca identifica sujeito no tenant semeado pelo cabeçalho.
+ * tenant nunca identifica sujeito no tenant do Host.
  */
 export function opportunisticIdentityOf(
   request: RequestLike,
@@ -96,6 +98,7 @@ export class PortalManifestationsController {
 
   @Post()
   @Public()
+  @PublicTenantRoute({ optionalAuth: true })
   @Action('manifest')
   @NoIdempotent()
   @Audit({
