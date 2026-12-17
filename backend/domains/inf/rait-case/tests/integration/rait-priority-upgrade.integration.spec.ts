@@ -644,7 +644,7 @@ describe('CTG-0001-C4-OD V3 pre-SQL static apply contract', () => {
     expect(source).toContain('--single-transaction');
     expect(source).toContain('pg_advisory_xact_lock(7007, 1)');
     const listed = await inventory();
-    expect(new Set(listed).size).toBe(64);
+    expect(new Set(listed).size).toBe(66);
     const directory = await isolatedCopy(true);
     try {
       const copied = await readdir(join(directory, 'ddl'));
@@ -687,7 +687,7 @@ describe('CTG-0001-C4-OD V3 pre-SQL static apply contract', () => {
       const files = argv
         .filter((arg) => arg.endsWith('.sql'))
         .map((arg) => arg.split('/').at(-1));
-      expect(files).toHaveLength(69);
+      expect(files).toHaveLength(71);
       expect(
         files.filter((name) => name === '21-ops-provisioning.sql'),
       ).toHaveLength(2);
