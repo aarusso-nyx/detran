@@ -265,7 +265,7 @@ export class EncounterClosureService {
                 where restriction.encounter_id = encounter.id)
                 as restriction_count,
               (select count(*) = 2 and bool_and(outbox.status = 'acked')
-                 from integration.outbox outbox
+                 from integration.outbox_item outbox
                  join ch.report report
                    on report.id::text = outbox.aggregate_id
                 where report.encounter_id = encounter.id

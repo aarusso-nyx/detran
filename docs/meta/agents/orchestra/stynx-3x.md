@@ -119,6 +119,8 @@ Gates: `pnpm check`, `pnpm ci:backend-kernel:local`, `pnpm test:invariants`, CI.
   destinos nomeados (UPS-OBX-11), armazenamento do consumidor e o verificador de storage; tratamento
   de `RETIRED`. O adapter SENATRAN continua o único caminho para a base nacional (ADR-0003).
   Migração dos registros pendentes sem apagar histórico. Fecha o lado detran do #320.
+  Entregue pela [ADR-0073](../../adr/ADR-0073-national-transmissions-on-stynx-outbox.md): RENACH e
+  RENAEST migrados. SEFAZ não tinha transmissão a migrar, porque o backend só consulta pagamento.
 
 ### Onda 4 — capacidades com dependência externa (condicionais)
 

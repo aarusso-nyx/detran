@@ -1,16 +1,15 @@
 // Hotfix (fora da rodada R-0022, Owner 2026-09-29, OD-R22-42): regressão do
 // escritor da outbox clínica. `ReportLifecycleService.create` e o caminho do
-// adendo (`signAddendum` → `persistSignedAddendum`) gravam em
-// `integration.outbox` com parâmetros usados dentro de `jsonb_build_object` e
-// de concatenação; sem tipo explícito o PostgreSQL recusa o comando no
-// protocolo estendido (`could not determine data type of parameter $1`). Os
-// testes unitários usam transação dublê e não pegam o defeito; aqui o SQL do
-// produto roda contra o PostgreSQL real, sob `role_app_backend` com
+// adendo (`signAddendum` → `persistSignedAddendum`) enfileiram a transmissão na
+// própria transação, agora pela porta do `@stynx-nyx/outbox` (ADR-0073). O
+// defeito original era de SQL parametrizado, que transação dublê não pega; aqui
+// o SQL do produto roda contra o PostgreSQL real, sob `role_app_backend` com
 // `app.tenant_id`/`app.actor_id` na transação, via `ReportRepository` real
 // (`withTenantContext`). O owner só prepara e limpa fixtures. A assinatura
 // PAdES é serviço HTTP externo e fica como dublê (recibo fixo).
 //
-// Banco: `DETRAN_TEST_DATABASE_URL` (slot descartável da rodada).
+// Banco: clone de `DETRAN_TEST_DATABASE_URL`, removido ao fim. Os eventos do
+// outbox são imutáveis, então não há como limpá-los no banco compartilhado.
 import { randomUUID } from 'node:crypto';
 import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -18,9 +17,10 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { ClinicalArtifactReceipt } from '../../src/pades-signing.http-adapter.js';
 import { ReportLifecycleService } from '../../src/report-lifecycle.service.js';
 import { ReportRepository } from '../../src/repositories/report.repository.js';
+import { cloneDatabase, type RaceDatabase } from './race-harness.js';
+import { appTransaction, transmissionPort } from './transmission-port.js';
 
 const { Client } = pg;
-const connectionString = process.env.DETRAN_TEST_DATABASE_URL;
 const tenantA = randomUUID();
 const tenantB = randomUUID();
 const actorA = randomUUID();
@@ -32,8 +32,9 @@ const patientId = randomUUID();
 const encounterId = randomUUID();
 const professionalId = randomUUID();
 const stationId = randomUUID();
-const owner = new Client({ connectionString });
-const app = new Client({ connectionString });
+let clone: RaceDatabase;
+let owner: pg.Client;
+let app: pg.Client;
 
 interface OutboxRow {
   tenant_id: string;
@@ -53,6 +54,7 @@ async function asTenant<T>(
   await app.query('begin');
   try {
     await app.query('set local role role_app_backend');
+    await app.query("select set_config('app.role', 'app', true)");
     await app.query("select set_config('app.tenant_id', $1, true)", [tenantId]);
     await app.query("select set_config('app.actor_id', $1, true)", [actorId]);
     const result = await work();
@@ -82,7 +84,9 @@ function receipt(): ClinicalArtifactReceipt {
 function lifecycle(tenantId: string, actorId: string): ReportLifecycleService {
   const database = {
     tx: <T>(work: (transaction: unknown) => Promise<T>) =>
-      asTenant(tenantId, actorId, () => work({ query: app.query.bind(app) })),
+      asTenant(tenantId, actorId, () =>
+        work(appTransaction(app.query.bind(app))),
+      ),
   };
   const requestContext = {
     hasActiveContext: () => true,
@@ -97,49 +101,28 @@ function lifecycle(tenantId: string, actorId: string): ReportLifecycleService {
     repository,
     requestContext as never,
     signing as never,
+    transmissionPort(tenantId),
   );
 }
 
 function outboxOf(aggregateId: string): Promise<OutboxRow[]> {
   return owner
     .query<OutboxRow>(
-      `select tenant_id, topic, aggregate_type, aggregate_id, payload,
-              idempotency_key, status
-         from integration.outbox where aggregate_id = $1`,
+      `select item.tenant_id, item.topic, item.aggregate_type,
+              item.aggregate_id, event.payload, item.idempotency_key,
+              item.status
+         from integration.outbox_item item
+         join outbox.events event on event.id = item.id
+        where item.aggregate_id = $1`,
       [aggregateId],
     )
     .then((result) => result.rows);
 }
 
-async function cleanup(): Promise<void> {
-  const tenants = [tenantA, tenantB];
-  for (const table of [
-    'integration.outbox',
-    'ch.registration_block_notice',
-    'ch.report_addendum',
-    'ch.report',
-    'ch.biometric_check',
-    'ch.medical_exam',
-    'ch.encounter',
-    'ch.professional',
-    'ch.biometric_station',
-    'ch.patient',
-    'ch.clinic',
-    'auth.users',
-  ]) {
-    await owner.query(
-      `delete from ${table} where tenant_id = any($1::uuid[])`,
-      [tenants],
-    );
-  }
-  await owner.query('delete from auth.tenants where id = any($1::uuid[])', [
-    tenants,
-  ]);
-}
-
 beforeAll(async () => {
-  if (!connectionString)
-    throw new Error('DETRAN_TEST_DATABASE_URL is required');
+  clone = await cloneDatabase();
+  owner = new Client({ connectionString: clone.url });
+  app = new Client({ connectionString: clone.url });
   await Promise.all([owner.connect(), app.connect()]);
   await owner.query("select set_config('app.role', 'owner', false)");
   for (const tenantId of [tenantA, tenantB]) {
@@ -217,11 +200,8 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
-  try {
-    await cleanup();
-  } finally {
-    await Promise.all([owner.end(), app.end()]);
-  }
+  await Promise.all([owner?.end(), app?.end()]);
+  await clone?.drop();
 });
 
 describe('Hotfix OD-R22-42 — escritor clínico da outbox RENACH no PostgreSQL real', () => {
@@ -293,7 +273,7 @@ describe('Hotfix OD-R22-42 — escritor clínico da outbox RENACH no PostgreSQL 
   it('dado itens gravados no tenant A quando o caminho app do tenant B consulta então não os alcança', async () => {
     const foreign = await asTenant(tenantB, actorB, () =>
       app.query(
-        "select id from integration.outbox where topic = 'ch.renach.exam-result' and aggregate_id = $1",
+        "select id from integration.outbox_item where topic = 'ch.renach.exam-result' and aggregate_id = $1",
         [reportId],
       ),
     );
@@ -301,7 +281,7 @@ describe('Hotfix OD-R22-42 — escritor clínico da outbox RENACH no PostgreSQL 
 
     const own = await asTenant(tenantA, actorA, () =>
       app.query(
-        "select id from integration.outbox where topic = 'ch.renach.exam-result' and aggregate_id = $1",
+        "select id from integration.outbox_item where topic = 'ch.renach.exam-result' and aggregate_id = $1",
         [reportId],
       ),
     );

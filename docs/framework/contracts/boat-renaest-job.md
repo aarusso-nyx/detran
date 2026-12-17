@@ -12,8 +12,9 @@ updated: 2026-09-19
 
 `T-BOAT-TRANSM` é o executor operacional mensal, de `owner='sinistro'`, das
 transmissões BOAT pendentes. Ele invoca somente
-`BoatRenaestTransmissionService.runOnce()` para um tenant por vez. O serviço já
-faz o claim de `integration.outbox` com `SKIP LOCKED`, exige o parâmetro
+`BoatRenaestTransmissionService.runOnce()` para um tenant por vez. O serviço
+despacha o destino `renaest` do outbox do STYNX (ADR-0073), que reclama os itens com
+`SKIP LOCKED`, exige o parâmetro
 `est.renaest.transmit_period` e usa exclusivamente `RenaestPort`.
 
 O Owner aprovou OD-B14/OD-B15 nestes limites: conta técnica auditável por
@@ -30,7 +31,7 @@ Este contrato não escolhe `layout_version` nacional. A proposta `mock` continua
 | -------------------------------- | ---------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | Descoberta administrativa        | Produz somente `{ tenantId, actorId, timezone }` a partir de `auth.tenants` e da identidade técnica ativa. | Não lê/escreve `est.*` ou `integration.*`; não chama `RenaestPort`; não cria tenant fictício. |
 | Orquestrador no único deployable | Calcula a âncora, descobre alvo elegível, liga o contexto e chama uma vez `runOnce`.                       | Não substitui a outbox, não chama o sistema nacional e não executa domínio sem RLS.           |
-| Processamento de domínio         | `runOnce` seleciona, reclama e altera apenas as linhas daquele tenant em `integration.outbox` e `est.*`.   | Não usa owner-role, varredura intertenant ou `withSystemContext` como atalho de RLS.          |
+| Processamento de domínio         | `runOnce` seleciona, reclama e altera apenas as linhas daquele tenant em `outbox.*` e `est.*`.             | Não usa owner-role, varredura intertenant ou `withSystemContext` como atalho de RLS.          |
 
 `auth.tenants` é a fonte canônica. Um alvo é elegível somente quando
 `state = 'active'` e `is_active = true`, a conta técnica em
@@ -80,7 +81,7 @@ O orquestrador confere que o contexto ativo contém exatamente o par
 `tenantId`/`actorId` descoberto antes de chamar o serviço. A transação aberta
 por `withTenantContext` deve usar `role_app_backend` e RLS. Ausência,
 divergência, revogação ou expiração da identidade encerra o alvo antes de
-qualquer consulta a `est.*` ou `integration.outbox`.
+qualquer consulta a `est.*`, `outbox.*` ou `integration.outbox`.
 
 O provisionamento e a revogação passam exclusivamente por
 `jobs.provision_boat_renaest_identity()` e
@@ -94,7 +95,7 @@ banco ou no `RequestContext` para autenticar os parâmetros recebidos.
 
 Telemetria estruturada inclui `requestId`, `tenantId`, `actorId`, resultado e
 falha. A execução mensal é evidenciada por `jobs.boat_renaest_execution`; a
-evidência de domínio continua nos `delivery_attempt`, `integration.outbox`,
+evidência de domínio continua nos `outbox.event_attempts`, `outbox.event_delivery`,
 submissão RENAEST e eventos duráveis sob o contexto do tenant.
 
 ## 4. Calendário, DST, recuperação e idempotência
@@ -116,7 +117,7 @@ O ledger possui chave única `(tenant_id, calendar_month)` e claim transacional.
 Somente o primeiro processo marca a execução como `processing`; uma execução
 `completed` nunca é reaberta. Recuperação de queda disputa o mesmo claim. A
 proteção de cada item nacional permanece composta por `SKIP LOCKED`, transição
-da outbox, `idempotency_key`, `delivery_attempt` e transições condicionais do
+da outbox, `idempotency_key`, `outbox.event_attempts`, conexão fixada por item e transições condicionais do
 BOAT. O orquestrador não cria fila paralela nem retry próprio: a outbox mantém
 os códigos BOAT e a disponibilidade para reprocessamento.
 
@@ -138,7 +139,7 @@ aplicação para SQL de domínio.
 STYNX jobs pode servir apenas como substrato de controle `jobs.*` após revisão
 específica. Ele não pode chamar `runOnce` até publicar e testar a propagação de
 `tenantId`/`actorId` e provar que o handler abre `est.*` e
-`integration.outbox` como `role_app_backend` com RLS. Até essa prova, o
+`outbox.*` como `role_app_backend` com RLS. Até essa prova, o
 Engineer monta o orquestrador dedicado no `AppModule`, não um handler de
 `StynxJobsModule`.
 
@@ -157,7 +158,7 @@ sempre `role_app_backend` sob RLS.
 3. A âncora ocorre no dia 1 às 12h no fuso do tenant, inclusive nos casos DST
    definidos em §4; parâmetro inválido não consulta a outbox.
 4. Para dois tenants, cada chamada recebe o par de contexto correto; consultas
-   e mutações em `est.*`/`integration.outbox` não atravessam RLS.
+   e mutações em `est.*`/`outbox.*` não atravessam RLS.
 5. Reinicialização e concorrência disputam atomicamente o ledger mensal;
    `SKIP LOCKED`, idempotency key e recibo preservam uma única conclusão.
 6. Receipt com protocolo mantém C-2-05; indisponibilidade e rejeição mantêm

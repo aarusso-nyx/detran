@@ -239,7 +239,7 @@ importers:
         version: 8.70.0(eslint@10.9.0)(typescript@6.0.3)
       vitest:
         specifier: ^4.1.7
-        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@24.13.3)(@vitest/coverage-v8@4.1.11)(jsdom@29.1.1(@noble/hashes@1.8.0))(vite@8.1.6(@types/node@24.13.3)(esbuild@0.28.2)(less@4.9.0)(sass@1.101.0)(tsx@4.23.13)(yaml@2.9.1))
+        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@24.13.3)(@vitest/coverage-v8@4.1.11)(jsdom@29.1.1(@noble/hashes@1.8.0))(vite@8.2.4(@types/node@24.13.3)(esbuild@0.28.2)(less@4.9.0)(sass@1.103.1)(tsx@4.23.13)(yaml@2.9.1))
 
   apps/portal/web:
     dependencies:
@@ -424,7 +424,7 @@ importers:
         version: 8.70.0(eslint@10.9.0)(typescript@6.0.3)
       vitest:
         specifier: ^4.1.7
-        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@24.13.3)(@vitest/coverage-v8@4.1.11)(jsdom@29.1.1(@noble/hashes@1.8.0))(vite@8.2.4(@types/node@24.13.3)(esbuild@0.28.2)(less@4.9.0)(sass@1.103.1)(tsx@4.23.13)(yaml@2.9.1))
+        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@24.13.3)(@vitest/coverage-v8@4.1.11)(jsdom@29.1.1(@noble/hashes@1.8.0))(vite@8.1.6(@types/node@24.13.3)(esbuild@0.28.2)(less@4.9.0)(sass@1.101.0)(tsx@4.23.13)(yaml@2.9.1))
 
   apps/teat/mobile:
     dependencies:
@@ -1030,6 +1030,9 @@ importers:
         specifier: 3.2.0
         version: 3.2.0(@nestjs/common@11.2.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.2.1)(@opentelemetry/api@1.9.1)(@types/pg@8.23.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)
     devDependencies:
+      '@stynx-nyx/outbox':
+        specifier: 3.2.0
+        version: 3.2.0(@nestjs/common@11.2.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.2.1)(@opentelemetry/api@1.9.1)(@types/pg@8.23.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       '@types/node':
         specifier: ^24.10.1
         version: 24.13.3
@@ -2563,6 +2566,9 @@ importers:
         specifier: 3.2.0
         version: 3.2.0(@nestjs/common@11.2.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.2.1)(@opentelemetry/api@1.9.1)(@types/pg@8.23.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       '@stynx-nyx/idempotency':
+        specifier: 3.2.0
+        version: 3.2.0(@nestjs/common@11.2.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.2.1)(@opentelemetry/api@1.9.1)(@types/pg@8.23.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      '@stynx-nyx/outbox':
         specifier: 3.2.0
         version: 3.2.0(@nestjs/common@11.2.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.2.1)(@opentelemetry/api@1.9.1)(@types/pg@8.23.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       '@stynx-nyx/ratelimit':
@@ -4924,6 +4930,9 @@ packages:
   '@smithy/core@3.33.3':
     resolution: {integrity: sha512-CsOeKq/9kA3y6VJHt+/+VTCtBaxJ4OTFpgrjIUhPpDIKxBci1k2bJaQASF2h/ELWrulGp+t97DZ0mevfAD8idg==}
     engines: {node: '>=18.0.0'}
+    deprecated: |-
+      Deprecated due to a bug in custom logger data redaction. Upgrade to the latest version. If you used a custom logger with this
+        version, review your logs and rotate any credentials or other secrets. See https://github.com/aws/aws-sdk-js-v3/issues/8393.
 
   '@smithy/credential-provider-imds@4.5.2':
     resolution: {integrity: sha512-A9uSdn72ozbRUSit0eib0TW7nXuNPlaeM0zcGkJ+nE6tFcSDbnmtwoxbTCFBukVQcszDAyvsd7+rTduPTXpygg==}
@@ -5094,18 +5103,12 @@ packages:
     engines: {node: '>=24 <25'}
     peerDependencies:
       '@stynx-nyx/logging': ^3.2.0
-    peerDependenciesMeta:
-      '@stynx-nyx/logging':
-        optional: true
 
   '@stynx-nyx/pdf-a@3.2.0':
     resolution: {integrity: sha512-xexcds09LR04dNDmix+D7IcZzv63r6qvID2pUDxbgwPG5U1SGe9hPxN/nuHVM9XTCV2L5qmpRoaoQxfZIXXncA==, tarball: https://npm.pkg.github.com/download/@stynx-nyx/pdf-a/3.2.0/6a7c6179c9c13e3f02ef5b925b6fc9f2fd9fd231}
     engines: {node: '>=24 <25'}
     peerDependencies:
       '@stynx-nyx/logging': ^3.2.0
-    peerDependenciesMeta:
-      '@stynx-nyx/logging':
-        optional: true
 
   '@stynx-nyx/pdf@3.2.0':
     resolution: {integrity: sha512-DGN38T46fU6p87bDCSQuWyozczflv6I/HcikwKTiofmcOgoLVOUIU3UGqD2sO7i7rS/KrEvFh6sxzVY66JoS1w==, tarball: https://npm.pkg.github.com/download/@stynx-nyx/pdf/3.2.0/ae97cb0e46ffff05c0bf2cc17404083f79763513}
@@ -5132,9 +5135,6 @@ packages:
     hasBin: true
     peerDependencies:
       prettier: ^3.8.4
-    peerDependenciesMeta:
-      prettier:
-        optional: true
 
   '@stynx-nyx/sessions@3.2.0':
     resolution: {integrity: sha512-jf5+U/QhyfmEt62LgdIBQyNIDODLc87JENaOSalfT6Nheumlcn71rRX31zDfWSZtGOl0wzJJTMRKBlkCnkzgIw==, tarball: https://npm.pkg.github.com/download/@stynx-nyx/sessions/3.2.0/8b8cad4ebe496485b4d7778eb96caac7cf6d5242}
@@ -10158,12 +10158,11 @@ snapshots:
 
   '@stynx-nyx/pdf-a-vera-docker@3.2.0(@stynx-nyx/logging@3.2.0(@nestjs/common@11.2.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.2.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))':
     dependencies:
-      '@stynx-nyx/pdf-a': 3.2.0(@stynx-nyx/logging@3.2.0(@nestjs/common@11.2.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.2.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))
-    optionalDependencies:
       '@stynx-nyx/logging': 3.2.0(@nestjs/common@11.2.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.2.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      '@stynx-nyx/pdf-a': 3.2.0(@stynx-nyx/logging@3.2.0(@nestjs/common@11.2.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.2.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))
 
   '@stynx-nyx/pdf-a@3.2.0(@stynx-nyx/logging@3.2.0(@nestjs/common@11.2.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.2.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))':
-    optionalDependencies:
+    dependencies:
       '@stynx-nyx/logging': 3.2.0(@nestjs/common@11.2.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.2.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)
 
   '@stynx-nyx/pdf@3.2.0(@nestjs/common@11.2.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.2.1)(@stynx-nyx/signature@3.2.0(@nestjs/common@11.2.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.2.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(reflect-metadata@0.2.2)(rxjs@7.8.2)':
@@ -10221,7 +10220,7 @@ snapshots:
       - sqlite3
 
   '@stynx-nyx/sdk@3.2.0(prettier@3.9.6)':
-    optionalDependencies:
+    dependencies:
       prettier: 3.9.6
 
   '@stynx-nyx/sessions@3.2.0(@nestjs/common@11.2.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.2.1)(@opentelemetry/api@1.9.1)(@types/pg@8.23.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)':

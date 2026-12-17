@@ -2,11 +2,13 @@ import { createHash } from 'node:crypto';
 import {
   BadRequestException,
   ConflictException,
+  Inject,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
 import { RequestContext } from '@stynx-nyx/core';
 import type { Transaction } from '@stynx-nyx/data';
+import { TRANSMISSION_OUTBOX, type TransmissionOutbox } from '@detran/shared';
 
 import type { Report } from './entities/report.entity.js';
 import type { ReportAddendum } from './entities/report-addendum.entity.js';
@@ -102,6 +104,8 @@ export class ReportLifecycleService {
     private readonly reports: ReportRepository,
     private readonly requestContext: RequestContext,
     private readonly signing: PadesSigningHttpAdapter,
+    @Inject(TRANSMISSION_OUTBOX)
+    private readonly transmissions: TransmissionOutbox,
   ) {}
 
   async create(input: CreateReportInput): Promise<Report> {
@@ -183,16 +187,13 @@ export class ReportLifecycleService {
           createdBy: actorId,
         });
       }
-      await tx.query(
-        `insert into integration.outbox
-          (topic, aggregate_type, aggregate_id, payload,
-           idempotency_key, status, available_at)
-         values ('ch.renach.exam-result', 'ch.report', $1::text,
-                 jsonb_build_object('reportId', $1::text, 'kind', $2::text),
-                 'ch.report:' || $1::text, 'pending', now())
-         on conflict (tenant_id, idempotency_key) do nothing`,
-        [report.id, input.kind],
-      );
+      await this.transmissions.append(transaction, {
+        topic: 'ch.renach.exam-result',
+        aggregateType: 'ch.report',
+        aggregateId: report.id,
+        payload: { reportId: report.id, kind: input.kind },
+        idempotencyKey: `ch.report:${report.id}`,
+      });
       await this.refreshEncounterSignatureStatus(tx, input.encounterId);
       return report;
     });
@@ -503,17 +504,17 @@ export class ReportLifecycleService {
             createdBy: this.requireActorId(),
           });
         }
-        await tx.query(
-          `insert into integration.outbox
-            (topic, aggregate_type, aggregate_id, payload,
-             idempotency_key, status, available_at)
-           values ('ch.renach.exam-result', 'ch.report_addendum', $1::text,
-                   jsonb_build_object('reportId', $2::text, 'addendumId', $1::text,
-                                      'kind', $3::text),
-                   'ch.report-addendum:' || $1::text, 'pending', now())
-           on conflict (tenant_id, idempotency_key) do nothing`,
-          [addendum.id, addendum.report_id, source.report_kind],
-        );
+        await this.transmissions.append(transaction, {
+          topic: 'ch.renach.exam-result',
+          aggregateType: 'ch.report_addendum',
+          aggregateId: addendum.id,
+          payload: {
+            reportId: addendum.report_id,
+            addendumId: addendum.id,
+            kind: source.report_kind,
+          },
+          idempotencyKey: `ch.report-addendum:${addendum.id}`,
+        });
       }
       return addendum;
     });

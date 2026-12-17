@@ -61,6 +61,29 @@ Source review of `backend/app/src/app.module.ts` and `detran-runtime.ts` for
   toxicology callbacks and on `GET /v1/ops/stream`. `RenachWebhookGuard` and the normal
   authentication of the stream still apply; a malformed id is still rejected.
 
+## National transmission outbox review (2026-12-16)
+
+Source review of the RENACH and RENAEST transmissions for
+[ADR-0073](../adr/ADR-0073-national-transmissions-on-stynx-outbox.md), against TB-DATA,
+TB-CALLBACK and TB-SENATRAN:
+
+- **Duplicate delivery to another provider:** the connection is committed to
+  `integration.delivery_connection` before the first request, and a retry that resolves to
+  another connection stops before the adapter. The application role can only record a first
+  delivery; reconciliation is an owner-only function that needs an actor and a reason.
+- **Tenant isolation:** the package tables and `delivery_connection` force RLS, and
+  `integration.outbox_item` runs with the caller's rights. The owner connection is used only by
+  the package's storage check at bootstrap, never on the request path.
+- **Personal data:** an attempt records the protocol, connection, provider code and SHA-256 of
+  the request. Request and response bytes are not kept. Provider error messages are stored, as
+  before, and stay a review surface. The RENACH callback body (key, status, protocol, message)
+  is now kept in `outbox.event_acks`; only its hash was kept before.
+- **False evidence:** a synchronous answer is recorded with `hmac_verified = false`. Only the
+  callback route, behind `RenachWebhookGuard`, records an HMAC-verified acknowledgement.
+- **Remaining limitation:** when the provider accepts a request and its answer is lost, the
+  retry carries the same idempotency key on the same connection. Deduplication is then the
+  provider's, which mock evidence cannot prove.
+
 ## Measurement compatibility
 
 DEVAI 2.6.3 recognizes the structured `boundaries` record. The source-bound

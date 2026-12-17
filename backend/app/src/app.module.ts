@@ -39,7 +39,6 @@ import {
 import { StynxSessionsModule } from '@stynx-nyx/sessions';
 import { defer, from, mergeMap, Observable } from 'rxjs';
 import { z } from 'zod';
-import { createSenatranAdapter } from '@detran/senatran-adapter';
 import { SefazHttpAdapter } from '@detran/sefaz-adapter';
 import { CognitoIdentityProviderClient } from '@aws-sdk/client-cognito-identity-provider';
 import {
@@ -168,19 +167,14 @@ import {
   DetranClinicalTrustReadiness,
   DetranClinicalTrustReadinessBinder,
 } from './detran-clinical-trust.js';
+import { TransmissionOutboxModule } from './transmission-outbox.module.js';
 import { PecRenachTransmissionController } from './pec-renach-transmission.controller.js';
 import { PecProcessParametersController } from './pec-process-parameters.controller.js';
 import { PecProcessParametersService } from './pec-process-parameters.service.js';
 import { PecRenachProcessController } from './pec-renach-process.controller.js';
 import { PecRenachProcessService } from './pec-renach-process.service.js';
-import {
-  PEC_RENACH_PORT,
-  PecRenachTransmissionService,
-} from './pec-renach-transmission.service.js';
-import {
-  BOAT_RENAEST_PORT,
-  BoatRenaestTransmissionService,
-} from './boat-renaest-transmission.service.js';
+import { PecRenachTransmissionService } from './pec-renach-transmission.service.js';
+import { BoatRenaestTransmissionService } from './boat-renaest-transmission.service.js';
 import {
   BOAT_RENAEST_MONTHLY_LEDGER,
   BOAT_RENAEST_TENANT_DISCOVERY,
@@ -838,6 +832,8 @@ export class AppModule {
           ),
           local ? [] : [detranClinicalTrustReadiness],
         ),
+        // ADR-0073: porta de transmissão (global) antes dos domínios que enfileiram.
+        TransmissionOutboxModule,
         ClinicalNetworkModule,
         PatientsModule,
         EncountersModule,
@@ -1007,14 +1003,6 @@ export class AppModule {
         PecAuditQueryService,
         PecUserAdminService,
         RenachWebhookGuard,
-        {
-          provide: PEC_RENACH_PORT,
-          useFactory: () => createSenatranAdapter().ports.renach,
-        },
-        {
-          provide: BOAT_RENAEST_PORT,
-          useFactory: () => createSenatranAdapter().ports.renaest,
-        },
         {
           provide: PEC_SEFAZ_PORT,
           useFactory: () => {

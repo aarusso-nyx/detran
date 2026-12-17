@@ -2,17 +2,20 @@ import { randomUUID } from 'node:crypto';
 import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
+import { cloneDatabase, type RaceDatabase } from './race-harness.js';
+
 const { Client } = pg;
-const connectionString = process.env.DETRAN_TEST_DATABASE_URL;
 const tenantA = randomUUID();
 const tenantB = randomUUID();
 const actorA = randomUUID();
 const actorB = randomUUID();
 const outboxA = randomUUID();
 const outboxB = randomUUID();
-const owner = new Client({ connectionString });
-const appA = new Client({ connectionString });
-const appB = new Client({ connectionString });
+// Clone descartável: os eventos do outbox (ADR-0073) são imutáveis.
+let clone: RaceDatabase;
+let owner: pg.Client;
+let appA: pg.Client;
+let appB: pg.Client;
 
 async function asTenant<T>(
   client: pg.Client,
@@ -39,8 +42,10 @@ async function asTenant<T>(
 }
 
 beforeAll(async () => {
-  if (!connectionString)
-    throw new Error('DETRAN_TEST_DATABASE_URL is required');
+  clone = await cloneDatabase();
+  [owner, appA, appB] = [1, 2, 3].map(
+    () => new Client({ connectionString: clone.url }),
+  ) as [pg.Client, pg.Client, pg.Client];
   await Promise.all([owner.connect(), appA.connect(), appB.connect()]);
   await owner.query("select set_config('app.role', 'owner', false)");
   for (const [tenantId, actorId] of [
@@ -61,9 +66,11 @@ beforeAll(async () => {
     [outboxB, tenantB],
   ] as const) {
     await owner.query(
-      `insert into integration.outbox
-        (id, tenant_id, topic, aggregate_type, aggregate_id, payload, idempotency_key)
-       values ($1, $2, 'ch.renach.exam-result', 'ch.report', $3, '{}'::jsonb, $4)`,
+      `insert into outbox.events
+        (id, tenant_id, entity, entity_id, idempotency_key, payload, metadata, created_at)
+       values ($1, $2, 'ch.renach.exam-result', $3, $4, '{}'::jsonb,
+               '{"aggregateType":"ch.report"}'::jsonb,
+               date_trunc('milliseconds', clock_timestamp()))`,
       [
         outboxId,
         tenantId,
@@ -71,38 +78,30 @@ beforeAll(async () => {
         `r21-renach:${outboxId}`,
       ],
     );
+    await owner.query(
+      'insert into outbox.event_delivery (tenant_id, event_id) values ($1, $2)',
+      [tenantId, outboxId],
+    );
   }
 });
 
 afterAll(async () => {
-  try {
-    await owner.query(
-      'delete from integration.outbox where id = any($1::uuid[])',
-      [[outboxA, outboxB]],
-    );
-    await owner.query('delete from auth.users where id = any($1::uuid[])', [
-      [actorA, actorB],
-    ]);
-    await owner.query('delete from auth.tenants where id = any($1::uuid[])', [
-      [tenantA, tenantB],
-    ]);
-  } finally {
-    await Promise.all([owner.end(), appA.end(), appB.end()]);
-  }
+  await Promise.all([owner?.end(), appA?.end(), appB?.end()]);
+  await clone?.drop();
 });
 
 describe('R-0021 isolamento persistido do RENACH', () => {
   it('dado outboxes RENACH de dois tenants quando o caminho app consulta e altera então só alcança o tenant do contexto', async () => {
     const own = await asTenant(appA, tenantA, actorA, async () =>
       appA.query<{ id: string }>(
-        "select id from integration.outbox where topic = 'ch.renach.exam-result' order by id",
+        "select id from integration.outbox_item where topic = 'ch.renach.exam-result' order by id",
       ),
     );
     expect(own.rows.map((row) => row.id)).toEqual([outboxA]);
 
     const foreign = await asTenant(appA, tenantA, actorA, async () =>
       appA.query<{ id: string }>(
-        'select id from integration.outbox where id = $1',
+        'select id from integration.outbox_item where id = $1',
         [outboxB],
       ),
     );
@@ -110,7 +109,7 @@ describe('R-0021 isolamento persistido do RENACH', () => {
 
     const update = await asTenant(appA, tenantA, actorA, async () =>
       appA.query(
-        "update integration.outbox set status = 'acked' where id = $1",
+        "update outbox.event_delivery set status = 'ACKED' where event_id = $1",
         [outboxB],
       ),
     );
@@ -118,7 +117,7 @@ describe('R-0021 isolamento persistido do RENACH', () => {
 
     const preserved = await asTenant(appB, tenantB, actorB, async () =>
       appB.query<{ status: string }>(
-        'select status from integration.outbox where id = $1',
+        'select status from integration.outbox_item where id = $1',
         [outboxB],
       ),
     );

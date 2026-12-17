@@ -1,11 +1,15 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { RequestContext } from '@stynx-nyx/core';
 import { Database, type Transaction } from '@stynx-nyx/data';
 import {
   DetranError,
+  outboxIdempotencyKey,
   SqlTeatEventOutbox,
+  TRANSMISSION_OUTBOX,
   type TeatEventEnvelope,
   type TeatEventOutbox,
+  type TransmissionOutbox,
+  type TransmissionTopic,
 } from '@detran/shared';
 
 type Sql = {
@@ -44,6 +48,8 @@ export class BoatCrashCommandsService {
   constructor(
     private readonly database: Database,
     private readonly requestContext: RequestContext,
+    @Inject(TRANSMISSION_OUTBOX)
+    private readonly transmissions: TransmissionOutbox,
   ) {}
 
   async current(id: string): Promise<CrashRow> {
@@ -264,7 +270,7 @@ export class BoatCrashCommandsService {
         throw boatError('TRANSMIT_NOT_CLOSED', 409, {
           currentState: record.state,
         });
-      await this.event(tx, record, 'SINISTRO_TRANSMISSAO_PENDENTE', {
+      await this.enqueue(tx, record, 'SINISTRO_TRANSMISSAO_PENDENTE', {
         state: record.state,
       });
       return record;
@@ -292,7 +298,7 @@ export class BoatCrashCommandsService {
         throw boatError('RECTIFY_TERMINAL', 409, {
           nationalStatus: record.national_status,
         });
-      await this.event(tx, record, 'SINISTRO_RETIFICACAO_PENDENTE', {
+      await this.enqueue(tx, record, 'SINISTRO_RETIFICACAO_PENDENTE', {
         kind,
         reason: reason.trim(),
       });
@@ -359,8 +365,41 @@ export class BoatCrashCommandsService {
     domainEvent: string,
     data: Record<string, unknown>,
   ): Promise<void> {
+    const envelope = this.envelope(record, domainEvent, data);
+    await this.outbox.append(tx, envelope);
+    // The canonical event is the SSE envelope above. Keep the domain event
+    // itself addressable in the outbox as well: operational consumers and the
+    // BOAT route contract use this token as their durable audit topic.
+    await this.outbox.append(tx, { ...envelope, type: domainEvent });
+  }
+
+  /** Same SSE envelope as `event`; the durable item is a RENAEST transmission
+   * and goes to the delivery queue instead (ADR-0073). */
+  private async enqueue(
+    tx: Transaction,
+    record: CrashRow,
+    topic: TransmissionTopic,
+    data: Record<string, unknown>,
+  ): Promise<void> {
+    const envelope = this.envelope(record, topic, data);
+    await this.outbox.append(tx, envelope);
+    const { id: _assignedByOutbox, ...payload } = { ...envelope, type: topic };
+    await this.transmissions.append(tx, {
+      topic,
+      aggregateType: envelope.aggregate.kind,
+      aggregateId: envelope.aggregate.id,
+      payload,
+      idempotencyKey: outboxIdempotencyKey({ ...envelope, type: topic }),
+    });
+  }
+
+  private envelope(
+    record: CrashRow,
+    domainEvent: string,
+    data: Record<string, unknown>,
+  ): TeatEventEnvelope & { schemaVersion: number } {
     const context = this.requestContext.snapshot();
-    const envelope: TeatEventEnvelope & { schemaVersion: number } = {
+    return {
       id: '',
       type: 'crash.changed',
       domainEvent,
@@ -380,10 +419,5 @@ export class BoatCrashCommandsService {
       },
       data,
     };
-    await this.outbox.append(tx, envelope);
-    // The canonical event is the SSE envelope above. Keep the domain event
-    // itself addressable in the outbox as well: operational consumers and the
-    // BOAT route contract use this token as their durable audit topic.
-    await this.outbox.append(tx, { ...envelope, type: domainEvent });
   }
 }

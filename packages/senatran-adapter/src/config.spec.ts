@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import { featureEnvName, loadSenatranConfig } from './config.js';
+import {
+  featureEnvName,
+  loadSenatranConfig,
+  senatranConnectionId,
+} from './config.js';
 
 describe('SENATRAN provider configuration', () => {
   it('defaults to the fully enabled mock provider except reserved RENAVAM', () => {
@@ -36,5 +40,25 @@ describe('SENATRAN provider configuration', () => {
       'SENATRAN_REAL_ENABLE_WSDENATRAN_READ',
     );
     expect(featureEnvName('renaest')).toBe('SENATRAN_REAL_ENABLE_RENAEST');
+  });
+
+  it('identifies a connection by provider and endpoint, without credentials', () => {
+    const real = senatranConnectionId({
+      provider: 'real',
+      baseUrl: 'https://user:secret@senatran.example/v2/',
+    });
+    expect(real).toBe('senatran-rest@1/real/senatran.example/v2');
+    expect(
+      senatranConnectionId({
+        provider: 'real',
+        baseUrl: 'https://senatran.example/v2',
+      }),
+    ).toBe(real);
+    expect(
+      senatranConnectionId({
+        provider: 'mock',
+        baseUrl: 'https://senatran.example/v2',
+      }),
+    ).not.toBe(real);
   });
 });
