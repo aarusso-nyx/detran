@@ -1,0 +1,980 @@
+{
+ "tipo": "TR",
+ "codigo": "430",
+ "titulo": "Transação 430 – Registra Informações de Repasse ao Órgão Autuador",
+ "pagina_inicial": 127,
+ "secoes": [
+  {
+   "titulo": "Objetivo",
+   "pagina": 127,
+   "itens": [
+    {
+     "texto": "Registrar os dados do repasse para o órgão autuador da arrecadação efetuada pela UF de jurisdição do veículo.",
+     "pagina": 127,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR430-OBJ-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Fluxo de dados",
+   "pagina": 127,
+   "itens": [
+    {
+     "texto": "Ao solicitar o registro de informações de repasse ao órgão autuador, a UF origem da transação (UF jurisdição do veículo) enviará um EV01 para a BINIT que validará os dados.",
+     "pagina": 127,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR430-FLX-01"
+    },
+    {
+     "texto": "Havendo inconsistências, a BINIT retornará à UF origem da transação um RT01 com o código de retorno de execução correspondente.",
+     "pagina": 127,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR430-FLX-02"
+    },
+    {
+     "texto": "Se a transação for aceita, a BINIT procederá ao registro das informações e retornará um RT02 com código de retorno 000 – Transação efetuada.",
+     "pagina": 127,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR430-FLX-03"
+    },
+    {
+     "texto": "A BINIT informará os dados do repasse de arrecadação à UF do órgão autuador através de um EV01. A UF do órgão autuador deverá retornar um RT02, confirmando que recebeu a informação.",
+     "pagina": 127,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR430-FLX-04"
+    }
+   ]
+  },
+  {
+   "titulo": "Consistências",
+   "pagina": 127,
+   "itens": [
+    {
+     "texto": "1. A UF origem da transação deve ser a UF de jurisdição do veículo.",
+     "pagina": 127,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR430-CONS-01"
+    },
+    {
+     "texto": "2. Todos os dados serão consistidos quanto ao formato, à obrigatoriedade e a existência em tabela, quando tabelados.",
+     "pagina": 127,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR430-CONS-02"
+    },
+    {
+     "texto": "3. Não é permitido o registro de informação de repasse em duplicidade (com identificador do repasse repetido).",
+     "pagina": 127,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR430-CONS-03"
+    },
+    {
+     "texto": "4. Não é permitido o registro de repasse com data de repasse posterior a data atual.",
+     "pagina": 127,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR430-CONS-04"
+    },
+    {
+     "texto": "5. Não é permitido o registro de repasse com quantidade de infrações repassadas igual a zero.",
+     "pagina": 127,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR430-CONS-05"
+    }
+   ]
+  },
+  {
+   "titulo": "Observações",
+   "pagina": 127,
+   "itens": [
+    {
+     "texto": "• Essa transação tem por objetivo permitir que os dados do repasse da arrecadação sejam informados pela UF de jurisdição do veículo e conhecidos pelo órgão autuador.",
+     "pagina": 127,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR430-OBS-01"
+    },
+    {
+     "texto": "• O RENAINF não tem o papel de conciliador de contas, atuando exclusivamente como repositório de dados, motivo pelo qual são realizadas consistências mínimas sobre a informação registrada. Trata-se de informações de repasse já efetuado, não cabendo, portanto, ao RENAINF questionar / consistir as informações do repasse.",
+     "pagina": 127,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR430-OBS-02"
+    },
+    {
+     "texto": "• Caso sejam registradas infrações repassadas (transação 431), relacionadas a um repasse registrado na transação 430 que venha a ser cancelado por registro indevido, as infrações relacionadas ao repasse não serão canceladas automaticamente, devendo a UF de jurisdição do veículo que está comandando o cancelamento do registro de repasse (transação 430), proceder o mesmo cancelamento para as infrações relacionadas (transação 431), de forma a manter a consistência da informação.",
+     "pagina": 128,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR430-OBS-03"
+    }
+   ]
+  },
+  {
+   "titulo": "Lay-outs",
+   "pagina": 128,
+   "itens": [
+    {
+     "subtitulo": "Envio 430 (EV01)",
+     "pagina": 128
+    },
+    {
+     "texto": "Observações",
+     "pagina": 128,
+     "nivel_x": 31,
+     "marcador": false
+    },
+    {
+     "texto": "1. Preenchimento não é obrigatório quando o tipo-repasse for 5 (GRU).",
+     "pagina": 128,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR430-NLAY-01"
+    },
+    {
+     "subtitulo": "Retorno 430 (RT01)",
+     "pagina": 128
+    },
+    {
+     "subtitulo": "Retorno 430 (RT02)",
+     "pagina": 129
+    }
+   ]
+  },
+  {
+   "titulo": "Códigos de retorno de execução - 430",
+   "pagina": 129,
+   "itens": [
+    {
+     "tabela": {
+      "cabecalho": [
+       "Código",
+       "Mensagem",
+       "Obs"
+      ],
+      "linhas": [
+       [
+        "000",
+        "Transação ou atualização efetuada",
+        "1",
+        129
+       ],
+       [
+        "156",
+        "UF do órgão autuador inválida/não informada",
+        "",
+        129
+       ],
+       [
+        "161",
+        "UF de jurisdição do veículo igual a UF do órgão autuador",
+        "",
+        129
+       ],
+       [
+        "187",
+        "Tipo de lançamento inválido/não informado",
+        "",
+        129
+       ],
+       [
+        "229",
+        "UF de jurisdição do veículo inválida/não informada",
+        "",
+        129
+       ],
+       [
+        "271",
+        "Cancelamento de registro não existente no RENAINF",
+        "2",
+        129
+       ],
+       [
+        "288",
+        "UF origem da transação diferente da UF de jurisdição do veículo",
+        "",
+        129
+       ],
+       [
+        "289",
+        "Identificação do repasse não informada",
+        "",
+        129
+       ],
+       [
+        "290",
+        "Identificação do repasse já registrada por essa UF",
+        "2",
+        129
+       ],
+       [
+        "291",
+        "Data do repasse inválida/não informada",
+        "",
+        129
+       ],
+       [
+        "292",
+        "Tipo de repasse inválido/não informado",
+        "",
+        129
+       ],
+       [
+        "293",
+        "Código do banco origem do repasse inválido/não informado",
+        "",
+        129
+       ],
+       [
+        "294",
+        "Código da agência origem do repasse não informado",
+        "",
+        129
+       ],
+       [
+        "295",
+        "Código do banco destino do repasse inválido/não informado",
+        "",
+        129
+       ],
+       [
+        "296",
+        "Código da agência destino do repasse não informado",
+        "",
+        129
+       ],
+       [
+        "297",
+        "Número da conta-corrente destino do repasse não informado",
+        "",
+        129
+       ],
+       [
+        "298",
+        "Valor repassado inválido/não informado",
+        "",
+        129
+       ],
+       [
+        "299",
+        "Quantidade de infrações repassadas inválida/não informada",
+        "",
+        129
+       ],
+       [
+        "325",
+        "Informações de Conta inválidas para órgão autuador federal",
+        "",
+        129
+       ]
+      ],
+      "pagina": 129,
+      "subtitulo": null
+     }
+    },
+    {
+     "subtitulo": "Observações",
+     "pagina": 129
+    },
+    {
+     "texto": "1. Código de retorno esperado da UF do órgão autuador.",
+     "pagina": 129,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR430-NCOD-01"
+    },
+    {
+     "texto": "2. Se a UF do órgão autuador responder com este código de retorno da execução, a transação será finalizada e a data de aceite na BINIT será atualizada.",
+     "pagina": 129,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR430-NCOD-02"
+    }
+   ]
+  }
+ ],
+ "mensagens": [
+  {
+   "id": "TR430-EV01",
+   "titulo": "Envio 430 (EV01)",
+   "secao": "Lay-outs",
+   "pagina": 128,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 128
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 39,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-jurisdição-veículo",
+     "obs": null,
+     "grupo": null,
+     "pagina": 128
+    },
+    {
+     "pos_ini": 40,
+     "pos_fim": 49,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Identificação-repasse",
+     "obs": null,
+     "grupo": null,
+     "pagina": 128
+    },
+    {
+     "pos_ini": 50,
+     "pos_fim": 57,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-repasse",
+     "obs": null,
+     "grupo": null,
+     "pagina": 128
+    },
+    {
+     "pos_ini": 58,
+     "pos_fim": 58,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-repasse",
+     "obs": null,
+     "grupo": null,
+     "pagina": 128
+    },
+    {
+     "pos_ini": 59,
+     "pos_fim": 78,
+     "tamanho": 20,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-documento-repasse",
+     "obs": null,
+     "grupo": null,
+     "pagina": 128
+    },
+    {
+     "pos_ini": 79,
+     "pos_fim": 81,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-banco-origem-repasse",
+     "obs": null,
+     "grupo": null,
+     "pagina": 128
+    },
+    {
+     "pos_ini": 82,
+     "pos_fim": 86,
+     "tamanho": 5,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Código-agência-origem-repasse",
+     "obs": null,
+     "grupo": null,
+     "pagina": 128
+    },
+    {
+     "pos_ini": 87,
+     "pos_fim": 88,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-órgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 128
+    },
+    {
+     "pos_ini": 89,
+     "pos_fim": 91,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-banco-destino-repasse",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 128
+    },
+    {
+     "pos_ini": 92,
+     "pos_fim": 96,
+     "tamanho": 5,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Código-agência-destino-repasse",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 128
+    },
+    {
+     "pos_ini": 97,
+     "pos_fim": 109,
+     "tamanho": 13,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-conta-corrente-destinorepasse",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 128
+    },
+    {
+     "pos_ini": 110,
+     "pos_fim": 129,
+     "tamanho": 20,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-identificação-depósito",
+     "obs": null,
+     "grupo": null,
+     "pagina": 128
+    },
+    {
+     "pos_ini": 130,
+     "pos_fim": 138,
+     "tamanho": 9,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Valor-repassado",
+     "obs": null,
+     "grupo": null,
+     "pagina": 128
+    },
+    {
+     "pos_ini": 139,
+     "pos_fim": 147,
+     "tamanho": 9,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Valor-tarifa-repasse",
+     "obs": null,
+     "grupo": null,
+     "pagina": 128
+    },
+    {
+     "pos_ini": 148,
+     "pos_fim": 151,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Quantidade-infrações-repassadas",
+     "obs": null,
+     "grupo": null,
+     "pagina": 128
+    },
+    {
+     "pos_ini": 152,
+     "pos_fim": 271,
+     "tamanho": 120,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Observações-sobre-repasse",
+     "obs": null,
+     "grupo": null,
+     "pagina": 128
+    },
+    {
+     "pos_ini": 272,
+     "pos_fim": 272,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-lançamento",
+     "obs": null,
+     "grupo": null,
+     "pagina": 128
+    }
+   ]
+  },
+  {
+   "id": "TR430-RT01",
+   "titulo": "Retorno 430 (RT01)",
+   "secao": "Lay-outs",
+   "pagina": 128,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 128
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 128
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 42,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-jurisdição-veículo",
+     "obs": null,
+     "grupo": null,
+     "pagina": 128
+    },
+    {
+     "pos_ini": 43,
+     "pos_fim": 52,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Identificação-repasse",
+     "obs": null,
+     "grupo": null,
+     "pagina": 128
+    },
+    {
+     "pos_ini": 53,
+     "pos_fim": 60,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-repasse",
+     "obs": null,
+     "grupo": null,
+     "pagina": 128
+    },
+    {
+     "pos_ini": 61,
+     "pos_fim": 61,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-repasse",
+     "obs": null,
+     "grupo": null,
+     "pagina": 128
+    },
+    {
+     "pos_ini": 62,
+     "pos_fim": 81,
+     "tamanho": 20,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-documento-repasse",
+     "obs": null,
+     "grupo": null,
+     "pagina": 128
+    },
+    {
+     "pos_ini": 82,
+     "pos_fim": 84,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-banco-origem-repasse",
+     "obs": null,
+     "grupo": null,
+     "pagina": 128
+    },
+    {
+     "pos_ini": 85,
+     "pos_fim": 89,
+     "tamanho": 5,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Código-agência-origem-repasse",
+     "obs": null,
+     "grupo": null,
+     "pagina": 128
+    },
+    {
+     "pos_ini": 90,
+     "pos_fim": 91,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "UF-órgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 128
+    },
+    {
+     "pos_ini": 92,
+     "pos_fim": 94,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-banco-destino-repasse",
+     "obs": null,
+     "grupo": null,
+     "pagina": 128
+    },
+    {
+     "pos_ini": 95,
+     "pos_fim": 99,
+     "tamanho": 5,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Código-agência-destino-repasse",
+     "obs": null,
+     "grupo": null,
+     "pagina": 128
+    },
+    {
+     "pos_ini": 100,
+     "pos_fim": 112,
+     "tamanho": 13,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-conta-corrente-destino-repasse",
+     "obs": null,
+     "grupo": null,
+     "pagina": 128
+    },
+    {
+     "pos_ini": 113,
+     "pos_fim": 132,
+     "tamanho": 20,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-identificação-depósito",
+     "obs": null,
+     "grupo": null,
+     "pagina": 128
+    },
+    {
+     "pos_ini": 133,
+     "pos_fim": 141,
+     "tamanho": 9,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Valor-repassado",
+     "obs": null,
+     "grupo": null,
+     "pagina": 129
+    },
+    {
+     "pos_ini": 142,
+     "pos_fim": 150,
+     "tamanho": 9,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Valor-tarifa-repasse",
+     "obs": null,
+     "grupo": null,
+     "pagina": 129
+    },
+    {
+     "pos_ini": 151,
+     "pos_fim": 154,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Quantidade-infrações-repassadas",
+     "obs": null,
+     "grupo": null,
+     "pagina": 129
+    },
+    {
+     "pos_ini": 155,
+     "pos_fim": 274,
+     "tamanho": 120,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Observações-sobre-repasse",
+     "obs": null,
+     "grupo": null,
+     "pagina": 129
+    },
+    {
+     "pos_ini": 275,
+     "pos_fim": 275,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-lançamento",
+     "obs": null,
+     "grupo": null,
+     "pagina": 129
+    }
+   ]
+  },
+  {
+   "id": "TR430-RT02",
+   "titulo": "Retorno 430 (RT02)",
+   "secao": "Lay-outs",
+   "pagina": 129,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 129
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 129
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 42,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-jurisdição-veículo",
+     "obs": null,
+     "grupo": null,
+     "pagina": 129
+    },
+    {
+     "pos_ini": 43,
+     "pos_fim": 52,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Identificação-repasse",
+     "obs": null,
+     "grupo": null,
+     "pagina": 129
+    }
+   ]
+  }
+ ],
+ "codigos_retorno": [
+  {
+   "codigo": "000",
+   "mensagem": "Transação ou atualização efetuada",
+   "obs": "1",
+   "pagina": 129
+  },
+  {
+   "codigo": "156",
+   "mensagem": "UF do órgão autuador inválida/não informada",
+   "obs": null,
+   "pagina": 129
+  },
+  {
+   "codigo": "161",
+   "mensagem": "UF de jurisdição do veículo igual a UF do órgão autuador",
+   "obs": null,
+   "pagina": 129
+  },
+  {
+   "codigo": "187",
+   "mensagem": "Tipo de lançamento inválido/não informado",
+   "obs": null,
+   "pagina": 129
+  },
+  {
+   "codigo": "229",
+   "mensagem": "UF de jurisdição do veículo inválida/não informada",
+   "obs": null,
+   "pagina": 129
+  },
+  {
+   "codigo": "271",
+   "mensagem": "Cancelamento de registro não existente no RENAINF",
+   "obs": "2",
+   "pagina": 129
+  },
+  {
+   "codigo": "288",
+   "mensagem": "UF origem da transação diferente da UF de jurisdição do veículo",
+   "obs": null,
+   "pagina": 129
+  },
+  {
+   "codigo": "289",
+   "mensagem": "Identificação do repasse não informada",
+   "obs": null,
+   "pagina": 129
+  },
+  {
+   "codigo": "290",
+   "mensagem": "Identificação do repasse já registrada por essa UF",
+   "obs": "2",
+   "pagina": 129
+  },
+  {
+   "codigo": "291",
+   "mensagem": "Data do repasse inválida/não informada",
+   "obs": null,
+   "pagina": 129
+  },
+  {
+   "codigo": "292",
+   "mensagem": "Tipo de repasse inválido/não informado",
+   "obs": null,
+   "pagina": 129
+  },
+  {
+   "codigo": "293",
+   "mensagem": "Código do banco origem do repasse inválido/não informado",
+   "obs": null,
+   "pagina": 129
+  },
+  {
+   "codigo": "294",
+   "mensagem": "Código da agência origem do repasse não informado",
+   "obs": null,
+   "pagina": 129
+  },
+  {
+   "codigo": "295",
+   "mensagem": "Código do banco destino do repasse inválido/não informado",
+   "obs": null,
+   "pagina": 129
+  },
+  {
+   "codigo": "296",
+   "mensagem": "Código da agência destino do repasse não informado",
+   "obs": null,
+   "pagina": 129
+  },
+  {
+   "codigo": "297",
+   "mensagem": "Número da conta-corrente destino do repasse não informado",
+   "obs": null,
+   "pagina": 129
+  },
+  {
+   "codigo": "298",
+   "mensagem": "Valor repassado inválido/não informado",
+   "obs": null,
+   "pagina": 129
+  },
+  {
+   "codigo": "299",
+   "mensagem": "Quantidade de infrações repassadas inválida/não informada",
+   "obs": null,
+   "pagina": 129
+  },
+  {
+   "codigo": "325",
+   "mensagem": "Informações de Conta inválidas para órgão autuador federal",
+   "obs": null,
+   "pagina": 129
+  }
+ ]
+}

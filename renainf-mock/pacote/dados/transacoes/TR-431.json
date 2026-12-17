@@ -1,0 +1,921 @@
+{
+ "tipo": "TR",
+ "codigo": "431",
+ "titulo": "Transação 431 – Registra Infrações Repassadas ao Órgão Autuador",
+ "pagina_inicial": 130,
+ "secoes": [
+  {
+   "titulo": "Objetivo",
+   "pagina": 130,
+   "itens": [
+    {
+     "texto": "Registrar as infrações correspondentes ao valor repassado para o órgão autuador pela UF de jurisdição do veículo que efetuou a cobrança da multa.",
+     "pagina": 130,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR431-OBJ-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Fluxo de dados",
+   "pagina": 130,
+   "itens": [
+    {
+     "texto": "Ao solicitar o registro de infrações repassadas ao órgão autuador, a UF origem da transação (UF jurisdição do veículo) enviará um EV01 para a BINIT que validará os dados.",
+     "pagina": 130,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR431-FLX-01"
+    },
+    {
+     "texto": "Havendo inconsistências, a BINIT retornará à UF origem da transação um RT01 com o código de retorno de execução correspondente.",
+     "pagina": 130,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR431-FLX-02"
+    },
+    {
+     "texto": "Se a transação for aceita, a BINIT procederá ao registro das informações e retornará um RT02 com código de retorno 000 – Transação efetuada.",
+     "pagina": 130,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR431-FLX-03"
+    },
+    {
+     "texto": "A BINIT informará os dados das infrações repassadas à UF do órgão autuador através de um EV01. A UF do órgão autuador deverá retornar um RT02, confirmando que recebeu a informação.",
+     "pagina": 130,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR431-FLX-04"
+    }
+   ]
+  },
+  {
+   "titulo": "Consistências",
+   "pagina": 130,
+   "itens": [
+    {
+     "texto": "1. A UF origem da transação deve ser a UF de jurisdição do veículo.",
+     "pagina": 130,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR431-CONS-01"
+    },
+    {
+     "texto": "2. Todos os dados serão consistidos quanto ao formato, à obrigatoriedade e a existência em tabela, quando tabelados.",
+     "pagina": 130,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR431-CONS-02"
+    },
+    {
+     "texto": "3. Não é permitido o registro de infração repassada em um repasse não registrado pela UF de jurisdição do veículo, ou seja, a UF de jurisdição deve registrar previamente o repasse (transação 430), antes de informar as infrações repassadas (transação 431).",
+     "pagina": 130,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR431-CONS-03"
+    },
+    {
+     "texto": "4. Não é permitido o registro de infração repassada que não esteja cadastrada no RENAINF (código RENAINF não registrado na BINIT).",
+     "pagina": 130,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR431-CONS-04"
+    },
+    {
+     "texto": "5. Não é permitido o registro de infração repassada que não conste como paga no RENAINF.",
+     "pagina": 130,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR431-CONS-05"
+    },
+    {
+     "texto": "6. Não é permitido o registro de repasse de infração em duplicidade.",
+     "pagina": 130,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR431-CONS-06"
+    },
+    {
+     "texto": "7. Não é permitido o registro de repasse de infração que já tenha sido registrada em outro repasse. Para essa situação será exigida a condicionalidade 2 para aceite do registro.",
+     "pagina": 130,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR431-CONS-07"
+    },
+    {
+     "texto": "8. Devem ser informados os valores do FUNSET, do DETRAN, do DENATRAN e o valor de repasse ao órgão autuador.",
+     "pagina": 130,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR431-CONS-08"
+    }
+   ]
+  },
+  {
+   "titulo": "Observações",
+   "pagina": 131,
+   "itens": [
+    {
+     "texto": "• Essa transação tem por objetivo permitir que os dados do repasse da arrecadação sejam informados pela UF de jurisdição do veículo e conhecidos pelo órgão autuador.",
+     "pagina": 131,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR431-OBS-01"
+    },
+    {
+     "texto": "• O RENAINF não tem o papel de conciliador de contas, atuando exclusivamente como repositório de dados, motivo pelo qual são realizadas consistências mínimas sobre a informação registrada. Trata-se de informações de repasse já efetuado, não cabendo, portanto, ao RENAINF questionar / consistir as informações do repasse.",
+     "pagina": 131,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR431-OBS-02"
+    },
+    {
+     "texto": "• Caso sejam registradas infrações repassadas (transação 431), relacionadas a um repasse registrado na transação 430 que venha a ser cancelado por registro indevido, as infrações relacionadas ao repasse não serão canceladas automaticamente, devendo a UF de jurisdição do veículo que está comandando o cancelamento do registro de repasse (transação 430), proceder o mesmo cancelamento para as infrações relacionadas (transação 431), de forma a manter a consistência da informação.",
+     "pagina": 131,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR431-OBS-03"
+    }
+   ]
+  },
+  {
+   "titulo": "Lay-outs",
+   "pagina": 131,
+   "itens": [
+    {
+     "subtitulo": "Envio 431 (EV01)",
+     "pagina": 131
+    },
+    {
+     "texto": "Observações: 1. Preenchimento não é obrigatório para órgão autuador federal (DPRF e DNIT).",
+     "pagina": 131,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR431-NLAY-01"
+    },
+    {
+     "subtitulo": "Retorno 431 (RT01)",
+     "pagina": 131
+    },
+    {
+     "subtitulo": "Retorno 431 (RT02)",
+     "pagina": 132
+    }
+   ]
+  },
+  {
+   "titulo": "Códigos de retorno de execução - 431",
+   "pagina": 132,
+   "itens": [
+    {
+     "tabela": {
+      "cabecalho": [
+       "Código",
+       "Mensagem",
+       "Obs"
+      ],
+      "linhas": [
+       [
+        "000",
+        "Transação ou atualização efetuada",
+        "1",
+        132
+       ],
+       [
+        "151",
+        "Órgão autuador inválido/não informado",
+        "",
+        132
+       ],
+       [
+        "152",
+        "Órgão autuador não cadastrado",
+        "",
+        132
+       ],
+       [
+        "187",
+        "Tipo de lançamento inválido/não informado",
+        "",
+        132
+       ],
+       [
+        "208",
+        "Indicador da tabela de contas do órgão autuador inválido/não informado",
+        "",
+        132
+       ],
+       [
+        "229",
+        "UF de jurisdição do veículo inválida/não informada",
+        "",
+        132
+       ],
+       [
+        "255",
+        "Código RENAINF inválido/não informado",
+        "",
+        132
+       ],
+       [
+        "271",
+        "Cancelamento registro não existente no RENAINF",
+        "",
+        132
+       ],
+       [
+        "288",
+        "UF origem da transação diferente da UF de jurisdição do veículo",
+        "",
+        132
+       ],
+       [
+        "289",
+        "Identificação do repasse não informada",
+        "",
+        132
+       ],
+       [
+        "291",
+        "Data do repasse inválida/não informada",
+        "",
+        132
+       ],
+       [
+        "298",
+        "Valor repassado inválido/não informado",
+        "",
+        132
+       ],
+       [
+        "300",
+        "Identificação de repasse não registrada",
+        "",
+        132
+       ],
+       [
+        "301",
+        "Infração não registrada como paga",
+        "",
+        132
+       ],
+       [
+        "302",
+        "Registro de infração repassada em duplicidade",
+        "3",
+        132
+       ],
+       [
+        "303",
+        "Infração já registrada em outro repasse",
+        "2",
+        132
+       ],
+       [
+        "304",
+        "Valor recolhido para o FUNSET inválido/não informado",
+        "",
+        132
+       ],
+       [
+        "305",
+        "Valor recolhido para o DETRAN inválido/não informado",
+        "",
+        132
+       ],
+       [
+        "306",
+        "Valor recolhido para o DENATRAN inválido/não informado",
+        "",
+        132
+       ],
+       [
+        "307",
+        "Data de repasse da infração diferente da data do repasse total",
+        "",
+        132
+       ],
+       [
+        "325",
+        "Informações de Conta inválidas para órgão autuador federal",
+        "",
+        132
+       ],
+       [
+        "357",
+        "Data Pagamento da infração fora do limite para uso desta transação",
+        "",
+        132
+       ]
+      ],
+      "pagina": 132,
+      "subtitulo": null
+     }
+    },
+    {
+     "subtitulo": "Observações",
+     "pagina": 132
+    },
+    {
+     "texto": "1. Código de retorno esperado da UF do órgão autuador.",
+     "pagina": 132,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR431-NCOD-01"
+    },
+    {
+     "texto": "2. Não será criticado nas transações com condicionalidade ‘2’.",
+     "pagina": 132,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR431-NCOD-02"
+    },
+    {
+     "texto": "3. Se a UF do órgão autuador responder com este código de retorno da execução, a transação será finalizada e a data de aceite na BINIT será atualizada.",
+     "pagina": 132,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR431-NCOD-03"
+    }
+   ]
+  }
+ ],
+ "mensagens": [
+  {
+   "id": "TR431-EV01",
+   "titulo": "Envio 431 (EV01)",
+   "secao": "Lay-outs",
+   "pagina": 131,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 131
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 39,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-jurisdição-veículo",
+     "obs": null,
+     "grupo": null,
+     "pagina": 131
+    },
+    {
+     "pos_ini": 40,
+     "pos_fim": 49,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Identificação-repasse",
+     "obs": null,
+     "grupo": null,
+     "pagina": 131
+    },
+    {
+     "pos_ini": 50,
+     "pos_fim": 57,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-repasse",
+     "obs": null,
+     "grupo": null,
+     "pagina": 131
+    },
+    {
+     "pos_ini": 58,
+     "pos_fim": 63,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-órgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 131
+    },
+    {
+     "pos_ini": 64,
+     "pos_fim": 65,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-tabela-contas",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 131
+    },
+    {
+     "pos_ini": 66,
+     "pos_fim": 76,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-RENAINF",
+     "obs": null,
+     "grupo": null,
+     "pagina": 131
+    },
+    {
+     "pos_ini": 77,
+     "pos_fim": 85,
+     "tamanho": 9,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Valor-FUNSET",
+     "obs": null,
+     "grupo": null,
+     "pagina": 131
+    },
+    {
+     "pos_ini": 86,
+     "pos_fim": 94,
+     "tamanho": 9,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Valor-DETRAN",
+     "obs": null,
+     "grupo": null,
+     "pagina": 131
+    },
+    {
+     "pos_ini": 95,
+     "pos_fim": 103,
+     "tamanho": 9,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Valor-DENATRAN",
+     "obs": null,
+     "grupo": null,
+     "pagina": 131
+    },
+    {
+     "pos_ini": 104,
+     "pos_fim": 112,
+     "tamanho": 9,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Valor-repassado",
+     "obs": null,
+     "grupo": null,
+     "pagina": 131
+    },
+    {
+     "pos_ini": 113,
+     "pos_fim": 232,
+     "tamanho": 120,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Observações-sobre-repasse",
+     "obs": null,
+     "grupo": null,
+     "pagina": 131
+    },
+    {
+     "pos_ini": 233,
+     "pos_fim": 233,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-lançamento",
+     "obs": null,
+     "grupo": null,
+     "pagina": 131
+    }
+   ]
+  },
+  {
+   "id": "TR431-RT01",
+   "titulo": "Retorno 431 (RT01)",
+   "secao": "Lay-outs",
+   "pagina": 131,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 131
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 131
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 42,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-jurisdição-veículo",
+     "obs": null,
+     "grupo": null,
+     "pagina": 131
+    },
+    {
+     "pos_ini": 43,
+     "pos_fim": 52,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Identificação-repasse",
+     "obs": null,
+     "grupo": null,
+     "pagina": 131
+    },
+    {
+     "pos_ini": 53,
+     "pos_fim": 60,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-repasse",
+     "obs": null,
+     "grupo": null,
+     "pagina": 131
+    },
+    {
+     "pos_ini": 61,
+     "pos_fim": 66,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-órgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 131
+    },
+    {
+     "pos_ini": 67,
+     "pos_fim": 68,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-tabela-contas",
+     "obs": null,
+     "grupo": null,
+     "pagina": 131
+    },
+    {
+     "pos_ini": 69,
+     "pos_fim": 79,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-RENAINF",
+     "obs": null,
+     "grupo": null,
+     "pagina": 131
+    },
+    {
+     "pos_ini": 80,
+     "pos_fim": 88,
+     "tamanho": 9,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Valor-FUNSET",
+     "obs": null,
+     "grupo": null,
+     "pagina": 131
+    },
+    {
+     "pos_ini": 89,
+     "pos_fim": 97,
+     "tamanho": 9,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Valor-DETRAN",
+     "obs": null,
+     "grupo": null,
+     "pagina": 131
+    },
+    {
+     "pos_ini": 98,
+     "pos_fim": 106,
+     "tamanho": 9,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Valor-DENATRAN",
+     "obs": null,
+     "grupo": null,
+     "pagina": 131
+    },
+    {
+     "pos_ini": 107,
+     "pos_fim": 115,
+     "tamanho": 9,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Valor-repassado",
+     "obs": null,
+     "grupo": null,
+     "pagina": 131
+    },
+    {
+     "pos_ini": 116,
+     "pos_fim": 235,
+     "tamanho": 120,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Observações-sobre-repasse",
+     "obs": null,
+     "grupo": null,
+     "pagina": 132
+    },
+    {
+     "pos_ini": 236,
+     "pos_fim": 236,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-lançamento",
+     "obs": null,
+     "grupo": null,
+     "pagina": 132
+    }
+   ]
+  },
+  {
+   "id": "TR431-RT02",
+   "titulo": "Retorno 431 (RT02)",
+   "secao": "Lay-outs",
+   "pagina": 132,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 132
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 132
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 42,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-jurisdição-veículo",
+     "obs": null,
+     "grupo": null,
+     "pagina": 132
+    },
+    {
+     "pos_ini": 43,
+     "pos_fim": 52,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Identificação-repasse",
+     "obs": null,
+     "grupo": null,
+     "pagina": 132
+    },
+    {
+     "pos_ini": 53,
+     "pos_fim": 63,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-RENAINF",
+     "obs": null,
+     "grupo": null,
+     "pagina": 132
+    }
+   ]
+  }
+ ],
+ "codigos_retorno": [
+  {
+   "codigo": "000",
+   "mensagem": "Transação ou atualização efetuada",
+   "obs": "1",
+   "pagina": 132
+  },
+  {
+   "codigo": "151",
+   "mensagem": "Órgão autuador inválido/não informado",
+   "obs": null,
+   "pagina": 132
+  },
+  {
+   "codigo": "152",
+   "mensagem": "Órgão autuador não cadastrado",
+   "obs": null,
+   "pagina": 132
+  },
+  {
+   "codigo": "187",
+   "mensagem": "Tipo de lançamento inválido/não informado",
+   "obs": null,
+   "pagina": 132
+  },
+  {
+   "codigo": "208",
+   "mensagem": "Indicador da tabela de contas do órgão autuador inválido/não informado",
+   "obs": null,
+   "pagina": 132
+  },
+  {
+   "codigo": "229",
+   "mensagem": "UF de jurisdição do veículo inválida/não informada",
+   "obs": null,
+   "pagina": 132
+  },
+  {
+   "codigo": "255",
+   "mensagem": "Código RENAINF inválido/não informado",
+   "obs": null,
+   "pagina": 132
+  },
+  {
+   "codigo": "271",
+   "mensagem": "Cancelamento registro não existente no RENAINF",
+   "obs": null,
+   "pagina": 132
+  },
+  {
+   "codigo": "288",
+   "mensagem": "UF origem da transação diferente da UF de jurisdição do veículo",
+   "obs": null,
+   "pagina": 132
+  },
+  {
+   "codigo": "289",
+   "mensagem": "Identificação do repasse não informada",
+   "obs": null,
+   "pagina": 132
+  },
+  {
+   "codigo": "291",
+   "mensagem": "Data do repasse inválida/não informada",
+   "obs": null,
+   "pagina": 132
+  },
+  {
+   "codigo": "298",
+   "mensagem": "Valor repassado inválido/não informado",
+   "obs": null,
+   "pagina": 132
+  },
+  {
+   "codigo": "300",
+   "mensagem": "Identificação de repasse não registrada",
+   "obs": null,
+   "pagina": 132
+  },
+  {
+   "codigo": "301",
+   "mensagem": "Infração não registrada como paga",
+   "obs": null,
+   "pagina": 132
+  },
+  {
+   "codigo": "302",
+   "mensagem": "Registro de infração repassada em duplicidade",
+   "obs": "3",
+   "pagina": 132
+  },
+  {
+   "codigo": "303",
+   "mensagem": "Infração já registrada em outro repasse",
+   "obs": "2",
+   "pagina": 132
+  },
+  {
+   "codigo": "304",
+   "mensagem": "Valor recolhido para o FUNSET inválido/não informado",
+   "obs": null,
+   "pagina": 132
+  },
+  {
+   "codigo": "305",
+   "mensagem": "Valor recolhido para o DETRAN inválido/não informado",
+   "obs": null,
+   "pagina": 132
+  },
+  {
+   "codigo": "306",
+   "mensagem": "Valor recolhido para o DENATRAN inválido/não informado",
+   "obs": null,
+   "pagina": 132
+  },
+  {
+   "codigo": "307",
+   "mensagem": "Data de repasse da infração diferente da data do repasse total",
+   "obs": null,
+   "pagina": 132
+  },
+  {
+   "codigo": "325",
+   "mensagem": "Informações de Conta inválidas para órgão autuador federal",
+   "obs": null,
+   "pagina": 132
+  },
+  {
+   "codigo": "357",
+   "mensagem": "Data Pagamento da infração fora do limite para uso desta transação",
+   "obs": null,
+   "pagina": 132
+  }
+ ]
+}

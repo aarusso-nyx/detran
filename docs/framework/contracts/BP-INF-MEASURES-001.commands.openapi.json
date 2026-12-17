@@ -227,7 +227,7 @@
             }
           },
           "409": {
-            "description": "Medida fora de RETIDO.",
+            "description": "Medida fora de RETIDO, ou Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -237,7 +237,10 @@
                   "properties": {
                     "code": {
                       "type": "string",
-                      "enum": ["TEAT.MEASURE_STATE_INVALID"]
+                      "enum": [
+                        "TEAT.MEASURE_STATE_INVALID",
+                        "TEAT.IDEMPOTENCY_REPLAY"
+                      ]
                     },
                     "status": {
                       "type": "integer",
@@ -262,8 +265,7 @@
             }
           },
           "422": {
-            "description": "measure_type_id fora do catálogo ativo, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
+            "description": "measure_type_id fora do catálogo ativo.",
             "content": {
               "application/json": {
                 "schema": {
@@ -562,7 +564,7 @@
             }
           },
           "409": {
-            "description": "Medida fora de RETIDO.",
+            "description": "Medida fora de RETIDO, ou Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -572,7 +574,10 @@
                   "properties": {
                     "code": {
                       "type": "string",
-                      "enum": ["TEAT.MEASURE_STATE_INVALID"]
+                      "enum": [
+                        "TEAT.MEASURE_STATE_INVALID",
+                        "TEAT.IDEMPOTENCY_REPLAY"
+                      ]
                     },
                     "status": {
                       "type": "integer",
@@ -597,8 +602,7 @@
             }
           },
           "422": {
-            "description": "Prazo de regularização acima de 30 dias, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
+            "description": "Prazo de regularização acima de 30 dias.",
             "content": {
               "application/json": {
                 "schema": {
@@ -892,7 +896,7 @@
             }
           },
           "409": {
-            "description": "Medida fora de RETIDO/LIBERADO_COM_PRAZO/CONVERTIDO_REMOCAO.",
+            "description": "Medida fora de RETIDO/LIBERADO_COM_PRAZO/CONVERTIDO_REMOCAO, ou Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -902,7 +906,10 @@
                   "properties": {
                     "code": {
                       "type": "string",
-                      "enum": ["TEAT.MEASURE_STATE_INVALID"]
+                      "enum": [
+                        "TEAT.MEASURE_STATE_INVALID",
+                        "TEAT.IDEMPOTENCY_REPLAY"
+                      ]
                     },
                     "status": {
                       "type": "integer",
@@ -927,8 +934,7 @@
             }
           },
           "422": {
-            "description": "Prazo acima de 15 dias, guarda monitorada desligada, ou prestador/pátio inativo, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
+            "description": "Prazo acima de 15 dias, guarda monitorada desligada, ou prestador/pátio inativo.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1228,7 +1234,7 @@
             }
           },
           "409": {
-            "description": "Medida fora de REMOVIDO/EM_DEPOSITO/GUARDA_MONITORADA/VIOLACAO_MONITORAMENTO/NOTIFICADO.",
+            "description": "Medida fora de REMOVIDO/EM_DEPOSITO/GUARDA_MONITORADA/VIOLACAO_MONITORAMENTO/NOTIFICADO, ou Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1238,7 +1244,10 @@
                   "properties": {
                     "code": {
                       "type": "string",
-                      "enum": ["TEAT.MEASURE_STATE_INVALID"]
+                      "enum": [
+                        "TEAT.MEASURE_STATE_INVALID",
+                        "TEAT.IDEMPOTENCY_REPLAY"
+                      ]
                     },
                     "status": {
                       "type": "integer",
@@ -1263,8 +1272,7 @@
             }
           },
           "422": {
-            "description": "inventory_json sem os quatro elementos do §1º do art. 14, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
+            "description": "inventory_json sem os quatro elementos do §1º do art. 14.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1576,7 +1584,7 @@
             }
           },
           "409": {
-            "description": "term_number repetido no tenant, ou medida fora do pré-estado do comando.",
+            "description": "term_number repetido no tenant, ou medida fora do pré-estado do comando, ou Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1614,8 +1622,7 @@
             }
           },
           "422": {
-            "description": "Prazo de retirada ausente (term_type=removal), ou field_details_json incompleto, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
+            "description": "Prazo de retirada ausente (term_type=removal), ou field_details_json incompleto.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1921,7 +1928,7 @@
             }
           },
           "409": {
-            "description": "Retenção já liberada, ou medida fora de RETIDO/LIBERADO_COM_PRAZO.",
+            "description": "Retenção já liberada, ou medida fora de RETIDO/LIBERADO_COM_PRAZO, ou Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1931,46 +1938,14 @@
                   "properties": {
                     "code": {
                       "type": "string",
-                      "enum": ["TEAT.MEASURE_STATE_INVALID"]
+                      "enum": [
+                        "TEAT.MEASURE_STATE_INVALID",
+                        "TEAT.IDEMPOTENCY_REPLAY"
+                      ]
                     },
                     "status": {
                       "type": "integer",
                       "const": 409
-                    },
-                    "message": {
-                      "type": "string"
-                    },
-                    "messageKey": {
-                      "type": "string"
-                    },
-                    "requestId": {
-                      "type": "string"
-                    },
-                    "context": {
-                      "type": "object",
-                      "additionalProperties": true
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": ["code", "status", "message"],
-                  "additionalProperties": false,
-                  "properties": {
-                    "code": {
-                      "type": "string"
-                    },
-                    "status": {
-                      "type": "integer",
-                      "const": 422
                     },
                     "message": {
                       "type": "string"
@@ -2242,7 +2217,7 @@
             }
           },
           "409": {
-            "description": "Medida fora de LIBERADO_COM_PRAZO.",
+            "description": "Medida fora de LIBERADO_COM_PRAZO, ou Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2252,46 +2227,14 @@
                   "properties": {
                     "code": {
                       "type": "string",
-                      "enum": ["TEAT.MEASURE_STATE_INVALID"]
+                      "enum": [
+                        "TEAT.MEASURE_STATE_INVALID",
+                        "TEAT.IDEMPOTENCY_REPLAY"
+                      ]
                     },
                     "status": {
                       "type": "integer",
                       "const": 409
-                    },
-                    "message": {
-                      "type": "string"
-                    },
-                    "messageKey": {
-                      "type": "string"
-                    },
-                    "requestId": {
-                      "type": "string"
-                    },
-                    "context": {
-                      "type": "object",
-                      "additionalProperties": true
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": ["code", "status", "message"],
-                  "additionalProperties": false,
-                  "properties": {
-                    "code": {
-                      "type": "string"
-                    },
-                    "status": {
-                      "type": "integer",
-                      "const": 422
                     },
                     "message": {
                       "type": "string"
@@ -2529,7 +2472,7 @@
             }
           },
           "409": {
-            "description": "[WF-TEAT-004] não tem estado de cancelamento: o comando responde sempre 409 (source_pending, OD-T37).",
+            "description": "[WF-TEAT-004] não tem estado de cancelamento: o comando responde sempre 409 (source_pending, OD-T37), ou Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2539,46 +2482,14 @@
                   "properties": {
                     "code": {
                       "type": "string",
-                      "enum": ["TEAT.MEASURE_STATE_INVALID"]
+                      "enum": [
+                        "TEAT.MEASURE_STATE_INVALID",
+                        "TEAT.IDEMPOTENCY_REPLAY"
+                      ]
                     },
                     "status": {
                       "type": "integer",
                       "const": 409
-                    },
-                    "message": {
-                      "type": "string"
-                    },
-                    "messageKey": {
-                      "type": "string"
-                    },
-                    "requestId": {
-                      "type": "string"
-                    },
-                    "context": {
-                      "type": "object",
-                      "additionalProperties": true
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": ["code", "status", "message"],
-                  "additionalProperties": false,
-                  "properties": {
-                    "code": {
-                      "type": "string"
-                    },
-                    "status": {
-                      "type": "integer",
-                      "const": 422
                     },
                     "message": {
                       "type": "string"

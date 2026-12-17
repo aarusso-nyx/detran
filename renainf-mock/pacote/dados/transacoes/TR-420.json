@@ -1,0 +1,680 @@
+{
+ "tipo": "TR",
+ "codigo": "420",
+ "titulo": "Transação 420 – Cancela Registro de Infração",
+ "pagina_inicial": 106,
+ "secoes": [
+  {
+   "titulo": "Objetivo",
+   "pagina": 106,
+   "itens": [
+    {
+     "texto": "Cancelar o registro de uma infração de trânsito.",
+     "pagina": 106,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR420-OBJ-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Fluxo de dados",
+   "pagina": 106,
+   "itens": [
+    {
+     "texto": "Ao solicitar o cancelamento do registro de uma infração de trânsito, a UF origem da transação (UF do órgão autuador) enviará um EV01 para a BINIT que validará os dados.",
+     "pagina": 106,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR420-FLX-01"
+    },
+    {
+     "texto": "Havendo inconsistências, a BINIT retornará à UF origem da transação um RT01 com o código de retorno de execução correspondente.",
+     "pagina": 106,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR420-FLX-02"
+    },
+    {
+     "texto": "Se a transação for aceita, a BINIT procederá ao cancelamento do registro da infração e retornará um RT02 com código de retorno 000 – Transação efetuada.",
+     "pagina": 106,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR420-FLX-03"
+    },
+    {
+     "texto": "A BINIT informará os dados do cancelamento à UF de jurisdição do veículo, quando integrada, através de um EV02. A UF de jurisdição do veículo deverá retornar um RT03, confirmando que recebeu a informação.",
+     "pagina": 106,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR420-FLX-04"
+    },
+    {
+     "texto": "Não será gerado o EV02 quando a infração for estadual, ou seja, UF do Órgão Autuador for igual a UF de Jurisdição, exceto quando o órgão autuador integrar-se diretamente ao Renainf mediante autorização do órgão máximo executivo de trânsito.",
+     "pagina": 106,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR420-FLX-05"
+    }
+   ]
+  },
+  {
+   "titulo": "Consistências",
+   "pagina": 106,
+   "itens": [
+    {
+     "texto": "• A UF de origem da transação deve ser a UF do órgão autuador.",
+     "pagina": 106,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR420-CONS-01"
+    },
+    {
+     "texto": "• Todos os dados serão consistidos quanto ao formato, à obrigatoriedade e a existência em tabela, quando tabelados.",
+     "pagina": 106,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR420-CONS-02"
+    },
+    {
+     "texto": "• Não é permitido o cancelamento de registro de uma infração com notificação de penalidade registrada, defesa da autuação registrada (em trânsito, em julgamento, deferida ou indeferida), solicitação de advertência por escrito registrada (em trânsito, em julgamento, deferida ou indeferida), pagamento registrado ou desvinculada.",
+     "pagina": 106,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR420-CONS-03"
+    }
+   ]
+  },
+  {
+   "titulo": "Observações",
+   "pagina": 106,
+   "itens": [
+    {
+     "texto": "• Os dados da infração cancelada são migrados para o arquivo de infrações canceladas do RENAINF.",
+     "pagina": 106,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR420-OBS-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Lay-outs",
+   "pagina": 107,
+   "itens": [
+    {
+     "subtitulo": "Envio 420 (EV01/EV02)",
+     "pagina": 107
+    },
+    {
+     "texto": "Observação:",
+     "pagina": 107,
+     "nivel_x": 31,
+     "marcador": false
+    },
+    {
+     "texto": "1. Obrigatório quando o Motivo-cancelamento for 6 - Duplicidade de Infração, deverá ser informado o Número RENAINF que permanecerá no sistema RENAINF.",
+     "pagina": 107,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR420-NLAY-01"
+    },
+    {
+     "subtitulo": "Retorno 420 (RT01)",
+     "pagina": 107
+    },
+    {
+     "subtitulo": "Retorno 420 (RT02/RT03)",
+     "pagina": 107
+    }
+   ]
+  },
+  {
+   "titulo": "Códigos de retorno de execução - 420",
+   "pagina": 108,
+   "itens": [
+    {
+     "tabela": {
+      "cabecalho": [
+       "Código",
+       "Mensagem",
+       "Obs"
+      ],
+      "linhas": [
+       [
+        "000",
+        "Transação ou atualização efetuada",
+        "1",
+        108
+       ],
+       [
+        "151",
+        "Órgão autuador inválido/não informado",
+        "",
+        108
+       ],
+       [
+        "152",
+        "Órgão autuador não cadastrado",
+        "",
+        108
+       ],
+       [
+        "153",
+        "Número do auto de infração não informado",
+        "",
+        108
+       ],
+       [
+        "154",
+        "Código de infração inválido/não informado",
+        "",
+        108
+       ],
+       [
+        "155",
+        "Código de infração não cadastrado",
+        "",
+        108
+       ],
+       [
+        "156",
+        "UF do órgão autuador inválida/não informada",
+        "",
+        108
+       ],
+       [
+        "157",
+        "UF origem da transação diferente da UF do órgão autuador",
+        "",
+        108
+       ],
+       [
+        "180",
+        "Infração não cadastrada",
+        "",
+        108
+       ],
+       [
+        "252",
+        "Motivo do cancelamento inválido/não informado",
+        "",
+        108
+       ],
+       [
+        "253",
+        "Data do cancelamento inválida/não informada",
+        "",
+        108
+       ],
+       [
+        "254",
+        "Cancelamento negado. Infração já notificada a penalidade.",
+        "",
+        108
+       ],
+       [
+        "255",
+        "Código RENAINF inválido/não informado",
+        "",
+        108
+       ],
+       [
+        "268",
+        "Cancelamento negado. Infração com defesa da autuação registrada.",
+        "",
+        108
+       ],
+       [
+        "341",
+        "UF de jurisdição do veículo diferente da UF do órgão autuador",
+        "",
+        108
+       ],
+       [
+        "379",
+        "Cancelamento negado. Infração com solicitação de penalidade de advertência por escrito registrada.",
+        "",
+        108
+       ],
+       [
+        "380",
+        "Cancelamento negado. Infração com pagamento registrado.",
+        "",
+        108
+       ],
+       [
+        "381",
+        "Cancelamento negado. Infração com desvinculação de multa.",
+        "",
+        108
+       ],
+       [
+        "398",
+        "Não existe duplicidade para a infração informada.",
+        "",
+        108
+       ],
+       [
+        "439",
+        "Cancelamento negado. Infração com notificação de penalidade cancelada",
+        "",
+        108
+       ]
+      ],
+      "pagina": 108,
+      "subtitulo": null
+     }
+    },
+    {
+     "texto": "Observações:",
+     "pagina": 108,
+     "nivel_x": 31,
+     "marcador": false
+    },
+    {
+     "texto": "1. Código de retorno esperado da UF de jurisdição do veículo autuado.",
+     "pagina": 108,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR420-NCOD-01"
+    }
+   ]
+  }
+ ],
+ "mensagens": [
+  {
+   "id": "TR420-EV01-EV02",
+   "titulo": "Envio 420 (EV01/EV02)",
+   "secao": "Lay-outs",
+   "pagina": 107,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 107
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 43,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-órgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 107
+    },
+    {
+     "pos_ini": 44,
+     "pos_fim": 53,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 107
+    },
+    {
+     "pos_ini": 54,
+     "pos_fim": 57,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 107
+    },
+    {
+     "pos_ini": 58,
+     "pos_fim": 58,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Motivo-cancelamento",
+     "obs": null,
+     "grupo": null,
+     "pagina": 107
+    },
+    {
+     "pos_ini": 59,
+     "pos_fim": 60,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-órgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 107
+    },
+    {
+     "pos_ini": 61,
+     "pos_fim": 71,
+     "tamanho": 11,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "NU-RENAINF",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 107
+    }
+   ]
+  },
+  {
+   "id": "TR420-RT01",
+   "titulo": "Retorno 420 (RT01)",
+   "secao": "Lay-outs",
+   "pagina": 107,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 107
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 107
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 46,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-órgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 107
+    },
+    {
+     "pos_ini": 47,
+     "pos_fim": 56,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 107
+    },
+    {
+     "pos_ini": 57,
+     "pos_fim": 60,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 107
+    },
+    {
+     "pos_ini": 61,
+     "pos_fim": 61,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Motivo-cancelamento",
+     "obs": null,
+     "grupo": null,
+     "pagina": 107
+    },
+    {
+     "pos_ini": 62,
+     "pos_fim": 63,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-órgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 107
+    }
+   ]
+  },
+  {
+   "id": "TR420-RT02-RT03",
+   "titulo": "Retorno 420 (RT02/RT03)",
+   "secao": "Lay-outs",
+   "pagina": 107,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 107
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 107
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 46,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 107
+    },
+    {
+     "pos_ini": 47,
+     "pos_fim": 56,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 107
+    },
+    {
+     "pos_ini": 57,
+     "pos_fim": 60,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 107
+    }
+   ]
+  }
+ ],
+ "codigos_retorno": [
+  {
+   "codigo": "000",
+   "mensagem": "Transação ou atualização efetuada",
+   "obs": "1",
+   "pagina": 108
+  },
+  {
+   "codigo": "151",
+   "mensagem": "Órgão autuador inválido/não informado",
+   "obs": null,
+   "pagina": 108
+  },
+  {
+   "codigo": "152",
+   "mensagem": "Órgão autuador não cadastrado",
+   "obs": null,
+   "pagina": 108
+  },
+  {
+   "codigo": "153",
+   "mensagem": "Número do auto de infração não informado",
+   "obs": null,
+   "pagina": 108
+  },
+  {
+   "codigo": "154",
+   "mensagem": "Código de infração inválido/não informado",
+   "obs": null,
+   "pagina": 108
+  },
+  {
+   "codigo": "155",
+   "mensagem": "Código de infração não cadastrado",
+   "obs": null,
+   "pagina": 108
+  },
+  {
+   "codigo": "156",
+   "mensagem": "UF do órgão autuador inválida/não informada",
+   "obs": null,
+   "pagina": 108
+  },
+  {
+   "codigo": "157",
+   "mensagem": "UF origem da transação diferente da UF do órgão autuador",
+   "obs": null,
+   "pagina": 108
+  },
+  {
+   "codigo": "180",
+   "mensagem": "Infração não cadastrada",
+   "obs": null,
+   "pagina": 108
+  },
+  {
+   "codigo": "252",
+   "mensagem": "Motivo do cancelamento inválido/não informado",
+   "obs": null,
+   "pagina": 108
+  },
+  {
+   "codigo": "253",
+   "mensagem": "Data do cancelamento inválida/não informada",
+   "obs": null,
+   "pagina": 108
+  },
+  {
+   "codigo": "254",
+   "mensagem": "Cancelamento negado. Infração já notificada a penalidade.",
+   "obs": null,
+   "pagina": 108
+  },
+  {
+   "codigo": "255",
+   "mensagem": "Código RENAINF inválido/não informado",
+   "obs": null,
+   "pagina": 108
+  },
+  {
+   "codigo": "268",
+   "mensagem": "Cancelamento negado. Infração com defesa da autuação registrada.",
+   "obs": null,
+   "pagina": 108
+  },
+  {
+   "codigo": "341",
+   "mensagem": "UF de jurisdição do veículo diferente da UF do órgão autuador",
+   "obs": null,
+   "pagina": 108
+  },
+  {
+   "codigo": "379",
+   "mensagem": "Cancelamento negado. Infração com solicitação de penalidade de advertência por escrito registrada.",
+   "obs": null,
+   "pagina": 108
+  },
+  {
+   "codigo": "380",
+   "mensagem": "Cancelamento negado. Infração com pagamento registrado.",
+   "obs": null,
+   "pagina": 108
+  },
+  {
+   "codigo": "381",
+   "mensagem": "Cancelamento negado. Infração com desvinculação de multa.",
+   "obs": null,
+   "pagina": 108
+  },
+  {
+   "codigo": "398",
+   "mensagem": "Não existe duplicidade para a infração informada.",
+   "obs": null,
+   "pagina": 108
+  },
+  {
+   "codigo": "439",
+   "mensagem": "Cancelamento negado. Infração com notificação de penalidade cancelada",
+   "obs": null,
+   "pagina": 108
+  }
+ ]
+}

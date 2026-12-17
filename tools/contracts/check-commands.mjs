@@ -331,15 +331,12 @@ function errorSchemaEnumsIn(document) {
           response?.content?.['application/json']?.schema ?? undefined;
         if (numericStatus >= 400) {
           const enumValues = schema?.properties?.code?.enum;
-          const isIdempotencyKernel = response?.['x-kernel'] === 'idempotency';
           if (!Array.isArray(enumValues)) {
-            if (!isIdempotencyKernel) {
-              found.push({
-                enum: [],
-                missing: true,
-                label: `${operation.operationId} resposta ${status}`,
-              });
-            }
+            found.push({
+              enum: [],
+              missing: true,
+              label: `${operation.operationId} resposta ${status}`,
+            });
             continue;
           }
           found.push({

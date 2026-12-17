@@ -1,0 +1,1458 @@
+{
+ "tipo": "TR",
+ "codigo": "414",
+ "titulo": "Transação 414 – Registra Pagamento",
+ "pagina_inicial": 85,
+ "secoes": [
+  {
+   "titulo": "Objetivo",
+   "pagina": 85,
+   "itens": [
+    {
+     "texto": "Registrar os dados de pagamento de multa por infração de trânsito ou cancelar o registro indevido de pagamento de multa.",
+     "pagina": 85,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR414-OBJ-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Fluxo de dados",
+   "pagina": 85,
+   "itens": [
+    {
+     "texto": "O registro de pagamento ou cancelamento de registro de pagamento poderá ocorrer por parte da UF do órgão autuador ou da UF de jurisdição do veículo, e deverá ser comandada sempre que for identificado um pagamento.",
+     "pagina": 85,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR414-FLX-01"
+    },
+    {
+     "texto": "Sempre que houver um pagamento, a UF origem da transação (UF do órgão autuador ou UF de jurisdição do veículo) enviará um EV01 para a BINIT, que validará os dados.",
+     "pagina": 85,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR414-FLX-02"
+    },
+    {
+     "texto": "Havendo inconsistências, a BINIT retornará à UF origem da transação um RT01 com o código de retorno de execução correspondente.",
+     "pagina": 85,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR414-FLX-03"
+    },
+    {
+     "texto": "Se a transação for aceita, a BINIT atualizará os dados do pagamento e retornará um RT02 com código de retorno 000 – Transação efetuada.",
+     "pagina": 85,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR414-FLX-04"
+    },
+    {
+     "texto": "Caso a origem da transação seja a UF do órgão autuador, a BINIT informará os dados do pagamento ou cancelamento à UF de jurisdição do veículo, quando integrada, através de um EV02. A UF de jurisdição do veículo deverá retornar um RT03.",
+     "pagina": 85,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR414-FLX-05"
+    },
+    {
+     "texto": "Caso a origem da transação seja a UF de jurisdição do veículo, a BINIT informará à UF do órgão autuador que deverá retornar um RT03.",
+     "pagina": 85,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR414-FLX-06"
+    }
+   ]
+  },
+  {
+   "titulo": "Consistências",
+   "pagina": 85,
+   "itens": [
+    {
+     "texto": "1. A UF de origem da transação deve ser a UF do órgão autuador ou a UF de jurisdição do veículo.",
+     "pagina": 85,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR414-CONS-01"
+    },
+    {
+     "texto": "2. Todos os dados serão consistidos quanto à obrigatoriedade e existência em tabela, quando tabelados.",
+     "pagina": 85,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR414-CONS-02"
+    },
+    {
+     "texto": "3. Os registros de pagamentos pelo DETRAN de jurisdição do veículo só serão aceitos para infrações que tenham o registro da notificação da penalidade, ou seja, o DETRAN de jurisdição do veículo não poderá efetuar o recebimento de uma multa sem que a mesma tenha sido imposta pelo órgão autuador.",
+     "pagina": 85,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR414-CONS-03"
+    },
+    {
+     "texto": "4. Os registros de pagamento pelo órgão autuador serão aceitos mesmo que não haja registro de notificação de penalidade, bastando que haja o registro da notificação de autuação.",
+     "pagina": 85,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR414-CONS-04"
+    },
+    {
+     "texto": "5. Todos os pagamentos efetuados devem ser registrados no RENAINF.",
+     "pagina": 85,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR414-CONS-05"
+    },
+    {
+     "texto": "6. Os pagamentos recebidos a menor pelo agente arrecadador não podem ser registrados e devem ser rejeitados pelo DETRAN de jurisdição do veículo.",
+     "pagina": 86,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR414-CONS-06"
+    },
+    {
+     "texto": "7. O RENAINF não acatará registro de pagamento com valor diferente do informado pelo órgão autuador no registro da infração, exceto quando o valor informado não ultrapassar R$ 0,5 centavos para mais ou para menos.",
+     "pagina": 86,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR414-CONS-07"
+    },
+    {
+     "texto": "8. O RENAINF não acatará registro de pagamento com valor com desconto, caso a data de pagamento informada seja maior que a data de vencimento da notificação de penalidade + 5 dias.",
+     "pagina": 86,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR414-CONS-08"
+    },
+    {
+     "texto": "9. Não serão registradas no RENAINF as devoluções de pagamento efetuadas pelo órgão autuador.",
+     "pagina": 86,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR414-CONS-09"
+    },
+    {
+     "texto": "10. O cancelamento de registro indevido de pagamento deverá ser utilizado exclusivamente para cancelar o registro por erro, ou seja, para estornar o registro de um pagamento que não ocorreu.",
+     "pagina": 86,
+     "nivel_x": 25,
+     "marcador": true,
+     "id": "TR414-CONS-10"
+    },
+    {
+     "texto": "11. Para o cancelamento de registro indevido de pagamento deverão ser informados todos os dados do pagamento registrado.",
+     "pagina": 86,
+     "nivel_x": 25,
+     "marcador": true,
+     "id": "TR414-CONS-11"
+    },
+    {
+     "texto": "12. Não será gerado o EV02 quando a infração for estadual, ou seja, UF do Órgão Autuador for igual a UF de Jurisdição, exceto quando o órgão autuador integrar-se diretamente ao Renainf mediante autorização do órgão máximo executivo de trânsito.",
+     "pagina": 86,
+     "nivel_x": 25,
+     "marcador": true,
+     "id": "TR414-CONS-12"
+    }
+   ]
+  },
+  {
+   "titulo": "Observações",
+   "pagina": 86,
+   "itens": [
+    {
+     "texto": "Para indicar o registro normal de pagamento ou o cancelamento de registro indevido deverá ser formatado o campo Tipo de Lançamento (1 – registro normal, 2 – cancelamento de registro indevido).",
+     "pagina": 86,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR414-OBS-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Lay-outs",
+   "pagina": 86,
+   "itens": [
+    {
+     "subtitulo": "Envio 414 (EV01)",
+     "pagina": 86
+    },
+    {
+     "texto": "Observações",
+     "pagina": 86,
+     "nivel_x": 26,
+     "marcador": false
+    },
+    {
+     "texto": "1 – Acatar Valor-repasse sem críticas ao valor informado para infrações que possuem alguma Notificação de Penalidade cancelada.",
+     "pagina": 86,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR414-NLAY-01"
+    },
+    {
+     "subtitulo": "Envio 414 (EV02)",
+     "pagina": 87
+    },
+    {
+     "subtitulo": "Retorno 414 (RT01)",
+     "pagina": 87
+    },
+    {
+     "subtitulo": "Retorno 414 (RT02)",
+     "pagina": 87
+    },
+    {
+     "subtitulo": "Retorno 414 (RT03)",
+     "pagina": 88
+    }
+   ]
+  },
+  {
+   "titulo": "Códigos de retorno de execução - 414",
+   "pagina": 88,
+   "itens": [
+    {
+     "tabela": {
+      "cabecalho": [
+       "Código",
+       "Mensagem",
+       "Obs"
+      ],
+      "linhas": [
+       [
+        "000",
+        "Transação ou atualização efetuada",
+        "1",
+        88
+       ],
+       [
+        "151",
+        "Órgão autuador inválido/não informado",
+        "",
+        88
+       ],
+       [
+        "152",
+        "Órgão autuador não cadastrado",
+        "",
+        88
+       ],
+       [
+        "153",
+        "Número do auto de infração não informado",
+        "",
+        88
+       ],
+       [
+        "154",
+        "Código de infração inválido/não informado",
+        "",
+        88
+       ],
+       [
+        "155",
+        "Código de infração não cadastrado",
+        "",
+        88
+       ],
+       [
+        "180",
+        "Infração não cadastrada",
+        "",
+        88
+       ],
+       [
+        "185",
+        "UF de pagamento inválida/não informada",
+        "",
+        88
+       ],
+       [
+        "186",
+        "UF de pagamento diferente da UF do órgão autuador e da UF de jurisdição do veículo",
+        "",
+        88
+       ],
+       [
+        "187",
+        "Tipo de lançamento inválido/não informado",
+        "",
+        88
+       ],
+       [
+        "188",
+        "Data de pagamento inválida/não informada",
+        "",
+        88
+       ],
+       [
+        "189",
+        "Valor pago não informado",
+        "",
+        88
+       ],
+       [
+        "190",
+        "Registro de pagamento em duplicidade",
+        "2",
+        88
+       ],
+       [
+        "213",
+        "Número da autenticação inválido",
+        "",
+        88
+       ],
+       [
+        "214",
+        "Data de crédito inválida",
+        "",
+        88
+       ],
+       [
+        "220",
+        "Cancelamento de registro de pagamento para pagamento inexistente",
+        "",
+        88
+       ],
+       [
+        "224",
+        "UF de cancelamento de registro deve ser igual à UF de registro normal",
+        "",
+        88
+       ],
+       [
+        "228",
+        "Número do documento de arrecadação inválido/não informado",
+        "",
+        88
+       ],
+       [
+        "242",
+        "Código do banco do pagamento inválido",
+        "",
+        88
+       ],
+       [
+        "243",
+        "Número do terminal financeiro inválido",
+        "",
+        88
+       ],
+       [
+        "259",
+        "Registro de pagamento para infração sem notificação da penalidade",
+        "3",
+        88
+       ],
+       [
+        "271",
+        "Cancelamento de registro não existente no RENAINF",
+        "",
+        88
+       ],
+       [
+        "272",
+        "Valor de pagamento diferente do informado no registro da infração",
+        "5",
+        88
+       ],
+       [
+        "283",
+        "Valor de repasse inválido",
+        "",
+        88
+       ],
+       [
+        "284",
+        "Valor de repasse maior que valor pago",
+        "",
+        88
+       ],
+       [
+        "286",
+        "Tipo de condicionalidade da transação inválido",
+        "",
+        88
+       ],
+       [
+        "287",
+        "Para tipo de lançamento igual a 2 é obrigatório informar condicionalidade igual a 1",
+        "",
+        88
+       ],
+       [
+        "308",
+        "Registro de pagamento para infração já registrada como paga",
+        "4",
+        88
+       ],
+       [
+        "355",
+        "Cancelamento indevido para pagamento em processo de REPASSE",
+        "",
+        88
+       ],
+       [
+        "360",
+        "Pagamento de valor com desconto, após a data de vencimento",
+        "5",
+        88
+       ],
+       [
+        "374",
+        "Infração sem notificação de autuação",
+        "",
+        88
+       ],
+       [
+        "413",
+        "Desconto de 40% indevido (multa sem a opção do desconto SNE)",
+        "",
+        88
+       ]
+      ],
+      "pagina": 88,
+      "subtitulo": null
+     }
+    },
+    {
+     "subtitulo": "Observações:",
+     "pagina": 88
+    },
+    {
+     "texto": "1. Código de retorno esperado da UF relacionada à infração.",
+     "pagina": 88,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR414-NCOD-01"
+    },
+    {
+     "texto": "2. Se a UF relacionada a infração responder com este código de retorno da execução, a transação será finalizada e a data de aceite na BINIT será atualizada.",
+     "pagina": 89,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR414-NCOD-02"
+    },
+    {
+     "texto": "3. Será criticado somente quando a UF de pagamento não for a UF do órgão autuador",
+     "pagina": 89,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR414-NCOD-03"
+    },
+    {
+     "texto": "4. Não será criticado quando condicionalidade da transação for 2.",
+     "pagina": 89,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR414-NCOD-04"
+    },
+    {
+     "texto": "5. Atualização da Regra de Negócio para acatar os 40% de desconto (SNE) ou o valor com juros.",
+     "pagina": 89,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR414-NCOD-05"
+    },
+    {
+     "texto": "6. Quando a Notificação de Penalidade estiver vencida e na transação não houve a cobrança de juros, a transação somente será acatada se a condicionalidade (parte fixa) for igual a 2.",
+     "pagina": 89,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR414-NCOD-06"
+    }
+   ]
+  }
+ ],
+ "mensagens": [
+  {
+   "id": "TR414-EV01",
+   "titulo": "Envio 414 (EV01)",
+   "secao": "Lay-outs",
+   "pagina": 86,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 86
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 43,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 86
+    },
+    {
+     "pos_ini": 44,
+     "pos_fim": 53,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 86
+    },
+    {
+     "pos_ini": 54,
+     "pos_fim": 57,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 86
+    },
+    {
+     "pos_ini": 58,
+     "pos_fim": 59,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-pagamento",
+     "obs": null,
+     "grupo": null,
+     "pagina": 86
+    },
+    {
+     "pos_ini": 60,
+     "pos_fim": 75,
+     "tamanho": 16,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Número-documento-arrecadação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 86
+    },
+    {
+     "pos_ini": 76,
+     "pos_fim": 83,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-pagamento-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 86
+    },
+    {
+     "pos_ini": 84,
+     "pos_fim": 90,
+     "tamanho": 7,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Valor-multa-pago",
+     "obs": null,
+     "grupo": null,
+     "pagina": 86
+    },
+    {
+     "pos_ini": 91,
+     "pos_fim": 93,
+     "tamanho": 3,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-banco-pagamento",
+     "obs": null,
+     "grupo": null,
+     "pagina": 86
+    },
+    {
+     "pos_ini": 94,
+     "pos_fim": 97,
+     "tamanho": 5,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Código-agência-pagamento",
+     "obs": null,
+     "grupo": null,
+     "pagina": 86
+    },
+    {
+     "pos_ini": 98,
+     "pos_fim": 104,
+     "tamanho": 6,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Número-terminal-financeiro",
+     "obs": null,
+     "grupo": null,
+     "pagina": 86
+    },
+    {
+     "pos_ini": 105,
+     "pos_fim": 110,
+     "tamanho": 6,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Número-autenticação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 86
+    },
+    {
+     "pos_ini": 111,
+     "pos_fim": 118,
+     "tamanho": 8,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-crédito-órgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 86
+    },
+    {
+     "pos_ini": 119,
+     "pos_fim": 125,
+     "tamanho": 7,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Valor-repasse",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 86
+    },
+    {
+     "pos_ini": 126,
+     "pos_fim": 126,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-lançamento",
+     "obs": null,
+     "grupo": null,
+     "pagina": 86
+    }
+   ]
+  },
+  {
+   "id": "TR414-EV02",
+   "titulo": "Envio 414 (EV02)",
+   "secao": "Lay-outs",
+   "pagina": 87,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 87
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 43,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 87
+    },
+    {
+     "pos_ini": 44,
+     "pos_fim": 53,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 87
+    },
+    {
+     "pos_ini": 54,
+     "pos_fim": 57,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 87
+    },
+    {
+     "pos_ini": 58,
+     "pos_fim": 59,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-pagamento",
+     "obs": null,
+     "grupo": null,
+     "pagina": 87
+    },
+    {
+     "pos_ini": 60,
+     "pos_fim": 75,
+     "tamanho": 16,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Número-documento-arrecadação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 87
+    },
+    {
+     "pos_ini": 76,
+     "pos_fim": 83,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-pagamento-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 87
+    },
+    {
+     "pos_ini": 84,
+     "pos_fim": 90,
+     "tamanho": 7,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Valor-multa-pago",
+     "obs": null,
+     "grupo": null,
+     "pagina": 87
+    },
+    {
+     "pos_ini": 91,
+     "pos_fim": 93,
+     "tamanho": 3,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-banco-pagamento",
+     "obs": null,
+     "grupo": null,
+     "pagina": 87
+    },
+    {
+     "pos_ini": 94,
+     "pos_fim": 97,
+     "tamanho": 5,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Código-agência-pagamento",
+     "obs": null,
+     "grupo": null,
+     "pagina": 87
+    },
+    {
+     "pos_ini": 98,
+     "pos_fim": 104,
+     "tamanho": 6,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Número-terminal-financeiro",
+     "obs": null,
+     "grupo": null,
+     "pagina": 87
+    },
+    {
+     "pos_ini": 105,
+     "pos_fim": 110,
+     "tamanho": 6,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Número-autenticação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 87
+    },
+    {
+     "pos_ini": 111,
+     "pos_fim": 118,
+     "tamanho": 8,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-crédito-órgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 87
+    },
+    {
+     "pos_ini": 119,
+     "pos_fim": 125,
+     "tamanho": 7,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Valor-repasse",
+     "obs": null,
+     "grupo": null,
+     "pagina": 87
+    },
+    {
+     "pos_ini": 126,
+     "pos_fim": 126,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-lançamento",
+     "obs": null,
+     "grupo": null,
+     "pagina": 87
+    },
+    {
+     "pos_ini": 127,
+     "pos_fim": 127,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-exigibilidade",
+     "obs": null,
+     "grupo": null,
+     "pagina": 87
+    }
+   ]
+  },
+  {
+   "id": "TR414-RT01",
+   "titulo": "Retorno 414 (RT01)",
+   "secao": "Lay-outs",
+   "pagina": 87,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 87
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 87
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 46,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 87
+    },
+    {
+     "pos_ini": 47,
+     "pos_fim": 56,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 87
+    },
+    {
+     "pos_ini": 57,
+     "pos_fim": 60,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 87
+    },
+    {
+     "pos_ini": 61,
+     "pos_fim": 62,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-pagamento",
+     "obs": null,
+     "grupo": null,
+     "pagina": 87
+    },
+    {
+     "pos_ini": 63,
+     "pos_fim": 78,
+     "tamanho": 16,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Número-documento-arrecadação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 87
+    },
+    {
+     "pos_ini": 79,
+     "pos_fim": 86,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-pagamento-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 87
+    },
+    {
+     "pos_ini": 87,
+     "pos_fim": 93,
+     "tamanho": 7,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Valor-multa-pago",
+     "obs": null,
+     "grupo": null,
+     "pagina": 87
+    },
+    {
+     "pos_ini": 94,
+     "pos_fim": 96,
+     "tamanho": 3,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-banco-pagamento",
+     "obs": null,
+     "grupo": null,
+     "pagina": 87
+    },
+    {
+     "pos_ini": 97,
+     "pos_fim": 101,
+     "tamanho": 5,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Código-agência-pagamento",
+     "obs": null,
+     "grupo": null,
+     "pagina": 87
+    },
+    {
+     "pos_ini": 102,
+     "pos_fim": 107,
+     "tamanho": 6,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Número-terminal-financeiro",
+     "obs": null,
+     "grupo": null,
+     "pagina": 87
+    },
+    {
+     "pos_ini": 108,
+     "pos_fim": 113,
+     "tamanho": 6,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Número-autenticação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 87
+    },
+    {
+     "pos_ini": 114,
+     "pos_fim": 121,
+     "tamanho": 8,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-crédito-órgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 87
+    },
+    {
+     "pos_ini": 122,
+     "pos_fim": 128,
+     "tamanho": 7,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Valor-repasse",
+     "obs": null,
+     "grupo": null,
+     "pagina": 87
+    },
+    {
+     "pos_ini": 129,
+     "pos_fim": 129,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-lançamento",
+     "obs": null,
+     "grupo": null,
+     "pagina": 87
+    }
+   ]
+  },
+  {
+   "id": "TR414-RT02",
+   "titulo": "Retorno 414 (RT02)",
+   "secao": "Lay-outs",
+   "pagina": 87,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 87
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 87
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 46,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 87
+    },
+    {
+     "pos_ini": 47,
+     "pos_fim": 56,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 87
+    },
+    {
+     "pos_ini": 57,
+     "pos_fim": 60,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 87
+    },
+    {
+     "pos_ini": 61,
+     "pos_fim": 61,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-exigibilidade",
+     "obs": null,
+     "grupo": null,
+     "pagina": 87
+    }
+   ]
+  },
+  {
+   "id": "TR414-RT03",
+   "titulo": "Retorno 414 (RT03)",
+   "secao": "Lay-outs",
+   "pagina": 88,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 88
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 88
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 46,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 88
+    },
+    {
+     "pos_ini": 47,
+     "pos_fim": 56,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 88
+    },
+    {
+     "pos_ini": 57,
+     "pos_fim": 60,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 88
+    }
+   ]
+  }
+ ],
+ "codigos_retorno": [
+  {
+   "codigo": "000",
+   "mensagem": "Transação ou atualização efetuada",
+   "obs": "1",
+   "pagina": 88
+  },
+  {
+   "codigo": "151",
+   "mensagem": "Órgão autuador inválido/não informado",
+   "obs": null,
+   "pagina": 88
+  },
+  {
+   "codigo": "152",
+   "mensagem": "Órgão autuador não cadastrado",
+   "obs": null,
+   "pagina": 88
+  },
+  {
+   "codigo": "153",
+   "mensagem": "Número do auto de infração não informado",
+   "obs": null,
+   "pagina": 88
+  },
+  {
+   "codigo": "154",
+   "mensagem": "Código de infração inválido/não informado",
+   "obs": null,
+   "pagina": 88
+  },
+  {
+   "codigo": "155",
+   "mensagem": "Código de infração não cadastrado",
+   "obs": null,
+   "pagina": 88
+  },
+  {
+   "codigo": "180",
+   "mensagem": "Infração não cadastrada",
+   "obs": null,
+   "pagina": 88
+  },
+  {
+   "codigo": "185",
+   "mensagem": "UF de pagamento inválida/não informada",
+   "obs": null,
+   "pagina": 88
+  },
+  {
+   "codigo": "186",
+   "mensagem": "UF de pagamento diferente da UF do órgão autuador e da UF de jurisdição do veículo",
+   "obs": null,
+   "pagina": 88
+  },
+  {
+   "codigo": "187",
+   "mensagem": "Tipo de lançamento inválido/não informado",
+   "obs": null,
+   "pagina": 88
+  },
+  {
+   "codigo": "188",
+   "mensagem": "Data de pagamento inválida/não informada",
+   "obs": null,
+   "pagina": 88
+  },
+  {
+   "codigo": "189",
+   "mensagem": "Valor pago não informado",
+   "obs": null,
+   "pagina": 88
+  },
+  {
+   "codigo": "190",
+   "mensagem": "Registro de pagamento em duplicidade",
+   "obs": "2",
+   "pagina": 88
+  },
+  {
+   "codigo": "213",
+   "mensagem": "Número da autenticação inválido",
+   "obs": null,
+   "pagina": 88
+  },
+  {
+   "codigo": "214",
+   "mensagem": "Data de crédito inválida",
+   "obs": null,
+   "pagina": 88
+  },
+  {
+   "codigo": "220",
+   "mensagem": "Cancelamento de registro de pagamento para pagamento inexistente",
+   "obs": null,
+   "pagina": 88
+  },
+  {
+   "codigo": "224",
+   "mensagem": "UF de cancelamento de registro deve ser igual à UF de registro normal",
+   "obs": null,
+   "pagina": 88
+  },
+  {
+   "codigo": "228",
+   "mensagem": "Número do documento de arrecadação inválido/não informado",
+   "obs": null,
+   "pagina": 88
+  },
+  {
+   "codigo": "242",
+   "mensagem": "Código do banco do pagamento inválido",
+   "obs": null,
+   "pagina": 88
+  },
+  {
+   "codigo": "243",
+   "mensagem": "Número do terminal financeiro inválido",
+   "obs": null,
+   "pagina": 88
+  },
+  {
+   "codigo": "259",
+   "mensagem": "Registro de pagamento para infração sem notificação da penalidade",
+   "obs": "3",
+   "pagina": 88
+  },
+  {
+   "codigo": "271",
+   "mensagem": "Cancelamento de registro não existente no RENAINF",
+   "obs": null,
+   "pagina": 88
+  },
+  {
+   "codigo": "272",
+   "mensagem": "Valor de pagamento diferente do informado no registro da infração",
+   "obs": "5",
+   "pagina": 88
+  },
+  {
+   "codigo": "283",
+   "mensagem": "Valor de repasse inválido",
+   "obs": null,
+   "pagina": 88
+  },
+  {
+   "codigo": "284",
+   "mensagem": "Valor de repasse maior que valor pago",
+   "obs": null,
+   "pagina": 88
+  },
+  {
+   "codigo": "286",
+   "mensagem": "Tipo de condicionalidade da transação inválido",
+   "obs": null,
+   "pagina": 88
+  },
+  {
+   "codigo": "287",
+   "mensagem": "Para tipo de lançamento igual a 2 é obrigatório informar condicionalidade igual a 1",
+   "obs": null,
+   "pagina": 88
+  },
+  {
+   "codigo": "308",
+   "mensagem": "Registro de pagamento para infração já registrada como paga",
+   "obs": "4",
+   "pagina": 88
+  },
+  {
+   "codigo": "355",
+   "mensagem": "Cancelamento indevido para pagamento em processo de REPASSE",
+   "obs": null,
+   "pagina": 88
+  },
+  {
+   "codigo": "360",
+   "mensagem": "Pagamento de valor com desconto, após a data de vencimento",
+   "obs": "5",
+   "pagina": 88
+  },
+  {
+   "codigo": "374",
+   "mensagem": "Infração sem notificação de autuação",
+   "obs": null,
+   "pagina": 88
+  },
+  {
+   "codigo": "413",
+   "mensagem": "Desconto de 40% indevido (multa sem a opção do desconto SNE)",
+   "obs": null,
+   "pagina": 88
+  }
+ ]
+}

@@ -52,3 +52,26 @@ STYNX 3.1.0 (adopted under [ADR-0067](ADR-0067-stynx-3x-adoption.md)) adds
   decision.
 - The Portal's handler-level idempotency (`PortalIdempotencyService`, R-0009 A4(a)) is assessed in
   WP-S4 against the same two rules.
+
+## Addendum: implementation (WP-S4, 2026-12-16)
+
+The STYNX options take one `fingerprintMismatchCode` per application, so the code is chosen per route
+by `IdempotencyKeyReuseInterceptor` (`backend/app/src/idempotency-key-reuse.interceptor.ts`):
+
+| Routes                                                                                                   | Code on 409                                  |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| `/v1/inf/rait`, `/v1/inf/infraction`, `/v1/inf/notification`, `/v1/inf/collection`, `/v1/ops/parameters` | `RAIT.IDEMPOTENCY_REPLAY`                    |
+| other `/v1/inf` and `/v1/ops`                                                                            | `TEAT.IDEMPOTENCY_REPLAY`                    |
+| `/v1/est`                                                                                                | `BOAT.IDEMPOTENCY_REPLAY`                    |
+| `/v1/dashboard`                                                                                          | `DASH.IDEMPOTENCY_REPLAY`                    |
+| `/v1/portal`                                                                                             | `PORTAL.IDEMPOTENT_KEY_REUSE_DIFFERENT_BODY` |
+| `/v1/ch`, `/v1/admin`, `/v1/audit` (PEC)                                                                 | none: no catalogue exists (OD-S4-001)        |
+
+The Portal catalogue names its code differently from the other four; the existing name is kept,
+because the Portal web and contracts already use it.
+
+`PortalIdempotencyService` was assessed and stays unchanged. It already follows both rules: a reused key
+with a different body answers 409 with the catalogue code, and a 4xx is never recorded, because only the
+command records, after it persisted state. The STYNX interceptor does not replace it: the Portal scopes
+keys by citizen or by anonymous use, records inside the command transaction, and replays the 502
+`PORTAL.DELEGATION_FAILED`, which STYNX would not store.

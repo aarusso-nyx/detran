@@ -329,7 +329,7 @@ export interface operations {
           };
         };
       };
-      /** @description Procedimento fora de ABORDAGEM. */
+      /** @description Procedimento fora de ABORDAGEM, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -337,28 +337,9 @@ export interface operations {
         content: {
           'application/json': {
             /** @enum {string} */
-            code: 'TEAT.ALCOHOL_STATE_INVALID';
+            code: 'TEAT.ALCOHOL_STATE_INVALID' | 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
             status: 409;
-            message: string;
-            messageKey?: string;
-            requestId?: string;
-            context?: {
-              [key: string]: unknown;
-            };
-          };
-        };
-      };
-      /** @description Replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            code: string;
-            /** @constant */
-            status: 422;
             message: string;
             messageKey?: string;
             requestId?: string;
@@ -510,7 +491,7 @@ export interface operations {
           };
         };
       };
-      /** @description Procedimento fora de TRIAGEM/ETILOMETRO_OFERECIDO. */
+      /** @description Procedimento fora de TRIAGEM/ETILOMETRO_OFERECIDO, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -518,7 +499,7 @@ export interface operations {
         content: {
           'application/json': {
             /** @enum {string} */
-            code: 'TEAT.ALCOHOL_STATE_INVALID';
+            code: 'TEAT.ALCOHOL_STATE_INVALID' | 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
             status: 409;
             message: string;
@@ -530,7 +511,7 @@ export interface operations {
           };
         };
       };
-      /** @description Etilômetro sem verificação vigente, ou pacote sem tabela metrológica ativa, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
+      /** @description Etilômetro sem verificação vigente, ou pacote sem tabela metrológica ativa. */
       422: {
         headers: {
           [name: string]: unknown;
@@ -692,7 +673,7 @@ export interface operations {
           };
         };
       };
-      /** @description Procedimento fora de TRIAGEM/ETILOMETRO_OFERECIDO. */
+      /** @description Procedimento fora de TRIAGEM/ETILOMETRO_OFERECIDO, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -700,28 +681,9 @@ export interface operations {
         content: {
           'application/json': {
             /** @enum {string} */
-            code: 'TEAT.ALCOHOL_STATE_INVALID';
+            code: 'TEAT.ALCOHOL_STATE_INVALID' | 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
             status: 409;
-            message: string;
-            messageKey?: string;
-            requestId?: string;
-            context?: {
-              [key: string]: unknown;
-            };
-          };
-        };
-      };
-      /** @description Replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            code: string;
-            /** @constant */
-            status: 422;
             message: string;
             messageKey?: string;
             requestId?: string;
@@ -871,7 +833,7 @@ export interface operations {
           };
         };
       };
-      /** @description Procedimento fora dos pré-estados admitidos. */
+      /** @description Procedimento fora dos pré-estados admitidos, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -879,7 +841,7 @@ export interface operations {
         content: {
           'application/json': {
             /** @enum {string} */
-            code: 'TEAT.ALCOHOL_STATE_INVALID';
+            code: 'TEAT.ALCOHOL_STATE_INVALID' | 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
             status: 409;
             message: string;
@@ -891,7 +853,7 @@ export interface operations {
           };
         };
       };
-      /** @description Menos de dois sinais observados (RN-TEAT-132), ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
+      /** @description Menos de dois sinais observados (RN-TEAT-132). */
       422: {
         headers: {
           [name: string]: unknown;
@@ -1049,7 +1011,7 @@ export interface operations {
           };
         };
       };
-      /** @description Procedimento fora dos pré-estados admitidos. */
+      /** @description Procedimento fora dos pré-estados admitidos, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -1057,7 +1019,7 @@ export interface operations {
         content: {
           'application/json': {
             /** @enum {string} */
-            code: 'TEAT.ALCOHOL_STATE_INVALID';
+            code: 'TEAT.ALCOHOL_STATE_INVALID' | 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
             status: 409;
             message: string;
@@ -1069,7 +1031,7 @@ export interface operations {
           };
         };
       };
-      /** @description forwarding_type fora do vocabulário desta rodada, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
+      /** @description forwarding_type fora do vocabulário desta rodada. */
       422: {
         headers: {
           [name: string]: unknown;
@@ -1224,7 +1186,7 @@ export interface operations {
           };
         };
       };
-      /** @description Procedimento fora dos pré-estados admitidos. */
+      /** @description Procedimento fora dos pré-estados admitidos, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -1232,7 +1194,7 @@ export interface operations {
         content: {
           'application/json': {
             /** @enum {string} */
-            code: 'TEAT.ALCOHOL_STATE_INVALID';
+            code: 'TEAT.ALCOHOL_STATE_INVALID' | 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
             status: 409;
             message: string;
@@ -1244,7 +1206,7 @@ export interface operations {
           };
         };
       };
-      /** @description Resultado crime sem encaminhamento, ou outro-meio-de-prova sem outcome válido, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
+      /** @description Resultado crime sem encaminhamento, ou outro-meio-de-prova sem outcome válido. */
       422: {
         headers: {
           [name: string]: unknown;

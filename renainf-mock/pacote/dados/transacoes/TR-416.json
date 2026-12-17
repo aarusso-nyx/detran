@@ -1,0 +1,1559 @@
+{
+ "tipo": "TR",
+ "codigo": "416",
+ "titulo": "Transação 416 – Registra Ocorrências",
+ "pagina_inicial": 94,
+ "secoes": [
+  {
+   "titulo": "Objetivo",
+   "pagina": 94,
+   "itens": [
+    {
+     "texto": "Registrar ocorrências relativas às infrações de trânsito.",
+     "pagina": 94,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR416-OBJ-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Fluxo de dados",
+   "pagina": 94,
+   "itens": [
+    {
+     "texto": "Ao registrar uma ocorrências de uma infração de trânsito, a UF origem da transação (UF do órgão autuador//UF de protocolo da defesa da autuação/recurso) enviará um EV01 para a BINIT que validará os dados.",
+     "pagina": 94,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR416-FLX-01"
+    },
+    {
+     "texto": "Havendo inconsistências, a BINIT retornará à UF origem da transação um RT01 com o código de retorno de execução correspondente.",
+     "pagina": 94,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR416-FLX-02"
+    },
+    {
+     "texto": "Se a transação for aceita, a BINIT atualizará os dados da ocorrência e retornará um RT02 com código de retorno 000 – Transação efetuada.",
+     "pagina": 94,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR416-FLX-03"
+    },
+    {
+     "texto": "Caso a origem da transação seja a UF do órgão autuador, a BINIT informará os dados da ocorrência à UF de jurisdição do veículo, quando integrada, através de um EV02. A UF de jurisdição do veículo deverá retornar um RT03.",
+     "pagina": 94,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR416-FLX-04"
+    },
+    {
+     "texto": "Caso a origem da transação não seja a UF do órgão autuador, a BINIT informará à UF do órgão autuador que deverá retornar um RT03.",
+     "pagina": 94,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR416-FLX-05"
+    }
+   ]
+  },
+  {
+   "titulo": "Consistências",
+   "pagina": 94,
+   "itens": [
+    {
+     "texto": "1. A UF de origem da transação deve ser pertinente a ocorrência registrada, conforme Tabela de Tipo de Ocorrência x UF Origem da Transação, que consta no Apêndice/Tabelas deste Manual.",
+     "pagina": 94,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR416-CONS-01"
+    },
+    {
+     "texto": "2. Todos os dados serão consistidos quanto à obrigatoriedade e existência em tabela, quando tabelados.",
+     "pagina": 94,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR416-CONS-02"
+    },
+    {
+     "texto": "3. Todas as ocorrências das infrações de trânsito devem ser registradas no RENAINF.",
+     "pagina": 94,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR416-CONS-03"
+    },
+    {
+     "texto": "4. Os registros de ocorrência de defesa da autuação em julgamento, defesa da autuação deferida, defesa da autuação indeferida e cancelamento de autuação só serão aceitos para infrações que não tenham o registro de notificação da penalidade.",
+     "pagina": 94,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR416-CONS-04"
+    },
+    {
+     "texto": "5. A defesa da autuação em trânsito será registrada sempre que comandada, e aceita em qualquer momento.",
+     "pagina": 94,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR416-CONS-05"
+    },
+    {
+     "texto": "6. Não será aceito o registro de defesa de autuação em julgamento, deferida ou indeferida em duplicidade.",
+     "pagina": 94,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR416-CONS-06"
+    },
+    {
+     "texto": "7. Não será aceito o registro de defesa de autuação em julgamento para infração sem registro de notificação da autuação.",
+     "pagina": 94,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR416-CONS-07"
+    },
+    {
+     "texto": "8. Não será aceito o registro do resultado da defesa da autuação (deferida ou indeferida) para infração com resultado da defesa da autuação já registrado.",
+     "pagina": 95,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR416-CONS-08"
+    },
+    {
+     "texto": "9. Os registros de defesa da autuação deferida e defesa da autuação indeferida só serão permitidos para as infrações com registro de defesa da autuação em julgamento.",
+     "pagina": 95,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR416-CONS-09"
+    },
+    {
+     "texto": "10. Os registros de ocorrência de solicitação de penalidade de advertência por escrito em julgamento só será aceito para infração que não tenha o registro de notificação de penalidade.",
+     "pagina": 95,
+     "nivel_x": 25,
+     "marcador": true,
+     "id": "TR416-CONS-10"
+    },
+    {
+     "texto": "11. Não será aceito o registro de solicitação de penalidade de advertência por escrito em julgamento, deferida ou indeferida em duplicidade.",
+     "pagina": 95,
+     "nivel_x": 25,
+     "marcador": true,
+     "id": "TR416-CONS-11"
+    },
+    {
+     "texto": "12. Não será aceito o registro de solicitação de penalidade de advertência por escrito em trânsito ou em julgamento para infração sem registro de notificação de autuação.",
+     "pagina": 95,
+     "nivel_x": 25,
+     "marcador": true,
+     "id": "TR416-CONS-12"
+    },
+    {
+     "texto": "13. Não será aceito o registro de resultado da solicitação de penalidade de advertência por escrito (deferida ou indeferida) para infração com resultado da solicitação de penalidade de advertência por escrito já registrado.",
+     "pagina": 95,
+     "nivel_x": 25,
+     "marcador": true,
+     "id": "TR416-CONS-13"
+    },
+    {
+     "texto": "14. Os registros de solicitação de penalidade de advertência por escrito deferida e solicitação de penalidade de advertência por escrito indeferida só serão permitidos para as infrações com registro de solicitação de penalidade de advertência por escrito em julgamento.",
+     "pagina": 95,
+     "nivel_x": 25,
+     "marcador": true,
+     "id": "TR416-CONS-14"
+    },
+    {
+     "texto": "15. Os registros de ocorrência de suspensão de multa, cancelamento de multa, reativação de multa, recurso em trânsito, recurso em julgamento, recurso deferido e recurso indeferido só serão aceitos para infrações que tenham o registro da notificação da penalidade.",
+     "pagina": 95,
+     "nivel_x": 25,
+     "marcador": true,
+     "id": "TR416-CONS-15"
+    },
+    {
+     "texto": "16. Não será aceito registro de suspensão de multa para infração com registro de cancelamento de multa ativo.",
+     "pagina": 95,
+     "nivel_x": 25,
+     "marcador": true,
+     "id": "TR416-CONS-16"
+    },
+    {
+     "texto": "17. Os registros de recurso de multa deferido e recurso de multa indeferido só serão permitidos para as infrações com registro de recurso de multa em julgamento correspondente, ou seja, com a mesma identificação de origem e número do processo.",
+     "pagina": 95,
+     "nivel_x": 25,
+     "marcador": true,
+     "id": "TR416-CONS-17"
+    },
+    {
+     "texto": "18. Os registros de reativação de multa só serão aceitos para as infrações com registro de suspensão de multa ou cancelamento de multa correspondente, ou seja, com a mesma identificação de origem e número do processo.",
+     "pagina": 95,
+     "nivel_x": 25,
+     "marcador": true,
+     "id": "TR416-CONS-18"
+    },
+    {
+     "texto": "19. Os registros de ocorrência envolvendo defesa da autuação e recurso de multa são informativos no RENAINF, exceto a defesa da autuação deferida que além de informativa implica no cancelamento da autuação. Somente os registros de suspensão de multa, cancelamento de multa e reativação de multa tem efeito sobre o indicador de exigibilidade.",
+     "pagina": 95,
+     "nivel_x": 25,
+     "marcador": true,
+     "id": "TR416-CONS-19"
+    },
+    {
+     "texto": "• O cancelamento de registro de ocorrência deverá ser utilizado exclusivamente para o cancelamento de registro por erro, ou seja, para cancelar o registro de uma ocorrência que foi registrada indevidamente no RENAINF.",
+     "pagina": 95,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR416-CONS-20"
+    },
+    {
+     "texto": "• Para o cancelamento de registro indevido de ocorrência deverão ser informados todos os dados da ocorrência registrada.",
+     "pagina": 95,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR416-CONS-21"
+    },
+    {
+     "texto": "• A origem da ocorrência deverá ser compatível com o tipo de ocorrência, conforme Tabela de Tipo de Ocorrência X Origem de Ocorrência, que se encontra no Apêndice/Tabelas deste Manual.",
+     "pagina": 95,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR416-CONS-22"
+    },
+    {
+     "texto": "• Somente pode receber uma ocorrência de Cancelamento da Autuação se: tiver somente NA e não ter outras ocorrências ou ter ocorrência de Defesa de Autuação Indeferida ou ocorrência de Defesa de Autuação em Trânsito.",
+     "pagina": 95,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR416-CONS-23"
+    },
+    {
+     "texto": "• O sistema deve considerar autuações canceladas (por essa ocorrência) como inexistentes para progresso no ciclo de vida (NP, Pagamento...), permitindo somente outra 416 que seja de reativação.",
+     "pagina": 95,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR416-CONS-24"
+    },
+    {
+     "texto": "• Depois de reativada, volta a ser enxergada normalmente, inclusive para inclusão de demais ocorrências.",
+     "pagina": 95,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR416-CONS-25"
+    },
+    {
+     "texto": "• Ocorrências tipo 7 e tipo 8 de origem SENATRAN, incluídas a partir de Determinação Judicial, disparam o envio de EV02 com os campos Origem-Ocorrência = 7 (SENATRAN) e UF-Ocorrência = BR, para os Órgãos Autuadores para atualização dos AITs alterados, em suas bases.",
+     "pagina": 96,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR416-CONS-26"
+    }
+   ]
+  },
+  {
+   "titulo": "Observações",
+   "pagina": 96,
+   "itens": [
+    {
+     "texto": "1. Para indicar o registro normal de ocorrência ou o cancelamento de registro indevido deverá ser formatado o campo Tipo de Lançamento (1 – registro normal, 2 – cancelamento de registro indevido).",
+     "pagina": 96,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR416-OBS-01"
+    },
+    {
+     "texto": "2. Os registros de cancelamento e suspensão de multa/pontuação, geram o comando de cancelamento da pontuação para o DETRAN de habilitação do infrator caso ele já tenha sido pontuado.",
+     "pagina": 96,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR416-OBS-02"
+    },
+    {
+     "texto": "3. O registro de reativação de multa/pontuação gera o comando de pontuação para o DETRAN de habilitação do infrator caso ele ainda não tenha sido pontuado.",
+     "pagina": 96,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR416-OBS-03"
+    },
+    {
+     "tabela": {
+      "cabecalho": [
+       "Tipo Ocorrência",
+       "UF Origem",
+       "COM",
+       "COM",
+       "SEM",
+       "SEM"
+      ],
+      "linhas": [
+       [
+        "02 – Defesa da atuação em julgamento",
+        "UF OA",
+        "S",
+        "N",
+        "N",
+        "S",
+        96
+       ],
+       [
+        "03 – Defesa da autuação deferida e autuação cancelada",
+        "UF OA",
+        "S",
+        "N",
+        "N",
+        "S",
+        96
+       ],
+       [
+        "04 – Defesa da autuação indeferida",
+        "UF OA",
+        "S",
+        "N",
+        "N",
+        "S",
+        96
+       ],
+       [
+        "06 – suspensação de multa/pontuação",
+        "UF OA",
+        "S",
+        "S",
+        "N",
+        "N",
+        96
+       ],
+       [
+        "07 – Cancelamento de multa/pontuação",
+        "UF OA",
+        "S",
+        "S",
+        "N",
+        "N",
+        96
+       ],
+       [
+        "08 – Reativação de multa/pontuação",
+        "UF OA",
+        "S",
+        "S",
+        "N",
+        "N",
+        96
+       ],
+       [
+        "10 – Recurso de multa em julgamento",
+        "UF OA",
+        "S",
+        "S",
+        "N",
+        "N",
+        96
+       ],
+       [
+        "11 – Recurso de multa deferido",
+        "UF OA",
+        "S",
+        "S",
+        "N",
+        "N",
+        96
+       ],
+       [
+        "12 – Recurso de multa indeferido",
+        "UF OA",
+        "S",
+        "S",
+        "N",
+        "N",
+        96
+       ],
+       [
+        "14 – solicitação de penalidade de advertência por escrito em",
+        "UF OA",
+        "S",
+        "N",
+        "N",
+        "S",
+        96
+       ],
+       [
+        "julgamento",
+        "",
+        "",
+        "",
+        "",
+        "",
+        96
+       ],
+       [
+        "15 – Solicitação de penalidade de advertência por escrito deferida",
+        "UF OA",
+        "S",
+        "S",
+        "N",
+        "N",
+        96
+       ],
+       [
+        "16 – Solicitação de penalidade de advertência por escrito indeferida",
+        "UF OA",
+        "S",
+        "S",
+        "N",
+        "N",
+        96
+       ],
+       [
+        "01 – Defesa da autuação em trânsito",
+        "UF dif. OA",
+        "S",
+        "S",
+        "N",
+        "S",
+        96
+       ],
+       [
+        "09 – Recurso de multa em trânsito",
+        "UF dif. OA",
+        "S",
+        "S",
+        "N",
+        "N",
+        96
+       ],
+       [
+        "13 - Solicitação de penalidade de advertência por escrito em trânsito",
+        "UF dif. OA",
+        "S",
+        "S",
+        "N",
+        "S",
+        96
+       ],
+       [
+        "17 – Dívida Ativa",
+        "UF OA",
+        "S",
+        "S",
+        "S",
+        "S",
+        96
+       ],
+       [
+        "18 – Regularização da Dívida Ativa",
+        "UF OA",
+        "S",
+        "S",
+        "S",
+        "S",
+        96
+       ],
+       [
+        "20 – Cancelamento da Autuação/Infração",
+        "UF OA",
+        "S",
+        "N",
+        "N",
+        "S",
+        96
+       ],
+       [
+        "21 – Reativação da Autuação/Infração",
+        "UF OA",
+        "S",
+        "N",
+        "N",
+        "S",
+        96
+       ]
+      ],
+      "pagina": 96,
+      "subtitulo": null
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Lay-outs",
+   "pagina": 97,
+   "itens": [
+    {
+     "subtitulo": "Envio 416 (EV01)",
+     "pagina": 97
+    },
+    {
+     "subtitulo": "Envio 416 (EV02)",
+     "pagina": 97
+    },
+    {
+     "subtitulo": "Retorno 416 (RT01)",
+     "pagina": 97
+    },
+    {
+     "subtitulo": "Retorno 416 (RT02)",
+     "pagina": 98
+    },
+    {
+     "subtitulo": "Retorno 416 (RT03)",
+     "pagina": 98
+    }
+   ]
+  },
+  {
+   "titulo": "Códigos de retorno de execução - 416",
+   "pagina": 98,
+   "itens": [
+    {
+     "tabela": {
+      "cabecalho": [
+       "Código",
+       "Mensagem",
+       "Obs"
+      ],
+      "linhas": [
+       [
+        "000",
+        "Transação ou atualização efetuada",
+        "1",
+        98
+       ],
+       [
+        "151",
+        "Órgão autuador inválido/não informado",
+        "",
+        98
+       ],
+       [
+        "152",
+        "Órgão autuador não cadastrado",
+        "",
+        98
+       ],
+       [
+        "153",
+        "Número do auto de infração não informado",
+        "",
+        98
+       ],
+       [
+        "154",
+        "Código de infração inválido/não informado",
+        "",
+        98
+       ],
+       [
+        "155",
+        "Código de infração não cadastrado",
+        "",
+        98
+       ],
+       [
+        "180",
+        "Infração não cadastrada",
+        "2",
+        98
+       ],
+       [
+        "187",
+        "Tipo de lançamento inválido/não informado",
+        "",
+        98
+       ],
+       [
+        "192",
+        "UF da ocorrência inválida/não informada",
+        "",
+        98
+       ],
+       [
+        "194",
+        "Origem inválida para o tipo de ocorrência",
+        "",
+        98
+       ],
+       [
+        "195",
+        "Tipo da ocorrência inválido/não informado",
+        "",
+        98
+       ],
+       [
+        "196",
+        "Origem da ocorrência inválido/não informado",
+        "",
+        98
+       ],
+       [
+        "197",
+        "Data da ocorrência inválida/não informada",
+        "",
+        98
+       ],
+       [
+        "198",
+        "Número do processo não informado",
+        "",
+        98
+       ],
+       [
+        "224",
+        "UF origem do cancelamento de registro deve ser igual à UF origem do registro normal",
+        "",
+        98
+       ],
+       [
+        "260",
+        "Tipo de ocorrência não aceito para infração com notificação de penalidade",
+        "",
+        98
+       ],
+       [
+        "261",
+        "Tipo de ocorrência não aceito para infração sem notificação de penalidade",
+        "",
+        98
+       ],
+       [
+        "262",
+        "UF origem da transação inválida para o tipo de ocorrência informado",
+        "",
+        98
+       ],
+       [
+        "263",
+        "Reativação sem suspensão ou cancelamento correspondente",
+        "",
+        98
+       ],
+       [
+        "264",
+        "Defesa da autuação deferida ou indeferida sem defesa da autuação em julgamento",
+        "",
+        98
+       ],
+       [
+        "265",
+        "Recurso deferido ou indeferido sem recurso em julgamento correspondente.",
+        "",
+        98
+       ],
+       [
+        "271",
+        "Cancelamento de registro não existente no RENAINF",
+        "",
+        98
+       ],
+       [
+        "273",
+        "Suspensão não permitida para infração com registro de cancelamento de multa ativo",
+        "",
+        98
+       ],
+       [
+        "275",
+        "Defesa da autuação em julgamento já registrada para essa infração",
+        "2",
+        98
+       ],
+       [
+        "276",
+        "Deferimento ou indeferimento da defesa da autuação já registrado para essa infração",
+        "2",
+        98
+       ],
+       [
+        "278",
+        "Ocorrência em duplicidade",
+        "",
+        98
+       ],
+       [
+        "279",
+        "Cancelamento negado. Defesa da autuação deferida ou indeferida.",
+        "",
+        98
+       ],
+       [
+        "280",
+        "Cancelamento negado. Recurso deferido ou indeferido.",
+        "",
+        99
+       ],
+       [
+        "281",
+        "Cancelamento negado. Suspensão ou cancelamento com reativação.",
+        "",
+        99
+       ],
+       [
+        "361",
+        "Tipo de ocorrência não aceito para infração sem notificação de autuação",
+        "2",
+        99
+       ],
+       [
+        "374",
+        "Infração sem notificação de autuação",
+        "",
+        99
+       ],
+       [
+        "375",
+        "Tipo de ocorrência já registrado para essa infração",
+        "",
+        99
+       ],
+       [
+        "376",
+        "Solicitação de advertência por escrito deferida ou indeferida sem solicitação de advertência por escrito em",
+        "",
+        99
+       ],
+       [
+        "",
+        "julgamento",
+        "",
+        99
+       ],
+       [
+        "377",
+        "Solicitação de advertência por escrito deferida ou indeferida em infração com resultado da solicitação de",
+        "",
+        99
+       ],
+       [
+        "",
+        "advertência já registrado",
+        "",
+        99
+       ]
+      ],
+      "pagina": 98,
+      "subtitulo": null
+     }
+    },
+    {
+     "subtitulo": "Observações",
+     "pagina": 99
+    },
+    {
+     "texto": "1. Código de retorno esperado da UF relacionada à infração.",
+     "pagina": 99,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR416-NCOD-01"
+    },
+    {
+     "texto": "2. Se a UF relacionada a infração responder com este código de retorno da execução, a transação será finalizada e a data de aceite na BINIT será atualizada.",
+     "pagina": 99,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR416-NCOD-02"
+    }
+   ]
+  }
+ ],
+ "mensagens": [
+  {
+   "id": "TR416-EV01",
+   "titulo": "Envio 416 (EV01)",
+   "secao": "Lay-outs",
+   "pagina": 97,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 97
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 43,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 97
+    },
+    {
+     "pos_ini": 44,
+     "pos_fim": 53,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 97
+    },
+    {
+     "pos_ini": 54,
+     "pos_fim": 57,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 97
+    },
+    {
+     "pos_ini": 58,
+     "pos_fim": 59,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-ocorrência",
+     "obs": null,
+     "grupo": null,
+     "pagina": 97
+    },
+    {
+     "pos_ini": 60,
+     "pos_fim": 61,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-ocorrência",
+     "obs": null,
+     "grupo": null,
+     "pagina": 97
+    },
+    {
+     "pos_ini": 62,
+     "pos_fim": 62,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Origem-ocorrência",
+     "obs": null,
+     "grupo": null,
+     "pagina": 97
+    },
+    {
+     "pos_ini": 63,
+     "pos_fim": 70,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-ocorrência",
+     "obs": null,
+     "grupo": null,
+     "pagina": 97
+    },
+    {
+     "pos_ini": 71,
+     "pos_fim": 90,
+     "tamanho": 20,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-processo",
+     "obs": null,
+     "grupo": null,
+     "pagina": 97
+    },
+    {
+     "pos_ini": 91,
+     "pos_fim": 91,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-lançamento",
+     "obs": null,
+     "grupo": null,
+     "pagina": 97
+    }
+   ]
+  },
+  {
+   "id": "TR416-EV02",
+   "titulo": "Envio 416 (EV02)",
+   "secao": "Lay-outs",
+   "pagina": 97,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 97
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 43,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 97
+    },
+    {
+     "pos_ini": 44,
+     "pos_fim": 53,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 97
+    },
+    {
+     "pos_ini": 54,
+     "pos_fim": 57,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 97
+    },
+    {
+     "pos_ini": 58,
+     "pos_fim": 59,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-ocorrência",
+     "obs": null,
+     "grupo": null,
+     "pagina": 97
+    },
+    {
+     "pos_ini": 60,
+     "pos_fim": 61,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-ocorrência",
+     "obs": null,
+     "grupo": null,
+     "pagina": 97
+    },
+    {
+     "pos_ini": 62,
+     "pos_fim": 62,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Origem-ocorrência",
+     "obs": null,
+     "grupo": null,
+     "pagina": 97
+    },
+    {
+     "pos_ini": 63,
+     "pos_fim": 70,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-ocorrência",
+     "obs": null,
+     "grupo": null,
+     "pagina": 97
+    },
+    {
+     "pos_ini": 71,
+     "pos_fim": 90,
+     "tamanho": 20,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-processo",
+     "obs": null,
+     "grupo": null,
+     "pagina": 97
+    },
+    {
+     "pos_ini": 91,
+     "pos_fim": 91,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-lançamento",
+     "obs": null,
+     "grupo": null,
+     "pagina": 97
+    },
+    {
+     "pos_ini": 92,
+     "pos_fim": 92,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-exigibilidade",
+     "obs": null,
+     "grupo": null,
+     "pagina": 97
+    }
+   ]
+  },
+  {
+   "id": "TR416-RT01",
+   "titulo": "Retorno 416 (RT01)",
+   "secao": "Lay-outs",
+   "pagina": 97,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 97
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 97
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 46,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 97
+    },
+    {
+     "pos_ini": 47,
+     "pos_fim": 56,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 97
+    },
+    {
+     "pos_ini": 57,
+     "pos_fim": 60,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 97
+    },
+    {
+     "pos_ini": 61,
+     "pos_fim": 62,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-ocorrência",
+     "obs": null,
+     "grupo": null,
+     "pagina": 97
+    },
+    {
+     "pos_ini": 63,
+     "pos_fim": 64,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-ocorrência",
+     "obs": null,
+     "grupo": null,
+     "pagina": 97
+    },
+    {
+     "pos_ini": 65,
+     "pos_fim": 65,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Origem-ocorrência",
+     "obs": null,
+     "grupo": null,
+     "pagina": 97
+    },
+    {
+     "pos_ini": 66,
+     "pos_fim": 73,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-ocorrência",
+     "obs": null,
+     "grupo": null,
+     "pagina": 97
+    },
+    {
+     "pos_ini": 74,
+     "pos_fim": 93,
+     "tamanho": 20,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-processo",
+     "obs": null,
+     "grupo": null,
+     "pagina": 97
+    },
+    {
+     "pos_ini": 94,
+     "pos_fim": 94,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-lançamento",
+     "obs": null,
+     "grupo": null,
+     "pagina": 97
+    }
+   ]
+  },
+  {
+   "id": "TR416-RT02",
+   "titulo": "Retorno 416 (RT02)",
+   "secao": "Lay-outs",
+   "pagina": 98,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 98
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 98
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 46,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 98
+    },
+    {
+     "pos_ini": 47,
+     "pos_fim": 56,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 98
+    },
+    {
+     "pos_ini": 57,
+     "pos_fim": 60,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 98
+    },
+    {
+     "pos_ini": 61,
+     "pos_fim": 61,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-exigibilidade",
+     "obs": null,
+     "grupo": null,
+     "pagina": 98
+    }
+   ]
+  },
+  {
+   "id": "TR416-RT03",
+   "titulo": "Retorno 416 (RT03)",
+   "secao": "Lay-outs",
+   "pagina": 98,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 98
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 98
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 46,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 98
+    },
+    {
+     "pos_ini": 47,
+     "pos_fim": 56,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 98
+    },
+    {
+     "pos_ini": 57,
+     "pos_fim": 60,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 98
+    }
+   ]
+  }
+ ],
+ "codigos_retorno": [
+  {
+   "codigo": "000",
+   "mensagem": "Transação ou atualização efetuada",
+   "obs": "1",
+   "pagina": 98
+  },
+  {
+   "codigo": "151",
+   "mensagem": "Órgão autuador inválido/não informado",
+   "obs": null,
+   "pagina": 98
+  },
+  {
+   "codigo": "152",
+   "mensagem": "Órgão autuador não cadastrado",
+   "obs": null,
+   "pagina": 98
+  },
+  {
+   "codigo": "153",
+   "mensagem": "Número do auto de infração não informado",
+   "obs": null,
+   "pagina": 98
+  },
+  {
+   "codigo": "154",
+   "mensagem": "Código de infração inválido/não informado",
+   "obs": null,
+   "pagina": 98
+  },
+  {
+   "codigo": "155",
+   "mensagem": "Código de infração não cadastrado",
+   "obs": null,
+   "pagina": 98
+  },
+  {
+   "codigo": "180",
+   "mensagem": "Infração não cadastrada",
+   "obs": "2",
+   "pagina": 98
+  },
+  {
+   "codigo": "187",
+   "mensagem": "Tipo de lançamento inválido/não informado",
+   "obs": null,
+   "pagina": 98
+  },
+  {
+   "codigo": "192",
+   "mensagem": "UF da ocorrência inválida/não informada",
+   "obs": null,
+   "pagina": 98
+  },
+  {
+   "codigo": "194",
+   "mensagem": "Origem inválida para o tipo de ocorrência",
+   "obs": null,
+   "pagina": 98
+  },
+  {
+   "codigo": "195",
+   "mensagem": "Tipo da ocorrência inválido/não informado",
+   "obs": null,
+   "pagina": 98
+  },
+  {
+   "codigo": "196",
+   "mensagem": "Origem da ocorrência inválido/não informado",
+   "obs": null,
+   "pagina": 98
+  },
+  {
+   "codigo": "197",
+   "mensagem": "Data da ocorrência inválida/não informada",
+   "obs": null,
+   "pagina": 98
+  },
+  {
+   "codigo": "198",
+   "mensagem": "Número do processo não informado",
+   "obs": null,
+   "pagina": 98
+  },
+  {
+   "codigo": "224",
+   "mensagem": "UF origem do cancelamento de registro deve ser igual à UF origem do registro normal",
+   "obs": null,
+   "pagina": 98
+  },
+  {
+   "codigo": "260",
+   "mensagem": "Tipo de ocorrência não aceito para infração com notificação de penalidade",
+   "obs": null,
+   "pagina": 98
+  },
+  {
+   "codigo": "261",
+   "mensagem": "Tipo de ocorrência não aceito para infração sem notificação de penalidade",
+   "obs": null,
+   "pagina": 98
+  },
+  {
+   "codigo": "262",
+   "mensagem": "UF origem da transação inválida para o tipo de ocorrência informado",
+   "obs": null,
+   "pagina": 98
+  },
+  {
+   "codigo": "263",
+   "mensagem": "Reativação sem suspensão ou cancelamento correspondente",
+   "obs": null,
+   "pagina": 98
+  },
+  {
+   "codigo": "264",
+   "mensagem": "Defesa da autuação deferida ou indeferida sem defesa da autuação em julgamento",
+   "obs": null,
+   "pagina": 98
+  },
+  {
+   "codigo": "265",
+   "mensagem": "Recurso deferido ou indeferido sem recurso em julgamento correspondente.",
+   "obs": null,
+   "pagina": 98
+  },
+  {
+   "codigo": "271",
+   "mensagem": "Cancelamento de registro não existente no RENAINF",
+   "obs": null,
+   "pagina": 98
+  },
+  {
+   "codigo": "273",
+   "mensagem": "Suspensão não permitida para infração com registro de cancelamento de multa ativo",
+   "obs": null,
+   "pagina": 98
+  },
+  {
+   "codigo": "275",
+   "mensagem": "Defesa da autuação em julgamento já registrada para essa infração",
+   "obs": "2",
+   "pagina": 98
+  },
+  {
+   "codigo": "276",
+   "mensagem": "Deferimento ou indeferimento da defesa da autuação já registrado para essa infração",
+   "obs": "2",
+   "pagina": 98
+  },
+  {
+   "codigo": "278",
+   "mensagem": "Ocorrência em duplicidade",
+   "obs": null,
+   "pagina": 98
+  },
+  {
+   "codigo": "279",
+   "mensagem": "Cancelamento negado. Defesa da autuação deferida ou indeferida.",
+   "obs": null,
+   "pagina": 98
+  },
+  {
+   "codigo": "280",
+   "mensagem": "Cancelamento negado. Recurso deferido ou indeferido.",
+   "obs": null,
+   "pagina": 99
+  },
+  {
+   "codigo": "281",
+   "mensagem": "Cancelamento negado. Suspensão ou cancelamento com reativação.",
+   "obs": null,
+   "pagina": 99
+  },
+  {
+   "codigo": "361",
+   "mensagem": "Tipo de ocorrência não aceito para infração sem notificação de autuação",
+   "obs": "2",
+   "pagina": 99
+  },
+  {
+   "codigo": "374",
+   "mensagem": "Infração sem notificação de autuação",
+   "obs": null,
+   "pagina": 99
+  },
+  {
+   "codigo": "375",
+   "mensagem": "Tipo de ocorrência já registrado para essa infração",
+   "obs": null,
+   "pagina": 99
+  },
+  {
+   "codigo": "376",
+   "mensagem": "Solicitação de advertência por escrito deferida ou indeferida sem solicitação de advertência por escrito em julgamento",
+   "obs": null,
+   "pagina": 99
+  },
+  {
+   "codigo": "377",
+   "mensagem": "Solicitação de advertência por escrito deferida ou indeferida em infração com resultado da solicitação de advertência já registrado",
+   "obs": null,
+   "pagina": 99
+  }
+ ]
+}

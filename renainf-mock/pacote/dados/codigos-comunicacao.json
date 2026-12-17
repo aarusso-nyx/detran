@@ -1,0 +1,182 @@
+{
+ "fonte": "Manual RENAINF Transacional v11.5.0, p. 244–246",
+ "nota": "Transcrição manual; o código 24 da coluna estadual (linha 54) está na p. 245. A coluna \"gateway\" do código 54 está vazia no manual. Conferir com fonte/paginas/p244.txt a p246.txt.",
+ "codigos": [
+  {
+   "ambiente_estadual": null,
+   "ambiente_gateway_unisys": null,
+   "ambiente_bin": "00",
+   "mensagem": "Aplicativo executou normalmente",
+   "explicacao": null,
+   "acao": null
+  },
+  {
+   "ambiente_estadual": null,
+   "ambiente_gateway_unisys": null,
+   "ambiente_bin": "01",
+   "mensagem": "Cancelamento ocorrido no gerenciador",
+   "explicacao": null,
+   "acao": null
+  },
+  {
+   "ambiente_estadual": null,
+   "ambiente_gateway_unisys": null,
+   "ambiente_bin": "02",
+   "mensagem": "Transação válida",
+   "explicacao": null,
+   "acao": null
+  },
+  {
+   "ambiente_estadual": null,
+   "ambiente_gateway_unisys": null,
+   "ambiente_bin": "03",
+   "mensagem": "Transação inválida (inexistente)",
+   "explicacao": null,
+   "acao": null
+  },
+  {
+   "ambiente_estadual": null,
+   "ambiente_gateway_unisys": null,
+   "ambiente_bin": "04",
+   "mensagem": "Transação inválida (modalidade/condicionalidade)",
+   "explicacao": null,
+   "acao": null
+  },
+  {
+   "ambiente_estadual": null,
+   "ambiente_gateway_unisys": null,
+   "ambiente_bin": "05",
+   "mensagem": "Retransmissão",
+   "explicacao": null,
+   "acao": null
+  },
+  {
+   "ambiente_estadual": null,
+   "ambiente_gateway_unisys": null,
+   "ambiente_bin": "06",
+   "mensagem": "Cancelamento ocorrido no aplicativo",
+   "explicacao": null,
+   "acao": null
+  },
+  {
+   "ambiente_estadual": null,
+   "ambiente_gateway_unisys": null,
+   "ambiente_bin": "07",
+   "mensagem": "Enviou para transmissão",
+   "explicacao": null,
+   "acao": null
+  },
+  {
+   "ambiente_estadual": null,
+   "ambiente_gateway_unisys": null,
+   "ambiente_bin": "08",
+   "mensagem": "Enviou para expedição",
+   "explicacao": null,
+   "acao": null
+  },
+  {
+   "ambiente_estadual": null,
+   "ambiente_gateway_unisys": null,
+   "ambiente_bin": "09",
+   "mensagem": "Transmitiu para APLIC456",
+   "explicacao": null,
+   "acao": null
+  },
+  {
+   "ambiente_estadual": null,
+   "ambiente_gateway_unisys": null,
+   "ambiente_bin": "13",
+   "mensagem": "Expediu para APLIC456",
+   "explicacao": null,
+   "acao": null
+  },
+  {
+   "ambiente_estadual": "20",
+   "ambiente_gateway_unisys": "40",
+   "ambiente_bin": "50",
+   "mensagem": "Time out",
+   "explicacao": "O aplicativo remoto não respondeu à solicitação",
+   "acao": "Reenviar a solicitação posteriormente"
+  },
+  {
+   "ambiente_estadual": "21",
+   "ambiente_gateway_unisys": "41",
+   "ambiente_bin": "51",
+   "mensagem": "UF não cadastrada no sistema",
+   "explicacao": "A sigla da UF não foi cadastrada na Tabela de Roteamento do RENAVAM (RENTAB) / Tabela do Gateway",
+   "acao": "Atualizar RENTAB / Tabela do Gateway"
+  },
+  {
+   "ambiente_estadual": "22",
+   "ambiente_gateway_unisys": null,
+   "ambiente_bin": "52",
+   "mensagem": "Tabela de UF não gerada",
+   "explicacao": "A tabela de roteamento (RENTAB) não foi gerada ou não está disponível",
+   "acao": "Gerar a tabela ou disponibilizá-la para uso"
+  },
+  {
+   "ambiente_estadual": "23",
+   "ambiente_gateway_unisys": "43",
+   "ambiente_bin": "53",
+   "mensagem": "Buffer com tamanho incorreto",
+   "explicacao": "O tamanho da mensagem é igual a zero ou ultrapassa 535 bytes",
+   "acao": "Verificar se a aplicação está enviando ou recebendo do APLIC456 um tamanho de registro válido"
+  },
+  {
+   "ambiente_estadual": "24",
+   "ambiente_gateway_unisys": null,
+   "ambiente_bin": "54",
+   "mensagem": "Erro lógico do APLIC456",
+   "explicacao": "O APLIC456 foi acionado na modalidade assíncrona e não recebeu adequadamente os dados",
+   "acao": "Acionar suporte Técnico"
+  },
+  {
+   "ambiente_estadual": "25",
+   "ambiente_gateway_unisys": "45",
+   "ambiente_bin": "55",
+   "mensagem": "Sistema remoto sobrecarregado",
+   "explicacao": "Não foi possível enviar dados para a aplicação remota devido à sobrecarga da ligação de destino",
+   "acao": "Reenviar a solicitação posteriormente"
+  },
+  {
+   "ambiente_estadual": "26",
+   "ambiente_gateway_unisys": "46",
+   "ambiente_bin": "56",
+   "mensagem": "Nodo inativo",
+   "explicacao": "Não foi possível enviar dados para a aplicação remota devido à indisponibilidade das ligações para o destino solicitado",
+   "acao": "Acionar Suporte ou o Centro de Controle de Rede (CCR)"
+  },
+  {
+   "ambiente_estadual": "27",
+   "ambiente_gateway_unisys": null,
+   "ambiente_bin": "57",
+   "mensagem": "Nodo inválido para roteamento",
+   "explicacao": "O SYSID do CICS informado na RENTAB está inválido",
+   "acao": "Verificar se o SYSID do CICS na RENTAB está correto"
+  },
+  {
+   "ambiente_estadual": "28",
+   "ambiente_gateway_unisys": null,
+   "ambiente_bin": "58",
+   "mensagem": "Erro na aplicação remota",
+   "explicacao": "A APLIC456 detectou um término anormal na aplicação remota",
+   "acao": "Verificar o registro de erro na LOG do CICS"
+  },
+  {
+   "ambiente_estadual": "29",
+   "ambiente_gateway_unisys": null,
+   "ambiente_bin": "59",
+   "mensagem": "Erro interceptado pelo APLIC456",
+   "explicacao": "O APLIC456 detectou um erro de processo interno ao CICS",
+   "acao": "Verificar o registro de erro na LOG do CICS"
+  },
+  {
+   "ambiente_estadual": null,
+   "ambiente_gateway_unisys": "49",
+   "ambiente_bin": null,
+   "mensagem": "Erro de dados na parte fixa da transação",
+   "explicacao": "Detectado erro de dados na parte fixa da transação",
+   "acao": "Verificar os campos da parte fixa da transação"
+  }
+ ]
+}

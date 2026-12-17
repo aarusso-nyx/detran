@@ -625,7 +625,7 @@ export interface operations {
           };
         };
       };
-      /** @description AIT fora de RASCUNHO_OFFLINE, ou conteúdo legal já finalizado. */
+      /** @description AIT fora de RASCUNHO_OFFLINE, ou conteúdo legal já finalizado, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -633,7 +633,10 @@ export interface operations {
         content: {
           'application/json': {
             /** @enum {string} */
-            code: 'TEAT.AIT_IMMUTABLE' | 'TEAT.AIT_STATE_INVALID';
+            code:
+              | 'TEAT.AIT_IMMUTABLE'
+              | 'TEAT.AIT_STATE_INVALID'
+              | 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
             status: 409;
             message: string;
@@ -656,25 +659,6 @@ export interface operations {
             code: 'TEAT.VERSION_CONFLICT';
             /** @constant */
             status: 412;
-            message: string;
-            messageKey?: string;
-            requestId?: string;
-            context?: {
-              [key: string]: unknown;
-            };
-          };
-        };
-      };
-      /** @description Replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            code: string;
-            /** @constant */
-            status: 422;
             message: string;
             messageKey?: string;
             requestId?: string;
@@ -849,7 +833,7 @@ export interface operations {
           };
         };
       };
-      /** @description AIT fora de RASCUNHO_OFFLINE, ou conteúdo legal já finalizado. */
+      /** @description AIT fora de RASCUNHO_OFFLINE, ou conteúdo legal já finalizado, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -857,7 +841,10 @@ export interface operations {
         content: {
           'application/json': {
             /** @enum {string} */
-            code: 'TEAT.AIT_IMMUTABLE' | 'TEAT.AIT_STATE_INVALID';
+            code:
+              | 'TEAT.AIT_IMMUTABLE'
+              | 'TEAT.AIT_STATE_INVALID'
+              | 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
             status: 409;
             message: string;
@@ -880,25 +867,6 @@ export interface operations {
             code: 'TEAT.VERSION_CONFLICT';
             /** @constant */
             status: 412;
-            message: string;
-            messageKey?: string;
-            requestId?: string;
-            context?: {
-              [key: string]: unknown;
-            };
-          };
-        };
-      };
-      /** @description Replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            code: string;
-            /** @constant */
-            status: 422;
             message: string;
             messageKey?: string;
             requestId?: string;
@@ -1075,7 +1043,7 @@ export interface operations {
           };
         };
       };
-      /** @description AIT fora de RASCUNHO_OFFLINE ou FINALIZADO_LOCAL. */
+      /** @description AIT fora de RASCUNHO_OFFLINE ou FINALIZADO_LOCAL, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -1083,7 +1051,7 @@ export interface operations {
         content: {
           'application/json': {
             /** @enum {string} */
-            code: 'TEAT.AIT_STATE_INVALID';
+            code: 'TEAT.AIT_STATE_INVALID' | 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
             status: 409;
             message: string;
@@ -1106,25 +1074,6 @@ export interface operations {
             code: 'TEAT.VERSION_CONFLICT';
             /** @constant */
             status: 412;
-            message: string;
-            messageKey?: string;
-            requestId?: string;
-            context?: {
-              [key: string]: unknown;
-            };
-          };
-        };
-      };
-      /** @description Replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            code: string;
-            /** @constant */
-            status: 422;
             message: string;
             messageKey?: string;
             requestId?: string;
@@ -1312,7 +1261,7 @@ export interface operations {
           };
         };
       };
-      /** @description AIT fora de RASCUNHO_OFFLINE. */
+      /** @description AIT fora de RASCUNHO_OFFLINE, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -1320,7 +1269,7 @@ export interface operations {
         content: {
           'application/json': {
             /** @enum {string} */
-            code: 'TEAT.AIT_STATE_INVALID';
+            code: 'TEAT.AIT_STATE_INVALID' | 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
             status: 409;
             message: string;
@@ -1352,7 +1301,7 @@ export interface operations {
           };
         };
       };
-      /** @description Regra bloqueante da lavratura, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
+      /** @description Regra bloqueante da lavratura. */
       422: {
         headers: {
           [name: string]: unknown;
@@ -1545,7 +1494,7 @@ export interface operations {
           };
         };
       };
-      /** @description AIT fora de FINALIZADO_LOCAL ou ENFILEIRADO. */
+      /** @description AIT fora de FINALIZADO_LOCAL ou ENFILEIRADO, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -1553,7 +1502,7 @@ export interface operations {
         content: {
           'application/json': {
             /** @enum {string} */
-            code: 'TEAT.AIT_STATE_INVALID';
+            code: 'TEAT.AIT_STATE_INVALID' | 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
             status: 409;
             message: string;
@@ -1585,7 +1534,7 @@ export interface operations {
           };
         };
       };
-      /** @description Reimpressão fora do dia da lavratura, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
+      /** @description Reimpressão fora do dia da lavratura. */
       422: {
         headers: {
           [name: string]: unknown;
@@ -1765,7 +1714,7 @@ export interface operations {
           };
         };
       };
-      /** @description AIT fora de FINALIZADO_LOCAL. */
+      /** @description AIT fora de FINALIZADO_LOCAL, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -1773,7 +1722,7 @@ export interface operations {
         content: {
           'application/json': {
             /** @enum {string} */
-            code: 'TEAT.AIT_STATE_INVALID';
+            code: 'TEAT.AIT_STATE_INVALID' | 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
             status: 409;
             message: string;
@@ -1796,25 +1745,6 @@ export interface operations {
             code: 'TEAT.VERSION_CONFLICT';
             /** @constant */
             status: 412;
-            message: string;
-            messageKey?: string;
-            requestId?: string;
-            context?: {
-              [key: string]: unknown;
-            };
-          };
-        };
-      };
-      /** @description Replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            code: string;
-            /** @constant */
-            status: 422;
             message: string;
             messageKey?: string;
             requestId?: string;
@@ -1985,7 +1915,7 @@ export interface operations {
           };
         };
       };
-      /** @description Protocolo já usado no tenant, ou AIT fora de ENFILEIRADO/TRANSMITIDO. */
+      /** @description Protocolo já usado no tenant, ou AIT fora de ENFILEIRADO/TRANSMITIDO, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -1994,7 +1924,9 @@ export interface operations {
           'application/json': {
             /** @enum {string} */
             code:
-              'TEAT.AIT_RECEIPT_PROTOCOL_DUPLICATE' | 'TEAT.AIT_STATE_INVALID';
+              | 'TEAT.AIT_RECEIPT_PROTOCOL_DUPLICATE'
+              | 'TEAT.AIT_STATE_INVALID'
+              | 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
             status: 409;
             message: string;
@@ -2017,25 +1949,6 @@ export interface operations {
             code: 'TEAT.VERSION_CONFLICT';
             /** @constant */
             status: 412;
-            message: string;
-            messageKey?: string;
-            requestId?: string;
-            context?: {
-              [key: string]: unknown;
-            };
-          };
-        };
-      };
-      /** @description Replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            code: string;
-            /** @constant */
-            status: 422;
             message: string;
             messageKey?: string;
             requestId?: string;
@@ -2208,7 +2121,7 @@ export interface operations {
           };
         };
       };
-      /** @description AIT fora de SUSPEITO_CONCORRENCIA. */
+      /** @description AIT fora de SUSPEITO_CONCORRENCIA, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -2216,7 +2129,7 @@ export interface operations {
         content: {
           'application/json': {
             /** @enum {string} */
-            code: 'TEAT.AIT_STATE_INVALID';
+            code: 'TEAT.AIT_STATE_INVALID' | 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
             status: 409;
             message: string;
@@ -2248,7 +2161,7 @@ export interface operations {
           };
         };
       };
-      /** @description Motivo da decisão ausente, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
+      /** @description Motivo da decisão ausente. */
       422: {
         headers: {
           [name: string]: unknown;
@@ -2428,7 +2341,7 @@ export interface operations {
           };
         };
       };
-      /** @description AIT fora de VALIDANDO/REJEITADO. */
+      /** @description AIT fora de VALIDANDO/REJEITADO, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -2436,7 +2349,7 @@ export interface operations {
         content: {
           'application/json': {
             /** @enum {string} */
-            code: 'TEAT.AIT_STATE_INVALID';
+            code: 'TEAT.AIT_STATE_INVALID' | 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
             status: 409;
             message: string;
@@ -2468,7 +2381,7 @@ export interface operations {
           };
         };
       };
-      /** @description Solicitação sem justificativa, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
+      /** @description Solicitação sem justificativa. */
       422: {
         headers: {
           [name: string]: unknown;
@@ -2651,7 +2564,7 @@ export interface operations {
           };
         };
       };
-      /** @description AIT fora de PENDENTE_CORRECAO. */
+      /** @description AIT fora de PENDENTE_CORRECAO, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -2659,7 +2572,7 @@ export interface operations {
         content: {
           'application/json': {
             /** @enum {string} */
-            code: 'TEAT.AIT_STATE_INVALID';
+            code: 'TEAT.AIT_STATE_INVALID' | 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
             status: 409;
             message: string;
@@ -2691,7 +2604,7 @@ export interface operations {
           };
         };
       };
-      /** @description Campo não saneável, ou correção sem justificativa, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
+      /** @description Campo não saneável, ou correção sem justificativa. */
       422: {
         headers: {
           [name: string]: unknown;
@@ -2877,7 +2790,7 @@ export interface operations {
           };
         };
       };
-      /** @description AIT fora de PENDENTE_CORRECAO. */
+      /** @description AIT fora de PENDENTE_CORRECAO, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -2885,7 +2798,7 @@ export interface operations {
         content: {
           'application/json': {
             /** @enum {string} */
-            code: 'TEAT.AIT_STATE_INVALID';
+            code: 'TEAT.AIT_STATE_INVALID' | 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
             status: 409;
             message: string;
@@ -2908,25 +2821,6 @@ export interface operations {
             code: 'TEAT.VERSION_CONFLICT';
             /** @constant */
             status: 412;
-            message: string;
-            messageKey?: string;
-            requestId?: string;
-            context?: {
-              [key: string]: unknown;
-            };
-          };
-        };
-      };
-      /** @description Replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            code: string;
-            /** @constant */
-            status: 422;
             message: string;
             messageKey?: string;
             requestId?: string;
@@ -3096,7 +2990,7 @@ export interface operations {
           };
         };
       };
-      /** @description AIT em apuração de concorrência, ou fora de RECEBIDO/VALIDANDO/CORRIGIDO. */
+      /** @description AIT em apuração de concorrência, ou fora de RECEBIDO/VALIDANDO/CORRIGIDO, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -3105,7 +2999,9 @@ export interface operations {
           'application/json': {
             /** @enum {string} */
             code:
-              'TEAT.AIT_CONCURRENCY_PENDING_REVIEW' | 'TEAT.AIT_STATE_INVALID';
+              | 'TEAT.AIT_CONCURRENCY_PENDING_REVIEW'
+              | 'TEAT.AIT_STATE_INVALID'
+              | 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
             status: 409;
             message: string;
@@ -3128,25 +3024,6 @@ export interface operations {
             code: 'TEAT.VERSION_CONFLICT';
             /** @constant */
             status: 412;
-            message: string;
-            messageKey?: string;
-            requestId?: string;
-            context?: {
-              [key: string]: unknown;
-            };
-          };
-        };
-      };
-      /** @description Replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            code: string;
-            /** @constant */
-            status: 422;
             message: string;
             messageKey?: string;
             requestId?: string;
@@ -3316,7 +3193,7 @@ export interface operations {
           };
         };
       };
-      /** @description AIT em apuração de concorrência, ou fora de RECEBIDO/VALIDANDO/PENDENTE_CORRECAO. */
+      /** @description AIT em apuração de concorrência, ou fora de RECEBIDO/VALIDANDO/PENDENTE_CORRECAO, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -3325,7 +3202,9 @@ export interface operations {
           'application/json': {
             /** @enum {string} */
             code:
-              'TEAT.AIT_CONCURRENCY_PENDING_REVIEW' | 'TEAT.AIT_STATE_INVALID';
+              | 'TEAT.AIT_CONCURRENCY_PENDING_REVIEW'
+              | 'TEAT.AIT_STATE_INVALID'
+              | 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
             status: 409;
             message: string;
@@ -3357,7 +3236,7 @@ export interface operations {
           };
         };
       };
-      /** @description Rejeição sem motivo, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
+      /** @description Rejeição sem motivo. */
       422: {
         headers: {
           [name: string]: unknown;
@@ -3537,7 +3416,7 @@ export interface operations {
           };
         };
       };
-      /** @description AIT fora de PROCESSADO. */
+      /** @description AIT fora de PROCESSADO, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -3545,7 +3424,7 @@ export interface operations {
         content: {
           'application/json': {
             /** @enum {string} */
-            code: 'TEAT.AIT_STATE_INVALID';
+            code: 'TEAT.AIT_STATE_INVALID' | 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
             status: 409;
             message: string;
@@ -3577,7 +3456,7 @@ export interface operations {
           };
         };
       };
-      /** @description Motivo do arquivamento ausente, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
+      /** @description Motivo do arquivamento ausente. */
       422: {
         headers: {
           [name: string]: unknown;
@@ -3778,7 +3657,7 @@ export interface operations {
           };
         };
       };
-      /** @description AIT fora do pré-estado do kind, ou idempotencyKey do corpo já usada com payload diferente. */
+      /** @description AIT fora do pré-estado do kind, ou idempotencyKey do corpo já usada com payload diferente, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -3798,7 +3677,7 @@ export interface operations {
           };
         };
       };
-      /** @description Forma do payload inválida, ou addressedTo divergente do kind, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
+      /** @description Forma do payload inválida, ou addressedTo divergente do kind. */
       422: {
         headers: {
           [name: string]: unknown;
@@ -3957,7 +3836,7 @@ export interface operations {
           };
         };
       };
-      /** @description Pedido já decidido, ou fora de requested. */
+      /** @description Pedido já decidido, ou fora de requested, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -3965,28 +3844,12 @@ export interface operations {
         content: {
           'application/json': {
             /** @enum {string} */
-            code: 'TEAT.AIT_CANCEL_ALREADY_DECIDED' | 'TEAT.AIT_STATE_INVALID';
+            code:
+              | 'TEAT.AIT_CANCEL_ALREADY_DECIDED'
+              | 'TEAT.AIT_STATE_INVALID'
+              | 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
             status: 409;
-            message: string;
-            messageKey?: string;
-            requestId?: string;
-            context?: {
-              [key: string]: unknown;
-            };
-          };
-        };
-      };
-      /** @description Replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            code: string;
-            /** @constant */
-            status: 422;
             message: string;
             messageKey?: string;
             requestId?: string;
@@ -4143,7 +4006,7 @@ export interface operations {
           };
         };
       };
-      /** @description Pedido já decidido, ou fora de requested/under_review. */
+      /** @description Pedido já decidido, ou fora de requested/under_review, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -4151,7 +4014,10 @@ export interface operations {
         content: {
           'application/json': {
             /** @enum {string} */
-            code: 'TEAT.AIT_CANCEL_ALREADY_DECIDED' | 'TEAT.AIT_STATE_INVALID';
+            code:
+              | 'TEAT.AIT_CANCEL_ALREADY_DECIDED'
+              | 'TEAT.AIT_STATE_INVALID'
+              | 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
             status: 409;
             message: string;
@@ -4163,7 +4029,7 @@ export interface operations {
           };
         };
       };
-      /** @description decision_note ausente, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
+      /** @description decision_note ausente. */
       422: {
         headers: {
           [name: string]: unknown;

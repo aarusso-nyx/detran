@@ -1,0 +1,729 @@
+{
+ "tipo": "TR",
+ "codigo": "435",
+ "titulo": "Transação 435 – Consulta Infrações Pontuadas* / Advertência por Escrito",
+ "pagina_inicial": 142,
+ "secoes": [
+  {
+   "titulo": "Objetivo",
+   "pagina": 142,
+   "itens": [
+    {
+     "texto": "Consultar infrações pontuadas* para um CPF / CNPJ / CNH na BINIT ou Advertência por Escrito dos últimos 12 meses.",
+     "pagina": 142,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR435-OBJ-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Fluxo de dados",
+   "pagina": 142,
+   "itens": [
+    {
+     "texto": "Para consultar uma infração cadastrada na BINIT, a UF origem da transação enviará um EV01 para a BINIT que validará os dados.",
+     "pagina": 142,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR435-FLX-01"
+    },
+    {
+     "texto": "Havendo inconsistências, a BINIT retornará à UF origem da transação um RT01 com o código de retorno de execução correspondente.",
+     "pagina": 142,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR435-FLX-02"
+    },
+    {
+     "texto": "Se for encontrada informação para o CPF/CNPJ/CNH informado, a BINIT retornará um RT02, com a identificação das infrações, em ordem decrescente de data de infração, ordenadas até o limite máximo de 21 ocorrências.",
+     "pagina": 142,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR435-FLX-03"
+    },
+    {
+     "texto": "Caso existam mais de 21 ocorrências, a BINIT informará as 21 últimas infrações registradas para o esse infrator e formatará o código de retorno do RT02 com o código 003 – Existem mais registros/ocorrências do que o previsto para essa consulta.",
+     "pagina": 142,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR435-FLX-04"
+    }
+   ]
+  },
+  {
+   "titulo": "Consistências",
+   "pagina": 142,
+   "itens": [
+    {
+     "texto": "1. O argumento de pesquisa poderá ser: CPF -> argumento 1 CNPJ -> argumento 2 CNH -> argumento 3 PGU -> argumento 4 Carteira Habilitação Estrangeira -> argumento 5",
+     "pagina": 142,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR435-CONS-01"
+    },
+    {
+     "texto": "2. Para CPF o campo deverá estar preenchido com brancos a direita",
+     "pagina": 142,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR435-CONS-02"
+    },
+    {
+     "texto": "3. Para CNPJ o campo deverá estar totalmente preenchidos",
+     "pagina": 142,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR435-CONS-03"
+    },
+    {
+     "texto": "4. Para CNH o campo deverá estar preenchido com brancos a direita",
+     "pagina": 142,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR435-CONS-04"
+    },
+    {
+     "texto": "5. Para PGU (CNH sem foto) e",
+     "pagina": 142,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR435-CONS-05"
+    },
+    {
+     "texto": "6. Carteira de Habilitação Estrangeira, neste caso a UF da CNH é obrigatória",
+     "pagina": 142,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR435-CONS-06"
+    },
+    {
+     "texto": "7. Os argumentos de data inicial / final serão restritos a 1 ano da data do processamento e só trarão as infrações pontuadas* nesse período.",
+     "pagina": 142,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR435-CONS-07"
+    },
+    {
+     "texto": "8. Infrações não pontuadas* não entrarão nesta pesquisa, exceto se tratar de pesquisa de infrações com advertência vencida e ou CNPJ.",
+     "pagina": 143,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR435-CONS-08"
+    }
+   ]
+  },
+  {
+   "titulo": "Observações",
+   "pagina": 143,
+   "itens": [
+    {
+     "texto": "Serão informadas as infrações registradas, identificadas pelo número RENAINF, na BINIT para o documento consultado, por ordem decrescente de data da autuação da infração.",
+     "pagina": 143,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR435-OBS-01"
+    },
+    {
+     "texto": "Não serão informadas as infrações cujo registro tenha sido cancelado ou não pontuadas.",
+     "pagina": 143,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR435-OBS-02"
+    }
+   ]
+  },
+  {
+   "titulo": "Lay-outs",
+   "pagina": 143,
+   "itens": [
+    {
+     "subtitulo": "Envio 435 (EV01)",
+     "pagina": 143
+    },
+    {
+     "subtitulo": "Retorno 435 (RT01)",
+     "pagina": 143
+    },
+    {
+     "subtitulo": "Retorno 435 (RT02)",
+     "pagina": 143
+    },
+    {
+     "subtitulo": "Observações",
+     "pagina": 144
+    },
+    {
+     "texto": "1. Indica o argumento de pesquisa utilizado: 1 – CPF, 2 – CNPJ, 3 – CNH modelo com foto (RENACH), 4 – CNH modelo sem foto (PGU) e 5 – Carteira de Habilitação Estrangeira.",
+     "pagina": 144,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR435-NLAY-01"
+    },
+    {
+     "texto": "2. Número do documento a ser pesquisado, conforme argumento de pesquisa informado",
+     "pagina": 144,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR435-NLAY-02"
+    },
+    {
+     "texto": "3. Obrigatório quando argumento de pesquisa for 4 – CNH modelo sem foto (PGU)",
+     "pagina": 144,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR435-NLAY-03"
+    },
+    {
+     "texto": "4. Campo do grupo que se repete até 21 vezes. O tamanho da transação RT02 varia de acordo com a quantidade de infrações recuperadas. Uma transação que recupere duas infrações tem o tamanho de 97 bytes, para cada infração recuperada a mais o tamanho é incrementado de 19 bytes.",
+     "pagina": 144,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR435-NLAY-04"
+    },
+    {
+     "texto": "5. Tipo de Infração apresentada",
+     "pagina": 144,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR435-NLAY-05"
+    },
+    {
+     "texto": "1 – Pontuada* (no período de 1 ano)",
+     "pagina": 144,
+     "nivel_x": 42,
+     "marcador": true,
+     "id": "TR435-NLAY-06"
+    },
+    {
+     "texto": "2 – Advertência por Escrito (vencidas sem cancelamento/suspensão",
+     "pagina": 144,
+     "nivel_x": 42,
+     "marcador": true,
+     "id": "TR435-NLAY-07"
+    },
+    {
+     "texto": "Pontuada* : informações das multas RENAINF que se tornaram aptas para pontuação, constantes do Arquivo com Informações da Multa para Pontuação do Infrator – PA.",
+     "pagina": 144,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR435-NLAY-08"
+    }
+   ]
+  },
+  {
+   "titulo": "Códigos de retorno de execução - 435",
+   "pagina": 144,
+   "itens": [
+    {
+     "tabela": {
+      "cabecalho": [
+       "Código",
+       "Mensagem",
+       "Obs"
+      ],
+      "linhas": [
+       [
+        "000",
+        "Transação ou atualização efetuada",
+        "",
+        144
+       ],
+       [
+        "001",
+        "Nenhum registro encontrado",
+        "",
+        144
+       ],
+       [
+        "003",
+        "Existem mais registros/ocorrências do que previsto para esta consulta",
+        "",
+        144
+       ],
+       [
+        "168",
+        "UF de expedição da CNH do condutor inválida",
+        "",
+        144
+       ],
+       [
+        "207",
+        "UF da CNH é obrigatória para PGU",
+        "",
+        144
+       ],
+       [
+        "209",
+        "Data inicio para consulta inválida",
+        "",
+        144
+       ],
+       [
+        "211",
+        "Data fim para consulta inválida",
+        "",
+        144
+       ],
+       [
+        "222",
+        "Indicador do argumento de pesquisa inválido/não informado",
+        "",
+        144
+       ],
+       [
+        "223",
+        "Argumento de pesquisa inválido/não informado",
+        "",
+        144
+       ],
+       [
+        "245",
+        "Data início para consulta maior que data corrente",
+        "",
+        144
+       ],
+       [
+        "246",
+        "Data fim para consulta maior que data corrente",
+        "",
+        144
+       ],
+       [
+        "247",
+        "Data início para consulta maior que data fim para consulta",
+        "",
+        144
+       ],
+       [
+        "248",
+        "Data início para consulta ou data fim para consulta não informada",
+        "",
+        144
+       ],
+       [
+        "339",
+        "Há mais infrações que o suportado pela consulta. Refinar critérios de pesquisa.",
+        "",
+        144
+       ]
+      ],
+      "pagina": 144,
+      "subtitulo": null
+     }
+    }
+   ]
+  }
+ ],
+ "mensagens": [
+  {
+   "id": "TR435-EV01",
+   "titulo": "Envio 435 (EV01)",
+   "secao": "Lay-outs",
+   "pagina": 143,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 143
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 38,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-argumento",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 143
+    },
+    {
+     "pos_ini": 39,
+     "pos_fim": 52,
+     "tamanho": 14,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Argumento-pesquisa",
+     "obs": "2",
+     "grupo": null,
+     "pagina": 143
+    },
+    {
+     "pos_ini": 53,
+     "pos_fim": 54,
+     "tamanho": 2,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-CNH-informada",
+     "obs": "3",
+     "grupo": null,
+     "pagina": 143
+    },
+    {
+     "pos_ini": 55,
+     "pos_fim": 62,
+     "tamanho": 8,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-início-consulta (AAAAMMDD)",
+     "obs": null,
+     "grupo": null,
+     "pagina": 143
+    },
+    {
+     "pos_ini": 63,
+     "pos_fim": 70,
+     "tamanho": 8,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-fim-consulta (AAAAMMDD)",
+     "obs": null,
+     "grupo": null,
+     "pagina": 143
+    }
+   ]
+  },
+  {
+   "id": "TR435-RT01",
+   "titulo": "Retorno 435 (RT01)",
+   "secao": "Lay-outs",
+   "pagina": 143,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 143
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 143
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 41,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-argumento",
+     "obs": null,
+     "grupo": null,
+     "pagina": 143
+    },
+    {
+     "pos_ini": 42,
+     "pos_fim": 55,
+     "tamanho": 14,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Argumento-pesquisa",
+     "obs": null,
+     "grupo": null,
+     "pagina": 143
+    },
+    {
+     "pos_ini": 56,
+     "pos_fim": 57,
+     "tamanho": 2,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-CNH-informada",
+     "obs": null,
+     "grupo": null,
+     "pagina": 143
+    },
+    {
+     "pos_ini": 58,
+     "pos_fim": 65,
+     "tamanho": 8,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-início-consulta (AAAAMMDD)",
+     "obs": null,
+     "grupo": null,
+     "pagina": 143
+    },
+    {
+     "pos_ini": 66,
+     "pos_fim": 73,
+     "tamanho": 8,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-fim-consulta (AAAAMMDD)",
+     "obs": null,
+     "grupo": null,
+     "pagina": 143
+    }
+   ]
+  },
+  {
+   "id": "TR435-RT02",
+   "titulo": "Retorno 435 (RT02)",
+   "secao": "Lay-outs",
+   "pagina": 143,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 143
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 143
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 42,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Quantidade-ocorrências",
+     "obs": null,
+     "grupo": null,
+     "pagina": 143
+    },
+    {
+     "pos_ini": 43,
+     "pos_fim": 43,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-argumento",
+     "obs": null,
+     "grupo": null,
+     "pagina": 143
+    },
+    {
+     "pos_ini": 44,
+     "pos_fim": 57,
+     "tamanho": 14,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Argumento-pesquisa",
+     "obs": null,
+     "grupo": null,
+     "pagina": 143
+    },
+    {
+     "pos_ini": 58,
+     "pos_fim": 59,
+     "tamanho": 2,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-PGU-informada",
+     "obs": null,
+     "grupo": null,
+     "pagina": 143
+    },
+    {
+     "pos_ini": 60,
+     "pos_fim": 70,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Número RENAINF",
+     "obs": "4",
+     "grupo": null,
+     "pagina": 143
+    },
+    {
+     "pos_ini": 71,
+     "pos_fim": 78,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-infração",
+     "obs": "4",
+     "grupo": null,
+     "pagina": 143
+    },
+    {
+     "pos_ini": 79,
+     "pos_fim": 79,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-envolvimento-infração",
+     "obs": "4",
+     "grupo": null,
+     "pagina": 143
+    },
+    {
+     "pos_ini": 80,
+     "pos_fim": 80,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo de Infração",
+     "obs": "4/5",
+     "grupo": null,
+     "pagina": 143
+    }
+   ]
+  }
+ ],
+ "codigos_retorno": [
+  {
+   "codigo": "000",
+   "mensagem": "Transação ou atualização efetuada",
+   "obs": null,
+   "pagina": 144
+  },
+  {
+   "codigo": "001",
+   "mensagem": "Nenhum registro encontrado",
+   "obs": null,
+   "pagina": 144
+  },
+  {
+   "codigo": "003",
+   "mensagem": "Existem mais registros/ocorrências do que previsto para esta consulta",
+   "obs": null,
+   "pagina": 144
+  },
+  {
+   "codigo": "168",
+   "mensagem": "UF de expedição da CNH do condutor inválida",
+   "obs": null,
+   "pagina": 144
+  },
+  {
+   "codigo": "207",
+   "mensagem": "UF da CNH é obrigatória para PGU",
+   "obs": null,
+   "pagina": 144
+  },
+  {
+   "codigo": "209",
+   "mensagem": "Data inicio para consulta inválida",
+   "obs": null,
+   "pagina": 144
+  },
+  {
+   "codigo": "211",
+   "mensagem": "Data fim para consulta inválida",
+   "obs": null,
+   "pagina": 144
+  },
+  {
+   "codigo": "222",
+   "mensagem": "Indicador do argumento de pesquisa inválido/não informado",
+   "obs": null,
+   "pagina": 144
+  },
+  {
+   "codigo": "223",
+   "mensagem": "Argumento de pesquisa inválido/não informado",
+   "obs": null,
+   "pagina": 144
+  },
+  {
+   "codigo": "245",
+   "mensagem": "Data início para consulta maior que data corrente",
+   "obs": null,
+   "pagina": 144
+  },
+  {
+   "codigo": "246",
+   "mensagem": "Data fim para consulta maior que data corrente",
+   "obs": null,
+   "pagina": 144
+  },
+  {
+   "codigo": "247",
+   "mensagem": "Data início para consulta maior que data fim para consulta",
+   "obs": null,
+   "pagina": 144
+  },
+  {
+   "codigo": "248",
+   "mensagem": "Data início para consulta ou data fim para consulta não informada",
+   "obs": null,
+   "pagina": 144
+  },
+  {
+   "codigo": "339",
+   "mensagem": "Há mais infrações que o suportado pela consulta. Refinar critérios de pesquisa.",
+   "obs": null,
+   "pagina": 144
+  }
+ ]
+}
