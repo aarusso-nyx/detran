@@ -190,3 +190,35 @@ STYNX 3.1.0 → 3.2.0 changes only tooling (`@stynx-nyx/cli`: `stynx api-docs wr
 `@stynx-nyx/migration-linter`: quoted identifiers, dated prefixes, exit code 64; stynx#422,
 #425–#427). No runtime package changes behaviour, so the decisions above stand unchanged.
 Adopting the new tools is WP-S6/S7 of the orchestra.
+
+## Amendment 2026-12-16: public tenancy of the Portal (orchestra `stynx-3x`, WP-S9)
+
+Closes the open part of item 3. `bypassTenancyForPortalPublicRequests`,
+`seedPortalPublicRequest`, the Host `AsyncLocalStorage` and the local
+opportunistic-authentication code are gone. `AppModule` composes
+`StynxTenancyModule.forRoot({ publicTenant })`, and the four public Portal routes carry
+`@PublicTenantRoute`. The behaviour follows Owner decisions already taken in R-0022
+(OD-S15-01, OD-R22-37/47/49/62/63); no new decision is made here.
+
+1. **The Host alone selects the tenant** of `GET /v1/portal/brand`,
+   `GET /v1/portal/services[/{key}]` and `POST /v1/portal/manifestations`. An `X-Tenant-Id`
+   equal to the Host tenant is accepted; a different one answers 403
+   `PORTAL.SESSION_TENANT_MISMATCH` (`DetranPortalTenantConflictFilter` translates the
+   STYNX 400 `TENANCY:CONFLICT:*`). **Deployment effect:** outside the local profiles a
+   Host missing from `portal.public_hostname` answers 421 `PORTAL.TENANT_UNRESOLVED` even
+   when the request carries `X-Tenant-Id`, which used to be enough. The proxy must forward
+   the public Host.
+2. **Manifestations.** A verified citizen whose tenant is not the Host tenant gets 403
+   instead of an anonymous 201. Missing, invalid or non-`Bearer` credentials are still
+   anonymous. In the local profiles the tenant is `LOCAL_TENANT_ID`, so a header naming
+   another tenant is also 403.
+3. **STYNX now checks the tenant.** A public route of an inactive tenant answers 403
+   `TENANT_ACCESS_DENIED`; the bypass did not check it.
+4. **Nominal actor** is the fixed UUIDv7 `01a0f0bb-6b7e-74ab-bd54-f1b2761276a2`, because
+   STYNX rejects the nil UUID. The audit sink still records it as a null actor (OD-P27).
+5. **Rate limit** of a public route is always counted in the Host tenant. The tenant and
+   user of the decision are ignored there, because `RateLimitGuard` reads them from an
+   unverified JWT when the authentication guard has refused it.
+
+`BoatVictimPurposeInterceptor` is unchanged. CTG-0003 R-8 would audit the victim read after
+the handler, so a read that fails would no longer be audited; that is a separate change.

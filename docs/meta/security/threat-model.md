@@ -61,6 +61,18 @@ Source review of `backend/app/src/app.module.ts` and `detran-runtime.ts` for
   toxicology callbacks and on `GET /v1/ops/stream`. `RenachWebhookGuard` and the normal
   authentication of the stream still apply; a malformed id is still rejected.
 
+### Portal public tenancy (WP-S9, 2026-12-16)
+
+The last local tenancy bypass is gone (ADR-0067, WP-S9 amendment). Against TB-HTTP:
+
+- **Tenant selection:** only the Host selects the tenant of a public Portal route. A caller can
+  no longer choose it with `X-Tenant-Id`; a different header or verified claim answers 403.
+- **Identity:** the STYNX guard clears any identity on the request before it authenticates. Only
+  a verified principal with active membership in the Host tenant reaches the handler.
+- **Rate limit:** a forged, unverified JWT cannot move the count of a public route to another
+  tenant; it is always counted in the Host tenant.
+- **Trusted input:** the Host header. The proxy must pass only the hostnames it serves.
+
 ## Measurement compatibility
 
 DEVAI 2.6.3 recognizes the structured `boundaries` record. The source-bound

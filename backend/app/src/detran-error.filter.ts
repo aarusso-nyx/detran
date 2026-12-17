@@ -83,8 +83,8 @@ export class DetranPortalTenantConflictFilter implements ExceptionFilter<StynxEr
  * each register the catch-all `StynxErrorFilter` as `APP_FILTER`, in an order the
  * imports of `AppModule` do not control. `configure` runs after every
  * `APP_FILTER` is registered and before the routes are built, so these filters
- * are always the last ones, `DetranErrorFilter` ahead of the conflict filter. Added from a provider constructor it was the first and
- * never ran.
+ * are always the last ones, `DetranErrorFilter` ahead of the conflict filter. Added
+ * from a provider constructor they would be the first and never run.
  */
 @Module({ providers: [DetranErrorFilter, DetranPortalTenantConflictFilter] })
 export class DetranErrorFilterModule implements NestModule {

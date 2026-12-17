@@ -382,7 +382,6 @@ beforeAll(async () => {
   arms.push(await bootArm('core-antes-do-tenancy'));
   arms.push(await bootArm('core-depois-do-tenancy'));
   plain = await createPortalApp();
-  await plain.listen(0);
   plainPort = portOf(plain);
   claimA = await bootWithClaim(TENANT_A);
   claimB = await bootWithClaim(TENANT_B);
