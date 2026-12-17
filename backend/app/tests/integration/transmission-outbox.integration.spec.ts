@@ -35,8 +35,9 @@ const tenantId = randomUUID();
 const actorId = randomUUID();
 const clinicId = randomUUID();
 const professionalId = randomUUID();
-const HOME = 'senatran-rest@1/real/senatran.example/';
-const OTHER = 'senatran-rest@1/real/other.example/';
+const HOME = 'senatran-rest@1/real/https://national.example';
+// Mesmo host, outro esquema: outra conexão (revisão do #267).
+const OTHER = 'senatran-rest@1/real/http://national.example';
 const PATIENT_CPF = '11144477735';
 
 let clone: RaceDatabase;

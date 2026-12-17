@@ -47,7 +47,7 @@ describe('SENATRAN provider configuration', () => {
       provider: 'real',
       baseUrl: 'https://user:secret@senatran.example/v2/',
     });
-    expect(real).toBe('senatran-rest@1/real/senatran.example/v2');
+    expect(real).toBe('senatran-rest@1/real/https://senatran.example/v2');
     expect(
       senatranConnectionId({
         provider: 'real',
@@ -60,5 +60,42 @@ describe('SENATRAN provider configuration', () => {
         baseUrl: 'https://senatran.example/v2',
       }),
     ).not.toBe(real);
+  });
+
+  it('gives a different id when only the scheme changes, and ignores default ports', () => {
+    const https = senatranConnectionId({
+      provider: 'real',
+      baseUrl: 'https://senatran.example/v2',
+    });
+    expect(
+      senatranConnectionId({
+        provider: 'real',
+        baseUrl: 'http://senatran.example/v2',
+      }),
+    ).toBe('senatran-rest@1/real/http://senatran.example/v2');
+    expect(
+      senatranConnectionId({
+        provider: 'real',
+        baseUrl: 'http://senatran.example/v2',
+      }),
+    ).not.toBe(https);
+    expect(
+      senatranConnectionId({
+        provider: 'real',
+        baseUrl: 'HTTPS://Senatran.Example:443/v2',
+      }),
+    ).toBe(https);
+    expect(
+      senatranConnectionId({
+        provider: 'real',
+        baseUrl: 'http://senatran.example:80/v2',
+      }),
+    ).toBe('senatran-rest@1/real/http://senatran.example/v2');
+    expect(
+      senatranConnectionId({
+        provider: 'real',
+        baseUrl: 'https://senatran.example:8443/v2',
+      }),
+    ).toBe('senatran-rest@1/real/https://senatran.example:8443/v2');
   });
 });

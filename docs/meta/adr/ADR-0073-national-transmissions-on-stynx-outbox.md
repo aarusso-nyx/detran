@@ -73,10 +73,12 @@ uma. Quando a emissão de guia ou a restituição ganhar um comando, ele entra c
 
 1. Parar todas as instâncias da versão anterior e esperar quinze minutos.
 2. Fazer snapshot do banco.
-3. Aplicar, declarando a conexão que estava em uso (formato de `senatranConnectionId`):
+3. Aplicar, declarando a conexão que estava em uso, no formato de `senatranConnectionId`: esquema,
+   host em minúsculas, porta só quando não é a padrão do esquema e caminho sem barra final. Trocar
+   `http://` por `https://` no mesmo host é outra conexão.
 
    ```bash
-   PGOPTIONS='-c detran.legacy_senatran_connection=senatran-rest@1/real/<host><caminho>' \
+   PGOPTIONS='-c detran.legacy_senatran_connection=senatran-rest@1/real/<esquema>://<host>[:<porta>]<caminho>' \
      bash backend/database/apply.sh
    ```
 

@@ -5,7 +5,7 @@ import { PecRenachTransmissionService } from './pec-renach-transmission.service.
 import { RenachTransmissionDispatcher } from './renach-transmission.dispatcher.js';
 import { TransmissionDelivery } from './transmission-outbox.js';
 
-const CONNECTION = 'senatran-rest@1/test/mock:4010/';
+const CONNECTION = 'senatran-rest@1/test/http://mock:4010';
 const claimed = {
   id: 'outbox-1',
   entity: 'ch.renach.exam-result',
