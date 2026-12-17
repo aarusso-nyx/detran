@@ -10,6 +10,7 @@ import {
 import {
   DetranError,
   DocumentTrustHttpAdapter,
+  raitStreamPayload,
   withTenantContext,
 } from '@detran/shared';
 
@@ -219,6 +220,30 @@ function fixtureSuccess(
 /** "Hoje" no fuso do tenant de `$1` (rait-deadline-engine.md §5). */
 const TENANT_TODAY =
   '(select (clock_timestamp() at time zone tenant.timezone)::date from auth.tenants tenant where tenant.id = $1)';
+
+/**
+ * `aggregate` e `data` do contrato SSE §2.3. Ata não tem consumidor no fluxo:
+ * sem `aggregate`, o evento não é entregue.
+ */
+function streamPayload(type: string, row: Record<string, unknown>) {
+  if (type === 'rait.session.changed')
+    return raitStreamPayload(type, 'session', row.id, row.version, {
+      sessionId: row.id,
+      orgao: row.judging_body,
+      toState: row.state,
+      quorumRequired: row.quorum_required,
+      quorumObserved: row.quorum_observed,
+      scheduledFor: row.scheduled_for,
+    });
+  if (type === 'rait.agenda-item.changed')
+    return raitStreamPayload(type, 'agenda-item', row.id, row.version, {
+      sessionId: row.session_id,
+      agendaItemId: row.id,
+      caseId: row.case_id,
+      outcome: row.outcome,
+    });
+  return undefined;
+}
 
 @Injectable()
 export class RaitSessionCommandService {
@@ -1443,7 +1468,7 @@ export class RaitSessionCommandService {
         type,
         entity,
         String(data.id),
-        JSON.stringify(event),
+        JSON.stringify(streamPayload(type, data) ?? event),
         `${input.headers['Idempotency-Key']}:${type}`,
       ],
     );

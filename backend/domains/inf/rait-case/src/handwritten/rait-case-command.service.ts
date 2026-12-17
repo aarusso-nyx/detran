@@ -21,6 +21,7 @@ import {
   DETRAN_POLICY_MATRIX,
   isDetranActionAllowed,
   policyKey,
+  raitStreamPayload,
 } from '@detran/shared';
 
 import { RaitCaseScopeService } from './rait-case-scope.service.js';
@@ -1060,7 +1061,7 @@ export class RaitCaseCommandService {
               ? 'inf.rait_assignment'
               : 'inf.rait_case',
             current.id,
-            JSON.stringify(event),
+            JSON.stringify(this.outboxPayload(event, current.id, data.version)),
             `${key}:${event.type}`,
             'pending',
           ],
@@ -2428,6 +2429,21 @@ export class RaitCaseCommandService {
         "update inf.rait_pending_content set closed_at = clock_timestamp(), outcome = 'atendida', updated_at = clock_timestamp() where tenant_id = $1 and id = $2 and case_id = $3 and closed_at is null",
         [context.tenantId, payload.pendingId, current.id],
       );
+  }
+
+  /** Evento do comando + `aggregate`/`data` do contrato SSE §1. */
+  private outboxPayload(
+    event: Record<string, unknown>,
+    caseId: string,
+    caseVersion: number,
+  ): Record<string, unknown> {
+    const { type, aggregateId, ...data } = event;
+    // Uma atribuição não tem versão própria: cada evento cria uma linha nova.
+    const payload =
+      type === 'rait.assignment.changed'
+        ? raitStreamPayload(String(type), 'assignment', aggregateId, 1, data)
+        : raitStreamPayload(String(type), 'case', caseId, caseVersion, data);
+    return { ...event, ...payload };
   }
 
   private events(

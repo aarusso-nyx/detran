@@ -12,6 +12,7 @@ import {
 import {
   DetranError,
   DocumentTrustHttpAdapter,
+  raitStreamPayload,
   withTenantContext,
 } from '@detran/shared';
 
@@ -413,6 +414,28 @@ function fixtureApproveBatch(
 /** "Hoje" no fuso do tenant de `$1` (rait-deadline-engine.md §5). */
 const TENANT_TODAY =
   '(select (clock_timestamp() at time zone tenant.timezone)::date from auth.tenants tenant where tenant.id = $1)';
+
+/**
+ * `aggregate` e `data` do contrato SSE §2.2. Escala e impedimento não têm
+ * `aggregate.kind` no contrato: sem `aggregate`, o evento não é entregue.
+ */
+function streamPayload(type: string | undefined, row: Record<string, unknown>) {
+  if (type === 'rait.batch.changed')
+    return raitStreamPayload(type, 'batch', row.id, row.version, {
+      batchId: row.id,
+      state: row.state,
+    });
+  // Uma atribuição não tem versão própria: a troca cria uma linha nova.
+  if (type === 'rait.assignment.changed')
+    return raitStreamPayload(type, 'assignment', row.id, 1, {
+      caseId: row.case_id,
+      assignmentId: row.id,
+      memberId: row.member_id,
+      poolId: row.pool_id,
+      active: row.active,
+    });
+  return undefined;
+}
 
 @Injectable()
 export class RaitWorklistCommandService {
@@ -1520,7 +1543,7 @@ export class RaitWorklistCommandService {
           type,
           entity,
           String(data.id),
-          JSON.stringify(event),
+          JSON.stringify(streamPayload(type, data) ?? event),
           `${input.headers['Idempotency-Key']}:${type}`,
         ],
       );
