@@ -2440,7 +2440,7 @@ export class RaitCaseCommandService {
     const { type, aggregateId, ...data } = event;
     // Uma atribuição não tem versão própria: cada evento cria uma linha nova.
     const payload =
-      type === 'rait.assignment.changed'
+      event.type === 'rait.assignment.changed'
         ? raitStreamPayload(String(type), 'assignment', aggregateId, 1, data)
         : raitStreamPayload(String(type), 'case', caseId, caseVersion, data);
     return { ...event, ...payload };

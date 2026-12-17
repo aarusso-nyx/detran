@@ -225,9 +225,9 @@ const TENANT_TODAY =
  * `aggregate` e `data` do contrato SSE §2.3. Ata não tem consumidor no fluxo:
  * sem `aggregate`, o evento não é entregue.
  */
-function streamPayload(type: string, row: Record<string, unknown>) {
-  if (type === 'rait.session.changed')
-    return raitStreamPayload(type, 'session', row.id, row.version, {
+function streamPayload(event: { type: string }, row: Record<string, unknown>) {
+  if (event.type === 'rait.session.changed')
+    return raitStreamPayload(event.type, 'session', row.id, row.version, {
       sessionId: row.id,
       orgao: row.judging_body,
       toState: row.state,
@@ -235,8 +235,8 @@ function streamPayload(type: string, row: Record<string, unknown>) {
       quorumObserved: row.quorum_observed,
       scheduledFor: row.scheduled_for,
     });
-  if (type === 'rait.agenda-item.changed')
-    return raitStreamPayload(type, 'agenda-item', row.id, row.version, {
+  if (event.type === 'rait.agenda-item.changed')
+    return raitStreamPayload(event.type, 'agenda-item', row.id, row.version, {
       sessionId: row.session_id,
       agendaItemId: row.id,
       caseId: row.case_id,
@@ -1468,7 +1468,7 @@ export class RaitSessionCommandService {
         type,
         entity,
         String(data.id),
-        JSON.stringify(streamPayload(type, data) ?? event),
+        JSON.stringify(streamPayload(event, data) ?? event),
         `${input.headers['Idempotency-Key']}:${type}`,
       ],
     );
