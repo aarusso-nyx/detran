@@ -220,5 +220,10 @@ opportunistic-authentication code are gone. `AppModule` composes
    user of the decision are ignored there, because `RateLimitGuard` reads them from an
    unverified JWT when the authentication guard has refused it.
 
+**Superseded in part (2026-12-17).** [ADR-0075](ADR-0075-portal-tenant-from-installation-config.md)
+retires `portal.public_hostname`: with one client and one hostname per installation, the Portal
+tenant comes from configuration and the Host no longer selects it. Item 1 above describes `main`
+until that change is implemented (#268); items 2 to 5 stand.
+
 `BoatVictimPurposeInterceptor` is unchanged. CTG-0003 R-8 would audit the victim read after
 the handler, so a read that fails would no longer be audited; that is a separate change.

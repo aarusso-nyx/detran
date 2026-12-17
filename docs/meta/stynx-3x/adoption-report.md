@@ -57,7 +57,9 @@ Os demais efeitos no SSE estão na ADR-0072. As regras que estavam inertes por c
 ## Antes de implantar
 
 1. Cadastrar cada hostname público em `portal.public_hostname` e configurar o proxy para repassar o
-   Host original. Sem isso, as rotas públicas do Portal respondem 421.
+   Host original. Sem isso, as rotas públicas do Portal respondem 421. A
+   [ADR-0075](../adr/ADR-0075-portal-tenant-from-installation-config.md) troca este passo por uma
+   variável de configuração quando for implementada (#268).
 2. Usar logins distintos para dono, aplicação e leitura. O STYNX recusa a subida se a aplicação entrar
    como dono do banco.
 3. Garantir que todo cliente fora deste repositório, como o Expo do TYX Talão, envie `X-Request-Id` em
