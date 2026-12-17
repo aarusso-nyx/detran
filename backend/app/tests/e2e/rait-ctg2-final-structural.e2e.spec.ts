@@ -1,8 +1,17 @@
+import type { ClientRequest } from 'node:http';
 import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { RaitSessionCommandService } from '@detran/inf-rait-session';
 import { RaitWorklistCommandService } from '@detran/inf-rait-worklist';
+
+import {
+  bootStreamApp,
+  deleteOutbox,
+  newOwnerClient,
+  openStream,
+  settle,
+} from './r22-sse-tenancy.support.js';
 
 const { Client } = pg;
 
@@ -51,6 +60,26 @@ async function rollback<T>(work: () => Promise<T>): Promise<T> {
   } finally {
     await client.query('rollback');
   }
+}
+
+type OutboxRow = {
+  topic: string;
+  aggregate_type: string;
+  aggregate_id: string;
+  payload: Record<string, unknown>;
+};
+/** Linhas gravadas pelos comandos reais, lidas antes do rollback. */
+const recorded: OutboxRow[] = [];
+
+async function record(prefix: string): Promise<void> {
+  const result = await client.query<OutboxRow>(
+    `select topic, aggregate_type, aggregate_id::text as aggregate_id, payload
+       from integration.outbox
+      where tenant_id = $1 and idempotency_key like $2`,
+    [TENANT, `${prefix}%`],
+  );
+  expect(result.rows.length).toBeGreaterThan(0);
+  recorded.push(...result.rows);
 }
 
 describe('CTG-0002 final structural corrections', () => {
@@ -188,6 +217,8 @@ describe('CTG-0002 final structural corrections', () => {
         state: 'EM_INSTRUCAO',
         timer: 'T-VOTO',
       });
+      await record('ctg2-final-draw');
+      await record('ctg2-final-accept');
     }));
 
   it('impedimento devolve a versão numérica pós-transação do lote', async () =>
@@ -320,6 +351,8 @@ describe('CTG-0002 final structural corrections', () => {
         },
       });
       expect(opened.etag).toBe('W/"3"');
+      await record('ctg2-final-convene');
+      await record('ctg2-final-open');
     }));
 
   it('sign e publish avançam somente metadados da ata, preservam conteúdo imutável e usam ETag round-trip', async () =>
@@ -431,4 +464,101 @@ describe('CTG-0002 final structural corrections', () => {
         ),
       ).rejects.toMatchObject({ code: '42501' });
     }));
+
+  // Os comandos acima rodam sob rollback: o payload que cada um gravou é
+  // regravado sem alteração e lido do fluxo HTTP.
+  it('dado o que draw, accept, convene e open gravaram quando o coordenador lê o fluxo então lote, sessão, atribuição e caso chegam no contrato §1', async () => {
+    const owner = newOwnerClient();
+    const openRequests: ClientRequest[] = [];
+    const ids: string[] = [];
+    const previous = {
+      roles: process.env.DETRAN_LOCAL_ROLES,
+      actor: process.env.DETRAN_LOCAL_ACTOR_ID,
+      profile: process.env.DETRAN_RUNTIME_PROFILE,
+    };
+    process.env.DETRAN_RUNTIME_PROFILE = 'test';
+    process.env.DETRAN_LOCAL_ROLES = 'rait-coordinator';
+    process.env.DETRAN_LOCAL_ACTOR_ID = SECRETARY;
+    await owner.connect();
+    const target = await bootStreamApp(TENANT);
+    try {
+      const scheduler = target.schedulers.rait;
+      const stream = openStream(
+        target.port,
+        '/v1/inf/rait/stream',
+        {
+          authorization: 'Bearer local',
+          'x-tenant-id': TENANT,
+          accept: 'text/event-stream',
+        },
+        openRequests,
+      );
+      await stream.opened;
+      expect(stream.status(), stream.body()).toBe(200);
+      await stream.waitFor(() => scheduler.reads().length === 1);
+      await settle(100);
+      await owner.query(`select set_config('app.role', 'owner', false)`);
+      await owner.query(`select set_config('app.tenant_id', $1, false)`, [
+        TENANT,
+      ]);
+      for (const [index, row] of recorded.entries()) {
+        const inserted = await owner.query<{ id: string }>(
+          `insert into integration.outbox
+             (tenant_id, topic, aggregate_type, aggregate_id, payload, idempotency_key, status)
+           values ($1,$2,$3,$4,$5::jsonb,$6,'pending') returning id::text as id`,
+          [
+            TENANT,
+            row.topic,
+            row.aggregate_type,
+            row.aggregate_id,
+            JSON.stringify(row.payload),
+            `ctg2-stream-replay:${index}`,
+          ],
+        );
+        ids.push(inserted.rows[0]!.id);
+      }
+      await scheduler.fireReads();
+      await settle(300);
+      const received = stream.events.map((event): Record<string, unknown> => ({
+        event: event.event,
+        ...(JSON.parse(event.data ?? '{}') as Record<string, unknown>),
+      }));
+      for (const expected of [
+        {
+          event: 'rait.batch.changed',
+          aggregate: { kind: 'batch', id: BATCH, version: 2 },
+          data: { batchId: BATCH, state: 'LOTE_SORTEADO' },
+        },
+        {
+          event: 'rait.session.changed',
+          aggregate: { kind: 'session', id: OPEN_SESSION, version: 3 },
+          data: { sessionId: OPEN_SESSION, orgao: 'jari' },
+        },
+        { event: 'rait.case.changed', data: { caseId: CASE } },
+      ])
+        expect(received).toContainEqual(
+          expect.objectContaining({
+            ...expected,
+            data: expect.objectContaining(expected.data),
+          }),
+        );
+      for (const event of received) {
+        const aggregate = event.aggregate as { version: unknown };
+        expect(Number.isInteger(aggregate.version)).toBe(true);
+      }
+    } finally {
+      for (const req of openRequests) req.destroy();
+      await target.app.close();
+      await deleteOutbox(owner, ids);
+      await owner.end();
+      for (const [key, value] of [
+        ['DETRAN_LOCAL_ROLES', previous.roles],
+        ['DETRAN_LOCAL_ACTOR_ID', previous.actor],
+        ['DETRAN_RUNTIME_PROFILE', previous.profile],
+      ] as const) {
+        if (value === undefined) delete process.env[key];
+        else process.env[key] = value;
+      }
+    }
+  }, 120_000);
 });

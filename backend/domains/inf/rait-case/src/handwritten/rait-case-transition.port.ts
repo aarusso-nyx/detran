@@ -1,5 +1,5 @@
 import type { Transaction } from '@stynx-nyx/data';
-import { DetranError } from '@detran/shared';
+import { DetranError, raitStreamPayload } from '@detran/shared';
 
 export type RaitCaseTransitionInput = {
   readonly tenantId: string;
@@ -115,7 +115,22 @@ export class RaitCaseTransitionPort {
         input.tenantId,
         topic,
         input.caseId,
-        JSON.stringify({ caseId: input.caseId, to }),
+        // `topic` names the transition; the stream type is the contract's §2.1.
+        JSON.stringify({
+          ...raitStreamPayload(
+            'rait.case.changed',
+            'case',
+            input.caseId,
+            updated.rows[0].version,
+            {
+              caseId: input.caseId,
+              fromState: input.expectedFrom,
+              toState: to,
+            },
+          ),
+          caseId: input.caseId,
+          to,
+        }),
         `${input.idempotencyKey}:${topic}:${input.caseId}`,
       ],
     );
