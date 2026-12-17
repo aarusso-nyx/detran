@@ -27,7 +27,6 @@ export const CANONICAL_TENANT_ID = '00000000-0000-7000-8000-00000000a001';
 export const LOCAL_HOSTNAME = 'portal.local-e2e.invalid';
 export const FIXED_TODAY = '2026-09-14';
 export const FIXED_TZ = 'America/Manaus';
-/** Uuid nulo = `PORTAL_PUBLIC_ACTOR_ID` de `backend/app/src/detran-runtime.ts` (A3(b)). */
 export const NIL_UUID = '00000000-0000-0000-0000-000000000000';
 
 export const CONNECTION_STRING =
