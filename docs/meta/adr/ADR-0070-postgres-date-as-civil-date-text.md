@@ -32,8 +32,8 @@ a `Date`, which is never true or never false, so some rules did not act.
 1. `AppModule.forRoot()` installs a `pg` type parser that delivers `date` and `date[]` as
    `YYYY-MM-DD` text (`backend/app/src/pg-civil-date.ts`). `timestamptz` and `timestamp` are unchanged.
 2. The parser is process-wide. STYNX creates the pools and has no option for type parsers.
-3. Code that decides whether a RAIT or infraction deadline has passed uses the civil date in the
-   tenant's timezone (`rait-deadline-engine.md` §5).
+3. RAIT and infraction code that needs "today" (deadlines, sweeps, duty schedules, mandates, session
+   notice) uses the civil date in the tenant's timezone (`rait-deadline-engine.md` §5).
 4. The canonical form hashed into a mobile package manifest keeps dates as midnight-UTC instants. The
    `manifest_hash` of published packages stays valid, and the content sent to devices is unchanged.
 

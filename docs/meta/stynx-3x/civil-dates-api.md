@@ -36,13 +36,27 @@ resultado escrito. Lido no código; com teste só onde indicado.
 As três do RAIT e da infração usam "hoje" no fuso do tenant (`rait-deadline-engine.md` §5), para não
 recusar à noite, no último dia do prazo.
 
+## "Hoje" no fuso do tenant
+
+Estes pontos do RAIT e da infração usavam o dia em UTC e mudavam de dia às 20h ou 21h locais. Passam
+a usar o dia no fuso do tenant (`rait-deadline-engine.md` §5):
+
+- varredura de prazos da infração, que marcava o prazo como vencido na noite do último dia;
+- caso: pendência de conteúdo, escala de análise e de assinatura, início do T-REM10 e varredura do motor;
+- lote: mandato do relator e do membro do colegiado;
+- sessão: publicação da ata, vigência de parâmetro, dias úteis da convocação e data da próxima sessão
+  no pedido de vista (uma sessão às 21h contava como do dia seguinte).
+
+Os testes de banco estão no mesmo `civil-dates.e2e.spec.ts`; os dos comandos de caso, em
+`rait-case-behavioral-matrix.spec.ts`.
+
 ## Pendências
 
-- Outros pontos de `rait-case-command.service.ts` ainda usam o dia em UTC como "hoje": pendência de
-  conteúdo, escala, marco de início de prazo e o relógio padrão do motor. Já era assim.
-- Etilômetro e medidor comparam o dia em que o instante foi enviado, em geral em UTC, com a
-  validade. No último dia, depois das 20h ou 21h locais, um equipamento válido pode ser recusado. A
-  regra do fuso para o TEAT não está escrita.
+- Etilômetro, certificado do medidor e janela de reimpressão do AIT: o fuso não está escrito em
+  documento do TEAT. Pergunta ao Owner em OD-T74. O etilômetro só passou a recusar com esta correção,
+  então o erro da última noite de validade fica visível a partir dela.
+- CH, parâmetros gerais (`ops.parameter` fora do RAIT) e a transmissão RENAEST ainda comparam
+  vigências com o dia em UTC. Nenhuma regra escrita fixa o fuso para eles.
 
 ## Medição por rota (antes da correção)
 
