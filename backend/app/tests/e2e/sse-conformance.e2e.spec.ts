@@ -232,7 +232,9 @@ const F4: Flow = {
   path: '/v1/inf/rait/stream',
   tenant: TENANT_A,
   actor: ACTOR_A,
-  allowedRole: 'rait-analyst',
+  // OD-R22-53: analista só recebe casos que pode abrir; o recorte é coberto em
+  // `rait-stream.e2e.spec.ts`.
+  allowedRole: 'rait-coordinator',
   deniedRole: 'CANDIDATO',
   // Adenda TASK-0025 (CTG-0004 §6, OD-R22-04): `event:` do F4 = `type` do
   // envelope (antes: 2º segmento do topic, `case`).

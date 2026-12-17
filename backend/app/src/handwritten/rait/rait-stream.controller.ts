@@ -5,8 +5,8 @@
 // aqui (R-2) sobre `RAIT_STREAM_POLLER` (R-3), com o escopo explícito da
 // conexão (R-4). Ficam locais: `event:` = `type` do envelope (OD-R22-04),
 // `?topics=` pelo 2º segmento do `topic`, filtro por chave de leitura do
-// agregado (OD-R22-04, OD-R22-52) e a projeção sem tenant/PII. A cláusula de
-// _pool_ de `rait-analyst`/`rait-rapporteur` está em checkpoint (OD-R22-53);
+// agregado (OD-R22-04, OD-R22-52), o recorte de `rait-analyst`/`rait-rapporteur`
+// aos casos que podem abrir (OD-R22-53) e a projeção sem tenant/PII;
 // `?caseId=`/`?sessionId=` continuam ignorados (OD-R22-54).
 import {
   Controller,
@@ -44,20 +44,12 @@ import {
   RAIT_STREAM_TOPICS,
   RaitStreamService,
   RaitStreamSource,
-  isRaitKindReadableBy,
   raitTopicOf,
   sanitizeRaitEvent,
   type RaitStreamScope,
 } from './rait-stream.service.js';
 
 type StreamRequest = RequestLike & StynxSseRequest;
-
-function aggregateKindOf(payload: Record<string, unknown>): unknown {
-  const aggregate = payload.aggregate;
-  return typeof aggregate === 'object' && aggregate !== null
-    ? (aggregate as Record<string, unknown>).kind
-    : undefined;
-}
 
 @Controller('v1/inf/rait/stream')
 @Resource('inf:rait-stream')
@@ -108,13 +100,10 @@ export class RaitStreamController implements OnModuleDestroy {
       new RaitStreamSource(this.service, this.reads),
       {
         scope,
-        filter: (event, connection) =>
+        filter: (event) =>
           event.named &&
           (!topicFilter || topicFilter.has(raitTopicOf(event.row.topic))) &&
-          isRaitKindReadableBy(
-            connection.principal,
-            aggregateKindOf(event.row.payload),
-          ),
+          event.readable,
         project: (event) => sanitizeRaitEvent(event.row.payload),
         heartbeatMs: HEARTBEAT_INTERVAL_MS,
         replayWindowMs: REPLAY_WINDOW_MS,

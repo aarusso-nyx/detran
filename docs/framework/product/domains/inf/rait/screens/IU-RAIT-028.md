@@ -53,7 +53,7 @@ Fontes: [UC-RAIT-014], [JRN-RAIT-002], [JRN-RAIT-003], [RN-RAIT-140], [RN-RAIT-1
 - resolver: "lotes de sorteio" (`route-manifest.md` #28).
 - cliente gerado: `data/api/session.client.ts`/`worklist.client.ts` (`rait-web-frontend.md`
   §8), `POST /v1/inf/rait/batches`, `…/draw`, `…/approve` (§7).
-- campos exibidos: lista de casos na ordem única de consumo (§2 de [WF-RAIT-004]: risco →
+- campos exibidos: lista de casos na ordem única de consumo (§2 de [WF-RAIT-004]:
   prioridade legal → cronológica, [RN-RAIT-141]), membros elegíveis (`ATIVO` e
   `DISPONIVEL`/`EM_PLANTAO`, titulares primeiro — `WF-RAIT-004` §5, passo 2), estado do lote
   (`LOTE_ABERTO` · `LOTE_SORTEADO` · `LOTE_ACEITO` — `WF-RAIT-004` §9).

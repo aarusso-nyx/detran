@@ -8,7 +8,12 @@ import type {
 import { RequestContext } from '@stynx-nyx/core';
 import type { Principal } from '@stynx-nyx/contracts';
 import { Database, type Transaction } from '@stynx-nyx/data';
-import { isDetranActionAllowed, withTenantContext } from '@detran/shared';
+import { RaitCaseScopeService } from '@detran/inf-rait-case';
+import {
+  canonicalRoles,
+  isDetranActionAllowed,
+  withTenantContext,
+} from '@detran/shared';
 
 import {
   CursorTexts,
@@ -71,13 +76,85 @@ export const RAIT_READ_RESOURCE_BY_KIND: Readonly<Record<string, string>> = {
 
 /** O servidor só entrega eventos de agregados que o papel lê (§3). */
 export function isRaitKindReadableBy(
-  principal: Principal | undefined,
+  principal: Pick<Principal, 'roles' | 'permissions'> | undefined,
   kind: unknown,
 ): boolean {
   if (typeof kind !== 'string') return false;
   const resource = RAIT_READ_RESOURCE_BY_KIND[kind];
   if (!resource) return false;
   return isDetranActionAllowed(principal, resource, 'read');
+}
+
+/**
+ * Papéis que só recebem eventos de casos que podem abrir (§3; OD-R22-53,
+ * Owner, 2026-12-17: a mesma regra das telas).
+ */
+const CASE_BOUND_ROLES: readonly string[] = ['rait-analyst', 'rait-rapporteur'];
+
+/** Kinds que identificam um caso; `session` é do colegiado inteiro (§2.3). */
+const CASE_BOUND_KINDS: readonly string[] = [
+  'case',
+  'assignment',
+  'clock',
+  'agenda-item',
+];
+
+type RolePrincipal = Pick<Principal, 'roles' | 'permissions'>;
+
+/**
+ * Separa o principal nos papéis limitados ao caso e nos demais. Com um papel
+ * limitado, as permissões do token são descartadas: elas são a união de todos
+ * os papéis e devolveriam o acesso amplo.
+ */
+export function splitRaitPrincipal(principal: Principal | undefined): {
+  wide: RolePrincipal | undefined;
+  caseBoundRoles: string[];
+} {
+  if (!principal) return { wide: undefined, caseBoundRoles: [] };
+  const isCaseBound = (role: string): boolean =>
+    canonicalRoles([role]).some((name) => CASE_BOUND_ROLES.includes(name));
+  const caseBoundRoles = principal.roles.filter(isCaseBound);
+  return caseBoundRoles.length === 0
+    ? { wide: principal, caseBoundRoles }
+    : {
+        wide: {
+          roles: principal.roles.filter((role) => !isCaseBound(role)),
+          permissions: [],
+        },
+        caseBoundRoles,
+      };
+}
+
+function recordOf(value: unknown): Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : {};
+}
+
+interface RaitAggregate {
+  kind: string;
+  /** Caso (ou lote, para `batch`) a que o evento se refere. */
+  subjectId: string | null;
+}
+
+function raitAggregateOf(payload: Record<string, unknown>): RaitAggregate {
+  const aggregate = recordOf(payload.aggregate);
+  const data = recordOf(payload.data);
+  const kind = typeof aggregate.kind === 'string' ? aggregate.kind : '';
+  const subject =
+    kind === 'batch'
+      ? aggregate.id
+      : (data.caseId ??
+        (kind === 'case'
+          ? aggregate.id
+          : // O relógio leva só o dono, que pode ser um caso ou uma infração.
+            kind === 'clock'
+            ? data.ownerId
+            : undefined));
+  return {
+    kind,
+    subjectId: typeof subject === 'string' && isUuid(subject) ? subject : null,
+  };
 }
 
 /** Filtro `?topics=` do F4: 2º segmento do `topic` (`rait.case.changed` → `case`). */
@@ -91,6 +168,100 @@ export class RaitStreamService {
     private readonly database: Database,
     private readonly requestContext: RequestContext,
   ) {}
+
+  /**
+   * Linhas que o principal pode receber. Para analista e relator, o caso passa
+   * pelo mesmo predicado das leituras HTTP (`RaitCaseScopeService.purposeSql`)
+   * e o lote pelo mesmo de `GET /v1/inf/rait/batches`. Avaliado na leitura: uma
+   * falha de banco interrompe o tick e ele é refeito, sem perder o evento.
+   */
+  async readableIds(
+    rows: readonly RaitStreamRow[],
+    scope: RaitStreamScope,
+  ): Promise<ReadonlySet<string>> {
+    const { wide, caseBoundRoles } = splitRaitPrincipal(scope.principal);
+    const bound = { roles: caseBoundRoles, permissions: [] };
+    const readable = new Set<string>();
+    const pending: Array<{ id: string; kind: string; subjectId: string }> = [];
+    for (const row of rows) {
+      const { kind, subjectId } = raitAggregateOf(row.payload);
+      if (isRaitKindReadableBy(wide, kind)) readable.add(row.id);
+      else if (!isRaitKindReadableBy(bound, kind)) continue;
+      else if (kind === 'session') readable.add(row.id);
+      else if (subjectId) pending.push({ id: row.id, kind, subjectId });
+    }
+    if (pending.length === 0) return readable;
+    const idsOf = (match: (kind: string) => boolean): string[] => [
+      ...new Set(
+        pending
+          .filter((item) => match(item.kind))
+          .map((item) => item.subjectId),
+      ),
+    ];
+    const visible = await this.visibleSubjects(
+      idsOf((kind) => CASE_BOUND_KINDS.includes(kind)),
+      idsOf((kind) => kind === 'batch'),
+      scope,
+      caseBoundRoles,
+    );
+    for (const item of pending)
+      if (
+        (item.kind === 'batch' ? visible.batches : visible.cases).has(
+          item.subjectId,
+        )
+      )
+        readable.add(item.id);
+    return readable;
+  }
+
+  private visibleSubjects(
+    caseIds: string[],
+    batchIds: string[],
+    { tenantId, actorId }: RaitStreamScope,
+    roles: string[],
+  ): Promise<{ cases: Set<string>; batches: Set<string> }> {
+    const scopes = new RaitCaseScopeService(this.database, this.requestContext);
+    const principal = { id: actorId, roles, tenants: [tenantId] };
+    return withTenantContext(
+      this.database,
+      this.requestContext,
+      async (rawTx) => {
+        const tx = rawTx as Tx;
+        const ids = async (sql: string, subjects: string[]) =>
+          new Set(
+            subjects.length === 0
+              ? []
+              : (
+                  await tx.query<{ id: string }>(sql, [
+                    tenantId,
+                    actorId,
+                    subjects,
+                  ])
+                ).rows.map((row) => row.id),
+          );
+        return {
+          cases: await ids(
+            `select c.id from inf.rait_case c
+              where c.tenant_id = $1 and c.id = any($3::uuid[])
+                and (${scopes.purposeSql('c', principal, 'rait-case')}) is not null`,
+            caseIds,
+          ),
+          batches: await ids(
+            `select r.id from inf.rait_batch r
+              where r.tenant_id = $1 and r.id = any($3::uuid[])
+                and exists (
+                  select 1 from inf.rait_batch_item bi
+                    join inf.rait_case c on c.tenant_id = bi.tenant_id and c.id = bi.case_id
+                   where bi.tenant_id = r.tenant_id and bi.batch_id = r.id
+                     and (${scopes.purposeSql('c', principal, 'rait-batch')}) is not null
+                     and ${scopes.poolCaseSql('c', 'r.pool_id')})`,
+            batchIds,
+          ),
+        };
+      },
+    );
+  }
+
   listSince(
     createdAt: string,
     id: string | null,
@@ -150,16 +321,19 @@ export interface RaitStreamScope extends StynxSseScope {
 export interface RaitStreamEvent extends EventStreamRow {
   /** `false` quando o envelope não tem `type` (a linha só avança o cursor). */
   named: boolean;
+  /** `false` quando o principal não pode receber a linha (só avança o cursor). */
+  readable: boolean;
   row: RaitStreamRow;
 }
 
-function raitEventOf(row: RaitStreamRow): RaitStreamEvent {
+function raitEventOf(row: RaitStreamRow, readable: boolean): RaitStreamEvent {
   const type = typeof row.payload.type === 'string' ? row.payload.type : '';
   return {
     id: row.id,
     createdAt: new Date(row.created_at),
     event: type || row.topic,
     named: type.length > 0,
+    readable,
     row,
   };
 }
@@ -189,20 +363,22 @@ export class RaitStreamSource implements EventStreamSource<
     const row = await this.service.findById(id);
     if (!row) return null;
     this.cursors.remember(row.id, row.created_at);
-    return raitEventOf(row);
+    // Só posiciona o cursor do replay; a linha não é entregue.
+    return raitEventOf(row, false);
   }
 
   listSince(
     cursor: EventStreamCursor,
-    _scope: RaitStreamScope,
+    scope: RaitStreamScope,
     limit: number,
   ): Promise<readonly RaitStreamEvent[]> {
-    const read = this.read(cursor, limit);
+    const read = this.read(cursor, scope, limit);
     return this.reads ? this.reads.track(read) : read;
   }
 
   private async read(
     cursor: EventStreamCursor,
+    scope: RaitStreamScope,
     limit: number,
   ): Promise<readonly RaitStreamEvent[]> {
     const resolved = this.cursors.resolve(cursor);
@@ -211,7 +387,8 @@ export class RaitStreamSource implements EventStreamSource<
       resolved.id,
       limit,
     );
+    const readable = await this.service.readableIds(rows, scope);
     this.cursors.retain(cursor, rows);
-    return rows.map(raitEventOf);
+    return rows.map((row) => raitEventOf(row, readable.has(row.id)));
   }
 }

@@ -43,7 +43,7 @@ Fontes: [UC-RAIT-003], [JRN-RAIT-001].
 - resolver: "fila coletiva do pool `defesa_previa` + botão 'puxar próximo'" (`route-manifest.md`
   #4; [UC-RAIT-003]).
 - clientes: `data/api/worklist.client.ts` (`case`, `worklist`) — fila `F-DP-2` ([WF-RAIT-004] §2.1).
-- calculado do backend: ordem única (risco → prioridade legal → tempestividade, [RN-RAIT-141]);
+- calculado do backend: ordem única (prioridade legal → tempestividade, [RN-RAIT-141]);
   `WIP` do revisor logado ([WF-RAIT-004] §4).
 
 ## 5. Estados

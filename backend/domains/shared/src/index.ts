@@ -4,6 +4,7 @@ export * from './errors/index.js';
 export * from './events/index.js';
 export * from './policy.js';
 export * from './policy.guard.js';
+export * from './rait-stream-event.js';
 export * from './roles.js';
 export * from './tenant-civil-day.js';
 export * from './tenant-context.js';

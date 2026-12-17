@@ -1,7 +1,9 @@
 # Orquestra `stynx-3x` — adoção do STYNX 3.2.0
 
 **Autoridade:** Architect. **Estado:** aprovado pelo Owner em 2026-12-16 ("plano aceito. Prossiga"),
-com Q1–Q7 nas recomendações da §6; execução iniciada na mesma data.
+com Q1–Q7 nas recomendações da §6; execução iniciada na mesma data. Em 2026-12-17, S0–S10 estão em
+`main`, o S11 (outbox) espera merge, e S12 e S13 ficaram fora por Q5 e Q6. Resultado:
+[relatório de adoção](../../stynx-3x/adoption-report.md). As tabelas abaixo são o plano original.
 **Precede:** as absorções do TEAT, do PECAM e do mock Renainf
 ([plano de convergência](../../convergence-teat-mobile-pecam-plan.md), §4.5 e onda W0). A tela
 do PECAM (F5) continua depois do STYNX e do TYX, como o Owner decidiu em 2026-12-16.
@@ -20,7 +22,7 @@ cada WP vira um PR comum, com os checks do `package.json` raiz e os checks obrig
 | Quebras 1.5.3 → 3.x            | Backend só ESM (SM-01; o detran já é `"type": "module"` + NodeNext); `X-Request-Id` obrigatório (SM-15); app não pode logar como owner (`appRoleName`); contexto de tenant montado antes dos guards; `StynxAuthGuard` recusa tenant inexistente (#428).                                                                                  |
 | Programa STYNX                 | ADR-PROGRAM-0001 (D1–D7): só a linha 3.x tem suporte; DETRAN adota primeiro, TEAT depois; o guia de migração 1.5 → 3.x é escrito a partir da adoção do DETRAN; os pedidos #317 (offline-sync), #318 (assinatura LTA) e #320 (outbox), rastreados em #319, fecham com aceite do DETRAN em 3.x.                                            |
 | Capacidades não adotadas       | O detran tem implementação própria de outbox (transmissões RENACH, RENAEST, SEFAZ), `ops/offline-sync`, `inf/rait-worklist` e 4 streams SSE. A R-0022 (`codex/detran-r22-adoption-160`) começou a troca e está parada (OD-C3-001); o backlog manda salvar por fatia (R-0034), nunca em bloco.                                            |
-| PRs abertos que disputam locks | #248 (TYX UI: `packages/ui`, apps), #250 (inventário W1: `tools/`), #211 (RAIT S2). #244 e #249 reivindicam o mesmo número ADR-0064.                                                                                                                                                                                                     |
+| PRs abertos que disputam locks | #248 (TYX UI: `packages/ui`, apps), #250 (inventário W1: `tools/`), #211 (RAIT S2; descartado em 2026-12-16, DT-137). #244 e #249 reivindicam o mesmo número ADR-0064.                                                                                                                                                                   |
 | Ambiente                       | O container de nuvem recebe 401 do GitHub Packages: `pnpm install` completo e regeneração do lockfile rodam no Mac do Owner (Remote Control) ou no CI.                                                                                                                                                                                   |
 
 ## 2. O que "adotar" significa aqui

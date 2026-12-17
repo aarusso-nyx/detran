@@ -1,14 +1,19 @@
 # BUILD-PLAN
 
+> **2026-12-16 — PR #211 discarded (DT-137).** The Owner closed #211 without merging: S2 is not
+> integrated and is not pending. The RAIT queue keeps its current order. See
+> [DT-137](docs/meta/decisions/rait.md#dt-137--pr-211-discarded-queue-order-kept-for-now-2026-12-16).
+> References to #211 as unmerged or pending below are dated provenance.
+
 > **Approved completion roadmap — 2026-10-23:** [COMPLETION-PLAN.md §11](COMPLETION-PLAN.md#11-approved-consolidated-roadmap--2026-10-23)
 > is the Owner-approved remaining-work schedule. Original acceptance, decisions,
-> exclusions and histories remain binding. Begin milestone 1; #211 stays unmerged,
-> S3 runtime held and C6 blocked. Older status/scheduling text below is dated provenance.
+> exclusions and histories remain binding. Begin milestone 1; #211 was
+> discarded on 2026-12-16 (DT-137), S3 runtime held and C6 blocked. Older status/scheduling text below is dated provenance.
 
-> **Current boundary — 2026-10-23:** S1 integrated; S2 approved via #205,
-> implemented in draft #211, not integrated. R-0025/JW-01 remain open.
+> **Boundary of 2026-10-23, amended 2026-12-16:** S1 integrated; S2 approved via #205,
+> implemented in #211 and discarded with it (DT-137). R-0025/JW-01 remain open.
 > [Approved RAIT schedule](docs/meta/knowledge-base/rait-progress-plan-2026-10-23.md) separates integration/validation blockers
-> from Owner-approved parallel S3 packet preparation. S3 runtime and #211 merge remain paused.
+> from Owner-approved parallel S3 packet preparation. S3 runtime remains paused.
 > Preserve local, recovery and separate scorecard work.
 
 ## Leitura atual (reconciliação de 2026-10-18)
@@ -16,7 +21,7 @@
 As fases originais abaixo são o plano de origem; o addendum de 2026-09-13 e
 C-0003 §4/A-C2-16 determinam a execução atual para infrações. Port/merge de WP
 não certifica jornada produtiva. R-0033 integrou prévias RAIT/Portal e fechou PC-0021; R-0025 integrou admissibilidade por #193 e proteção de escopo/replay por #203;
-claim/risk/legado e a jornada integral continuam pendentes, com S2 aprovada e ainda não integrada;
+claim/risk/legado e a jornada integral continuam pendentes, com a S2 descartada em 2026-12-16 (DT-137);
 R-0020 permanece aberta, R-0022 parada; há contratos, testes e implementações
 parciais em R-0023/R-0025…0032 fora de main. Os registros de rodada (`work/rounds/`) e de
 fechamento (`record/`) saíram com o DEVAI (ADR-0063) e estão no histórico do git. Consulte a

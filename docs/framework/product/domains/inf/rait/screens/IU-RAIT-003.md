@@ -43,7 +43,7 @@ Fontes: [UC-RAIT-003], [JRN-RAIT-001].
 - clientes: `data/api/case.client.ts`, `data/api/worklist.client.ts` (fila `F-DP-4`,
   [WF-RAIT-004] §2.1).
 - calculado do backend: motivo de retomada (resposta tempestiva × `T-DIL` vencido) e ordem única
-  (risco → prioridade legal → cronológica, [RN-RAIT-141]) — nunca recalculados no cliente.
+  (prioridade legal → cronológica, [RN-RAIT-141]) — nunca recalculados no cliente.
 
 ## 5. Estados
 
