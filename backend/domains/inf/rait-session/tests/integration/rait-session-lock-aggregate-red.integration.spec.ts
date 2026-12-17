@@ -115,8 +115,12 @@ describe('hotfix — bloqueio de linha sem agregado nos comandos de sessão', ()
         `insert into inf.rait_session
            (tenant_id, judging_body, state, scheduled_for, quorum_required)
          values ($1, 'cetran', 'FORMANDO_PAUTA',
-           clock_timestamp() + interval '7 days', 2)
-         returning scheduled_for::date::text as scheduled_for`,
+           -- 23h30 no fuso do tenant: já é o dia seguinte em UTC (ADR-0070).
+           (select (((clock_timestamp() at time zone timezone)::date + 7)
+                     + time '23:30') at time zone timezone
+              from auth.tenants where id = $1), 2)
+         returning (scheduled_for at time zone
+           (select timezone from auth.tenants where id = $1))::date::text as scheduled_for`,
         [TENANT],
       );
       nextSession = next.rows[0]!.scheduled_for;

@@ -289,6 +289,8 @@ function transactionalPort(scenario: { case: CaseRow; inquiry?: InquiryRow }) {
               },
         ],
       };
+    if (sql.includes('select timezone from auth.tenants'))
+      return { rows: [{ timezone: 'America/Manaus' }] };
     if (sql.includes('from inf.rait_pending_content'))
       return { rows: [{ id: DRAFT, due_on: '2026-12-31' }] };
     if (sql.includes('from inf.rait_deadline'))

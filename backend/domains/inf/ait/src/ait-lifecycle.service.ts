@@ -5,6 +5,8 @@ import {
   DetranError,
   SqlTeatEventOutbox,
   canDecideAitCancelRequest,
+  civilDayIn,
+  tenantTimeZone,
   type TeatEventEnvelope,
   type TeatEventOutbox,
 } from '@detran/shared';
@@ -434,11 +436,15 @@ export class AitLifecycleService {
       // RN-TEAT-116: only a genuine reprint is window-checked — first
       // impression (`impressao`) and failures (`falha`) are never blocked.
       if (dto.event_type === 'reimpressao') {
-        const issuedOn = dateOnlyUtc(
-          (ait as { issued_at?: unknown }).issued_at,
+        // ADR-0070, OD-T74: "o dia da lavratura" é o do fuso do tenant.
+        const timeZone = await tenantTimeZone(
+          tx,
+          String((ait as { tenant_id?: unknown }).tenant_id),
         );
-        const today = new Date().toISOString().slice(0, 10);
-        if (issuedOn !== today) {
+        const issuedAt = (ait as { issued_at?: Date | string | null })
+          .issued_at;
+        const issuedOn = issuedAt ? civilDayIn(issuedAt, timeZone) : null;
+        if (issuedOn !== civilDayIn(new Date(), timeZone)) {
           throw new DetranError('TEAT.AIT_PRINT_REPRINT_WINDOW_EXCEEDED', {
             status: 422,
             context: { issuedOn },

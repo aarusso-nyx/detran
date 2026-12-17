@@ -15,6 +15,10 @@ import {
 
 const STRIPPED_COLUMNS = ['tenant_id', 'created_at', 'updated_at'] as const;
 
+/** Colunas `date` das linhas que entram no manifesto. */
+const CIVIL_DATE_COLUMNS = ['published_at', 'valid_from', 'valid_to'] as const;
+const CIVIL_DATE = /^\d{4}-\d{2}-\d{2}$/u;
+
 export interface NormativeManifest {
   catalog: NormativeRow | null;
   framings: NormativeRow[];
@@ -49,6 +53,14 @@ export function manifestHashOf(manifest: NormativeManifest): string {
 function strip(row: NormativeRow): NormativeRow {
   const copy: NormativeRow = { ...row };
   for (const column of STRIPPED_COLUMNS) delete copy[column];
+  // ADR-0070: o `manifest_hash` gravado nos pacotes já publicados foi calculado
+  // com estas datas como instante à meia-noite UTC. A forma canônica continua a
+  // mesma; sem isto, todo pacote existente pareceria adulterado.
+  for (const column of CIVIL_DATE_COLUMNS) {
+    const value = copy[column];
+    if (typeof value === 'string' && CIVIL_DATE.test(value))
+      copy[column] = `${value}T00:00:00.000Z`;
+  }
   return copy;
 }
 

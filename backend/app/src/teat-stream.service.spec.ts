@@ -5,17 +5,14 @@
 // diretamente para **nenhum** agendamento periódico, heartbeat incluído
 // (§16.7 item 11 estende §16.3 a todo agendamento do controlador).
 //
-// Leitura direta de `backend/app/src/teat-stream.controller.ts` e
-// `teat-stream.service.ts` (2026-09-16, já com o ajuste do Engineer):
-// o construtor recebe `(service: TeatStreamService, poller: TeatStreamPoller)`;
-// `stream()` faz duas inscrições na porta — `this.poller.schedule(fn,
-// HEARTBEAT_INTERVAL_MS)` para o heartbeat e `this.poller.schedule(fn)` (sem
-// `intervalMs`, usa `poller.intervalMs`) para o polling da outbox — e cancela
-// as duas no fechamento da conexão. `HEARTBEAT_INTERVAL_MS` (20 000) é
-// exportado por `teat-stream.service.ts`; `createDefaultTeatStreamPoller`
-// continua a única função com `setInterval` real.
+// WP-S10 (ADR-0072): o enquadramento passou ao `StynxEventStreamService`
+// publicado; o controlador recebe também o `Database` (que reabre o contexto
+// da conexão em cada leitura) e o `RequestContext` (escopo tenant/ator da
+// abertura). As duas inscrições na porta continuam: heartbeat com
+// `HEARTBEAT_INTERVAL_MS` e leitura da outbox sem `intervalMs`. Sem
+// `Last-Event-ID` não há leitura na abertura: a primeira vem do polling.
 //
-// Construção via `import()` dinâmico e `new Controller(service, poller)` sem
+// Construção via `import()` dinâmico e `new Controller(...)` sem
 // depender estaticamente da assinatura (mesmo padrão dos demais specs desta
 // rodada).
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -33,7 +30,9 @@ function fakeService(rowsByCall: OutboxRow[][]) {
   let call = 0;
   return {
     now: vi.fn(async () => '2026-09-14T15:00:00.000Z'),
-    findById: vi.fn(async () => undefined),
+    findById: vi.fn<() => Promise<OutboxRow | undefined>>(
+      async () => undefined,
+    ),
     listSince: vi.fn(async () => {
       const rows = rowsByCall[call] ?? [];
       call += 1;
@@ -77,9 +76,23 @@ function manualPoller(intervalMs = 1000) {
   };
 }
 
-function fakeReqRes() {
+const SCOPE = { tenantId: 'tenant-1', actorId: 'actor-1' };
+
+/** `Database`/`RequestContext` mínimos: registram o escopo de cada leitura. */
+function fakeContext() {
+  const database = {
+    withRequestContext: vi.fn(async (_scope: unknown, fn: () => unknown) =>
+      fn(),
+    ),
+  };
+  const requestContext = { snapshot: vi.fn(() => ({ ...SCOPE })) };
+  return { database, requestContext };
+}
+
+function fakeReqRes(headers: Record<string, string> = {}) {
   const written: string[] = [];
   const req = {
+    headers,
     principal: { id: 'actor-1', roles: ['field-agent'], permissions: [] },
     on: vi.fn(),
   };
@@ -156,20 +169,59 @@ describe('CTG-0004 §7/§16.3/§16.7 item 11 — TeatStreamController: poller in
 
     const service = fakeService([[], []]);
     const poller = manualPoller(1000);
-    const controller = new Controller(service, poller.port);
+    const { database, requestContext } = fakeContext();
+    const controller = new Controller(
+      service,
+      poller.port,
+      database,
+      requestContext,
+    );
     const { req, res } = fakeReqRes();
 
-    await controller.stream(req, res, undefined, undefined);
+    await controller.stream(req, res, undefined);
 
-    // Uma consulta inicial (tick imediato do §7.1); o polling da outbox só
-    // avança quando a inscrição de polling (sem `intervalMs` explícito)
-    // dispara.
+    // Sem `Last-Event-ID`, a abertura não lê a outbox; cada disparo da
+    // inscrição de polling (sem `intervalMs` explícito) faz uma leitura.
+    expect(service.listSince).not.toHaveBeenCalled();
+
+    await poller.firePolling();
     expect(service.listSince).toHaveBeenCalledTimes(1);
 
-    poller.firePolling();
-    await vi.waitFor(() => {
-      expect(service.listSince).toHaveBeenCalledTimes(2);
+    await poller.firePolling();
+    expect(service.listSince).toHaveBeenCalledTimes(2);
+  });
+
+  it('WP-S10 — dado um Last-Event-ID conhecido então a abertura já lê a partir dele, no escopo tenant/ator da conexão', async () => {
+    const { Controller } = await loadStreamModules();
+
+    const lastId = '00000000-0000-7000-8000-000000000001';
+    const createdAt = '2026-09-14 14:59:00.123456+00';
+    const service = fakeService([[]]);
+    service.findById.mockResolvedValue({
+      id: lastId,
+      created_at: createdAt,
+      payload: { type: 'shift.changed' },
     });
+    const poller = manualPoller(1000);
+    const { database, requestContext } = fakeContext();
+    const controller = new Controller(
+      service,
+      poller.port,
+      database,
+      requestContext,
+    );
+    const { req, res } = fakeReqRes({ 'last-event-id': lastId });
+
+    await controller.stream(req, res, undefined);
+
+    expect(res.statusCode).toBe(200);
+    // Cursor com a precisão de microssegundos do banco, nunca o `Date` em ms.
+    expect(service.listSince).toHaveBeenCalledExactlyOnceWith(
+      { createdAt, id: lastId },
+      200,
+    );
+    for (const [scope] of database.withRequestContext.mock.calls)
+      expect(scope).toMatchObject(SCOPE);
   });
 
   it('§16.7 item 11(a) — dado o controlador quando conectado então faz duas inscrições na porta: polling (sem intervalMs) e heartbeat (com HEARTBEAT_INTERVAL_MS)', async () => {
@@ -178,10 +230,16 @@ describe('CTG-0004 §7/§16.3/§16.7 item 11 — TeatStreamController: poller in
 
     const service = fakeService([[]]);
     const poller = manualPoller(1000);
-    const controller = new Controller(service, poller.port);
+    const { database, requestContext } = fakeContext();
+    const controller = new Controller(
+      service,
+      poller.port,
+      database,
+      requestContext,
+    );
     const { req, res } = fakeReqRes();
 
-    await controller.stream(req, res, undefined, undefined);
+    await controller.stream(req, res, undefined);
 
     expect(poller.port.schedule).toHaveBeenCalledTimes(2);
     expect(poller.subscriptions).toHaveLength(2);
@@ -201,10 +259,16 @@ describe('CTG-0004 §7/§16.3/§16.7 item 11 — TeatStreamController: poller in
 
     const service = fakeService([[]]);
     const poller = manualPoller(1000);
-    const controller = new Controller(service, poller.port);
+    const { database, requestContext } = fakeContext();
+    const controller = new Controller(
+      service,
+      poller.port,
+      database,
+      requestContext,
+    );
     const { req, res, written } = fakeReqRes();
 
-    await controller.stream(req, res, undefined, undefined);
+    await controller.stream(req, res, undefined);
     poller.fireHeartbeat();
 
     expect(written).toContain(': heartbeat\n\n');
@@ -215,20 +279,27 @@ describe('CTG-0004 §7/§16.3/§16.7 item 11 — TeatStreamController: poller in
 
     const service = fakeService([[]]);
     const poller = manualPoller(1000);
-    const controller = new Controller(service, poller.port);
+    const { database, requestContext } = fakeContext();
+    const controller = new Controller(
+      service,
+      poller.port,
+      database,
+      requestContext,
+    );
     const { req, res } = fakeReqRes();
 
-    let closeHandler: (() => void) | undefined;
+    const closeHandlers: (() => void)[] = [];
     (req.on as ReturnType<typeof vi.fn>).mockImplementation(
       (_event: string, listener: () => void) => {
-        closeHandler = listener;
+        closeHandlers.push(listener);
       },
     );
 
-    await controller.stream(req, res, undefined, undefined);
+    await controller.stream(req, res, undefined);
     expect(poller.subscriptions).toHaveLength(2);
 
-    closeHandler?.();
+    expect(closeHandlers.length).toBeGreaterThan(0);
+    for (const close of closeHandlers) close();
 
     for (const subscription of poller.subscriptions) {
       expect(subscription.unsubscribe).toHaveBeenCalledOnce();
@@ -241,10 +312,16 @@ describe('CTG-0004 §7/§16.3/§16.7 item 11 — TeatStreamController: poller in
 
     const service = fakeService([[]]);
     const poller = manualPoller(1000);
-    const controller = new Controller(service, poller.port);
+    const { database, requestContext } = fakeContext();
+    const controller = new Controller(
+      service,
+      poller.port,
+      database,
+      requestContext,
+    );
     const { req, res } = fakeReqRes();
 
-    await controller.stream(req, res, undefined, undefined);
+    await controller.stream(req, res, undefined);
 
     expect(setIntervalSpy).not.toHaveBeenCalled();
   });

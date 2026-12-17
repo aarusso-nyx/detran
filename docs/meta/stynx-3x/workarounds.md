@@ -22,7 +22,7 @@ uma decisão ou um teste a acrescentar.
 | 10  | `stynx migrate --migrations-dir` (#423)                                                                                            | O detran aplica DDL próprio por `backend/database/apply.sh` (69 arquivos, ordem fixa) e não usa migrações de plataforma do STYNX. Sem contorno; S7 avalia se vale trocar.                                                                                                                                                                                                  | S7           |
 | 11  | `nestjs-cls` linkado em duplicidade (pec)                                                                                          | Só aparece em `backend/domains/dashboard/monitor/tests/support/real-database.ts`, resolvido a partir do pacote `core` (`requireFromCore`). Sem contorno de runtime.                                                                                                                                                                                                        | —            |
 | 12  | Outbox STYNX (#320: papel SQL configurável, destinos nomeados, `RETIRED`)                                                          | Transmissões próprias: `pec-renach-transmission.service.ts`, `boat-renaest-transmission.service.ts`, `teat-integrations.service.ts` em `backend/app/src/`.                                                                                                                                                                                                                 | S11          |
-| 13  | SSE `StynxEventStreamService`                                                                                                      | 4 streams próprios: `dashboard-stream.service.ts`, `portal-stream.service.ts`, `teat-stream.service.ts`, `handwritten/rait/rait-stream.service.ts`.                                                                                                                                                                                                                        | S10          |
+| 13  | SSE `StynxEventStreamService` — **feito** (ADR-0072)                                                                               | Enquadramento próprio removido dos 4 streams; ficam só as fontes finas sobre a outbox: `dashboard-stream.service.ts`, `portal-stream.service.ts`, `teat-stream.service.ts`, `handwritten/rait/rait-stream.service.ts`.                                                                                                                                                     | S10          |
 | 14  | Offline-sync CTG9 (#317)                                                                                                           | `backend/domains/ops/offline-sync` + `18-ops-offline-sync.sql`. Decisão Q5: vai para a W5 da convergência.                                                                                                                                                                                                                                                                 | W5           |
 | 15  | Assinatura LTA (#318)                                                                                                              | `@stynx-nyx/signature` só como peer de `pdf`. Decisão Q6: espera provedor e custódia (OD-C3-001).                                                                                                                                                                                                                                                                          | S13 (adiado) |
 | 16  | Worklist STYNX                                                                                                                     | `backend/domains/inf/rait-worklist` próprio. Fora do escopo aprovado; registrar no relatório de adoção.                                                                                                                                                                                                                                                                    | S14          |
@@ -72,7 +72,7 @@ Nas rotas da lista, um cabeçalho presente e malformado continua recusado com 40
 `America/Sao_Paulo` e `America/Manaus` (`packages/ui/test/civil-date.spec.ts` e os specs de
 `deadline-chip` no RAIT e `deadline-card` no portal).
 
-**Pendência — a API não manda `AAAA-MM-DD`.** Os contratos declaram `due_on` e `ceiling_on` como
+**Pendência resolvida pela ADR-0070 (seção seguinte) — a API não mandava `AAAA-MM-DD`.** Os contratos declaram `due_on` e `ceiling_on` como
 `format: date`, mas `GET /v1/inf/rait/deadlines` e `GET /v1/inf/rait/clocks` respondem com
 instante: `"due_on": "2026-12-28T00:00:00.000Z"` com o processo em UTC e
 `"2026-12-28T04:00:00.000Z"` em `America/Manaus`. O driver `pg` converte a coluna `date` em `Date`
@@ -87,3 +87,13 @@ rotas com colunas `date` não foram medidas.
 traduzem, e a tela mostrava `ui.pagination.next` ou `ui.confirmDialog.cancel` no lugar do texto. O
 kit agora junta os catálogos pt-BR dos pacotes STYNX por baixo do catálogo do app, que continua
 prevalecendo. "Próxima" e "Página" ficam no kit porque o 3.2.0 os publica sem acento.
+
+## WP-S8 — data civil na API
+
+**Papel:** Engineer. **Base:** `main` em `f461f3d8`. Data: 2026-12-16.
+A correção do `stynxIntlDate` (item 9) só vale para `AAAA-MM-DD`, e a API mandava instante: 133 dos
+135 campos `format: date` com valor. O backend passa a entregar a coluna `date` como texto
+([ADR-0070](../adr/ADR-0070-postgres-date-as-civil-date-text.md)). O STYNX 3.2.0 não tem opção para o
+conversor de tipos do `pg`, por isso ele é instalado em `backend/app/src/pg-civil-date.ts`; sai se o
+STYNX passar a oferecer a opção. Medição por rota e guardas afetadas:
+[civil-dates-api.md](civil-dates-api.md).

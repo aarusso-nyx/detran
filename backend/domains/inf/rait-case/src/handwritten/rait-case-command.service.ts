@@ -235,7 +235,6 @@ const fingerprint = (
       }),
     )
     .digest('hex');
-const today = () => new Date().toISOString().slice(0, 10);
 const civilDate = (value: unknown): LocalDate => {
   if (value instanceof Date) return value.toISOString().slice(0, 10);
   const encoded = String(value);
@@ -277,6 +276,22 @@ const instantLocalDate = (value: unknown, timeZone: string): LocalDate => {
   const result = `${parts.year}-${parts.month}-${parts.day}`;
   if (!isCivilDate(result)) fail('RAIT.TRIAGE_TIMELINESS_READONLY', 422);
   return result;
+};
+/** "Hoje" é a data civil no fuso do tenant (rait-deadline-engine.md §5). */
+const tenantToday = async (
+  tx: Tx,
+  tenantId: string,
+  requestId?: string,
+): Promise<LocalDate> => {
+  const tenant = rows(
+    await tx.query<{ timezone: string | null }>(
+      'select timezone from auth.tenants where id = $1 for share',
+      [tenantId],
+    ),
+  )[0];
+  if (!tenant?.timezone?.trim())
+    return fail('RAIT.PARAMETER_SOURCE_PENDING', 422, {}, requestId);
+  return instantLocalDate(new Date(), tenant.timezone);
 };
 const UUID =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu;
@@ -351,9 +366,11 @@ export class RaitDeadlineEngineFactory {
     });
     const select =
       'select deadline.*, item.instance from inf.rait_deadline deadline join inf.rait_case item on item.id = deadline.case_id and item.tenant_id = deadline.tenant_id';
+    // Sem snapshot, `sweep` lê o fuso do tenant antes de o motor pedir "hoje".
+    let localDay: LocalDate | undefined;
     const engine = createDeadlineEngine({
       clock: operationSnapshot ?? {
-        today: () => today(),
+        today: () => localDay ?? fail('RAIT.PARAMETER_SOURCE_PENDING', 422),
         now: () => new Date(),
       },
       calendar: {
@@ -489,7 +506,11 @@ export class RaitDeadlineEngineFactory {
       extend: (id, reason) => engine.extend(id, reason),
       computeDue: (code, startOn, tenantId, printedDeadline) =>
         engine.computeDue(code, startOn, tenantId, printedDeadline),
-      sweep: (tenantId, limit) => engine.sweep(tenantId, limit),
+      sweep: async (tenantId, limit) => {
+        if (!operationSnapshot)
+          localDay = await tenantToday(transaction, tenantId);
+        return engine.sweep(tenantId, limit);
+      },
       timeliness: async (rawInput) => {
         const input = rawInput as CaseTimelinessInput;
         if (!input.caseBinding) return engine.timeliness(input);
@@ -943,16 +964,18 @@ export class RaitCaseCommandService {
       this.stateGuard(input, rule, current, context.requestId);
       await this.domainGuards(tx, input, current, context);
       if (input.command === 'remit')
-        await this.requireDeadlines().create(tx).arm({
-          ownerKind: 'case',
-          ownerId: current.id,
-          code: 'T-REM10',
-          startOn: today(),
-          startBasis: 'remessa_jari',
-          legalBasis: 'CTB art. 285 §2º',
-          tenantId: context.tenantId,
-          instance: 'jari',
-        });
+        await this.requireDeadlines()
+          .create(tx)
+          .arm({
+            ownerKind: 'case',
+            ownerId: current.id,
+            code: 'T-REM10',
+            startOn: await tenantToday(tx, context.tenantId, context.requestId),
+            startBasis: 'remessa_jari',
+            legalBasis: 'CTB art. 285 §2º',
+            tenantId: context.tenantId,
+            instance: 'jari',
+          });
       const admissibility = ['triage', 'save-admissibility'].includes(
         input.command,
       )
@@ -1794,7 +1817,11 @@ export class RaitCaseCommandService {
           [context.tenantId, payload.pendingId, current.id],
         ),
       )[0];
-      if (!pending || civilDate(pending.due_on) < today())
+      if (
+        !pending ||
+        civilDate(pending.due_on) <
+          (await tenantToday(tx, context.tenantId, context.requestId))
+      )
         fail(
           'RAIT.PENDING_CONTENT_EXPIRED',
           409,
@@ -1995,7 +2022,12 @@ export class RaitCaseCommandService {
         [context.tenantId, current.id, 'T-DEC'],
       ),
     )[0];
-    if (!deadline || String(deadline.due_on) < today())
+    const decisionOn = await tenantToday(
+      tx,
+      context.tenantId,
+      context.requestId,
+    );
+    if (!deadline || civilDate(deadline.due_on) < decisionOn)
       fail(
         'RAIT.EXTINCTION_DECISION_LATE',
         422,
@@ -2043,7 +2075,7 @@ export class RaitCaseCommandService {
     const schedule = rows(
       await tx.query<Record<string, unknown>>(
         'select id, availability from inf.rait_schedule where tenant_id = $1 and member_id = $2 and kind = $3 and period_start <= $4 and period_end >= $4 and published_at is not null',
-        [context.tenantId, authority.id, 'escala_assinatura', today()],
+        [context.tenantId, authority.id, 'escala_assinatura', decisionOn],
       ),
     )[0];
     if (!schedule)
@@ -2056,7 +2088,7 @@ export class RaitCaseCommandService {
     const slot = rows(
       await tx.query<Record<string, unknown>>(
         'select slot.availability from inf.rait_schedule_slot slot where slot.tenant_id = $1 and slot.slot_on = $2 and slot.schedule_id = $3',
-        [context.tenantId, today(), schedule.id],
+        [context.tenantId, decisionOn, schedule.id],
       ),
     )[0];
     if (
@@ -2104,10 +2136,11 @@ export class RaitCaseCommandService {
         memberId: member.id,
         status: member.status,
       });
+    const claimOn = await tenantToday(tx, tenantId);
     const schedule = rows(
       await tx.query<Record<string, unknown>>(
         "select id, wip_limit, availability from inf.rait_schedule where tenant_id = $1 and pool_id = $2 and member_id = $3 and kind = 'escala_semanal' and period_start <= $4 and period_end >= $4 and published_at is not null order by period_start desc limit 1 for update",
-        [tenantId, poolId, member.id, today()],
+        [tenantId, poolId, member.id, claimOn],
       ),
     )[0];
     if (!schedule)
@@ -2115,7 +2148,7 @@ export class RaitCaseCommandService {
     const slot = rows(
       await tx.query<Record<string, unknown>>(
         'select availability from inf.rait_schedule_slot where tenant_id = $1 and schedule_id = $2 and slot_on = $3',
-        [tenantId, schedule.id, today()],
+        [tenantId, schedule.id, claimOn],
       ),
     )[0];
     const availability = slot?.availability;

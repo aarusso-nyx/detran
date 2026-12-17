@@ -651,14 +651,14 @@ export class RaitCaseCommandFixture {
            (id, tenant_id, case_id, timer_code, start_basis, started_on,
             raw_due_on, due_on, business_days, legal_basis)
          values ('71000000-0000-7000-8000-000000000010', $1, $2,
-                 'T-DEC', 'fixture-c3', '2026-09-01', '2026-12-31',
-                 '2026-12-31', false, 'CTG-0001 §10.5')
+                 'T-DEC', 'fixture-c3', $3::date - 14, $3::date + 30,
+                 $3::date + 30, false, 'CTG-0001 §10.5')
          on conflict (tenant_id, case_id, timer_code) do update
            set started_on = excluded.started_on,
                raw_due_on = excluded.raw_due_on,
                due_on = excluded.due_on,
                satisfied_at = null`,
-        [RAIT_TENANT, RAIT_CASE('09')],
+        [RAIT_TENANT, RAIT_CASE('09'), OPERATION_DAY],
       );
     }
     if (command === 'withdraw') {
@@ -677,10 +677,10 @@ export class RaitCaseCommandFixture {
       );
       await this.owner.query(
         `update inf.rait_pending_content
-            set closed_at = null, outcome = null, due_on = '2026-12-31'
+            set closed_at = null, outcome = null, due_on = $2::date + 30
           where tenant_id = $1
             and id = '00000000-0000-7000-8000-000036000001'`,
-        [RAIT_TENANT],
+        [RAIT_TENANT, OPERATION_DAY],
       );
     }
     if (command === 'claim-next') {
