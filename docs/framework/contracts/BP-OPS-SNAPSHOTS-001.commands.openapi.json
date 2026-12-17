@@ -236,9 +236,8 @@
               }
             }
           },
-          "422": {
-            "description": "Replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
+          "409": {
+            "description": "Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -247,11 +246,12 @@
                   "additionalProperties": false,
                   "properties": {
                     "code": {
-                      "type": "string"
+                      "type": "string",
+                      "enum": ["TEAT.IDEMPOTENCY_REPLAY"]
                     },
                     "status": {
                       "type": "integer",
-                      "const": 422
+                      "const": 409
                     },
                     "message": {
                       "type": "string"

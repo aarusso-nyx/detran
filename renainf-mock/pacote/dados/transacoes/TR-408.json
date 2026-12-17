@@ -1,0 +1,1844 @@
+{
+ "tipo": "TR",
+ "codigo": "408",
+ "titulo": "Transação 408 – Consulta Repasse Financeiro",
+ "pagina_inicial": 45,
+ "secoes": [
+  {
+   "titulo": "Objetivo",
+   "pagina": 45,
+   "itens": [
+    {
+     "texto": "Consultar Repasse Financeiro ou infrações repassadas pela UF de Jurisdição.",
+     "pagina": 45,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR408-OBJ-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Fluxo de dados",
+   "pagina": 45,
+   "itens": [
+    {
+     "texto": "Para consultar repasses ou infrações repassadas a UF Relacionada enviará a BINIT um EV01. Havendo inconsistências, a BINIT retornará à UF Relacionada um RT01 com o código de retorno de execução correspondente. Se a transação for aceita e a opção for para retorno de dados do repasse sem infrações a BINIT enviará o RT02. Se a transação for aceita e a opção for para retorno de dados com infração a BINIT enviará o RT03.",
+     "pagina": 45,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR408-FLX-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Consistências",
+   "pagina": 45,
+   "itens": [
+    {
+     "texto": "• A UF de origem da transação deve está relacionada com a infração ou repasse informados.",
+     "pagina": 45,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR408-CONS-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Lay-outs",
+   "pagina": 45,
+   "itens": [
+    {
+     "subtitulo": "Envio 408 (EV01)",
+     "pagina": 45
+    },
+    {
+     "texto": "Observação:",
+     "pagina": 45,
+     "nivel_x": 31,
+     "marcador": false
+    },
+    {
+     "texto": "1 – O tipo de consulta influencia nos demais campos:",
+     "pagina": 45,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR408-NLAY-01"
+    },
+    {
+     "texto": "• Para tipo de consulta 3 o campo IDENTIFICAÇÃO-ARQUIVO deve ser informado e os demais IDENTIFICAÇÃO- REPASSE e RENAINF obrigatoriamente iguais a zero.",
+     "pagina": 45,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR408-NLAY-02"
+    },
+    {
+     "texto": "• Para tipo de consulta 4 o campo IDENTIFICAÇÃO-REPASSE deve ser diferente de ZERO; o campo IDENTIFICAÇÃO- ARQUIVO em branco e CÓDIGO-RENAINF deve",
+     "pagina": 45,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR408-NLAY-03"
+    },
+    {
+     "texto": "• Para tipo de consulta 5 o campo CÓDIGO-RENAINF deve ser diferente de ZERO; o campo IDENTIFICAÇÃO-ARQUIVO deve ser branco, mas o campo IDENTIFICAÇÃO-REPASSE pode ser igual a zero ou com valor diferente de zero para especificar determinado registro de repasse considerando que uma infração pode ser objeto de mais de um repasse.",
+     "pagina": 45,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR408-NLAY-04"
+    },
+    {
+     "subtitulo": "Retorno 408 (RT01)",
+     "pagina": 46
+    },
+    {
+     "texto": "Observação: 1 - Diferente de 000",
+     "pagina": 46,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR408-NLAY-05"
+    },
+    {
+     "subtitulo": "Retorno 408 (RT02) Tipo-Consulta: 1",
+     "pagina": 46
+    },
+    {
+     "subtitulo": "Retorno 408 (RT03) Tipo-Consulta: 2",
+     "pagina": 46
+    },
+    {
+     "subtitulo": "Retorno 408 (RT04) Tipo-Consulta: 3 (Arquivo)",
+     "pagina": 47
+    },
+    {
+     "texto": "Observação: 1- Valores processados",
+     "pagina": 47,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR408-NLAY-06"
+    },
+    {
+     "subtitulo": "Retorno 408 (RT05) Tipo-Consulta: 4 (Repasse)",
+     "pagina": 48
+    },
+    {
+     "subtitulo": "Retorno 408 (RT06) Tipo-Consulta: 5 (Infração)",
+     "pagina": 48
+    },
+    {
+     "subtitulo": "Retorno 408 (RT07) Tipo-Consulta: 5 (mais de um repasse para infração)",
+     "pagina": 49
+    },
+    {
+     "texto": "Observações: 1 - Campo do grupo que se repete até 17 vezes. O tamanho da transação RT07 varia de acordo com a quantidade de infrações recuperadas. Uma transação que recupere mais de uma infração tem o tamanho de 53 bytes somados a 51 bytes para cada registro de infração recuperado.",
+     "pagina": 49,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR408-NLAY-07"
+    }
+   ]
+  },
+  {
+   "titulo": "Códigos de retorno de execução - 408",
+   "pagina": 49,
+   "itens": [
+    {
+     "tabela": {
+      "cabecalho": [
+       "Código",
+       "Mensagem",
+       "Obs"
+      ],
+      "linhas": [
+       [
+        "000",
+        "Transação ou atualização efetuada",
+        "",
+        49
+       ],
+       [
+        "001",
+        "Nenhum registro encontrado",
+        "",
+        49
+       ],
+       [
+        "003",
+        "Existem mais registros/ocorrências do que o previsto para esta consulta",
+        "",
+        49
+       ],
+       [
+        "255",
+        "Código Renainf inválido ou não informado",
+        "",
+        49
+       ],
+       [
+        "300",
+        "Identificação de repasse não registrada",
+        "",
+        49
+       ],
+       [
+        "407",
+        "Identificação repasse e código Renainf informados",
+        "",
+        49
+       ],
+       [
+        "408",
+        "Identificação Repasse e Código Renainf não foram informados",
+        "",
+        49
+       ],
+       [
+        "409",
+        "UF origem da transação não relacionada com a infração ou repasse",
+        "",
+        49
+       ]
+      ],
+      "pagina": 49,
+      "subtitulo": null
+     }
+    }
+   ]
+  }
+ ],
+ "mensagens": [
+  {
+   "id": "TR408-EV01",
+   "titulo": "Envio 408 (EV01)",
+   "secao": "Lay-outs",
+   "pagina": 45,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 45
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 38,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-Consulta",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 45
+    },
+    {
+     "pos_ini": 39,
+     "pos_fim": 70,
+     "tamanho": 32,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Identificação-Arquivo",
+     "obs": "2",
+     "grupo": null,
+     "pagina": 45
+    },
+    {
+     "pos_ini": 71,
+     "pos_fim": 80,
+     "tamanho": 10,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Identificação-Repasse",
+     "obs": "2",
+     "grupo": null,
+     "pagina": 45
+    },
+    {
+     "pos_ini": 81,
+     "pos_fim": 91,
+     "tamanho": 11,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-Renainf",
+     "obs": "2",
+     "grupo": null,
+     "pagina": 45
+    },
+    {
+     "pos_ini": 92,
+     "pos_fim": 97,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-órgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 45
+    }
+   ]
+  },
+  {
+   "id": "TR408-RT01",
+   "titulo": "Retorno 408 (RT01)",
+   "secao": "Lay-outs",
+   "pagina": 46,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 46
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "",
+     "decimais": null,
+     "elemento": "Código-Retorno-Execução",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 46
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 50,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Identificação-Repasse",
+     "obs": null,
+     "grupo": null,
+     "pagina": 46
+    },
+    {
+     "pos_ini": 51,
+     "pos_fim": 61,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-Renainf",
+     "obs": null,
+     "grupo": null,
+     "pagina": 46
+    },
+    {
+     "pos_ini": 62,
+     "pos_fim": 67,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-órgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 46
+    }
+   ]
+  },
+  {
+   "id": "TR408-RT02-TIPO-CONSULTA-1",
+   "titulo": "Retorno 408 (RT02) Tipo-Consulta: 1",
+   "secao": "Lay-outs",
+   "pagina": 46,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 46
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 46
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 50,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Identificação-repasse",
+     "obs": null,
+     "grupo": "Dados 430",
+     "pagina": 46
+    },
+    {
+     "pos_ini": 51,
+     "pos_fim": 58,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-repasse",
+     "obs": null,
+     "grupo": "Dados 430",
+     "pagina": 46
+    },
+    {
+     "pos_ini": 59,
+     "pos_fim": 59,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-repasse",
+     "obs": null,
+     "grupo": "Dados 430",
+     "pagina": 46
+    },
+    {
+     "pos_ini": 60,
+     "pos_fim": 79,
+     "tamanho": 20,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-documento-repasse",
+     "obs": null,
+     "grupo": "Dados 430",
+     "pagina": 46
+    },
+    {
+     "pos_ini": 80,
+     "pos_fim": 82,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-banco-origem-repasse",
+     "obs": null,
+     "grupo": "Dados 430",
+     "pagina": 46
+    },
+    {
+     "pos_ini": 83,
+     "pos_fim": 87,
+     "tamanho": 5,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Código-agência-origem-repasse",
+     "obs": null,
+     "grupo": "Dados 430",
+     "pagina": 46
+    },
+    {
+     "pos_ini": 88,
+     "pos_fim": 89,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-órgão-autuador",
+     "obs": null,
+     "grupo": "Dados 430",
+     "pagina": 46
+    },
+    {
+     "pos_ini": 90,
+     "pos_fim": 92,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-banco-destino-repasse",
+     "obs": null,
+     "grupo": "Dados 430",
+     "pagina": 46
+    },
+    {
+     "pos_ini": 93,
+     "pos_fim": 97,
+     "tamanho": 5,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Código-agência-destino-repasse",
+     "obs": null,
+     "grupo": "Dados 430",
+     "pagina": 46
+    },
+    {
+     "pos_ini": 98,
+     "pos_fim": 110,
+     "tamanho": 13,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-conta-corrente-destino-repasse",
+     "obs": null,
+     "grupo": "Dados 430",
+     "pagina": 46
+    },
+    {
+     "pos_ini": 111,
+     "pos_fim": 130,
+     "tamanho": 20,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Código-identificação-depósito",
+     "obs": null,
+     "grupo": "Dados 430",
+     "pagina": 46
+    },
+    {
+     "pos_ini": 131,
+     "pos_fim": 139,
+     "tamanho": 9,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Valor-repassado",
+     "obs": null,
+     "grupo": "Dados 430",
+     "pagina": 46
+    },
+    {
+     "pos_ini": 140,
+     "pos_fim": 148,
+     "tamanho": 9,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Valor-tarifa-repasse",
+     "obs": null,
+     "grupo": "Dados 430",
+     "pagina": 46
+    },
+    {
+     "pos_ini": 149,
+     "pos_fim": 154,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Quantidade-infrações-repassadas",
+     "obs": null,
+     "grupo": "Dados 430",
+     "pagina": 46
+    },
+    {
+     "pos_ini": 155,
+     "pos_fim": 274,
+     "tamanho": 120,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Observações-sobre-repasse",
+     "obs": null,
+     "grupo": "Dados 430",
+     "pagina": 46
+    },
+    {
+     "pos_ini": 275,
+     "pos_fim": 275,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-lançamento",
+     "obs": null,
+     "grupo": "Dados 430",
+     "pagina": 46
+    },
+    {
+     "pos_ini": 276,
+     "pos_fim": 281,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-órgão-autuador",
+     "obs": null,
+     "grupo": "Dados 430",
+     "pagina": 46
+    }
+   ]
+  },
+  {
+   "id": "TR408-RT03-TIPO-CONSULTA-2",
+   "titulo": "Retorno 408 (RT03) Tipo-Consulta: 2",
+   "secao": "Lay-outs",
+   "pagina": 46,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 46
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 46
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 50,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Identificação-repasse",
+     "obs": null,
+     "grupo": "Dados 430",
+     "pagina": 46
+    },
+    {
+     "pos_ini": 52,
+     "pos_fim": 58,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-repasse",
+     "obs": null,
+     "grupo": "Dados 430",
+     "pagina": 46
+    },
+    {
+     "pos_ini": 59,
+     "pos_fim": 59,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-repasse",
+     "obs": null,
+     "grupo": "Dados 430",
+     "pagina": 46
+    },
+    {
+     "pos_ini": 60,
+     "pos_fim": 79,
+     "tamanho": 20,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-documento-repasse",
+     "obs": null,
+     "grupo": "Dados 430",
+     "pagina": 46
+    },
+    {
+     "pos_ini": 80,
+     "pos_fim": 82,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-banco-origem-repasse",
+     "obs": null,
+     "grupo": "Dados 430",
+     "pagina": 46
+    },
+    {
+     "pos_ini": 83,
+     "pos_fim": 87,
+     "tamanho": 5,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Código-agência-origem-repasse",
+     "obs": null,
+     "grupo": "Dados 430",
+     "pagina": 46
+    },
+    {
+     "pos_ini": 88,
+     "pos_fim": 89,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-órgão-autuador",
+     "obs": null,
+     "grupo": "Dados 430",
+     "pagina": 47
+    },
+    {
+     "pos_ini": 90,
+     "pos_fim": 92,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-banco-destino-repasse",
+     "obs": null,
+     "grupo": "Dados 430",
+     "pagina": 47
+    },
+    {
+     "pos_ini": 93,
+     "pos_fim": 97,
+     "tamanho": 5,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Código-agência-destino-repasse",
+     "obs": null,
+     "grupo": "Dados 430",
+     "pagina": 47
+    },
+    {
+     "pos_ini": 98,
+     "pos_fim": 110,
+     "tamanho": 13,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-conta-corrente-destino-repasse",
+     "obs": null,
+     "grupo": "Dados 430",
+     "pagina": 47
+    },
+    {
+     "pos_ini": 111,
+     "pos_fim": 130,
+     "tamanho": 20,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Código-identificação-depósito",
+     "obs": null,
+     "grupo": "Dados 430",
+     "pagina": 47
+    },
+    {
+     "pos_ini": 131,
+     "pos_fim": 139,
+     "tamanho": 9,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Valor-repassado",
+     "obs": null,
+     "grupo": "Dados 430",
+     "pagina": 47
+    },
+    {
+     "pos_ini": 140,
+     "pos_fim": 148,
+     "tamanho": 9,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Valor-tarifa-repasse",
+     "obs": null,
+     "grupo": "Dados 430",
+     "pagina": 47
+    },
+    {
+     "pos_ini": 149,
+     "pos_fim": 154,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Quantidade-infrações-repassadas",
+     "obs": null,
+     "grupo": "Dados 430",
+     "pagina": 47
+    },
+    {
+     "pos_ini": 155,
+     "pos_fim": 274,
+     "tamanho": 120,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Observações-sobre-repasse",
+     "obs": null,
+     "grupo": "Dados 430",
+     "pagina": 47
+    },
+    {
+     "pos_ini": 275,
+     "pos_fim": 275,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-lançamento",
+     "obs": null,
+     "grupo": "Dados 430",
+     "pagina": 47
+    },
+    {
+     "pos_ini": 276,
+     "pos_fim": 291,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-órgão-autuador",
+     "obs": null,
+     "grupo": "Dados 431",
+     "pagina": 47
+    },
+    {
+     "pos_ini": 282,
+     "pos_fim": 283,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-tabela-contas",
+     "obs": null,
+     "grupo": "Dados 431",
+     "pagina": 47
+    },
+    {
+     "pos_ini": 284,
+     "pos_fim": 294,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-RENAINF",
+     "obs": null,
+     "grupo": "Dados 431",
+     "pagina": 47
+    },
+    {
+     "pos_ini": 295,
+     "pos_fim": 303,
+     "tamanho": 9,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Valor-FUNSET",
+     "obs": null,
+     "grupo": "Dados 431",
+     "pagina": 47
+    },
+    {
+     "pos_ini": 304,
+     "pos_fim": 312,
+     "tamanho": 9,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Valor-DETRAN",
+     "obs": null,
+     "grupo": "Dados 431",
+     "pagina": 47
+    },
+    {
+     "pos_ini": 313,
+     "pos_fim": 321,
+     "tamanho": 9,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Valor-DENATRAN",
+     "obs": null,
+     "grupo": "Dados 431",
+     "pagina": 47
+    },
+    {
+     "pos_ini": 322,
+     "pos_fim": 330,
+     "tamanho": 9,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Valor-repassado",
+     "obs": null,
+     "grupo": "Dados 431",
+     "pagina": 47
+    },
+    {
+     "pos_ini": 331,
+     "pos_fim": 450,
+     "tamanho": 120,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Observações-sobre-repasse",
+     "obs": null,
+     "grupo": "Dados 431",
+     "pagina": 47
+    },
+    {
+     "pos_ini": 451,
+     "pos_fim": 451,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-lançamento",
+     "obs": null,
+     "grupo": "Dados 431",
+     "pagina": 47
+    }
+   ]
+  },
+  {
+   "id": "TR408-RT04-TIPO-CONSULTA-3-ARQUIVO",
+   "titulo": "Retorno 408 (RT04) Tipo-Consulta: 3 (Arquivo)",
+   "secao": "Lay-outs",
+   "pagina": 47,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 47
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 47
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 72,
+     "tamanho": 32,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Identificação-Arquivo",
+     "obs": null,
+     "grupo": "Dados Arquivo",
+     "pagina": 47
+    },
+    {
+     "pos_ini": 73,
+     "pos_fim": 88,
+     "tamanho": 16,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-hora-Processamento",
+     "obs": null,
+     "grupo": "Dados Arquivo",
+     "pagina": 47
+    },
+    {
+     "pos_ini": 89,
+     "pos_fim": 89,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Etapa-Processamento",
+     "obs": null,
+     "grupo": "Dados Arquivo",
+     "pagina": 47
+    },
+    {
+     "pos_ini": 90,
+     "pos_fim": 90,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Ação-Processamento",
+     "obs": null,
+     "grupo": "Dados Arquivo",
+     "pagina": 47
+    },
+    {
+     "pos_ini": 91,
+     "pos_fim": 99,
+     "tamanho": 9,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Quantidade-Registros-Header",
+     "obs": "1",
+     "grupo": "Dados Arquivo",
+     "pagina": 47
+    },
+    {
+     "pos_ini": 100,
+     "pos_fim": 108,
+     "tamanho": 9,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Quantidade-Registros-Tipo-1",
+     "obs": "1",
+     "grupo": "Dados Arquivo",
+     "pagina": 47
+    },
+    {
+     "pos_ini": 109,
+     "pos_fim": 117,
+     "tamanho": 9,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Quantidade-Registros-Tipo-2",
+     "obs": "1",
+     "grupo": "Dados Arquivo",
+     "pagina": 47
+    },
+    {
+     "pos_ini": 118,
+     "pos_fim": 126,
+     "tamanho": 9,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Quantidade-Registros-Tipo-3",
+     "obs": "1",
+     "grupo": "Dados Arquivo",
+     "pagina": 47
+    },
+    {
+     "pos_ini": 127,
+     "pos_fim": 135,
+     "tamanho": 9,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Quantidade-Registros-Trailer",
+     "obs": "1",
+     "grupo": "Dados Arquivo",
+     "pagina": 47
+    },
+    {
+     "pos_ini": 136,
+     "pos_fim": 144,
+     "tamanho": 9,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Quantidade-Registros-Total",
+     "obs": "1",
+     "grupo": "Dados Arquivo",
+     "pagina": 47
+    },
+    {
+     "pos_ini": 145,
+     "pos_fim": 147,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Diagnóstico-Header",
+     "obs": "1",
+     "grupo": "Dados Arquivo",
+     "pagina": 47
+    },
+    {
+     "pos_ini": 148,
+     "pos_fim": 150,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Diagnóstico-Trailer",
+     "obs": "1",
+     "grupo": "Dados Arquivo",
+     "pagina": 47
+    }
+   ]
+  },
+  {
+   "id": "TR408-RT05-TIPO-CONSULTA-4-REPASSE",
+   "titulo": "Retorno 408 (RT05) Tipo-Consulta: 4 (Repasse)",
+   "secao": "Lay-outs",
+   "pagina": 48,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 48
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 48
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 72,
+     "tamanho": 32,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Identificação-Arquivo",
+     "obs": null,
+     "grupo": "Dados Bloqueto",
+     "pagina": 48
+    },
+    {
+     "pos_ini": 73,
+     "pos_fim": 82,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Identificação-Repasse",
+     "obs": null,
+     "grupo": "Dados Bloqueto",
+     "pagina": 48
+    },
+    {
+     "pos_ini": 83,
+     "pos_fim": 84,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-Orgão-Favorecido",
+     "obs": null,
+     "grupo": "Dados Bloqueto",
+     "pagina": 48
+    },
+    {
+     "pos_ini": 85,
+     "pos_fim": 90,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-Órgão-Favorecido",
+     "obs": null,
+     "grupo": "Dados Bloqueto",
+     "pagina": 48
+    },
+    {
+     "pos_ini": 91,
+     "pos_fim": 91,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-Lançamento",
+     "obs": null,
+     "grupo": "Dados Bloqueto",
+     "pagina": 48
+    },
+    {
+     "pos_ini": 92,
+     "pos_fim": 93,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-DETRAN-Arrecadação",
+     "obs": null,
+     "grupo": "Dados Bloqueto",
+     "pagina": 48
+    },
+    {
+     "pos_ini": 94,
+     "pos_fim": 96,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-Banco-Destino",
+     "obs": null,
+     "grupo": "Dados Bloqueto",
+     "pagina": 48
+    },
+    {
+     "pos_ini": 97,
+     "pos_fim": 106,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Valor-Repasse",
+     "obs": null,
+     "grupo": "Dados Bloqueto",
+     "pagina": 48
+    },
+    {
+     "pos_ini": 107,
+     "pos_fim": 114,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-Vencimento",
+     "obs": null,
+     "grupo": "Dados Bloqueto",
+     "pagina": 48
+    },
+    {
+     "pos_ini": 115,
+     "pos_fim": 131,
+     "tamanho": 17,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Nosso-Numero",
+     "obs": null,
+     "grupo": "Dados Bloqueto",
+     "pagina": 48
+    },
+    {
+     "pos_ini": 132,
+     "pos_fim": 175,
+     "tamanho": 44,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "código-barras",
+     "obs": null,
+     "grupo": "Dados Bloqueto",
+     "pagina": 48
+    },
+    {
+     "pos_ini": 176,
+     "pos_fim": 180,
+     "tamanho": 5,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Quantidade-infracao-repasse",
+     "obs": null,
+     "grupo": "Dados Bloqueto",
+     "pagina": 48
+    },
+    {
+     "pos_ini": 181,
+     "pos_fim": 194,
+     "tamanho": 14,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": 2,
+     "elemento": "CNPJ-Favorecido",
+     "obs": null,
+     "grupo": "Dados Bloqueto",
+     "pagina": 48
+    }
+   ]
+  },
+  {
+   "id": "TR408-RT06-TIPO-CONSULTA-5-INFRACAO",
+   "titulo": "Retorno 408 (RT06) Tipo-Consulta: 5 (Infração)",
+   "secao": "Lay-outs",
+   "pagina": 48,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 48
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 48
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 51,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-RENAINF",
+     "obs": null,
+     "grupo": "Dados Infração e Repasse",
+     "pagina": 48
+    },
+    {
+     "pos_ini": 52,
+     "pos_fim": 83,
+     "tamanho": 32,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Identificação-Arquivo",
+     "obs": null,
+     "grupo": "Dados Infração e Repasse",
+     "pagina": 48
+    },
+    {
+     "pos_ini": 84,
+     "pos_fim": 93,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Identificação-Repasse",
+     "obs": null,
+     "grupo": "Dados Infração e Repasse",
+     "pagina": 48
+    },
+    {
+     "pos_ini": 94,
+     "pos_fim": 95,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-órgão-autuador",
+     "obs": null,
+     "grupo": "Dados Infração e Repasse",
+     "pagina": 48
+    },
+    {
+     "pos_ini": 96,
+     "pos_fim": 101,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-órgão-autuador",
+     "obs": null,
+     "grupo": "Dados Infração e Repasse",
+     "pagina": 48
+    },
+    {
+     "pos_ini": 102,
+     "pos_fim": 102,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-lançamento",
+     "obs": null,
+     "grupo": "Dados Infração e Repasse",
+     "pagina": 48
+    },
+    {
+     "pos_ini": 103,
+     "pos_fim": 104,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-Detran-Arrecadação",
+     "obs": null,
+     "grupo": "Dados Infração e Repasse",
+     "pagina": 48
+    },
+    {
+     "pos_ini": 105,
+     "pos_fim": 118,
+     "tamanho": 14,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "CNPJ-Detran-Arrecadação",
+     "obs": null,
+     "grupo": "Dados Infração e Repasse",
+     "pagina": 48
+    },
+    {
+     "pos_ini": 119,
+     "pos_fim": 162,
+     "tamanho": 44,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Nome-Unidade-Favorecida",
+     "obs": null,
+     "grupo": "Dados Infração e Repasse",
+     "pagina": 48
+    },
+    {
+     "pos_ini": 163,
+     "pos_fim": 167,
+     "tamanho": 5,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-Recolhimento",
+     "obs": null,
+     "grupo": "Dados Infração e Repasse",
+     "pagina": 48
+    },
+    {
+     "pos_ini": 168,
+     "pos_fim": 168,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "DV-Codigo-Recolhimento",
+     "obs": null,
+     "grupo": "Dados Infração e Repasse",
+     "pagina": 48
+    },
+    {
+     "pos_ini": 169,
+     "pos_fim": 185,
+     "tamanho": 17,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Número-Referencia",
+     "obs": null,
+     "grupo": "Dados Infração e Repasse",
+     "pagina": 48
+    },
+    {
+     "pos_ini": 186,
+     "pos_fim": 187,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Mês-Competência",
+     "obs": null,
+     "grupo": "Dados Infração e Repasse",
+     "pagina": 48
+    },
+    {
+     "pos_ini": 188,
+     "pos_fim": 191,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Ano-Competência",
+     "obs": null,
+     "grupo": "Dados Infração e Repasse",
+     "pagina": 48
+    },
+    {
+     "pos_ini": 192,
+     "pos_fim": 199,
+     "tamanho": 8,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-Vencimento (AAAAMMDD)",
+     "obs": null,
+     "grupo": "Dados Infração e Repasse",
+     "pagina": 48
+    },
+    {
+     "pos_ini": 200,
+     "pos_fim": 210,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "UG-Gestão",
+     "obs": null,
+     "grupo": "Dados Infração e Repasse",
+     "pagina": 48
+    },
+    {
+     "pos_ini": 211,
+     "pos_fim": 220,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Valor-Prinicipal",
+     "obs": null,
+     "grupo": "Dados Infração e Repasse",
+     "pagina": 48
+    },
+    {
+     "pos_ini": 221,
+     "pos_fim": 230,
+     "tamanho": 10,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Valor-Descontos-Abatimentos",
+     "obs": null,
+     "grupo": "Dados Infração e Repasse",
+     "pagina": 48
+    },
+    {
+     "pos_ini": 231,
+     "pos_fim": 240,
+     "tamanho": 10,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Valor-Outras-Deduções",
+     "obs": null,
+     "grupo": "Dados Infração e Repasse",
+     "pagina": 48
+    },
+    {
+     "pos_ini": 241,
+     "pos_fim": 250,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Valor-Repasse",
+     "obs": null,
+     "grupo": "Dados Infração e Repasse",
+     "pagina": 48
+    },
+    {
+     "pos_ini": 251,
+     "pos_fim": 255,
+     "tamanho": 5,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Quantidade-Infrações-Repasse",
+     "obs": null,
+     "grupo": "Dados Infração e Repasse",
+     "pagina": 48
+    }
+   ]
+  },
+  {
+   "id": "TR408-RT07-TIPO-CONSULTA-5-MAIS-DE-UM-REPASSE-PARA-INFRACAO",
+   "titulo": "Retorno 408 (RT07) Tipo-Consulta: 5 (mais de um repasse para infração)",
+   "secao": "Lay-outs",
+   "pagina": 49,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 49
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 49
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 42,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Quantidade-ocorrências",
+     "obs": null,
+     "grupo": null,
+     "pagina": 49
+    },
+    {
+     "pos_ini": 43,
+     "pos_fim": 53,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-RENAINF",
+     "obs": null,
+     "grupo": null,
+     "pagina": 49
+    },
+    {
+     "pos_ini": 54,
+     "pos_fim": 85,
+     "tamanho": 32,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Identificação-Arquivo",
+     "obs": "1",
+     "grupo": "Dados de Repasse",
+     "pagina": 49
+    },
+    {
+     "pos_ini": 86,
+     "pos_fim": 95,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Identificação-Repasse",
+     "obs": "1",
+     "grupo": "Dados de Repasse",
+     "pagina": 49
+    },
+    {
+     "pos_ini": 96,
+     "pos_fim": 96,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-Lançamento-Repasse",
+     "obs": "1",
+     "grupo": "Dados de Repasse",
+     "pagina": 49
+    },
+    {
+     "pos_ini": 97,
+     "pos_fim": 104,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-Repasse",
+     "obs": "1",
+     "grupo": "Dados de Repasse",
+     "pagina": 49
+    }
+   ]
+  }
+ ],
+ "codigos_retorno": [
+  {
+   "codigo": "000",
+   "mensagem": "Transação ou atualização efetuada",
+   "obs": null,
+   "pagina": 49
+  },
+  {
+   "codigo": "001",
+   "mensagem": "Nenhum registro encontrado",
+   "obs": null,
+   "pagina": 49
+  },
+  {
+   "codigo": "003",
+   "mensagem": "Existem mais registros/ocorrências do que o previsto para esta consulta",
+   "obs": null,
+   "pagina": 49
+  },
+  {
+   "codigo": "255",
+   "mensagem": "Código Renainf inválido ou não informado",
+   "obs": null,
+   "pagina": 49
+  },
+  {
+   "codigo": "300",
+   "mensagem": "Identificação de repasse não registrada",
+   "obs": null,
+   "pagina": 49
+  },
+  {
+   "codigo": "407",
+   "mensagem": "Identificação repasse e código Renainf informados",
+   "obs": null,
+   "pagina": 49
+  },
+  {
+   "codigo": "408",
+   "mensagem": "Identificação Repasse e Código Renainf não foram informados",
+   "obs": null,
+   "pagina": 49
+  },
+  {
+   "codigo": "409",
+   "mensagem": "UF origem da transação não relacionada com a infração ou repasse",
+   "obs": null,
+   "pagina": 49
+  }
+ ]
+}

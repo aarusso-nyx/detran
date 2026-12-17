@@ -232,7 +232,7 @@
             }
           },
           "409": {
-            "description": "AIT ainda não aplicado, ou idempotency_key já usada com corpo diferente.",
+            "description": "AIT ainda não aplicado, ou idempotency_key já usada com corpo diferente, ou Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -270,8 +270,7 @@
             }
           },
           "422": {
-            "description": "evidence_type fora do catálogo, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
+            "description": "evidence_type fora do catálogo.",
             "content": {
               "application/json": {
                 "schema": {
@@ -564,7 +563,7 @@
             }
           },
           "409": {
-            "description": "entity_type/entity_id divergentes da intenção, evidência em quarentena, ou idempotency_key divergente da intenção.",
+            "description": "entity_type/entity_id divergentes da intenção, evidência em quarentena, ou idempotency_key divergente da intenção, ou Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -638,8 +637,7 @@
             }
           },
           "422": {
-            "description": "accepted_hash divergente do declarado, ou evidência fora de pending_upload, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
+            "description": "accepted_hash divergente do declarado, ou evidência fora de pending_upload.",
             "content": {
               "application/json": {
                 "schema": {
@@ -928,7 +926,7 @@
             }
           },
           "409": {
-            "description": "Evidência em quarentena.",
+            "description": "Evidência em quarentena, ou Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -938,7 +936,10 @@
                   "properties": {
                     "code": {
                       "type": "string",
-                      "enum": ["TEAT.EVIDENCE_QUARANTINED"]
+                      "enum": [
+                        "TEAT.EVIDENCE_QUARANTINED",
+                        "TEAT.IDEMPOTENCY_REPLAY"
+                      ]
                     },
                     "status": {
                       "type": "integer",
@@ -963,8 +964,7 @@
             }
           },
           "422": {
-            "description": "Evidência fora de uploaded, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
+            "description": "Evidência fora de uploaded.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1273,7 +1273,7 @@
             }
           },
           "409": {
-            "description": "Entidade não aplicada, ou evidência em quarentena.",
+            "description": "Entidade não aplicada, ou evidência em quarentena, ou Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1285,7 +1285,8 @@
                       "type": "string",
                       "enum": [
                         "TEAT.EVIDENCE_ENTITY_NOT_APPLIED",
-                        "TEAT.EVIDENCE_QUARANTINED"
+                        "TEAT.EVIDENCE_QUARANTINED",
+                        "TEAT.IDEMPOTENCY_REPLAY"
                       ]
                     },
                     "status": {
@@ -1311,8 +1312,7 @@
             }
           },
           "422": {
-            "description": "Evidência fora de uploaded/validated, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
+            "description": "Evidência fora de uploaded/validated.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1605,9 +1605,43 @@
               }
             }
           },
+          "409": {
+            "description": "Idempotency-Key reutilizada com corpo diferente.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["code", "status", "message"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "enum": ["TEAT.IDEMPOTENCY_REPLAY"]
+                    },
+                    "status": {
+                      "type": "integer",
+                      "const": 409
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "messageKey": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "context": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  }
+                }
+              }
+            }
+          },
           "422": {
-            "description": "event_type fora do vocabulário desta rodada, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
+            "description": "event_type fora do vocabulário desta rodada.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1901,7 +1935,7 @@
             }
           },
           "409": {
-            "description": "Alguma evidência incluída está em quarentena.",
+            "description": "Alguma evidência incluída está em quarentena, ou Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1911,7 +1945,10 @@
                   "properties": {
                     "code": {
                       "type": "string",
-                      "enum": ["TEAT.EVIDENCE_QUARANTINED"]
+                      "enum": [
+                        "TEAT.EVIDENCE_QUARANTINED",
+                        "TEAT.IDEMPOTENCY_REPLAY"
+                      ]
                     },
                     "status": {
                       "type": "integer",
@@ -1936,8 +1973,7 @@
             }
           },
           "422": {
-            "description": "Nenhuma evidência validated/linked encontrada para a entidade, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
+            "description": "Nenhuma evidência validated/linked encontrada para a entidade.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2210,9 +2246,8 @@
               }
             }
           },
-          "422": {
-            "description": "Replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
+          "409": {
+            "description": "Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2221,11 +2256,12 @@
                   "additionalProperties": false,
                   "properties": {
                     "code": {
-                      "type": "string"
+                      "type": "string",
+                      "enum": ["TEAT.IDEMPOTENCY_REPLAY"]
                     },
                     "status": {
                       "type": "integer",
-                      "const": 422
+                      "const": 409
                     },
                     "message": {
                       "type": "string"
@@ -2890,9 +2926,43 @@
               }
             }
           },
+          "409": {
+            "description": "Idempotency-Key reutilizada com corpo diferente.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["code", "status", "message"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "enum": ["TEAT.IDEMPOTENCY_REPLAY"]
+                    },
+                    "status": {
+                      "type": "integer",
+                      "const": 409
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "messageKey": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "context": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  }
+                }
+              }
+            }
+          },
           "422": {
-            "description": "requester_role fora do rol do art. 13, ou forma do payload inválida, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
+            "description": "requester_role fora do rol do art. 13, ou forma do payload inválida.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3181,7 +3251,7 @@
             }
           },
           "409": {
-            "description": "Pedido fora de requested.",
+            "description": "Pedido fora de requested, ou Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3191,7 +3261,10 @@
                   "properties": {
                     "code": {
                       "type": "string",
-                      "enum": ["TEAT.EVIDENCE_ACCESS_STATE_INVALID"]
+                      "enum": [
+                        "TEAT.EVIDENCE_ACCESS_STATE_INVALID",
+                        "TEAT.IDEMPOTENCY_REPLAY"
+                      ]
                     },
                     "status": {
                       "type": "integer",
@@ -3216,8 +3289,7 @@
             }
           },
           "422": {
-            "description": "legal_basis ausente (a aprovação é motivada), ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
+            "description": "legal_basis ausente (a aprovação é motivada).",
             "content": {
               "application/json": {
                 "schema": {
@@ -3503,7 +3575,7 @@
             }
           },
           "409": {
-            "description": "Pedido fora de requested.",
+            "description": "Pedido fora de requested, ou Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3513,7 +3585,10 @@
                   "properties": {
                     "code": {
                       "type": "string",
-                      "enum": ["TEAT.EVIDENCE_ACCESS_STATE_INVALID"]
+                      "enum": [
+                        "TEAT.EVIDENCE_ACCESS_STATE_INVALID",
+                        "TEAT.IDEMPOTENCY_REPLAY"
+                      ]
                     },
                     "status": {
                       "type": "integer",
@@ -3538,8 +3613,7 @@
             }
           },
           "422": {
-            "description": "Forma do payload inválida, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
+            "description": "Forma do payload inválida.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3837,7 +3911,7 @@
             }
           },
           "409": {
-            "description": "Pedido fora de approved.",
+            "description": "Pedido fora de approved, ou Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3847,7 +3921,10 @@
                   "properties": {
                     "code": {
                       "type": "string",
-                      "enum": ["TEAT.EVIDENCE_ACCESS_STATE_INVALID"]
+                      "enum": [
+                        "TEAT.EVIDENCE_ACCESS_STATE_INVALID",
+                        "TEAT.IDEMPOTENCY_REPLAY"
+                      ]
                     },
                     "status": {
                       "type": "integer",
@@ -3872,8 +3949,7 @@
             }
           },
           "422": {
-            "description": "delivery_media_ref ausente, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
+            "description": "delivery_media_ref ausente.",
             "content": {
               "application/json": {
                 "schema": {

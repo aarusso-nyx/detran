@@ -1,0 +1,695 @@
+{
+ "tipo": "TR",
+ "codigo": "409",
+ "titulo": "Transação 409 - Consulta Notificações de Penalidades Canceladas",
+ "pagina_inicial": 50,
+ "secoes": [
+  {
+   "titulo": "Objetivo",
+   "pagina": 50,
+   "itens": [
+    {
+     "texto": "Consultar Notificações de Penalidades canceladas pelo Órgão Autuador",
+     "pagina": 50,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR409-OBJ-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Fluxo de dados",
+   "pagina": 50,
+   "itens": [
+    {
+     "texto": "Para consultar as Notificações Canceladas de uma infração na BINIT, a UF origem da transação enviará um EV01 para a BINIT que validará os dados.",
+     "pagina": 50,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR409-FLX-01"
+    },
+    {
+     "texto": "Havendo inconsistências, a BINIT retornará à UF origem da transação um RT01 com o código de retorno de execução correspondente.",
+     "pagina": 50,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR409-FLX-02"
+    },
+    {
+     "texto": "Se a transação for aceita, a BINIT retornará um RT02 informando os dados das Notificações de Penalidades canceladas.",
+     "pagina": 50,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR409-FLX-03"
+    },
+    {
+     "texto": "Caso existam mais de 12 registros de NP canceladas para a infração consultada, a BINIT informará os 12 primeiros cancelamentos por ordem de data de cancelamento no RT02 com o código 003 – Existem mais NP canceladas do que o previsto para essa consulta.",
+     "pagina": 50,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR409-FLX-04"
+    }
+   ]
+  },
+  {
+   "titulo": "Consistências",
+   "pagina": 50,
+   "itens": [
+    {
+     "texto": "• N/A",
+     "pagina": 50,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR409-CONS-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Observações",
+   "pagina": 50,
+   "itens": [
+    {
+     "texto": "• A transação 409 poderá ser enviada por qualquer Órgão Autuador, independentemente dele ser o Órgão Autuador da infração.",
+     "pagina": 50,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR409-OBS-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Lay-outs",
+   "pagina": 51,
+   "itens": [
+    {
+     "subtitulo": "Envio 409 (EV01)",
+     "pagina": 51
+    },
+    {
+     "subtitulo": "Retorno 409 (RT01)",
+     "pagina": 51
+    },
+    {
+     "subtitulo": "Retorno 409 (RT02)",
+     "pagina": 51
+    },
+    {
+     "subtitulo": "Observação",
+     "pagina": 51
+    },
+    {
+     "texto": "1. Data de registro da transação 413 com Tipo Lançamento igual a 2-Cancelamento e seu motivo",
+     "pagina": 51,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR409-NLAY-01"
+    },
+    {
+     "texto": "2. Campo do grupo que se repete até 12 vezes. O tamanho do RT02 varia de acordo com a quantidade de notificações de penalidade cancelada recuperada. Uma transação que recupere 2 registros tem o tamanho de 149 bytes, para cada registro de pagamento recuperado a mais o tamanho é incrementado em 37 bytes.",
+     "pagina": 51,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR409-NLAY-02"
+    }
+   ]
+  },
+  {
+   "titulo": "Tabela de código de Retorno",
+   "pagina": 52,
+   "itens": [
+    {
+     "tabela": {
+      "cabecalho": [
+       "Código",
+       "Mensagem",
+       "Obs"
+      ],
+      "linhas": [
+       [
+        "000",
+        "Transação ou atualização efetuada",
+        "",
+        52
+       ],
+       [
+        "001",
+        "Nenhum registro encontrado",
+        "",
+        52
+       ],
+       [
+        "003",
+        "Existem mais registros/ocorrências do que previsto para esta consulta",
+        "",
+        52
+       ],
+       [
+        "151",
+        "Órgão autuador inválido/não informado",
+        "",
+        52
+       ],
+       [
+        "152",
+        "Órgão autuador não cadastrado",
+        "",
+        52
+       ],
+       [
+        "153",
+        "Número do auto de infração não informado",
+        "",
+        52
+       ],
+       [
+        "154",
+        "Código de infração inválido/não informado",
+        "",
+        52
+       ],
+       [
+        "155",
+        "Código de infração não cadastrado",
+        "",
+        52
+       ],
+       [
+        "180",
+        "Infração não cadastrada",
+        "",
+        52
+       ],
+       [
+        "209",
+        "Data inicio para consulta inválida",
+        "",
+        52
+       ],
+       [
+        "211",
+        "Data fim para consulta inválida",
+        "",
+        52
+       ],
+       [
+        "245",
+        "Data início para consulta maior que data corrente",
+        "",
+        52
+       ],
+       [
+        "246",
+        "Data fim para consulta maior que data corrente",
+        "",
+        52
+       ],
+       [
+        "247",
+        "Data início para consulta maior que data fim para consulta",
+        "",
+        52
+       ],
+       [
+        "248",
+        "Data início para consulta ou data fim para consulta não informada",
+        "",
+        52
+       ]
+      ],
+      "pagina": 52,
+      "subtitulo": null
+     }
+    }
+   ]
+  }
+ ],
+ "mensagens": [
+  {
+   "id": "TR409-EV01",
+   "titulo": "Envio 409 (EV01)",
+   "secao": "Lay-outs",
+   "pagina": 51,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 51
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 43,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 51
+    },
+    {
+     "pos_ini": 44,
+     "pos_fim": 53,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 51
+    },
+    {
+     "pos_ini": 54,
+     "pos_fim": 57,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 51
+    },
+    {
+     "pos_ini": 58,
+     "pos_fim": 65,
+     "tamanho": 8,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-Cancelamento-Inicial",
+     "obs": null,
+     "grupo": null,
+     "pagina": 51
+    },
+    {
+     "pos_ini": 66,
+     "pos_fim": 73,
+     "tamanho": 8,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-Cancelamento-Final",
+     "obs": null,
+     "grupo": null,
+     "pagina": 51
+    }
+   ]
+  },
+  {
+   "id": "TR409-RT01",
+   "titulo": "Retorno 409 (RT01)",
+   "secao": "Lay-outs",
+   "pagina": 51,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 51
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 51
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 46,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 51
+    },
+    {
+     "pos_ini": 47,
+     "pos_fim": 56,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 51
+    },
+    {
+     "pos_ini": 57,
+     "pos_fim": 60,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 51
+    },
+    {
+     "pos_ini": 61,
+     "pos_fim": 68,
+     "tamanho": 8,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-Cancelamento-Inicial",
+     "obs": null,
+     "grupo": null,
+     "pagina": 51
+    },
+    {
+     "pos_ini": 69,
+     "pos_fim": 76,
+     "tamanho": 8,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-Cancelamento-Final",
+     "obs": null,
+     "grupo": null,
+     "pagina": 51
+    }
+   ]
+  },
+  {
+   "id": "TR409-RT02",
+   "titulo": "Retorno 409 (RT02)",
+   "secao": "Lay-outs",
+   "pagina": 51,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 51
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 51
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 46,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-órgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 51
+    },
+    {
+     "pos_ini": 47,
+     "pos_fim": 56,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 51
+    },
+    {
+     "pos_ini": 57,
+     "pos_fim": 60,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 51
+    },
+    {
+     "pos_ini": 61,
+     "pos_fim": 62,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-órgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 51
+    },
+    {
+     "pos_ini": 63,
+     "pos_fim": 73,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-RENAINF",
+     "obs": null,
+     "grupo": null,
+     "pagina": 51
+    },
+    {
+     "pos_ini": 74,
+     "pos_fim": 75,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Quantidade-ocorrências",
+     "obs": null,
+     "grupo": null,
+     "pagina": 51
+    },
+    {
+     "pos_ini": 76,
+     "pos_fim": 85,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Número-notificação",
+     "obs": "2",
+     "grupo": null,
+     "pagina": 51
+    },
+    {
+     "pos_ini": 86,
+     "pos_fim": 93,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-emissão-notificação-413",
+     "obs": "2",
+     "grupo": null,
+     "pagina": 51
+    },
+    {
+     "pos_ini": 94,
+     "pos_fim": 101,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-vencimento-notificação",
+     "obs": "2",
+     "grupo": null,
+     "pagina": 51
+    },
+    {
+     "pos_ini": 102,
+     "pos_fim": 102,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-penalidade",
+     "obs": "2",
+     "grupo": null,
+     "pagina": 51
+    },
+    {
+     "pos_ini": 103,
+     "pos_fim": 110,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-Cancelamento",
+     "obs": "1, 2",
+     "grupo": null,
+     "pagina": 51
+    },
+    {
+     "pos_ini": 111,
+     "pos_fim": 112,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Motivo-Cancelamento",
+     "obs": "1, 2",
+     "grupo": null,
+     "pagina": 51
+    }
+   ]
+  }
+ ],
+ "codigos_retorno": [
+  {
+   "codigo": "000",
+   "mensagem": "Transação ou atualização efetuada",
+   "obs": null,
+   "pagina": 52
+  },
+  {
+   "codigo": "001",
+   "mensagem": "Nenhum registro encontrado",
+   "obs": null,
+   "pagina": 52
+  },
+  {
+   "codigo": "003",
+   "mensagem": "Existem mais registros/ocorrências do que previsto para esta consulta",
+   "obs": null,
+   "pagina": 52
+  },
+  {
+   "codigo": "151",
+   "mensagem": "Órgão autuador inválido/não informado",
+   "obs": null,
+   "pagina": 52
+  },
+  {
+   "codigo": "152",
+   "mensagem": "Órgão autuador não cadastrado",
+   "obs": null,
+   "pagina": 52
+  },
+  {
+   "codigo": "153",
+   "mensagem": "Número do auto de infração não informado",
+   "obs": null,
+   "pagina": 52
+  },
+  {
+   "codigo": "154",
+   "mensagem": "Código de infração inválido/não informado",
+   "obs": null,
+   "pagina": 52
+  },
+  {
+   "codigo": "155",
+   "mensagem": "Código de infração não cadastrado",
+   "obs": null,
+   "pagina": 52
+  },
+  {
+   "codigo": "180",
+   "mensagem": "Infração não cadastrada",
+   "obs": null,
+   "pagina": 52
+  },
+  {
+   "codigo": "209",
+   "mensagem": "Data inicio para consulta inválida",
+   "obs": null,
+   "pagina": 52
+  },
+  {
+   "codigo": "211",
+   "mensagem": "Data fim para consulta inválida",
+   "obs": null,
+   "pagina": 52
+  },
+  {
+   "codigo": "245",
+   "mensagem": "Data início para consulta maior que data corrente",
+   "obs": null,
+   "pagina": 52
+  },
+  {
+   "codigo": "246",
+   "mensagem": "Data fim para consulta maior que data corrente",
+   "obs": null,
+   "pagina": 52
+  },
+  {
+   "codigo": "247",
+   "mensagem": "Data início para consulta maior que data fim para consulta",
+   "obs": null,
+   "pagina": 52
+  },
+  {
+   "codigo": "248",
+   "mensagem": "Data início para consulta ou data fim para consulta não informada",
+   "obs": null,
+   "pagina": 52
+  }
+ ]
+}

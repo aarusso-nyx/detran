@@ -1,0 +1,478 @@
+{
+ "tipo": "TR",
+ "codigo": "407",
+ "titulo": "Transação 407 - Consulta Extrator Infrações Condutor (RENACH)",
+ "pagina_inicial": 43,
+ "secoes": [
+  {
+   "titulo": "Objetivo",
+   "pagina": 43,
+   "itens": [
+    {
+     "texto": "Consultar no prontuário do Condutor no Sistema RENACH o quantitativo de infrações atribuídas ao condutor no período informado.",
+     "pagina": 43,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR407-OBJ-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Fluxo de dados",
+   "pagina": 43,
+   "itens": [
+    {
+     "texto": "Para consultar as infrações no prontuário do condutor (RENACH), a UF origem da transação enviará um EV01 para a BNIT que validará os dados.",
+     "pagina": 43,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR407-FLX-01"
+    },
+    {
+     "texto": "Havendo inconsistências, a BNIT retornará à UF origem da transação um RT01 com o código de retorno de execução correspondente.",
+     "pagina": 43,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR407-FLX-02"
+    },
+    {
+     "texto": "Se a transação for aceita e for encontrada até 50 infrações (códigos de infrações diferentes), a BNIT retornará o RT02 com código de retorno igual 000. Caso existam mais de 50 códigos de infrações distintos, a BINIT retornará o RT02 com o código de retorno: 003 - Existem mais registros/ocorrências do que o previsto para esta consulta. Refinar critérios de pesquisa. A UF origem da transação poderá fazer consultas com outros critérios caso deseje consultar todas as infrações.",
+     "pagina": 43,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR407-FLX-03"
+    }
+   ]
+  },
+  {
+   "titulo": "Lay-outs",
+   "pagina": 43,
+   "itens": [
+    {
+     "subtitulo": "Envio 407 (EV01)",
+     "pagina": 43
+    },
+    {
+     "subtitulo": "Retorno 407 (RT01)",
+     "pagina": 43
+    },
+    {
+     "subtitulo": "Retorno 407 (RT02)",
+     "pagina": 44
+    },
+    {
+     "subtitulo": "Observações",
+     "pagina": 44
+    },
+    {
+     "texto": "1 - Campos que se repetem dependendo da quantidade de códigos de infrações diferentes registradas no prontuário do condutor no RENACH, até o limite de 50 códigos distintos. O tamanho do RT02 varia de acordo com a quantidade de códigos de infração recuperados. Uma transação que recupere 2 códigos de infração tem o tamanho de 60 bytes. Para cada código de infração recuperado a mais o tamanho é incrementado em 9 bytes.",
+     "pagina": 44,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR407-NLAY-01"
+    },
+    {
+     "texto": "2 - Quantidade de infrações registradas até o limite de 99 infrações no período consultado. Mesmo que existam mais infrações, serão consideradas apenas 99.",
+     "pagina": 44,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR407-NLAY-02"
+    },
+    {
+     "texto": "3 - Valores: 3 - Leve, 4 - Média, 5 - Grave e 7 – Gravíssima",
+     "pagina": 44,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR407-NLAY-03"
+    }
+   ]
+  },
+  {
+   "titulo": "Códigos de retorno de execução - 407",
+   "pagina": 44,
+   "itens": [
+    {
+     "tabela": {
+      "cabecalho": [
+       "Código",
+       "Mensagem",
+       "Obs"
+      ],
+      "linhas": [
+       [
+        "000",
+        "Transação ou atualização efetuada",
+        "",
+        44
+       ],
+       [
+        "001",
+        "Nenhum registro encontrado",
+        "",
+        44
+       ],
+       [
+        "003",
+        "Existem mais registros/ocorrências do que o previsto para esta consulta",
+        "",
+        44
+       ],
+       [
+        "167",
+        "Número de registro da habilitação do condutor inválido",
+        "",
+        44
+       ],
+       [
+        "209",
+        "Data inicio para consulta inválida",
+        "",
+        44
+       ],
+       [
+        "211",
+        "Data fim para consulta inválida",
+        "",
+        44
+       ],
+       [
+        "231",
+        "Número de registro do condutor não existe na BINCO",
+        "",
+        44
+       ],
+       [
+        "245",
+        "Data início para consulta maior que data corrente",
+        "",
+        44
+       ],
+       [
+        "246",
+        "Data fim para consulta maior que data corrente",
+        "",
+        44
+       ],
+       [
+        "247",
+        "Data início para consulta maior que data fim para consulta",
+        "",
+        44
+       ],
+       [
+        "248",
+        "Data início para consulta ou data fim para consulta não informada",
+        "",
+        44
+       ]
+      ],
+      "pagina": 44,
+      "subtitulo": null
+     }
+    }
+   ]
+  }
+ ],
+ "mensagens": [
+  {
+   "id": "TR407-EV01",
+   "titulo": "Envio 407 (EV01)",
+   "secao": "Lay-outs",
+   "pagina": 43,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 43
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 48,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Número-Registro-CH-Condutor",
+     "obs": null,
+     "grupo": null,
+     "pagina": 43
+    },
+    {
+     "pos_ini": 49,
+     "pos_fim": 56,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-inicio-consulta",
+     "obs": null,
+     "grupo": null,
+     "pagina": 43
+    },
+    {
+     "pos_ini": 57,
+     "pos_fim": 64,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-fim-consulta",
+     "obs": null,
+     "grupo": null,
+     "pagina": 43
+    }
+   ]
+  },
+  {
+   "id": "TR407-RT01",
+   "titulo": "Retorno 407 (RT01)",
+   "secao": "Lay-outs",
+   "pagina": 43,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 43
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 43
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 51,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Número-Registro-CH-Condutor",
+     "obs": null,
+     "grupo": null,
+     "pagina": 43
+    },
+    {
+     "pos_ini": 52,
+     "pos_fim": 59,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-inicio-consulta",
+     "obs": null,
+     "grupo": null,
+     "pagina": 43
+    },
+    {
+     "pos_ini": 60,
+     "pos_fim": 67,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-fim-consulta",
+     "obs": null,
+     "grupo": null,
+     "pagina": 43
+    }
+   ]
+  },
+  {
+   "id": "TR407-RT02",
+   "titulo": "Retorno 407 (RT02)",
+   "secao": "Lay-outs",
+   "pagina": 44,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 44
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 44
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 42,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Quantidade-ocorrências",
+     "obs": null,
+     "grupo": null,
+     "pagina": 44
+    },
+    {
+     "pos_ini": 43,
+     "pos_fim": 46,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 44
+    },
+    {
+     "pos_ini": 47,
+     "pos_fim": 48,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Qtd-Infrações",
+     "obs": "1, 2",
+     "grupo": null,
+     "pagina": 44
+    },
+    {
+     "pos_ini": 49,
+     "pos_fim": 49,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Gravidade-infração",
+     "obs": "1, 3",
+     "grupo": null,
+     "pagina": 44
+    },
+    {
+     "pos_ini": 50,
+     "pos_fim": 51,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Qt-advertência-por-escrito",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 44
+    }
+   ]
+  }
+ ],
+ "codigos_retorno": [
+  {
+   "codigo": "000",
+   "mensagem": "Transação ou atualização efetuada",
+   "obs": null,
+   "pagina": 44
+  },
+  {
+   "codigo": "001",
+   "mensagem": "Nenhum registro encontrado",
+   "obs": null,
+   "pagina": 44
+  },
+  {
+   "codigo": "003",
+   "mensagem": "Existem mais registros/ocorrências do que o previsto para esta consulta",
+   "obs": null,
+   "pagina": 44
+  },
+  {
+   "codigo": "167",
+   "mensagem": "Número de registro da habilitação do condutor inválido",
+   "obs": null,
+   "pagina": 44
+  },
+  {
+   "codigo": "209",
+   "mensagem": "Data inicio para consulta inválida",
+   "obs": null,
+   "pagina": 44
+  },
+  {
+   "codigo": "211",
+   "mensagem": "Data fim para consulta inválida",
+   "obs": null,
+   "pagina": 44
+  },
+  {
+   "codigo": "231",
+   "mensagem": "Número de registro do condutor não existe na BINCO",
+   "obs": null,
+   "pagina": 44
+  },
+  {
+   "codigo": "245",
+   "mensagem": "Data início para consulta maior que data corrente",
+   "obs": null,
+   "pagina": 44
+  },
+  {
+   "codigo": "246",
+   "mensagem": "Data fim para consulta maior que data corrente",
+   "obs": null,
+   "pagina": 44
+  },
+  {
+   "codigo": "247",
+   "mensagem": "Data início para consulta maior que data fim para consulta",
+   "obs": null,
+   "pagina": 44
+  },
+  {
+   "codigo": "248",
+   "mensagem": "Data início para consulta ou data fim para consulta não informada",
+   "obs": null,
+   "pagina": 44
+  }
+ ]
+}

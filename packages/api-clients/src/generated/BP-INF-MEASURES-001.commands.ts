@@ -381,7 +381,7 @@ export interface operations {
           };
         };
       };
-      /** @description Medida fora de RETIDO. */
+      /** @description Medida fora de RETIDO, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -389,7 +389,7 @@ export interface operations {
         content: {
           'application/json': {
             /** @enum {string} */
-            code: 'TEAT.MEASURE_STATE_INVALID';
+            code: 'TEAT.MEASURE_STATE_INVALID' | 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
             status: 409;
             message: string;
@@ -401,7 +401,7 @@ export interface operations {
           };
         };
       };
-      /** @description measure_type_id fora do catálogo ativo, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
+      /** @description measure_type_id fora do catálogo ativo. */
       422: {
         headers: {
           [name: string]: unknown;
@@ -561,7 +561,7 @@ export interface operations {
           };
         };
       };
-      /** @description Medida fora de RETIDO. */
+      /** @description Medida fora de RETIDO, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -569,7 +569,7 @@ export interface operations {
         content: {
           'application/json': {
             /** @enum {string} */
-            code: 'TEAT.MEASURE_STATE_INVALID';
+            code: 'TEAT.MEASURE_STATE_INVALID' | 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
             status: 409;
             message: string;
@@ -581,7 +581,7 @@ export interface operations {
           };
         };
       };
-      /** @description Prazo de regularização acima de 30 dias, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
+      /** @description Prazo de regularização acima de 30 dias. */
       422: {
         headers: {
           [name: string]: unknown;
@@ -739,7 +739,7 @@ export interface operations {
           };
         };
       };
-      /** @description Medida fora de RETIDO/LIBERADO_COM_PRAZO/CONVERTIDO_REMOCAO. */
+      /** @description Medida fora de RETIDO/LIBERADO_COM_PRAZO/CONVERTIDO_REMOCAO, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -747,7 +747,7 @@ export interface operations {
         content: {
           'application/json': {
             /** @enum {string} */
-            code: 'TEAT.MEASURE_STATE_INVALID';
+            code: 'TEAT.MEASURE_STATE_INVALID' | 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
             status: 409;
             message: string;
@@ -759,7 +759,7 @@ export interface operations {
           };
         };
       };
-      /** @description Prazo acima de 15 dias, guarda monitorada desligada, ou prestador/pátio inativo, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
+      /** @description Prazo acima de 15 dias, guarda monitorada desligada, ou prestador/pátio inativo. */
       422: {
         headers: {
           [name: string]: unknown;
@@ -931,7 +931,7 @@ export interface operations {
           };
         };
       };
-      /** @description Medida fora de REMOVIDO/EM_DEPOSITO/GUARDA_MONITORADA/VIOLACAO_MONITORAMENTO/NOTIFICADO. */
+      /** @description Medida fora de REMOVIDO/EM_DEPOSITO/GUARDA_MONITORADA/VIOLACAO_MONITORAMENTO/NOTIFICADO, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -939,7 +939,7 @@ export interface operations {
         content: {
           'application/json': {
             /** @enum {string} */
-            code: 'TEAT.MEASURE_STATE_INVALID';
+            code: 'TEAT.MEASURE_STATE_INVALID' | 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
             status: 409;
             message: string;
@@ -951,7 +951,7 @@ export interface operations {
           };
         };
       };
-      /** @description inventory_json sem os quatro elementos do §1º do art. 14, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
+      /** @description inventory_json sem os quatro elementos do §1º do art. 14. */
       422: {
         headers: {
           [name: string]: unknown;
@@ -1115,7 +1115,7 @@ export interface operations {
           };
         };
       };
-      /** @description term_number repetido no tenant, ou medida fora do pré-estado do comando. */
+      /** @description term_number repetido no tenant, ou medida fora do pré-estado do comando, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -1135,7 +1135,7 @@ export interface operations {
           };
         };
       };
-      /** @description Prazo de retirada ausente (term_type=removal), ou field_details_json incompleto, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
+      /** @description Prazo de retirada ausente (term_type=removal), ou field_details_json incompleto. */
       422: {
         headers: {
           [name: string]: unknown;
@@ -1303,7 +1303,7 @@ export interface operations {
           };
         };
       };
-      /** @description Retenção já liberada, ou medida fora de RETIDO/LIBERADO_COM_PRAZO. */
+      /** @description Retenção já liberada, ou medida fora de RETIDO/LIBERADO_COM_PRAZO, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -1311,28 +1311,9 @@ export interface operations {
         content: {
           'application/json': {
             /** @enum {string} */
-            code: 'TEAT.MEASURE_STATE_INVALID';
+            code: 'TEAT.MEASURE_STATE_INVALID' | 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
             status: 409;
-            message: string;
-            messageKey?: string;
-            requestId?: string;
-            context?: {
-              [key: string]: unknown;
-            };
-          };
-        };
-      };
-      /** @description Replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            code: string;
-            /** @constant */
-            status: 422;
             message: string;
             messageKey?: string;
             requestId?: string;
@@ -1479,7 +1460,7 @@ export interface operations {
           };
         };
       };
-      /** @description Medida fora de LIBERADO_COM_PRAZO. */
+      /** @description Medida fora de LIBERADO_COM_PRAZO, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -1487,28 +1468,9 @@ export interface operations {
         content: {
           'application/json': {
             /** @enum {string} */
-            code: 'TEAT.MEASURE_STATE_INVALID';
+            code: 'TEAT.MEASURE_STATE_INVALID' | 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
             status: 409;
-            message: string;
-            messageKey?: string;
-            requestId?: string;
-            context?: {
-              [key: string]: unknown;
-            };
-          };
-        };
-      };
-      /** @description Replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            code: string;
-            /** @constant */
-            status: 422;
             message: string;
             messageKey?: string;
             requestId?: string;
@@ -1637,7 +1599,7 @@ export interface operations {
           };
         };
       };
-      /** @description [WF-TEAT-004] não tem estado de cancelamento: o comando responde sempre 409 (source_pending, OD-T37). */
+      /** @description [WF-TEAT-004] não tem estado de cancelamento: o comando responde sempre 409 (source_pending, OD-T37), ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -1645,28 +1607,9 @@ export interface operations {
         content: {
           'application/json': {
             /** @enum {string} */
-            code: 'TEAT.MEASURE_STATE_INVALID';
+            code: 'TEAT.MEASURE_STATE_INVALID' | 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
             status: 409;
-            message: string;
-            messageKey?: string;
-            requestId?: string;
-            context?: {
-              [key: string]: unknown;
-            };
-          };
-        };
-      };
-      /** @description Replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            code: string;
-            /** @constant */
-            status: 422;
             message: string;
             messageKey?: string;
             requestId?: string;

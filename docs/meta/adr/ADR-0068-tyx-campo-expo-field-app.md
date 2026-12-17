@@ -1,6 +1,6 @@
 ---
 id: ADR-0068
-title: TYX Campo stays on the Expo field app; detran serves its contract
+title: TYX Talão (formerly TYX Campo) stays on the Expo field app; detran serves its contract
 type: adr
 status: active
 date: '2026-12-16'
@@ -9,16 +9,23 @@ supersedes: []
 superseded_by: null
 ---
 
-# ADR-0068: TYX Campo stays on the Expo field app; detran serves its contract
+# ADR-0068: TYX Talão (formerly TYX Campo) stays on the Expo field app; detran serves its contract
 
 ## Status
 
 Accepted by the Owner on 2026-12-16 (decision O2 of the convergence plan, ledger entry DT-135 in
 [`docs/meta/decisions/teat.md`](../decisions/teat.md)). Architect authored.
 
+Amended 2026-12-16 (Owner): TYX Campo was renamed **TYX Talão**, and the TEAT field app is split
+into **TYX Talão** (citation and field enforcement) and **TYX Informe** (crash registration; Talão
+offers no crash registration), per the TYX glossary of ADR-0066. The decision below now names TYX
+Talão. How the crash flow leaves the Expo app is open question O6 of the convergence plan; until it
+is decided, the contract in decision 2 covers the whole app as it is today. The file name keeps
+`tyx-campo` so existing links stay valid.
+
 ## Context
 
-Two field-app implementations exist for TEAT, now TYX Campo:
+Two field-app implementations exist for TEAT, now TYX Talão:
 
 - `aarusso-nyx/teat-mobile-expo` — Expo 57 / React Native 0.86, app `0.7.3`, in field use on the
   `detran-teat` staging environment, with OTA served by the backend (`detran-teat` ADR-0010), an
@@ -37,7 +44,7 @@ the field wave (W5) can define its backend contract.
 
 ## Decision
 
-1. **The Expo app is the TYX Campo production app.** It keeps its repository, build and release
+1. **The Expo app is the TYX Talão production app.** It keeps its repository, build and release
    process (`teat-mobile-expo` `docs/development/RELEASE-PROCESS.md`).
 2. **detran's backend serves the app's contract.** W5 delivers the capabilities the app uses
    (mobile bootstrap, device lifecycle and attestation, offline sync, offline provisioning, OTA,

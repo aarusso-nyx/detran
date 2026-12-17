@@ -9,6 +9,10 @@ import { provideStynxAuth } from '@stynx-nyx/angular-auth';
 import type { StynxAngularAuthModuleOptions } from '@stynx-nyx/angular-auth';
 import { StynxI18nModule } from '@stynx-nyx/angular-i18n';
 import type { StynxI18nModuleOptions } from '@stynx-nyx/angular-i18n';
+import authCatalog from '@stynx-nyx/angular-auth/catalogs/pt-BR.json';
+import localeCatalog from '@stynx-nyx/angular-i18n/catalogs/pt-BR.json';
+import tenancyCatalog from '@stynx-nyx/angular-tenancy/catalogs/pt-BR.json';
+import uiCatalog from '@stynx-nyx/angular-ui/catalogs/pt-BR.json';
 
 export interface DetranAuthenticatedAppConfig {
   angular: StynxAngularConfig;
@@ -17,7 +21,21 @@ export interface DetranAuthenticatedAppConfig {
   i18n?: Partial<StynxI18nModuleOptions>;
 }
 
-const PT_BR_FALLBACK_CATALOG = { 'detran.loading': 'Carregando…' };
+/**
+ * Texts the STYNX components translate by key (pagination, confirm dialog, session
+ * pages). STYNX ships them per package and leaves merging them to the app; without
+ * this the screen shows the key itself.
+ */
+const PT_BR_PLATFORM_CATALOG: Record<string, string> = {
+  ...authCatalog,
+  ...localeCatalog,
+  ...tenancyCatalog,
+  ...uiCatalog,
+  // STYNX 3.2.0 ships these two without accents.
+  'ui.pagination.next': 'Próxima',
+  'ui.pagination.pageStatus': 'Página {page} / {count}',
+  'detran.loading': 'Carregando…',
+};
 
 /**
  * Standard authenticated bootstrap for DETRAN apps. It composes STYNX core,
@@ -26,11 +44,15 @@ const PT_BR_FALLBACK_CATALOG = { 'detran.loading': 'Carregando…' };
 export function provideDetranAuthenticatedApp(
   config: DetranAuthenticatedAppConfig,
 ): EnvironmentProviders {
+  const loadAppCatalog = config.i18n?.loadCatalog;
   const i18n: StynxI18nModuleOptions = {
     defaultLocale: 'pt-BR',
     supportedLocales: ['pt-BR'],
-    loadCatalog: async () => PT_BR_FALLBACK_CATALOG,
     ...config.i18n,
+    loadCatalog: async (locale) => ({
+      ...PT_BR_PLATFORM_CATALOG,
+      ...(await loadAppCatalog?.(locale)),
+    }),
   };
   const providers: Array<Provider | EnvironmentProviders> = [
     provideStynxDefaults({

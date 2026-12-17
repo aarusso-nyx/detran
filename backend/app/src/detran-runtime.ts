@@ -1117,6 +1117,11 @@ export function detranPipelineOptions() {
       waitAttempts: 100,
       waitIntervalMs: 50,
       durableStrict: true,
+      // ADR-0069: a 4xx is not stored, so a corrected retry under the same key
+      // runs; reusing a key with a different body answers 409, and
+      // `IdempotencyKeyReuseInterceptor` adds the catalogue code of the route.
+      persistClientErrors: false,
+      fingerprintMismatchStatus: 409 as const,
       store: detranPersistentPipelineStore,
       backend: detranIdempotencyBackend,
     },

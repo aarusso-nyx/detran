@@ -230,7 +230,7 @@
             }
           },
           "409": {
-            "description": "Catálogo retirado.",
+            "description": "Catálogo retirado, ou Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -240,46 +240,14 @@
                   "properties": {
                     "code": {
                       "type": "string",
-                      "enum": ["TEAT.CATALOG_STATE_INVALID"]
+                      "enum": [
+                        "TEAT.CATALOG_STATE_INVALID",
+                        "TEAT.IDEMPOTENCY_REPLAY"
+                      ]
                     },
                     "status": {
                       "type": "integer",
                       "const": 409
-                    },
-                    "message": {
-                      "type": "string"
-                    },
-                    "messageKey": {
-                      "type": "string"
-                    },
-                    "requestId": {
-                      "type": "string"
-                    },
-                    "context": {
-                      "type": "object",
-                      "additionalProperties": true
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": ["code", "status", "message"],
-                  "additionalProperties": false,
-                  "properties": {
-                    "code": {
-                      "type": "string"
-                    },
-                    "status": {
-                      "type": "integer",
-                      "const": 422
                     },
                     "message": {
                       "type": "string"
@@ -554,7 +522,7 @@
             }
           },
           "409": {
-            "description": "Catálogo fora de active.",
+            "description": "Catálogo fora de active, ou Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -564,46 +532,14 @@
                   "properties": {
                     "code": {
                       "type": "string",
-                      "enum": ["TEAT.CATALOG_STATE_INVALID"]
+                      "enum": [
+                        "TEAT.CATALOG_STATE_INVALID",
+                        "TEAT.IDEMPOTENCY_REPLAY"
+                      ]
                     },
                     "status": {
                       "type": "integer",
                       "const": 409
-                    },
-                    "message": {
-                      "type": "string"
-                    },
-                    "messageKey": {
-                      "type": "string"
-                    },
-                    "requestId": {
-                      "type": "string"
-                    },
-                    "context": {
-                      "type": "object",
-                      "additionalProperties": true
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": ["code", "status", "message"],
-                  "additionalProperties": false,
-                  "properties": {
-                    "code": {
-                      "type": "string"
-                    },
-                    "status": {
-                      "type": "integer",
-                      "const": 422
                     },
                     "message": {
                       "type": "string"
@@ -889,7 +825,7 @@
             }
           },
           "409": {
-            "description": "package_version já usada no órgão com manifesto diferente.",
+            "description": "package_version já usada no órgão com manifesto diferente, ou Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -924,8 +860,7 @@
             }
           },
           "422": {
-            "description": "Catálogo não está active, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
+            "description": "Catálogo não está active.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1224,7 +1159,7 @@
             }
           },
           "409": {
-            "description": "Pacote retirado.",
+            "description": "Pacote retirado, ou Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1234,7 +1169,10 @@
                   "properties": {
                     "code": {
                       "type": "string",
-                      "enum": ["TEAT.PACKAGE_STATE_INVALID"]
+                      "enum": [
+                        "TEAT.PACKAGE_STATE_INVALID",
+                        "TEAT.IDEMPOTENCY_REPLAY"
+                      ]
                     },
                     "status": {
                       "type": "integer",
@@ -1259,8 +1197,7 @@
             }
           },
           "422": {
-            "description": "Catálogo não ativo, ou manifest_hash informado divergente do gravado, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
+            "description": "Catálogo não ativo, ou manifest_hash informado divergente do gravado.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1562,7 +1499,7 @@
             }
           },
           "409": {
-            "description": "Pacote fora de published.",
+            "description": "Pacote fora de published, ou Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1572,46 +1509,14 @@
                   "properties": {
                     "code": {
                       "type": "string",
-                      "enum": ["TEAT.PACKAGE_STATE_INVALID"]
+                      "enum": [
+                        "TEAT.PACKAGE_STATE_INVALID",
+                        "TEAT.IDEMPOTENCY_REPLAY"
+                      ]
                     },
                     "status": {
                       "type": "integer",
                       "const": 409
-                    },
-                    "message": {
-                      "type": "string"
-                    },
-                    "messageKey": {
-                      "type": "string"
-                    },
-                    "requestId": {
-                      "type": "string"
-                    },
-                    "context": {
-                      "type": "object",
-                      "additionalProperties": true
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": ["code", "status", "message"],
-                  "additionalProperties": false,
-                  "properties": {
-                    "code": {
-                      "type": "string"
-                    },
-                    "status": {
-                      "type": "integer",
-                      "const": 422
                     },
                     "message": {
                       "type": "string"
@@ -1883,9 +1788,8 @@
               }
             }
           },
-          "422": {
-            "description": "Replay de Idempotency-Key com corpo divergente (kernel, OD-T45).",
-            "x-kernel": "idempotency",
+          "409": {
+            "description": "Idempotency-Key reutilizada com corpo diferente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1894,11 +1798,12 @@
                   "additionalProperties": false,
                   "properties": {
                     "code": {
-                      "type": "string"
+                      "type": "string",
+                      "enum": ["TEAT.IDEMPOTENCY_REPLAY"]
                     },
                     "status": {
                       "type": "integer",
-                      "const": 422
+                      "const": 409
                     },
                     "message": {
                       "type": "string"

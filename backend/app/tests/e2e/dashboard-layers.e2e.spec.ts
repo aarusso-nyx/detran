@@ -381,7 +381,10 @@ describe('CTG-0002 §1.3.5/§1.3.6 — If-Match, Idempotency-Key e ETag em POST 
         }),
       )
       .send({ channel: 'manual', note: 'corpo divergente' });
-    expect(divergent.status, JSON.stringify(divergent.body)).toBe(422);
+    expect(divergent.status, JSON.stringify(divergent.body)).toBe(409);
+    expect(divergent.body).toMatchObject({
+      code: 'DASH.IDEMPOTENCY_REPLAY',
+    });
 
     const stored = await client.query<{ state: string; version: number }>(
       `select state, version from dashboard.alert where id = $1`,

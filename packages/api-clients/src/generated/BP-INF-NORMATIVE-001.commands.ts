@@ -300,7 +300,7 @@ export interface operations {
           };
         };
       };
-      /** @description Catálogo retirado. */
+      /** @description Catálogo retirado, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -308,28 +308,9 @@ export interface operations {
         content: {
           'application/json': {
             /** @enum {string} */
-            code: 'TEAT.CATALOG_STATE_INVALID';
+            code: 'TEAT.CATALOG_STATE_INVALID' | 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
             status: 409;
-            message: string;
-            messageKey?: string;
-            requestId?: string;
-            context?: {
-              [key: string]: unknown;
-            };
-          };
-        };
-      };
-      /** @description Replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            code: string;
-            /** @constant */
-            status: 422;
             message: string;
             messageKey?: string;
             requestId?: string;
@@ -477,7 +458,7 @@ export interface operations {
           };
         };
       };
-      /** @description Catálogo fora de active. */
+      /** @description Catálogo fora de active, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -485,28 +466,9 @@ export interface operations {
         content: {
           'application/json': {
             /** @enum {string} */
-            code: 'TEAT.CATALOG_STATE_INVALID';
+            code: 'TEAT.CATALOG_STATE_INVALID' | 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
             status: 409;
-            message: string;
-            messageKey?: string;
-            requestId?: string;
-            context?: {
-              [key: string]: unknown;
-            };
-          };
-        };
-      };
-      /** @description Replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            code: string;
-            /** @constant */
-            status: 422;
             message: string;
             messageKey?: string;
             requestId?: string;
@@ -670,7 +632,7 @@ export interface operations {
           };
         };
       };
-      /** @description package_version já usada no órgão com manifesto diferente. */
+      /** @description package_version já usada no órgão com manifesto diferente, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -690,7 +652,7 @@ export interface operations {
           };
         };
       };
-      /** @description Catálogo não está active, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
+      /** @description Catálogo não está active. */
       422: {
         headers: {
           [name: string]: unknown;
@@ -852,7 +814,7 @@ export interface operations {
           };
         };
       };
-      /** @description Pacote retirado. */
+      /** @description Pacote retirado, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -860,7 +822,7 @@ export interface operations {
         content: {
           'application/json': {
             /** @enum {string} */
-            code: 'TEAT.PACKAGE_STATE_INVALID';
+            code: 'TEAT.PACKAGE_STATE_INVALID' | 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
             status: 409;
             message: string;
@@ -872,7 +834,7 @@ export interface operations {
           };
         };
       };
-      /** @description Catálogo não ativo, ou manifest_hash informado divergente do gravado, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
+      /** @description Catálogo não ativo, ou manifest_hash informado divergente do gravado. */
       422: {
         headers: {
           [name: string]: unknown;
@@ -1036,7 +998,7 @@ export interface operations {
           };
         };
       };
-      /** @description Pacote fora de published. */
+      /** @description Pacote fora de published, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -1044,28 +1006,9 @@ export interface operations {
         content: {
           'application/json': {
             /** @enum {string} */
-            code: 'TEAT.PACKAGE_STATE_INVALID';
+            code: 'TEAT.PACKAGE_STATE_INVALID' | 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
             status: 409;
-            message: string;
-            messageKey?: string;
-            requestId?: string;
-            context?: {
-              [key: string]: unknown;
-            };
-          };
-        };
-      };
-      /** @description Replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            code: string;
-            /** @constant */
-            status: 422;
             message: string;
             messageKey?: string;
             requestId?: string;
@@ -1214,16 +1157,17 @@ export interface operations {
           };
         };
       };
-      /** @description Replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
-      422: {
+      /** @description Idempotency-Key reutilizada com corpo diferente. */
+      409: {
         headers: {
           [name: string]: unknown;
         };
         content: {
           'application/json': {
-            code: string;
+            /** @enum {string} */
+            code: 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
-            status: 422;
+            status: 409;
             message: string;
             messageKey?: string;
             requestId?: string;

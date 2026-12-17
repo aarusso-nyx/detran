@@ -239,7 +239,7 @@ afterAll(async () => {
 });
 
 describe('CTG-0001 C-01-21 — idempotência HTTP de offline-sync', () => {
-  it('dado Idempotency-Key repetida quando reenvia o mesmo lote e depois um corpo divergente então reproduz a resposta e recusa a divergência com 422', async () => {
+  it('dado Idempotency-Key repetida quando reenvia o mesmo lote e depois um corpo divergente então reproduz a resposta e recusa a divergência com 409 TEAT.IDEMPOTENCY_REPLAY', async () => {
     const idempotencyKey = `r21-http-${randomUUID()}`;
     const itemKey = `r21-http-${randomUUID()}`;
     const firstBody = body(randomUUID(), itemKey);
@@ -289,7 +289,8 @@ describe('CTG-0001 C-01-21 — idempotência HTTP de offline-sync', () => {
       .post('/v1/ops/offline-sync/sync-batches')
       .set(headers(idempotencyKey))
       .send(divergent);
-    expect(rejected.status).toBe(422);
+    expect(rejected.status).toBe(409);
+    expect(rejected.body).toMatchObject({ code: 'TEAT.IDEMPOTENCY_REPLAY' });
   });
 });
 

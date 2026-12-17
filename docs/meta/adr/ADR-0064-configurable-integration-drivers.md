@@ -212,7 +212,7 @@ domínio não muda quando a rota muda.
 ### 2.1 Transporte síncrono e assíncrono
 
 O transporte não é só HTTP. O RENAINF real do SERPRO troca mensagens de largura fixa de forma
-assíncrona (132 leiautes em `docs/reference/renainf/`, absorvidos pela ADR-0065, PR #247),
+assíncrona (132 leiautes em `renainf-mock/pacote/dados/`, absorvidos pela ADR-0065, PR #249),
 enquanto o `RenainfPort` atual e o `senatran-mock` falam REST/JSON. O catálogo prevê por isso
 duas famílias de transporte, ambas com a guarda de egress da invariante I5:
 

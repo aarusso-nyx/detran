@@ -625,7 +625,7 @@ export interface operations {
           };
         };
       };
-      /** @description Turno já aberto do agente, ou sessão não exclusiva. */
+      /** @description Turno já aberto do agente, ou sessão não exclusiva, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -633,7 +633,10 @@ export interface operations {
         content: {
           'application/json': {
             /** @enum {string} */
-            code: 'TEAT.SESSION_NOT_EXCLUSIVE' | 'TEAT.SHIFT_ALREADY_OPEN';
+            code:
+              | 'TEAT.SESSION_NOT_EXCLUSIVE'
+              | 'TEAT.SHIFT_ALREADY_OPEN'
+              | 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
             status: 409;
             message: string;
@@ -645,7 +648,7 @@ export interface operations {
           };
         };
       };
-      /** @description Nenhum pacote normativo publicado do órgão, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
+      /** @description Nenhum pacote normativo publicado do órgão. */
       422: {
         headers: {
           [name: string]: unknown;
@@ -827,7 +830,7 @@ export interface operations {
           };
         };
       };
-      /** @description Turno fora de open. */
+      /** @description Turno fora de open, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -835,7 +838,7 @@ export interface operations {
         content: {
           'application/json': {
             /** @enum {string} */
-            code: 'TEAT.SHIFT_NOT_OPEN';
+            code: 'TEAT.SHIFT_NOT_OPEN' | 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
             status: 409;
             message: string;
@@ -847,7 +850,7 @@ export interface operations {
           };
         };
       };
-      /** @description Itens received pendentes sem reason, ou claimed_numbers fora de faixa, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
+      /** @description Itens received pendentes sem reason, ou claimed_numbers fora de faixa. */
       422: {
         headers: {
           [name: string]: unknown;
@@ -1012,7 +1015,7 @@ export interface operations {
           };
         };
       };
-      /** @description Nenhum turno open do agente no failed_device_id. */
+      /** @description Nenhum turno open do agente no failed_device_id, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -1020,7 +1023,7 @@ export interface operations {
         content: {
           'application/json': {
             /** @enum {string} */
-            code: 'TEAT.SHIFT_NOT_OPEN';
+            code: 'TEAT.SHIFT_NOT_OPEN' | 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
             status: 409;
             message: string;
@@ -1032,7 +1035,7 @@ export interface operations {
           };
         };
       };
-      /** @description reason ausente, ou replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
+      /** @description reason ausente. */
       422: {
         headers: {
           [name: string]: unknown;
@@ -1401,7 +1404,7 @@ export interface operations {
           };
         };
       };
-      /** @description Item fora de status=error. */
+      /** @description Item fora de status=error, ou Idempotency-Key reutilizada com corpo diferente. */
       409: {
         headers: {
           [name: string]: unknown;
@@ -1409,28 +1412,10 @@ export interface operations {
         content: {
           'application/json': {
             /** @enum {string} */
-            code: 'TEAT.INTEGRATION_ITEM_NOT_FAILED';
+            code:
+              'TEAT.INTEGRATION_ITEM_NOT_FAILED' | 'TEAT.IDEMPOTENCY_REPLAY';
             /** @constant */
             status: 409;
-            message: string;
-            messageKey?: string;
-            requestId?: string;
-            context?: {
-              [key: string]: unknown;
-            };
-          };
-        };
-      };
-      /** @description Replay de Idempotency-Key com corpo divergente (kernel, OD-T45). */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            code: string;
-            /** @constant */
-            status: 422;
             message: string;
             messageKey?: string;
             requestId?: string;
