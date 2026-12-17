@@ -216,6 +216,10 @@ function fixtureSuccess(
   };
 }
 
+/** "Hoje" no fuso do tenant de `$1` (rait-deadline-engine.md §5). */
+const TENANT_TODAY =
+  '(select (clock_timestamp() at time zone tenant.timezone)::date from auth.tenants tenant where tenant.id = $1)';
+
 @Injectable()
 export class RaitSessionCommandService {
   constructor(
@@ -611,7 +615,7 @@ export class RaitSessionCommandService {
       fail('RAIT.VIEW_REQUEST_NOT_ALLOWED', 422, { agendaItemId: item.id });
     const next = rows<{ scheduled_for: string }>(
       await tx.query(
-        'select scheduled_for::date::text as scheduled_for from inf.rait_session where tenant_id = $1 and judging_body = $2 and scheduled_for > clock_timestamp() and extraordinary = false order by scheduled_for, id limit 1 for update',
+        'select (scheduled_for at time zone (select timezone from auth.tenants where id = $1))::date::text as scheduled_for from inf.rait_session where tenant_id = $1 and judging_body = $2 and scheduled_for > clock_timestamp() and extraordinary = false order by scheduled_for, id limit 1 for update',
         [context.tenantId, item.judging_body],
       ),
     )[0];
@@ -1137,7 +1141,9 @@ export class RaitSessionCommandService {
     );
     const port = this.requireCaseTransitions();
     const today = rows<{ today: string }>(
-      await tx.query('select current_date::text as today'),
+      await tx.query(`select ${TENANT_TODAY}::text as today`, [
+        context.tenantId,
+      ]),
     )[0]?.today;
     if (!today) fail('RAIT.PARAMETER_SOURCE_PENDING', 422);
     for (const item of proclaimed) {
@@ -1347,8 +1353,8 @@ export class RaitSessionCommandService {
         `select value_json, source_pending, status from ops.parameter
           where tenant_id = $1 and surface = 'rait' and key = $2
             and status = 'vigente' and source_pending = false
-            and effective_from <= current_date
-            and (effective_to is null or effective_to >= current_date)
+            and effective_from <= ${TENANT_TODAY}
+            and (effective_to is null or effective_to >= ${TENANT_TODAY})
           order by effective_from desc, version desc
           limit 1 for share`,
         [tenantId, key],
@@ -1377,13 +1383,17 @@ export class RaitSessionCommandService {
     const notice = rows<{ business_days: number }>(
       await tx.query(
         `select count(*)::integer as business_days
-           from generate_series(current_date + 1, $1::date, interval '1 day') day
-          where extract(isodow from day) < 6
+           from auth.tenants tenant
+          cross join lateral generate_series(
+            (clock_timestamp() at time zone tenant.timezone)::date + 1,
+            ($2::timestamptz at time zone tenant.timezone)::date,
+            interval '1 day') day
+          where tenant.id = $1 and extract(isodow from day) < 6
             and not exists (
               select 1 from inf.rait_holiday holiday
-               where holiday.tenant_id = $2 and holiday.holiday_on = day::date
+               where holiday.tenant_id = $1 and holiday.holiday_on = day::date
             )`,
-        [session.scheduled_for, tenantId],
+        [tenantId, session.scheduled_for],
       ),
     )[0];
     if ((notice?.business_days ?? 0) < days && !session.short_notice_ack)

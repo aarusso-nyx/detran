@@ -1906,6 +1906,54 @@ describe('CTG-0001 emenda — confiança, F-J-0, jurisdição e precedência', (
     expect(subject.engine.computeDue).not.toHaveBeenCalled();
   });
 
+  // rait-deadline-engine.md §5: às 23h59 de Manaus já é o dia seguinte em UTC.
+  it.each([
+    ['2026-09-15T03:59:59.000Z', '2026-09-14'],
+    ['2026-09-15T04:00:00.000Z', '2026-09-15'],
+  ])(
+    'dado o instante %s quando remit, resolve-pending e claim-next usam "hoje" então vale %s, o dia do tenant',
+    async (instant, localDay) => {
+      vi.setSystemTime(new Date(instant));
+      const remit = await caseSubject('ADMITIDO', 'jari', 'rait-secretary');
+      await remit.service.execute(input('remit', CASE, {}));
+      expect(remit.engine.arm).toHaveBeenCalledWith(
+        expect.objectContaining({ code: 'T-REM10', startOn: localDay }),
+      );
+
+      const pending = await caseSubject(
+        'TRIAGEM_ADMISSIBILIDADE',
+        'jari',
+        'rait-secretary',
+      );
+      pending.tables.rait_pending_content![0]!.due_on = '2026-09-14';
+      const outcome = await pending.service
+        .execute(
+          input('resolve-pending', CASE, {
+            pendingId: DRAFT,
+            documentIds: [DOCUMENT],
+          }),
+        )
+        .then(
+          () => undefined,
+          (error: { code?: string }) => error.code,
+        );
+      expect(outcome).toBe(
+        localDay === '2026-09-14' ? undefined : 'RAIT.PENDING_CONTENT_EXPIRED',
+      );
+
+      const claim = await caseSubject('DISTRIBUIDO', 'jari', 'rait-analyst');
+      await claim.service
+        .execute(input('claim-next', POOL, {}))
+        .catch(() => undefined);
+      const scheduleQueries = claim.query.mock.calls.filter(([sql]) =>
+        /from inf\.rait_schedule(_slot)?\b/.test(String(sql)),
+      );
+      expect(scheduleQueries.length).toBeGreaterThan(0);
+      for (const [, values] of scheduleQueries)
+        expect(values).toContain(localDay);
+    },
+  );
+
   // ADR-0070: T-DEC vence em data civil; "hoje" é o dia no fuso do tenant, não em UTC.
   it.each([
     ['America/Manaus', '2026-12-29T02:00:00.000Z', false],

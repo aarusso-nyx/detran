@@ -410,6 +410,10 @@ function fixtureApproveBatch(
   };
 }
 
+/** "Hoje" no fuso do tenant de `$1` (rait-deadline-engine.md §5). */
+const TENANT_TODAY =
+  '(select (clock_timestamp() at time zone tenant.timezone)::date from auth.tenants tenant where tenant.id = $1)';
+
 @Injectable()
 export class RaitWorklistCommandService {
   private readonly deadlines = new RaitDeadlineEngineFactory();
@@ -1228,7 +1232,7 @@ export class RaitWorklistCommandService {
            from inf.rait_pool_member member
           where member.tenant_id = $1 and member.pool_id = $2
             and member.status = 'ATIVO' and member.member_role = 'relator'
-            and (member.mandate_ends_on is null or member.mandate_ends_on >= current_date)
+            and (member.mandate_ends_on is null or member.mandate_ends_on >= ${TENANT_TODAY})
           order by member.id for update`,
         [context.tenantId, batch.pool_id],
       ),
@@ -1459,7 +1463,7 @@ export class RaitWorklistCommandService {
       await tx.query(
         `select id from inf.rait_pool_member
           where tenant_id = $1 and pool_id = $2 and person_id = $3
-            and status = 'ATIVO' and (mandate_ends_on is null or mandate_ends_on >= current_date)
+            and status = 'ATIVO' and (mandate_ends_on is null or mandate_ends_on >= ${TENANT_TODAY})
           for update`,
         [context.tenantId, poolId, context.actorId],
       ),
@@ -1477,7 +1481,7 @@ export class RaitWorklistCommandService {
         `select id from inf.rait_pool_member
           where tenant_id = $1 and id = $2 and person_id = $3
             and member_role = 'relator' and status = 'ATIVO'
-            and (mandate_ends_on is null or mandate_ends_on >= current_date)
+            and (mandate_ends_on is null or mandate_ends_on >= ${TENANT_TODAY})
           for update`,
         [context.tenantId, memberId, context.actorId],
       ),
