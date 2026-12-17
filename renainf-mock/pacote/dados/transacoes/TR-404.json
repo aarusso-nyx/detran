@@ -1,0 +1,680 @@
+{
+ "tipo": "TR",
+ "codigo": "404",
+ "titulo": "Transação 404 – Consulta Pagamentos de Infração",
+ "pagina_inicial": 35,
+ "secoes": [
+  {
+   "titulo": "Objetivo",
+   "pagina": 35,
+   "itens": [
+    {
+     "texto": "Consultar os dados de pagamento registrados para uma infração na BINIT.",
+     "pagina": 35,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR404-OBJ-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Fluxo de dados",
+   "pagina": 35,
+   "itens": [
+    {
+     "texto": "Para consultar os pagamentos de uma infração cadastrada na BINIT, a UF origem da transação enviará um EV01 para a BINIT que validará os dados.",
+     "pagina": 35,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR404-FLX-01"
+    },
+    {
+     "texto": "Havendo inconsistências, a BINIT retornará à UF origem da transação um RT01 com o código de retorno de execução correspondente.",
+     "pagina": 35,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR404-FLX-02"
+    },
+    {
+     "texto": "Se a transação for aceita, a BINIT retornará um RT02 informando os dados dos registros de pagamento da infração consultada.",
+     "pagina": 35,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR404-FLX-03"
+    },
+    {
+     "texto": "Caso existam mais de 5 registros de pagamento para a infração consultada, a BINIT informará os 5 primeiros pagamentos registrados e formatará o código de retorno do RT02 com o código 003 – Existem mais registros/ ocorrências do que o previsto para essa consulta.",
+     "pagina": 35,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR404-FLX-04"
+    }
+   ]
+  },
+  {
+   "titulo": "Consistências",
+   "pagina": 35,
+   "itens": [
+    {
+     "texto": "• N/A",
+     "pagina": 35,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR404-CONS-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Observações",
+   "pagina": 35,
+   "itens": [
+    {
+     "texto": "Serão informados todos os pagamentos registrados na BINIT para a infração consultada, inclusive os que tiverem seu registro cancelado, por ordem crescente de data de registro de pagamento.",
+     "pagina": 35,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR404-OBS-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Lay-outs",
+   "pagina": 36,
+   "itens": [
+    {
+     "subtitulo": "Envio 404 (EV01)",
+     "pagina": 36
+    },
+    {
+     "subtitulo": "Retorno 404 (RT01)",
+     "pagina": 36
+    },
+    {
+     "subtitulo": "Retorno 404 (RT02)",
+     "pagina": 36
+    },
+    {
+     "subtitulo": "Observações",
+     "pagina": 36
+    },
+    {
+     "texto": "1 – Campo do grupo que se repete até 5 vezes. O tamanho do RT02 varia de acordo com a quantidade de infrações recuperadas. Uma transação que recupere 2 registros de pagamento tem o tamanho de 220 bytes, para cada registro de pagamento recuperado a mais o tamanho é incrementado em 89 bytes.",
+     "pagina": 36,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR404-NLAY-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Códigos de retorno de execução - 404",
+   "pagina": 37,
+   "itens": [
+    {
+     "tabela": {
+      "cabecalho": [
+       "Código",
+       "Mensagem",
+       "Obs"
+      ],
+      "linhas": [
+       [
+        "000",
+        "Transação ou atualização efetuada",
+        "",
+        37
+       ],
+       [
+        "001",
+        "Nenhum registro encontrado",
+        "",
+        37
+       ],
+       [
+        "003",
+        "Existem mais registros/ocorrências do que previsto para esta consulta",
+        "",
+        37
+       ],
+       [
+        "151",
+        "Órgão autuador inválido/não informado",
+        "",
+        37
+       ],
+       [
+        "152",
+        "Órgão autuador não cadastrado",
+        "",
+        37
+       ],
+       [
+        "153",
+        "Número do auto de infração não informado",
+        "",
+        37
+       ],
+       [
+        "154",
+        "Código de infração inválido/não informado",
+        "",
+        37
+       ],
+       [
+        "155",
+        "Código de infração não cadastrado",
+        "",
+        37
+       ],
+       [
+        "180",
+        "Infração não cadastrada",
+        "",
+        37
+       ],
+       [
+        "285",
+        "Não há registro de pagamento para os argumentos informados",
+        "",
+        37
+       ]
+      ],
+      "pagina": 37,
+      "subtitulo": null
+     }
+    }
+   ]
+  }
+ ],
+ "mensagens": [
+  {
+   "id": "TR404-EV01",
+   "titulo": "Envio 404 (EV01)",
+   "secao": "Lay-outs",
+   "pagina": 36,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 36
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 43,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 36
+    },
+    {
+     "pos_ini": 44,
+     "pos_fim": 53,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 36
+    },
+    {
+     "pos_ini": 54,
+     "pos_fim": 57,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 36
+    },
+    {
+     "pos_ini": 58,
+     "pos_fim": 65,
+     "tamanho": 8,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-início-consulta (AAAAMMDD)",
+     "obs": null,
+     "grupo": null,
+     "pagina": 36
+    },
+    {
+     "pos_ini": 66,
+     "pos_fim": 73,
+     "tamanho": 8,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-fim-consulta (AAAAMMDD)",
+     "obs": null,
+     "grupo": null,
+     "pagina": 36
+    }
+   ]
+  },
+  {
+   "id": "TR404-RT01",
+   "titulo": "Retorno 404 (RT01)",
+   "secao": "Lay-outs",
+   "pagina": 36,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 36
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 36
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 46,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 36
+    },
+    {
+     "pos_ini": 47,
+     "pos_fim": 56,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 36
+    },
+    {
+     "pos_ini": 57,
+     "pos_fim": 60,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 36
+    },
+    {
+     "pos_ini": 61,
+     "pos_fim": 68,
+     "tamanho": 8,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-início-consulta (AAAAMMDD)",
+     "obs": null,
+     "grupo": null,
+     "pagina": 36
+    },
+    {
+     "pos_ini": 69,
+     "pos_fim": 76,
+     "tamanho": 8,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-fim-consulta (AAAAMMDD)",
+     "obs": null,
+     "grupo": null,
+     "pagina": 36
+    }
+   ]
+  },
+  {
+   "id": "TR404-RT02",
+   "titulo": "Retorno 404 (RT02)",
+   "secao": "Lay-outs",
+   "pagina": 36,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 36
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 36
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 42,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Quantidade-ocorrências",
+     "obs": null,
+     "grupo": null,
+     "pagina": 36
+    },
+    {
+     "pos_ini": 43,
+     "pos_fim": 44,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-pagamento",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 36
+    },
+    {
+     "pos_ini": 45,
+     "pos_fim": 60,
+     "tamanho": 16,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Número-documento-arrecadação",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 36
+    },
+    {
+     "pos_ini": 61,
+     "pos_fim": 66,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-pagamento-infração-t6",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 36
+    },
+    {
+     "pos_ini": 67,
+     "pos_fim": 73,
+     "tamanho": 7,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Valor-pago",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 36
+    },
+    {
+     "pos_ini": 74,
+     "pos_fim": 76,
+     "tamanho": 3,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-banco-pagamento",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 36
+    },
+    {
+     "pos_ini": 77,
+     "pos_fim": 81,
+     "tamanho": 5,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Código-agência-pagamento",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 36
+    },
+    {
+     "pos_ini": 82,
+     "pos_fim": 87,
+     "tamanho": 6,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Número-terminal-financeiro",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 36
+    },
+    {
+     "pos_ini": 88,
+     "pos_fim": 93,
+     "tamanho": 6,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Número-autenticação-Bancária",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 36
+    },
+    {
+     "pos_ini": 94,
+     "pos_fim": 99,
+     "tamanho": 6,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-crédito-órgão-autuador-t6",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 36
+    },
+    {
+     "pos_ini": 100,
+     "pos_fim": 106,
+     "tamanho": 7,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": 2,
+     "elemento": "Valor-repasse",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 36
+    },
+    {
+     "pos_ini": 107,
+     "pos_fim": 112,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-registro-pagamento-t6",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 36
+    },
+    {
+     "pos_ini": 113,
+     "pos_fim": 118,
+     "tamanho": 6,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-aceite-registro-UF-relacionada-t6",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 36
+    },
+    {
+     "pos_ini": 119,
+     "pos_fim": 119,
+     "tamanho": 1,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-registro-cancelado",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 36
+    },
+    {
+     "pos_ini": 120,
+     "pos_fim": 125,
+     "tamanho": 6,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-cancelamento-registro-t6",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 36
+    },
+    {
+     "pos_ini": 126,
+     "pos_fim": 131,
+     "tamanho": 6,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-aceite-cancelamento-UF-relacionada-t6",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 36
+    }
+   ]
+  }
+ ],
+ "codigos_retorno": [
+  {
+   "codigo": "000",
+   "mensagem": "Transação ou atualização efetuada",
+   "obs": null,
+   "pagina": 37
+  },
+  {
+   "codigo": "001",
+   "mensagem": "Nenhum registro encontrado",
+   "obs": null,
+   "pagina": 37
+  },
+  {
+   "codigo": "003",
+   "mensagem": "Existem mais registros/ocorrências do que previsto para esta consulta",
+   "obs": null,
+   "pagina": 37
+  },
+  {
+   "codigo": "151",
+   "mensagem": "Órgão autuador inválido/não informado",
+   "obs": null,
+   "pagina": 37
+  },
+  {
+   "codigo": "152",
+   "mensagem": "Órgão autuador não cadastrado",
+   "obs": null,
+   "pagina": 37
+  },
+  {
+   "codigo": "153",
+   "mensagem": "Número do auto de infração não informado",
+   "obs": null,
+   "pagina": 37
+  },
+  {
+   "codigo": "154",
+   "mensagem": "Código de infração inválido/não informado",
+   "obs": null,
+   "pagina": 37
+  },
+  {
+   "codigo": "155",
+   "mensagem": "Código de infração não cadastrado",
+   "obs": null,
+   "pagina": 37
+  },
+  {
+   "codigo": "180",
+   "mensagem": "Infração não cadastrada",
+   "obs": null,
+   "pagina": 37
+  },
+  {
+   "codigo": "285",
+   "mensagem": "Não há registro de pagamento para os argumentos informados",
+   "obs": null,
+   "pagina": 37
+  }
+ ]
+}

@@ -1,0 +1,354 @@
+{
+ "tipo": "ARQ",
+ "codigo": "MC",
+ "titulo": "Arquivo com Informações de Multas pagas e não repassadas - MC",
+ "pagina_inicial": 159,
+ "secoes": [
+  {
+   "titulo": "Objetivo",
+   "pagina": 159,
+   "itens": [
+    {
+     "texto": "Extrair do sistema RENAINF mensalmente as informações de Registro Pagamentos (a partir de 01/09/2008) realizados no DETRANS de Jurisdição e não Repassados, no mês anterior ao processamento do arquivo",
+     "pagina": 159,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "ARQ-MC-OBJ-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Fluxo de dados",
+   "pagina": 159,
+   "itens": [
+    {
+     "texto": "Os arquivos serão transmitidos aos DETRANS do órgão autuador , no início de cada mês, utilizando a ferramenta AutoSCP (SFG).",
+     "pagina": 159,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "ARQ-MC-FLX-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Consistências",
+   "pagina": 159,
+   "itens": [
+    {
+     "texto": "• A Data Lançamento do pagamento da infração deve ser maior que 01/09/2008 e menor que o último dia do mês anterior ao processamento.",
+     "pagina": 159,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "ARQ-MC-CONS-01"
+    },
+    {
+     "texto": "• O Tipo de Lançamento tem que ser igual a 1, ou seja, existe um pagamento.",
+     "pagina": 159,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "ARQ-MC-CONS-02"
+    },
+    {
+     "texto": "• A UF de Pagamento deve ser diferente da UF do Órgão Autuador.",
+     "pagina": 159,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "ARQ-MC-CONS-03"
+    },
+    {
+     "texto": "• Não existir registro de Repasse Financeiro para a infração.",
+     "pagina": 159,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "ARQ-MC-CONS-04"
+    }
+   ]
+  },
+  {
+   "titulo": "Observações",
+   "pagina": 159,
+   "itens": [
+    {
+     "texto": "• O arquivo tem formato Texto (txt).",
+     "pagina": 159,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "ARQ-MC-OBS-01"
+    },
+    {
+     "texto": "• Padrão de nomes de arquivos Homologação: K3249.K29822XX.HAAMMDD.MC Produção: K3249.K29822XX.PAAMMDD.MC",
+     "pagina": 159,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "ARQ-MC-OBS-02"
+    }
+   ]
+  },
+  {
+   "titulo": "Leiaute de envio do arquivo",
+   "pagina": 159,
+   "itens": [
+    {
+     "subtitulo": "Layout Registro HEADER",
+     "pagina": 159
+    },
+    {
+     "subtitulo": "Layout Registro TRAILER",
+     "pagina": 160
+    },
+    {
+     "subtitulo": "Layout Registro – Dados Registros Cobrança",
+     "pagina": 160
+    }
+   ]
+  }
+ ],
+ "mensagens": [
+  {
+   "id": "ARQ-MC-LAYOUT-REGISTRO-HEADER",
+   "titulo": "Layout Registro HEADER",
+   "secao": "Leiaute de envio do arquivo",
+   "pagina": 159,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 1,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Tipo-Registro (0=Header)",
+     "obs": null,
+     "grupo": null,
+     "pagina": 159
+    },
+    {
+     "pos_ini": 2,
+     "pos_fim": 33,
+     "tamanho": 32,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Identificação-Arquivo",
+     "obs": null,
+     "grupo": null,
+     "pagina": 159
+    },
+    {
+     "pos_ini": 34,
+     "pos_fim": 51,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Filler (brancos)",
+     "obs": null,
+     "grupo": null,
+     "pagina": 159
+    }
+   ]
+  },
+  {
+   "id": "ARQ-MC-LAYOUT-REGISTRO-TRAILER",
+   "titulo": "Layout Registro TRAILER",
+   "secao": "Leiaute de envio do arquivo",
+   "pagina": 160,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 1,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Tipo-Registro (9 = Trailer)",
+     "obs": null,
+     "grupo": null,
+     "pagina": 160
+    },
+    {
+     "pos_ini": 2,
+     "pos_fim": 33,
+     "tamanho": 32,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Identificação-arquivo",
+     "obs": null,
+     "grupo": null,
+     "pagina": 160
+    },
+    {
+     "pos_ini": 34,
+     "pos_fim": 41,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Total-registros-tipo 1",
+     "obs": null,
+     "grupo": null,
+     "pagina": 160
+    },
+    {
+     "pos_ini": 42,
+     "pos_fim": 51,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Filler (brancos)",
+     "obs": null,
+     "grupo": null,
+     "pagina": 160
+    }
+   ]
+  },
+  {
+   "id": "ARQ-MC-LAYOUT-REGISTRO-DADOS-REGISTROS-COBRANCA",
+   "titulo": "Layout Registro – Dados Registros Cobrança",
+   "secao": "Leiaute de envio do arquivo",
+   "pagina": 160,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 1,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-Registro",
+     "obs": null,
+     "grupo": null,
+     "pagina": 160
+    },
+    {
+     "pos_ini": 2,
+     "pos_fim": 3,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-órgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 160
+    },
+    {
+     "pos_ini": 4,
+     "pos_fim": 9,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-órgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 160
+    },
+    {
+     "pos_ini": 10,
+     "pos_fim": 19,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 160
+    },
+    {
+     "pos_ini": 20,
+     "pos_fim": 23,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 160
+    },
+    {
+     "pos_ini": 24,
+     "pos_fim": 31,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-pagamento-infração (AAAAMMDD)",
+     "obs": null,
+     "grupo": null,
+     "pagina": 160
+    },
+    {
+     "pos_ini": 32,
+     "pos_fim": 39,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-lançamento (AAAAMMDD)",
+     "obs": null,
+     "grupo": null,
+     "pagina": 160
+    },
+    {
+     "pos_ini": 40,
+     "pos_fim": 41,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-pagamento",
+     "obs": null,
+     "grupo": null,
+     "pagina": 160
+    },
+    {
+     "pos_ini": 42,
+     "pos_fim": 48,
+     "tamanho": 7,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Valor-multa-pago (9999999)",
+     "obs": null,
+     "grupo": null,
+     "pagina": 160
+    },
+    {
+     "pos_ini": 49,
+     "pos_fim": 51,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Seqüencial-Pagamento",
+     "obs": null,
+     "grupo": null,
+     "pagina": 160
+    }
+   ]
+  }
+ ],
+ "codigos_retorno": []
+}

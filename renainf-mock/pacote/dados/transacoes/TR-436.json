@@ -1,0 +1,771 @@
+{
+ "tipo": "TR",
+ "codigo": "436",
+ "titulo": "Transação 436 – Consulta Complemento de Infração",
+ "pagina_inicial": 145,
+ "secoes": [
+  {
+   "titulo": "",
+   "pagina": 145,
+   "itens": [
+    {
+     "texto": "Nova Transação 436! - Versão 11.0 do Manual RENAINF",
+     "pagina": 145,
+     "nivel_x": 57,
+     "marcador": false,
+     "id": "TR436-NOUT-01"
+    },
+    {
+     "texto": "Criação da TR 436 - Consulta Transacional por Infração: mostrar somente os campos novos da 411 + campo endereço com tamanho 80",
+     "pagina": 145,
+     "nivel_x": 39,
+     "marcador": false,
+     "id": "TR436-NOUT-02"
+    }
+   ]
+  },
+  {
+   "titulo": "Objetivo",
+   "pagina": 145,
+   "itens": [
+    {
+     "texto": "Consultar dados complementares de uma infração cadastrada na BINIT.",
+     "pagina": 145,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR436-OBJ-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Fluxo de dados",
+   "pagina": 145,
+   "itens": [
+    {
+     "texto": "Para consultar uma infração cadastrada na BINIT, a UF origem da transação enviará um EV01 para a BINIT que validará os dados.",
+     "pagina": 145,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR436-FLX-01"
+    },
+    {
+     "texto": "Havendo inconsistências, a BINIT retornará à UF origem da transação um RT01 com o código de retorno de execução correspondente.",
+     "pagina": 145,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR436-FLX-02"
+    },
+    {
+     "texto": "Se a transação for aceita, a BINIT retornará um RT02 informando os dados complementares da infração.",
+     "pagina": 145,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR436-FLX-03"
+    }
+   ]
+  },
+  {
+   "titulo": "Consistências",
+   "pagina": 145,
+   "itens": [
+    {
+     "texto": "N/A",
+     "pagina": 145,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR436-CONS-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Observações",
+   "pagina": 145,
+   "itens": [
+    {
+     "texto": "Os dados refletem a posição da data do cadastramento.",
+     "pagina": 145,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR436-OBS-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Layouts",
+   "pagina": 145,
+   "itens": [
+    {
+     "subtitulo": "Envio 436 (EV01)",
+     "pagina": 145
+    },
+    {
+     "subtitulo": "Retorno 436 (RT01)",
+     "pagina": 146
+    },
+    {
+     "subtitulo": "Retorno 436 (RT02)",
+     "pagina": 146
+    },
+    {
+     "subtitulo": "Observações",
+     "pagina": 146
+    },
+    {
+     "texto": "1 – Como argumento de pesquisa, pode-se informar o conjunto de campos : Código-orgão-autuador/Número-auto- infração/Código-infração ou o campo Código-RENAINF.",
+     "pagina": 146,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR436-NLAY-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Códigos de retorno de execução - 436",
+   "pagina": 147,
+   "itens": [
+    {
+     "tabela": {
+      "cabecalho": [
+       "Código",
+       "Mensagem",
+       "Obs"
+      ],
+      "linhas": [
+       [
+        "000",
+        "Transação ou atualização efetuada",
+        "",
+        147
+       ],
+       [
+        "151",
+        "Órgão autuador inválido/não informado",
+        "",
+        147
+       ],
+       [
+        "152",
+        "Órgão autuador não cadastrado",
+        "",
+        147
+       ],
+       [
+        "153",
+        "Número do auto de infração não informado",
+        "",
+        147
+       ],
+       [
+        "154",
+        "Código de infração inválido/não informado",
+        "",
+        147
+       ],
+       [
+        "155",
+        "Código de infração não cadastrado",
+        "",
+        147
+       ],
+       [
+        "180",
+        "Infração não cadastrada",
+        "",
+        147
+       ],
+       [
+        "255",
+        "Código do Renainf invalido/não informado",
+        "",
+        147
+       ],
+       [
+        "315",
+        "Argumento de pesquisa não informado",
+        "",
+        147
+       ],
+       [
+        "316",
+        "Dois argumentos de pesquisa informados",
+        "",
+        147
+       ]
+      ],
+      "pagina": 147,
+      "subtitulo": null
+     }
+    }
+   ]
+  }
+ ],
+ "mensagens": [
+  {
+   "id": "TR436-EV01",
+   "titulo": "Envio 436 (EV01)",
+   "secao": "Layouts",
+   "pagina": 145,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 145
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 43,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 145
+    },
+    {
+     "pos_ini": 44,
+     "pos_fim": 53,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 145
+    },
+    {
+     "pos_ini": 54,
+     "pos_fim": 57,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 145
+    },
+    {
+     "pos_ini": 58,
+     "pos_fim": 68,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-RENAINF",
+     "obs": "1",
+     "grupo": null,
+     "pagina": 145
+    }
+   ]
+  },
+  {
+   "id": "TR436-RT01",
+   "titulo": "Retorno 436 (RT01)",
+   "secao": "Layouts",
+   "pagina": 146,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 146
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 146
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 46,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 146
+    },
+    {
+     "pos_ini": 47,
+     "pos_fim": 56,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 146
+    },
+    {
+     "pos_ini": 57,
+     "pos_fim": 60,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 146
+    },
+    {
+     "pos_ini": 61,
+     "pos_fim": 71,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-RENAINF",
+     "obs": null,
+     "grupo": null,
+     "pagina": 146
+    }
+   ]
+  },
+  {
+   "id": "TR436-RT02",
+   "titulo": "Retorno 436 (RT02)",
+   "secao": "Layouts",
+   "pagina": 146,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 146
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 146
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 46,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": "Dados de Identificação da Infração",
+     "pagina": 146
+    },
+    {
+     "pos_ini": 47,
+     "pos_fim": 56,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": "Dados de Identificação da Infração",
+     "pagina": 146
+    },
+    {
+     "pos_ini": 57,
+     "pos_fim": 60,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": "Dados de Identificação da Infração",
+     "pagina": 146
+    },
+    {
+     "pos_ini": 61,
+     "pos_fim": 61,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-desdobramento-infração",
+     "obs": null,
+     "grupo": "Dados de Identificação da Infração",
+     "pagina": 146
+    },
+    {
+     "pos_ini": 62,
+     "pos_fim": 71,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Placa-veículo-autuado",
+     "obs": null,
+     "grupo": "Dados de Identificação da Infração",
+     "pagina": 146
+    },
+    {
+     "pos_ini": 72,
+     "pos_fim": 82,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-RENAINF",
+     "obs": null,
+     "grupo": "Dados de Identificação da Infração",
+     "pagina": 146
+    },
+    {
+     "pos_ini": 83,
+     "pos_fim": 162,
+     "tamanho": 80,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Local-ocorrência-infração",
+     "obs": "?",
+     "grupo": "Dados de Identificação da Infração",
+     "pagina": 146
+    },
+    {
+     "pos_ini": 163,
+     "pos_fim": 173,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-identificação-PC",
+     "obs": null,
+     "grupo": "Dados do Principal Condutor nos Sistemas RENAVAM e RENACH",
+     "pagina": 146
+    },
+    {
+     "pos_ini": 174,
+     "pos_fim": 213,
+     "tamanho": 40,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Nome-PC",
+     "obs": null,
+     "grupo": "Dados do Principal Condutor nos Sistemas RENAVAM e RENACH",
+     "pagina": 146
+    },
+    {
+     "pos_ini": 214,
+     "pos_fim": 243,
+     "tamanho": 30,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Nome-logradouro-PC",
+     "obs": null,
+     "grupo": "Dados do Principal Condutor nos Sistemas RENAVAM e RENACH",
+     "pagina": 146
+    },
+    {
+     "pos_ini": 244,
+     "pos_fim": 248,
+     "tamanho": 5,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-imóvel-PC",
+     "obs": null,
+     "grupo": "Dados do Principal Condutor nos Sistemas RENAVAM e RENACH",
+     "pagina": 146
+    },
+    {
+     "pos_ini": 249,
+     "pos_fim": 268,
+     "tamanho": 20,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Complemento-imóvel-PC",
+     "obs": null,
+     "grupo": "Dados do Principal Condutor nos Sistemas RENAVAM e RENACH",
+     "pagina": 146
+    },
+    {
+     "pos_ini": 269,
+     "pos_fim": 272,
+     "tamanho": 4,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-município-PC",
+     "obs": null,
+     "grupo": "Dados do Principal Condutor nos Sistemas RENAVAM e RENACH",
+     "pagina": 146
+    },
+    {
+     "pos_ini": 273,
+     "pos_fim": 274,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-imóvel-PC",
+     "obs": null,
+     "grupo": "Dados do Principal Condutor nos Sistemas RENAVAM e RENACH",
+     "pagina": 146
+    },
+    {
+     "pos_ini": 275,
+     "pos_fim": 282,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "CEP-imóvel-PC",
+     "obs": null,
+     "grupo": "Dados do Principal Condutor nos Sistemas RENAVAM e RENACH",
+     "pagina": 146
+    },
+    {
+     "pos_ini": 283,
+     "pos_fim": 283,
+     "tamanho": 1,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Modelo-CNH-PC",
+     "obs": null,
+     "grupo": "Dados do Principal Condutor nos Sistemas RENAVAM e RENACH",
+     "pagina": 146
+    },
+    {
+     "pos_ini": 284,
+     "pos_fim": 294,
+     "tamanho": 11,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Número-registro-CNH-PC",
+     "obs": null,
+     "grupo": "Dados do Principal Condutor nos Sistemas RENAVAM e RENACH",
+     "pagina": 146
+    },
+    {
+     "pos_ini": 295,
+     "pos_fim": 296,
+     "tamanho": 2,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-expedição-CNH-PC",
+     "obs": null,
+     "grupo": "Dados do Principal Condutor nos Sistemas RENAVAM e RENACH",
+     "pagina": 146
+    },
+    {
+     "pos_ini": 297,
+     "pos_fim": 316,
+     "tamanho": 20,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Nº-Equipamento/instrumento de aferição",
+     "obs": null,
+     "grupo": "Dados do Principal Condutor nos Sistemas RENAVAM e RENACH",
+     "pagina": 146
+    },
+    {
+     "pos_ini": 317,
+     "pos_fim": 331,
+     "tamanho": 15,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Agente-fiscalizador-Matricula",
+     "obs": null,
+     "grupo": "Dados do Principal Condutor nos Sistemas RENAVAM e RENACH",
+     "pagina": 146
+    },
+    {
+     "pos_ini": 332,
+     "pos_fim": 345,
+     "tamanho": 14,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "CPF-CNPJ-Embarcador /Transportador",
+     "obs": null,
+     "grupo": "Dados do Principal Condutor nos Sistemas RENAVAM e RENACH",
+     "pagina": 146
+    },
+    {
+     "pos_ini": 346,
+     "pos_fim": 395,
+     "tamanho": 50,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Nome-Transportador / Embarcador",
+     "obs": null,
+     "grupo": "Dados do Principal Condutor nos Sistemas RENAVAM e RENACH",
+     "pagina": 146
+    },
+    {
+     "pos_ini": 396,
+     "pos_fim": 495,
+     "tamanho": 100,
+     "obrigatorio": false,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Observações",
+     "obs": null,
+     "grupo": "Dados do Principal Condutor nos Sistemas RENAVAM e RENACH",
+     "pagina": 146
+    },
+    {
+     "pos_ini": 496,
+     "pos_fim": 506,
+     "tamanho": 11,
+     "obrigatorio": false,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Cód-Renainf-Origem-NIC",
+     "obs": null,
+     "grupo": "Dados do Principal Condutor nos Sistemas RENAVAM e RENACH",
+     "pagina": 146
+    }
+   ]
+  }
+ ],
+ "codigos_retorno": [
+  {
+   "codigo": "000",
+   "mensagem": "Transação ou atualização efetuada",
+   "obs": null,
+   "pagina": 147
+  },
+  {
+   "codigo": "151",
+   "mensagem": "Órgão autuador inválido/não informado",
+   "obs": null,
+   "pagina": 147
+  },
+  {
+   "codigo": "152",
+   "mensagem": "Órgão autuador não cadastrado",
+   "obs": null,
+   "pagina": 147
+  },
+  {
+   "codigo": "153",
+   "mensagem": "Número do auto de infração não informado",
+   "obs": null,
+   "pagina": 147
+  },
+  {
+   "codigo": "154",
+   "mensagem": "Código de infração inválido/não informado",
+   "obs": null,
+   "pagina": 147
+  },
+  {
+   "codigo": "155",
+   "mensagem": "Código de infração não cadastrado",
+   "obs": null,
+   "pagina": 147
+  },
+  {
+   "codigo": "180",
+   "mensagem": "Infração não cadastrada",
+   "obs": null,
+   "pagina": 147
+  },
+  {
+   "codigo": "255",
+   "mensagem": "Código do Renainf invalido/não informado",
+   "obs": null,
+   "pagina": 147
+  },
+  {
+   "codigo": "315",
+   "mensagem": "Argumento de pesquisa não informado",
+   "obs": null,
+   "pagina": 147
+  },
+  {
+   "codigo": "316",
+   "mensagem": "Dois argumentos de pesquisa informados",
+   "obs": null,
+   "pagina": 147
+  }
+ ]
+}

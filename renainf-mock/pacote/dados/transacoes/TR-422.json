@@ -1,0 +1,1151 @@
+{
+ "tipo": "TR",
+ "codigo": "422",
+ "titulo": "Transação 422 – Desvinculação de Multa",
+ "pagina_inicial": 113,
+ "secoes": [
+  {
+   "titulo": "Objetivo",
+   "pagina": 113,
+   "itens": [
+    {
+     "texto": "Desvincular a infração de trânsito do veículo autuado.",
+     "pagina": 113,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR422-OBJ-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Fluxo de dados",
+   "pagina": 113,
+   "itens": [
+    {
+     "texto": "A desvinculação de infrações de trânsito e o cancelamento da desvinculação poderão ser comandados pela UF do órgão autuador ou pela UF de jurisdição do veículo, de acordo com o motivo da desvinculação.",
+     "pagina": 113,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR422-FLX-01"
+    },
+    {
+     "texto": "A UF origem da transação (UF do órgão autuador ou UF de jurisdição do veículo) enviará um EV01 para a BINIT, que validará os dados.",
+     "pagina": 113,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR422-FLX-02"
+    },
+    {
+     "texto": "Havendo inconsistências, a BINIT retornará à UF origem da transação um RT01 com o código de retorno de execução correspondente.",
+     "pagina": 113,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR422-FLX-03"
+    },
+    {
+     "texto": "Se a transação for aceita, a BINIT desvinculará a placa do veículo autuado e retornará um RT02 com código de retorno 000 – Transação efetuada.",
+     "pagina": 113,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR422-FLX-04"
+    },
+    {
+     "texto": "Caso a origem da transação seja a UF do órgão autuador, a BINIT informará os dados da desvinculação da infração ou do cancelamento da desvinculação à UF de jurisdição do veículo através de um EV02. A UF de jurisdição do veículo deverá retornar um RT03.",
+     "pagina": 113,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR422-FLX-05"
+    },
+    {
+     "texto": "Caso a origem da transação seja a UF de jurisdição do veículo, a BINIT informará à UF do órgão autuador que deverá retornar um RT03.",
+     "pagina": 113,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR422-FLX-06"
+    },
+    {
+     "texto": "Não se aplica para infração \"SEMPLACA\".",
+     "pagina": 113,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR422-FLX-07"
+    }
+   ]
+  },
+  {
+   "titulo": "Consistências",
+   "pagina": 113,
+   "itens": [
+    {
+     "texto": "1. A UF de origem da transação deve ser a UF do órgão autuador ou a UF de jurisdição do veículo.",
+     "pagina": 113,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR422-CONS-01"
+    },
+    {
+     "texto": "2. Todos os dados serão consistidos quanto à obrigatoriedade e existência em tabela, quando tabelados.",
+     "pagina": 113,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR422-CONS-02"
+    },
+    {
+     "texto": "3. Só serão aceita desvinculação de multa de infração que possua registro de notificação de autuação.",
+     "pagina": 113,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR422-CONS-03"
+    },
+    {
+     "texto": "4. Os registros de desvinculação pela UF de jurisdição do veículo só serão aceitos para as infrações de veículos que possuam registro de destinação registrada no módulo de restrições RFB do Sistema RENAVAM, quando o motivo de desvinculação for RFB.",
+     "pagina": 113,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR422-CONS-04"
+    },
+    {
+     "texto": "5. Os registros de cancelamento de desvinculação pela UF de jurisdição do veículo só serão aceitos para as infrações de veículo que possuam registro de destinação concluída no módulo de restrições RFB do Sistema RENAVAM, quando o motivo de desvinculação for RFB.",
+     "pagina": 114,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR422-CONS-05"
+    },
+    {
+     "texto": "6. Para o cancelamento da desvinculação de multa, somente a própria UF da desvinculação poderá enviar a transação com o tipo de lançamento 2 – cancelamento de registro, informando o mesmo motivo e número de processo do registro normal.",
+     "pagina": 114,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR422-CONS-06"
+    },
+    {
+     "texto": "7. Desvinculações de origem SENATRAN, incluídas a partir de Determinação Judicial, disparam o envio de EV02 com o campo UF-Origem-Desvinculação = BR, para os Órgãos Autuadores para atualização dos AITs alterados, em suas bases.",
+     "pagina": 114,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR422-CONS-07"
+    }
+   ]
+  },
+  {
+   "titulo": "Observações",
+   "pagina": 114,
+   "itens": [
+    {
+     "texto": "1. A desvinculação não exclui a infração do Sistema RENAINF, apenas a desvincula do veículo autuado, tornando INEXIGÍVEL a sua cobrança pela UF de jurisdição do veículo. Assim, as consultas a infrações do RENAINF permanecem inalteradas, e, caso a infração seja desvinculada do veículo constarão o indicador e os dados da desvinculação.",
+     "pagina": 114,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR422-OBS-01"
+    },
+    {
+     "texto": "2. ATENÇÃO: A UF de jurisdição do veículo não deverá exibir as multas desvinculadas nas consultas públicas ao veículo, entretanto o RENAINF continuará encaminhando as informações referentes à infração de trânsito originadas pelo órgão autuador à UF de jurisdição do veículo, pois caso a desvinculação seja cancelada, a UF de jurisdição terá todas as informações necessárias para compor o indicador de exigibilidade e cobrar o pagamento da multa quando for devido.",
+     "pagina": 114,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR422-OBS-02"
+    }
+   ]
+  },
+  {
+   "titulo": "Lay-outs",
+   "pagina": 114,
+   "itens": [
+    {
+     "subtitulo": "Envio 422 (EV01)",
+     "pagina": 114
+    },
+    {
+     "subtitulo": "Envio 422 (EV02)",
+     "pagina": 115
+    },
+    {
+     "subtitulo": "Retorno 422 (RT01)",
+     "pagina": 115
+    },
+    {
+     "subtitulo": "Retorno 422 (RT02)",
+     "pagina": 115
+    },
+    {
+     "subtitulo": "Retorno 422 (RT03)",
+     "pagina": 116
+    }
+   ]
+  },
+  {
+   "titulo": "Códigos de retorno de execução - 422",
+   "pagina": 116,
+   "itens": [
+    {
+     "tabela": {
+      "cabecalho": [
+       "Código",
+       "Mensagem",
+       "Obs"
+      ],
+      "linhas": [
+       [
+        "000",
+        "Transação ou atualização efetuada",
+        "1",
+        116
+       ],
+       [
+        "151",
+        "Órgão autuador inválido/não informado",
+        "",
+        116
+       ],
+       [
+        "152",
+        "Órgão autuador não cadastrado",
+        "",
+        116
+       ],
+       [
+        "153",
+        "Número do auto de infração não informado",
+        "",
+        116
+       ],
+       [
+        "154",
+        "Código de infração inválido/não informado",
+        "3",
+        116
+       ],
+       [
+        "155",
+        "Código de infração não cadastrado",
+        "",
+        116
+       ],
+       [
+        "180",
+        "Infração não cadastrada",
+        "",
+        116
+       ],
+       [
+        "187",
+        "Tipo de lançamento inválido/não informado",
+        "",
+        116
+       ],
+       [
+        "224",
+        "UF de cancelamento de registro deve ser igual à UF de registro normal",
+        "",
+        116
+       ],
+       [
+        "255",
+        "Código RENAINF inválido/não informado",
+        "",
+        116
+       ],
+       [
+        "271",
+        "Cancelamento de registro não existente no RENAINF",
+        "",
+        116
+       ],
+       [
+        "374",
+        "Infração sem notificação de autuação",
+        "",
+        116
+       ],
+       [
+        "387",
+        "UF da desvinculação inválida/não informada",
+        "",
+        116
+       ],
+       [
+        "388",
+        "UF origem da transação diferente da UF da desvinculação informada",
+        "",
+        116
+       ],
+       [
+        "389",
+        "UF da desvinculação diferente da UF do órgão autuador e da UF de jurisdição do veículo",
+        "",
+        116
+       ],
+       [
+        "390",
+        "Motivo da desvinculação inválido / não informado",
+        "",
+        116
+       ],
+       [
+        "391",
+        "Motivo de desvinculação incompatível com a UF da desvinculação informada",
+        "",
+        116
+       ],
+       [
+        "392",
+        "Número do processo da desvinculação inválido/não informado",
+        "",
+        116
+       ],
+       [
+        "393",
+        "Data de solicitação da desvinculação ou cancelamento da desvinculação inválida/não informada",
+        "",
+        116
+       ],
+       [
+        "394",
+        "Infração já desvinculada do veículo autuado",
+        "",
+        116
+       ],
+       [
+        "395",
+        "UF da desvinculação diferente da UF de desvinculação do registro normal",
+        "",
+        116
+       ],
+       [
+        "405",
+        "Veículo sem registro de Leilão de Veículo, ou situação de leilão incompatível com a desvinculação",
+        "2",
+        116
+       ],
+       [
+        "406",
+        "Veículo sem registro de Restrição RFB, ou restrição RFB em situação incompatível com a desvinculação",
+        "",
+        116
+       ],
+       [
+        "410",
+        "Cancelamento de registro pela UF de jurisdição possui restrição RFB em situação incompatível",
+        "",
+        116
+       ]
+      ],
+      "pagina": 116,
+      "subtitulo": null
+     }
+    },
+    {
+     "subtitulo": "Observações",
+     "pagina": 116
+    },
+    {
+     "texto": "1. Código de retorno esperado da UF relacionada à infração.",
+     "pagina": 116,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR422-NCOD-01"
+    },
+    {
+     "texto": "2. Não será criticado enquanto não houver sistema de Leilão em Produção.",
+     "pagina": 116,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR422-NCOD-02"
+    },
+    {
+     "texto": "3. Não será permitido para infração \"SEMPLACA\".",
+     "pagina": 116,
+     "nivel_x": 31,
+     "marcador": true,
+     "id": "TR422-NCOD-03"
+    }
+   ]
+  }
+ ],
+ "mensagens": [
+  {
+   "id": "TR422-EV01",
+   "titulo": "Envio 422 (EV01)",
+   "secao": "Lay-outs",
+   "pagina": 114,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 114
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 43,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 114
+    },
+    {
+     "pos_ini": 44,
+     "pos_fim": 53,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 114
+    },
+    {
+     "pos_ini": 54,
+     "pos_fim": 57,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": "3",
+     "grupo": null,
+     "pagina": 114
+    },
+    {
+     "pos_ini": 58,
+     "pos_fim": 68,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-RENAINF",
+     "obs": null,
+     "grupo": null,
+     "pagina": 114
+    },
+    {
+     "pos_ini": 69,
+     "pos_fim": 70,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-origem-desvinculação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 114
+    },
+    {
+     "pos_ini": 71,
+     "pos_fim": 71,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Motivo-desvinculação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 114
+    },
+    {
+     "pos_ini": 72,
+     "pos_fim": 91,
+     "tamanho": 20,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-processo-desvinculação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 114
+    },
+    {
+     "pos_ini": 92,
+     "pos_fim": 99,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-solicitação-desvinculação-ou- cancelamento-desvinculação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 114
+    },
+    {
+     "pos_ini": 100,
+     "pos_fim": 100,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-lançamento",
+     "obs": null,
+     "grupo": null,
+     "pagina": 114
+    }
+   ]
+  },
+  {
+   "id": "TR422-EV02",
+   "titulo": "Envio 422 (EV02)",
+   "secao": "Lay-outs",
+   "pagina": 115,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 115
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 43,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 115
+    },
+    {
+     "pos_ini": 44,
+     "pos_fim": 53,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 115
+    },
+    {
+     "pos_ini": 54,
+     "pos_fim": 57,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 115
+    },
+    {
+     "pos_ini": 58,
+     "pos_fim": 68,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-RENAINF",
+     "obs": null,
+     "grupo": null,
+     "pagina": 115
+    },
+    {
+     "pos_ini": 69,
+     "pos_fim": 70,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-origem-desvinculação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 115
+    },
+    {
+     "pos_ini": 71,
+     "pos_fim": 71,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Motivo-desvinculação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 115
+    },
+    {
+     "pos_ini": 72,
+     "pos_fim": 91,
+     "tamanho": 20,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-processo-desvinculação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 115
+    },
+    {
+     "pos_ini": 92,
+     "pos_fim": 99,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-solicitação-desvinculação-ou- cancelamento-desvinculação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 115
+    },
+    {
+     "pos_ini": 100,
+     "pos_fim": 100,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-lançamento",
+     "obs": null,
+     "grupo": null,
+     "pagina": 115
+    },
+    {
+     "pos_ini": 101,
+     "pos_fim": 101,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-exigibilidade",
+     "obs": null,
+     "grupo": null,
+     "pagina": 115
+    }
+   ]
+  },
+  {
+   "id": "TR422-RT01",
+   "titulo": "Retorno 422 (RT01)",
+   "secao": "Lay-outs",
+   "pagina": 115,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 115
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 115
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 46,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 115
+    },
+    {
+     "pos_ini": 47,
+     "pos_fim": 56,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 115
+    },
+    {
+     "pos_ini": 57,
+     "pos_fim": 30,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": "3",
+     "grupo": null,
+     "pagina": 115
+    },
+    {
+     "pos_ini": 61,
+     "pos_fim": 71,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-RENAINF",
+     "obs": null,
+     "grupo": null,
+     "pagina": 115
+    },
+    {
+     "pos_ini": 72,
+     "pos_fim": 73,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "UF-origem-desvinculação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 115
+    },
+    {
+     "pos_ini": 74,
+     "pos_fim": 74,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Motivo-desvinculação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 115
+    },
+    {
+     "pos_ini": 75,
+     "pos_fim": 94,
+     "tamanho": 20,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-processo-desvinculação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 115
+    },
+    {
+     "pos_ini": 95,
+     "pos_fim": 102,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-solicitação-desvinculação-ou- cancelamento-desvinculação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 115
+    },
+    {
+     "pos_ini": 103,
+     "pos_fim": 103,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Tipo-lançamento",
+     "obs": null,
+     "grupo": null,
+     "pagina": 115
+    },
+    {
+     "pos_ini": 104,
+     "pos_fim": 104,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-exigibilidade",
+     "obs": null,
+     "grupo": null,
+     "pagina": 115
+    }
+   ]
+  },
+  {
+   "id": "TR422-RT02",
+   "titulo": "Retorno 422 (RT02)",
+   "secao": "Lay-outs",
+   "pagina": 115,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 115
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 115
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 46,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 115
+    },
+    {
+     "pos_ini": 47,
+     "pos_fim": 56,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 115
+    },
+    {
+     "pos_ini": 57,
+     "pos_fim": 60,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 115
+    },
+    {
+     "pos_ini": 61,
+     "pos_fim": 71,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-RENAINF",
+     "obs": null,
+     "grupo": null,
+     "pagina": 115
+    },
+    {
+     "pos_ini": 72,
+     "pos_fim": 72,
+     "tamanho": 1,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-exigibilidade",
+     "obs": null,
+     "grupo": null,
+     "pagina": 115
+    }
+   ]
+  },
+  {
+   "id": "TR422-RT03",
+   "titulo": "Retorno 422 (RT03)",
+   "secao": "Lay-outs",
+   "pagina": 116,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 116
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 116
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 46,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 116
+    },
+    {
+     "pos_ini": 47,
+     "pos_fim": 56,
+     "tamanho": 10,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-auto-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 116
+    },
+    {
+     "pos_ini": 57,
+     "pos_fim": 60,
+     "tamanho": 4,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-infração",
+     "obs": null,
+     "grupo": null,
+     "pagina": 116
+    },
+    {
+     "pos_ini": 61,
+     "pos_fim": 71,
+     "tamanho": 11,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-RENAINF",
+     "obs": null,
+     "grupo": null,
+     "pagina": 116
+    }
+   ]
+  }
+ ],
+ "codigos_retorno": [
+  {
+   "codigo": "000",
+   "mensagem": "Transação ou atualização efetuada",
+   "obs": "1",
+   "pagina": 116
+  },
+  {
+   "codigo": "151",
+   "mensagem": "Órgão autuador inválido/não informado",
+   "obs": null,
+   "pagina": 116
+  },
+  {
+   "codigo": "152",
+   "mensagem": "Órgão autuador não cadastrado",
+   "obs": null,
+   "pagina": 116
+  },
+  {
+   "codigo": "153",
+   "mensagem": "Número do auto de infração não informado",
+   "obs": null,
+   "pagina": 116
+  },
+  {
+   "codigo": "154",
+   "mensagem": "Código de infração inválido/não informado",
+   "obs": "3",
+   "pagina": 116
+  },
+  {
+   "codigo": "155",
+   "mensagem": "Código de infração não cadastrado",
+   "obs": null,
+   "pagina": 116
+  },
+  {
+   "codigo": "180",
+   "mensagem": "Infração não cadastrada",
+   "obs": null,
+   "pagina": 116
+  },
+  {
+   "codigo": "187",
+   "mensagem": "Tipo de lançamento inválido/não informado",
+   "obs": null,
+   "pagina": 116
+  },
+  {
+   "codigo": "224",
+   "mensagem": "UF de cancelamento de registro deve ser igual à UF de registro normal",
+   "obs": null,
+   "pagina": 116
+  },
+  {
+   "codigo": "255",
+   "mensagem": "Código RENAINF inválido/não informado",
+   "obs": null,
+   "pagina": 116
+  },
+  {
+   "codigo": "271",
+   "mensagem": "Cancelamento de registro não existente no RENAINF",
+   "obs": null,
+   "pagina": 116
+  },
+  {
+   "codigo": "374",
+   "mensagem": "Infração sem notificação de autuação",
+   "obs": null,
+   "pagina": 116
+  },
+  {
+   "codigo": "387",
+   "mensagem": "UF da desvinculação inválida/não informada",
+   "obs": null,
+   "pagina": 116
+  },
+  {
+   "codigo": "388",
+   "mensagem": "UF origem da transação diferente da UF da desvinculação informada",
+   "obs": null,
+   "pagina": 116
+  },
+  {
+   "codigo": "389",
+   "mensagem": "UF da desvinculação diferente da UF do órgão autuador e da UF de jurisdição do veículo",
+   "obs": null,
+   "pagina": 116
+  },
+  {
+   "codigo": "390",
+   "mensagem": "Motivo da desvinculação inválido / não informado",
+   "obs": null,
+   "pagina": 116
+  },
+  {
+   "codigo": "391",
+   "mensagem": "Motivo de desvinculação incompatível com a UF da desvinculação informada",
+   "obs": null,
+   "pagina": 116
+  },
+  {
+   "codigo": "392",
+   "mensagem": "Número do processo da desvinculação inválido/não informado",
+   "obs": null,
+   "pagina": 116
+  },
+  {
+   "codigo": "393",
+   "mensagem": "Data de solicitação da desvinculação ou cancelamento da desvinculação inválida/não informada",
+   "obs": null,
+   "pagina": 116
+  },
+  {
+   "codigo": "394",
+   "mensagem": "Infração já desvinculada do veículo autuado",
+   "obs": null,
+   "pagina": 116
+  },
+  {
+   "codigo": "395",
+   "mensagem": "UF da desvinculação diferente da UF de desvinculação do registro normal",
+   "obs": null,
+   "pagina": 116
+  },
+  {
+   "codigo": "405",
+   "mensagem": "Veículo sem registro de Leilão de Veículo, ou situação de leilão incompatível com a desvinculação",
+   "obs": "2",
+   "pagina": 116
+  },
+  {
+   "codigo": "406",
+   "mensagem": "Veículo sem registro de Restrição RFB, ou restrição RFB em situação incompatível com a desvinculação",
+   "obs": null,
+   "pagina": 116
+  },
+  {
+   "codigo": "410",
+   "mensagem": "Cancelamento de registro pela UF de jurisdição possui restrição RFB em situação incompatível",
+   "obs": null,
+   "pagina": 116
+  }
+ ]
+}

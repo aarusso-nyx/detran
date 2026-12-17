@@ -1,0 +1,420 @@
+{
+ "tipo": "TR",
+ "codigo": "406",
+ "titulo": "Transação 406 – Consulta Conta do Órgão Autuador",
+ "pagina_inicial": 41,
+ "secoes": [
+  {
+   "titulo": "Objetivo",
+   "pagina": 41,
+   "itens": [
+    {
+     "texto": "Consultar uma conta de órgão autuador cadastrado na Tabela de Órgãos Autuadores do RENAINF.",
+     "pagina": 41,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR406-OBJ-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Fluxo de dados",
+   "pagina": 41,
+   "itens": [
+    {
+     "texto": "Para consultar os dados de um órgão autuador, a UF origem da transação enviará um EV01 para a BINIT que validará os dados.",
+     "pagina": 41,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR406-FLX-01"
+    },
+    {
+     "texto": "Havendo inconsistências, a BINIT retornará à UF origem da transação um RT01 com o código de retorno de execução correspondente.",
+     "pagina": 41,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR406-FLX-02"
+    },
+    {
+     "texto": "Se a transação for aceita, a BINIT retornará um RT02 informando os dados da infração e sua situação atual.",
+     "pagina": 41,
+     "nivel_x": 31,
+     "marcador": false,
+     "id": "TR406-FLX-03"
+    }
+   ]
+  },
+  {
+   "titulo": "Consistências",
+   "pagina": 41,
+   "itens": [
+    {
+     "texto": "• N/A",
+     "pagina": 41,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR406-CONS-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Observações",
+   "pagina": 41,
+   "itens": [
+    {
+     "texto": "• N/A",
+     "pagina": 41,
+     "nivel_x": 36,
+     "marcador": true,
+     "id": "TR406-OBS-01"
+    }
+   ]
+  },
+  {
+   "titulo": "Lay-outs",
+   "pagina": 41,
+   "itens": [
+    {
+     "subtitulo": "Envio 406 (EV01)",
+     "pagina": 41
+    },
+    {
+     "subtitulo": "Retorno 406 (RT01)",
+     "pagina": 41
+    },
+    {
+     "subtitulo": "Retorno 406 (RT02)",
+     "pagina": 42
+    }
+   ]
+  },
+  {
+   "titulo": "Códigos de retorno de execução - 406",
+   "pagina": 42,
+   "itens": [
+    {
+     "tabela": {
+      "cabecalho": [
+       "Código",
+       "Mensagem",
+       "Obs"
+      ],
+      "linhas": [
+       [
+        "000",
+        "Transação ou atualização efetuada",
+        "",
+        42
+       ],
+       [
+        "151",
+        "Órgão autuador inválido/não informado",
+        "",
+        42
+       ],
+       [
+        "152",
+        "Órgão autuador não cadastrado",
+        "",
+        42
+       ],
+       [
+        "208",
+        "Indicador da tabela de contas de órgão autuador inválido / não informado",
+        "",
+        42
+       ],
+       [
+        "210",
+        "Indicador da tabela de contas não cadastrado para esse órgão autuador",
+        "",
+        42
+       ]
+      ],
+      "pagina": 42,
+      "subtitulo": null
+     }
+    }
+   ]
+  }
+ ],
+ "mensagens": [
+  {
+   "id": "TR406-EV01",
+   "titulo": "Envio 406 (EV01)",
+   "secao": "Lay-outs",
+   "pagina": 41,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 41
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 43,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 41
+    },
+    {
+     "pos_ini": 44,
+     "pos_fim": 45,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-tabela-contas",
+     "obs": null,
+     "grupo": null,
+     "pagina": 41
+    }
+   ]
+  },
+  {
+   "id": "TR406-RT01",
+   "titulo": "Retorno 406 (RT01)",
+   "secao": "Lay-outs",
+   "pagina": 41,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 41
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 41
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 46,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 41
+    },
+    {
+     "pos_ini": 47,
+     "pos_fim": 48,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-tabela-contas",
+     "obs": null,
+     "grupo": null,
+     "pagina": 41
+    }
+   ]
+  },
+  {
+   "id": "TR406-RT02",
+   "titulo": "Retorno 406 (RT02)",
+   "secao": "Lay-outs",
+   "pagina": 42,
+   "campos": [
+    {
+     "pos_ini": 1,
+     "pos_fim": 37,
+     "tamanho": 37,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Parte-fixa-transação",
+     "obs": null,
+     "grupo": null,
+     "pagina": 42
+    },
+    {
+     "pos_ini": 38,
+     "pos_fim": 40,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-retorno-execução",
+     "obs": null,
+     "grupo": null,
+     "pagina": 42
+    },
+    {
+     "pos_ini": 41,
+     "pos_fim": 46,
+     "tamanho": 6,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-orgão-autuador",
+     "obs": null,
+     "grupo": null,
+     "pagina": 42
+    },
+    {
+     "pos_ini": 47,
+     "pos_fim": 48,
+     "tamanho": 2,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Indicador-tabela-contas",
+     "obs": null,
+     "grupo": null,
+     "pagina": 42
+    },
+    {
+     "pos_ini": 49,
+     "pos_fim": 51,
+     "tamanho": 3,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Código-banco",
+     "obs": null,
+     "grupo": "Dados do Agente Financeiro",
+     "pagina": 42
+    },
+    {
+     "pos_ini": 52,
+     "pos_fim": 56,
+     "tamanho": 5,
+     "obrigatorio": true,
+     "tabelado": true,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Código-agência",
+     "obs": null,
+     "grupo": "Dados do Agente Financeiro",
+     "pagina": 42
+    },
+    {
+     "pos_ini": 57,
+     "pos_fim": 69,
+     "tamanho": 13,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Número-conta-corrente",
+     "obs": null,
+     "grupo": "Dados do Agente Financeiro",
+     "pagina": 42
+    },
+    {
+     "pos_ini": 70,
+     "pos_fim": 129,
+     "tamanho": 60,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "Nome-correntista",
+     "obs": null,
+     "grupo": "Dados do Agente Financeiro",
+     "pagina": 42
+    },
+    {
+     "pos_ini": 130,
+     "pos_fim": 143,
+     "tamanho": 14,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "AN",
+     "decimais": null,
+     "elemento": "CNPJ-correntista",
+     "obs": null,
+     "grupo": "Dados do Agente Financeiro",
+     "pagina": 42
+    },
+    {
+     "pos_ini": 144,
+     "pos_fim": 151,
+     "tamanho": 8,
+     "obrigatorio": true,
+     "tabelado": false,
+     "formato": "N",
+     "decimais": null,
+     "elemento": "Data-última-atualização",
+     "obs": null,
+     "grupo": "Dados do Agente Financeiro",
+     "pagina": 42
+    }
+   ]
+  }
+ ],
+ "codigos_retorno": [
+  {
+   "codigo": "000",
+   "mensagem": "Transação ou atualização efetuada",
+   "obs": null,
+   "pagina": 42
+  },
+  {
+   "codigo": "151",
+   "mensagem": "Órgão autuador inválido/não informado",
+   "obs": null,
+   "pagina": 42
+  },
+  {
+   "codigo": "152",
+   "mensagem": "Órgão autuador não cadastrado",
+   "obs": null,
+   "pagina": 42
+  },
+  {
+   "codigo": "208",
+   "mensagem": "Indicador da tabela de contas de órgão autuador inválido / não informado",
+   "obs": null,
+   "pagina": 42
+  },
+  {
+   "codigo": "210",
+   "mensagem": "Indicador da tabela de contas não cadastrado para esse órgão autuador",
+   "obs": null,
+   "pagina": 42
+  }
+ ]
+}
