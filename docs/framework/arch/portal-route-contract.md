@@ -29,6 +29,9 @@ repositório de origem (não publicados no contrato de lá) e as entidades de
    (`<ato>:<alvo>:<fingerprint do corpo>`), como no cliente de origem; reuso com corpo diferente →
    `409 PORTAL.IDEMPOTENT_KEY_REUSE_DIFFERENT_BODY`.
 5. **Tenant pelo Host** (`platform.public_hostname`); `X-Tenant-Id` do cliente só semeia a sessão.
+   A [ADR-0075](../../meta/adr/ADR-0075-portal-tenant-from-installation-config.md) decidiu trocar
+   essa regra pelo tenant da configuração da instalação e retirar `portal.public_hostname`; a
+   implementação está pendente (#268) e este item descreve `main` até lá.
 6. Política: `portal:<recurso>:<ação>` com papel `CIDADAO`; leituras públicas com `@Public()`.
 7. Auditoria: todo comando e toda leitura de dado pessoal (`documents`, `crashes`, `exams`, `me`)
    gera `@Audit` com finalidade (`RN-PORTAL-118`, `UC-PORTAL-013` AC-3).
