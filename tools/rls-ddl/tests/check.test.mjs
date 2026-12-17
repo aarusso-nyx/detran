@@ -6,6 +6,11 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { analyzeRlsCoverage } from '../../rls-ddl-lexical.mjs';
+import {
+  OUTBOX_STORAGE_FILE,
+  packageTenantTables,
+  renderInstalledOutboxStorage,
+} from '../../stynx-outbox-storage.mjs';
 
 // ADR-0002: every source-declared tenant table needs an executable policy signal;
 // quoted or stored SQL cannot supply that signal. This is a source inventory,
@@ -285,7 +290,8 @@ test('current repository DDL stays covered and deleting a real policy is detecte
   const ddlDirectory = path.join(repositoryRoot, 'backend/database/ddl');
   const sources = fs
     .readdirSync(ddlDirectory)
-    .filter((name) => name.endsWith('.sql'))
+    // The package projection is proved by its own byte-identity test below.
+    .filter((name) => name.endsWith('.sql') && name !== OUTBOX_STORAGE_FILE)
     .map((name) => ({
       name,
       sql: fs.readFileSync(path.join(ddlDirectory, name), 'utf8'),
@@ -342,4 +348,57 @@ test('CLI reports real gaps, respects named exemptions and rejects malformed SQL
   const malformed = run(table + '/* open');
   assert.equal(malformed.status, 1, malformed.stderr);
   assert.match(malformed.stderr, /fixture\.sql: unterminated block comment/);
+});
+
+test('package outbox storage is accepted only byte-identical and tenant-fenced', () => {
+  const rendered = renderInstalledOutboxStorage(repositoryRoot);
+  const committed = fs.readFileSync(
+    path.join(repositoryRoot, 'backend/database/ddl', OUTBOX_STORAGE_FILE),
+    'utf8',
+  );
+  assert.deepEqual(packageTenantTables(committed, rendered), [
+    'outbox.acknowledgements',
+    'outbox.event_acks',
+    'outbox.event_attempts',
+    'outbox.event_delivery',
+    'outbox.event_retirements',
+    'outbox.events',
+    'outbox.legacy_event_map',
+    'outbox.messages',
+    'outbox.tenant_clock',
+  ]);
+  assert.throws(
+    () =>
+      packageTenantTables(
+        `${committed}\nCREATE TABLE outbox.extra (tenant_id uuid);`,
+        rendered,
+      ),
+    /differs from the installed renderer/,
+  );
+  const without = (predicate) => ({
+    ...rendered,
+    catalog: rendered.catalog.filter((item) => !predicate(item)),
+  });
+  assert.throws(
+    () =>
+      packageTenantTables(
+        committed,
+        without(
+          (item) => item.kind === 'policy' && item.name.startsWith('events.'),
+        ),
+      ),
+    /outbox\.events has no proven tenant policy/,
+  );
+  const unforced = {
+    ...rendered,
+    catalog: rendered.catalog.map((item) =>
+      item.kind === 'relation' && item.name === 'event_delivery'
+        ? { ...item, value: { ...item.value, forceRls: false } }
+        : item,
+    ),
+  };
+  assert.throws(
+    () => packageTenantTables(committed, unforced),
+    /outbox\.event_delivery has no proven tenant policy/,
+  );
 });

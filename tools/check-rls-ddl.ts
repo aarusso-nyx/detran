@@ -1,6 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { analyzeRlsCoverage } from './rls-ddl-lexical.mjs';
+import {
+  OUTBOX_STORAGE_FILE,
+  packageTenantTables,
+  renderInstalledOutboxStorage,
+} from './stynx-outbox-storage.mjs';
 
 /**
  * Tabelas com `tenant_id` isentas de `auth.create_rls_policy` POR DESENHO
@@ -25,11 +30,25 @@ const files = fs
     name,
     sql: fs.readFileSync(path.join(ddlDirectory, name), 'utf8'),
   }));
+// O DDL do outbox publicado traz as próprias políticas e um literal Unicode que
+// o léxico recusa de propósito. Ele não é isento: só passa byte a byte igual ao
+// renderizador instalado, com RLS forçada e política de tenant provadas no
+// catálogo do pacote (ADR-0073). Todo outro arquivo segue pelo léxico.
+const packageFile = files.find(({ name }) => name === OUTBOX_STORAGE_FILE);
+const packageTables = packageFile
+  ? packageTenantTables(
+      packageFile.sql,
+      renderInstalledOutboxStorage(process.cwd()),
+    )
+  : [];
 const {
   tenantTables,
   exemptTables: exempt,
   missingTables: missing,
-} = analyzeRlsCoverage(files, [...RLS_EXEMPT_BY_DESIGN]);
+} = analyzeRlsCoverage(
+  files.filter((file) => file !== packageFile),
+  [...RLS_EXEMPT_BY_DESIGN],
+);
 if (missing.length > 0) {
   console.error('RLS DDL coverage violations:');
   missing.forEach((table) =>
@@ -38,6 +57,6 @@ if (missing.length > 0) {
   process.exitCode = 1;
 } else {
   console.log(
-    `check-rls-ddl: OK (${tenantTables.length - exempt.length} tenant tables covered, ${exempt.length} exempt by design: ${exempt.sort().join(', ')})`,
+    `check-rls-ddl: OK (${tenantTables.length - exempt.length} tenant tables covered, ${exempt.length} exempt by design: ${exempt.sort().join(', ')}${packageTables.length > 0 ? `; ${packageTables.length} proven by the installed outbox package` : ''})`,
   );
 }
