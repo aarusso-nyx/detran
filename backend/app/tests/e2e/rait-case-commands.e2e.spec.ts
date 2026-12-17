@@ -1,4 +1,4 @@
-import { createServer, type Server } from 'node:http';
+import { createServer, type ClientRequest, type Server } from 'node:http';
 import { randomUUID } from 'node:crypto';
 
 import type { INestApplication } from '@nestjs/common';
@@ -9,6 +9,11 @@ import { DETRAN_ROLES } from '@detran/shared';
 import request from 'supertest';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
+import {
+  openStream,
+  settle,
+  type OpenStream,
+} from './r22-sse-tenancy.support.js';
 import {
   assertDedicatedDatabaseEnvironment,
   type EvidenceScenario,
@@ -992,4 +997,109 @@ describe('OD-R7-FJ0-001 — 10 categorias reais e isoladas de TEAT_EVIDENCE', ()
       }
     });
   }
+});
+
+describe('comandos reais do caso e da diligência no fluxo SSE (contrato §1 a §3)', () => {
+  const openRequests: ClientRequest[] = [];
+
+  async function open(role: string): Promise<OpenStream> {
+    const address = app.getHttpServer().address();
+    const { authorization, 'x-tenant-id': tenant } = headers(role);
+    const stream = openStream(
+      typeof address === 'object' && address ? address.port : 0,
+      '/v1/inf/rait/stream',
+      { authorization, 'x-tenant-id': tenant, accept: 'text/event-stream' },
+      openRequests,
+    );
+    await stream.opened;
+    expect(stream.status(), stream.body()).toBe(200);
+    return stream;
+  }
+
+  const ofCase = (stream: OpenStream, caseId: string) =>
+    stream.events
+      .map((event) => ({
+        event: event.event,
+        ...(JSON.parse(event.data ?? '{}') as {
+          type: string;
+          aggregate: { kind: string; id: string; version: number };
+          data: Record<string, unknown>;
+        }),
+      }))
+      .filter((event) => event.data.caseId === caseId)
+      .sort((a, b) => String(a.event).localeCompare(String(b.event)));
+
+  beforeAll(async () => {
+    await app.listen(0);
+  });
+
+  afterAll(() => {
+    for (const req of openRequests.splice(0)) req.destroy();
+  });
+
+  it('dado claim-next quando o analista assume um caso então ele e o coordenador recebem caso e atribuição e o relator não', async () => {
+    await fixture.prepareCommand('claim-next');
+    const coordinator = await open('rait-coordinator');
+    const analyst = await open('rait-analyst');
+    const rapporteur = await open('rait-rapporteur');
+    await settle(300);
+    const response = await request(app.getHttpServer())
+      .post(`/v1/inf/rait/pools/${RAIT_POOL}/claim-next`)
+      .set(headers('rait-analyst'))
+      .send({});
+    expect(response.status, JSON.stringify(response.body)).toBe(200);
+    const caseId = response.body.events.find(
+      (event: { type: string }) => event.type === 'rait.case.changed',
+    ).caseId as string;
+    const version = Number(/\d+/u.exec(response.headers.etag as string)?.[0]);
+
+    for (const stream of [coordinator, analyst]) {
+      await stream.waitFor(() => ofCase(stream, caseId).length === 2);
+      const [assignment, changed] = ofCase(stream, caseId);
+      expect(assignment).toMatchObject({
+        event: 'rait.assignment.changed',
+        aggregate: { kind: 'assignment', id: assignment!.data.assignmentId },
+        data: { poolId: RAIT_POOL, active: true },
+      });
+      expect(changed).toMatchObject({
+        event: 'rait.case.changed',
+        aggregate: { kind: 'case', id: caseId, version },
+      });
+    }
+    await settle(1200);
+    expect(ofCase(rapporteur, caseId)).toEqual([]);
+    for (const stream of [coordinator, analyst, rapporteur]) stream.close();
+  });
+
+  it('dado answer quando o relator responde a diligência do seu caso então ele e o coordenador recebem diligência e caso e o analista não', async () => {
+    const { target, documentId } = await qualifiedInquiry('rait-rapporteur');
+    const caseId = '71000000-0000-7000-8000-000000003202';
+    const coordinator = await open('rait-coordinator');
+    const analyst = await open('rait-analyst');
+    const rapporteur = await open('rait-rapporteur');
+    await settle(300);
+    const response = await request(app.getHttpServer())
+      .post(`/v1/inf/rait/inquiries/${target}/commands/answer`)
+      .set(headers('rait-rapporteur'))
+      .send({ documentIds: [documentId], answeredOn: '2026-09-15' });
+    expect(response.status, JSON.stringify(response.body)).toBe(200);
+
+    for (const stream of [coordinator, rapporteur]) {
+      await stream.waitFor(() => ofCase(stream, caseId).length === 2);
+      const [changed, inquiry] = ofCase(stream, caseId);
+      expect(changed).toMatchObject({
+        event: 'rait.case.changed',
+        aggregate: { kind: 'case', id: caseId, version: 2 },
+        data: { fromState: 'DILIGENCIA', toState: 'EM_INSTRUCAO' },
+      });
+      expect(inquiry).toMatchObject({
+        event: 'rait.inquiry.changed',
+        aggregate: { kind: 'case', id: caseId, version: 2 },
+        data: { inquiryId: target, outcome: 'respondida' },
+      });
+    }
+    await settle(1200);
+    expect(ofCase(analyst, caseId)).toEqual([]);
+    for (const stream of [coordinator, analyst, rapporteur]) stream.close();
+  });
 });

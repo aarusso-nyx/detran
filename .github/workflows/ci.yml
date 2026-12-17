@@ -20,9 +20,69 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # A push to main whose tree was already tested by its pull request does not run
+  # the suites again (ADR-0074). This job proves that and renews the caches that
+  # pull requests restore from main. It is skipped outside pushes, and every other
+  # job runs unless it answered exactly `tested=true`, so a failure here means the
+  # full suite.
+  post-merge:
+    if: ${{ github.event_name == 'push' }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    outputs:
+      tested: ${{ steps.proof.outputs.tested }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Compare the merged tree with the one its pull request tested
+        id: proof
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/ci/post-merge-proof.sh "$GITHUB_REPOSITORY" "$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+
+  # Pull requests can restore only their own caches and those of main.
+  post-merge-cache:
+    needs: [post-merge]
+    if: ${{ needs.post-merge.outputs.tested == 'true' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
+        with:
+          version: 9.15.0
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        id: node
+        with:
+          node-version: '24'
+          cache: pnpm
+
+      - name: Fill the dependency cache when the lockfile changed
+        if: ${{ steps.node.outputs.cache-hit != 'true' }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.PACKAGES_READ_TOKEN }}
+        run: pnpm install --frozen-lockfile
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+
+      - name: Renew the senatran mock image layers
+        uses: docker/build-push-action@bcafcacb16a39f128d818304e6c9c0c18556b85f # v7.1.0
+        with:
+          context: senatran-mock
+          file: senatran-mock/Dockerfile
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
   # Nine complete invariant suites (docs/framework/arch/invariants/) against an
   # isolated database. Foundation requires this job to succeed.
   invariant-suites:
+    needs: [post-merge]
+    if: ${{ !cancelled() && (github.event_name != 'push' || needs.post-merge.outputs.tested != 'true') }}
     runs-on: ubuntu-24.04
     services:
       postgres:
@@ -101,11 +161,11 @@ jobs:
 
   foundation:
     runs-on: ubuntu-24.04
-    needs: [invariant-suites]
+    needs: [post-merge, invariant-suites]
     # Run even when the invariant suites fail so this required check goes RED
     # instead of SKIPPED (a skipped required check would satisfy branch
     # protection). The first step converts that failure into a job failure.
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && (github.event_name != 'push' || needs.post-merge.outputs.tested != 'true') }}
     steps:
       - name: Enforce invariant suite results
         if: ${{ needs.invariant-suites.result != 'success' }}
@@ -160,6 +220,8 @@ jobs:
   # the orchestrator observes the first green PR run.
   backend-kernel-full:
     name: backend-kernel
+    needs: [post-merge]
+    if: ${{ !cancelled() && (github.event_name != 'push' || needs.post-merge.outputs.tested != 'true') }}
     runs-on: ubuntu-24.04
     services:
       postgres:
@@ -215,6 +277,8 @@ jobs:
         run: pnpm ci:backend-full
 
   boat-documents-real:
+    needs: [post-merge]
+    if: ${{ !cancelled() && (github.event_name != 'push' || needs.post-merge.outputs.tested != 'true') }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -266,6 +330,8 @@ jobs:
   # senatran-mock's own pull-request.yml ran tests standalone.
   # ---------------------------------------------------------------------------
   senatran-mock:
+    needs: [post-merge]
+    if: ${{ !cancelled() && (github.event_name != 'push' || needs.post-merge.outputs.tested != 'true') }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -326,6 +392,8 @@ jobs:
   # zero @stynx-nyx deps: the root workspace install resolves every
   # member together.
   senatran-mock-tests:
+    needs: [post-merge]
+    if: ${{ !cancelled() && (github.event_name != 'push' || needs.post-merge.outputs.tested != 'true') }}
     runs-on: ubuntu-24.04
     services:
       postgres:

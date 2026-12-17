@@ -59,12 +59,25 @@ The codes travel in the `X-Stynx-Error-Code` header.
 
 ## Consequences
 
-- The RAIT clause that limits `rait-analyst` and `rait-rapporteur` to their own cases or visible
-  pool is still not enforced: no reusable pool predicate exists (OD-R22-53). This gap predates the
-  change.
+- `rait-analyst` and `rait-rapporteur` only receive events of cases they can open (OD-R22-53, Owner,
+  2026-12-17): the stream source applies the predicate of the HTTP reads
+  (`RaitCaseScopeService.purposeSql`) to the case of each event, and the rule of
+  `GET /v1/inf/rait/batches` to batches. Session events stay visible to everyone who reads sessions.
+  Any other role the same person holds keeps its own access. An event whose case cannot be
+  identified is not delivered to these two roles. When a colleague claims a case, the other
+  analysts no longer see it, so their queue only changes on the next reload.
+- RAIT commands write `type`, `aggregate` and `data` to `integration.outbox` (2026-12-17). Before
+  that they wrote no `aggregate`, and the per-kind filter delivered none of their events. The
+  payload leaves out `id`, `version`, `occurredAt` and `tenantId` so that the Portal and Dashboard
+  projections keep ignoring these rows. Rows written earlier age out of the 24-hour replay window.
+  Schedule, impediment and minutes events have no `aggregate.kind` in the contract and stay
+  undelivered.
 - `?caseId=` and `?sessionId=` on the RAIT stream are still ignored.
 - `integration.outbox` is not append-only and `created_at` is assigned before commit, so a
   transaction that commits late can be missed by a live cursor. This predates the change. The STYNX
   outbox migration (WP-S11) is where the source can be replaced.
-- The web clients are unchanged. TEAT web still uses the native `EventSource`, which cannot send the
-  bearer token, and still needs its `mintWhenAbsent` entry.
+- The RAIT, Portal and dashboard web clients are unchanged. TEAT web moved from the native
+  `EventSource` to `provideStynxEventStream` on 2026-12-17 (R-0022 TASK-0008, OD-R22-57 and 61): the
+  stream now goes through `HttpClient` with the bearer token, `X-Tenant-Id` and `X-Request-Id`. The
+  `mintWhenAbsent` entry of `GET /v1/ops/stream` (ADR-0067) is no longer needed by TEAT web; it is
+  kept until it is removed on its own.

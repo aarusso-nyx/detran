@@ -1,5 +1,12 @@
 # DETRAN completion plan — approved consolidated roadmap, 2026-10-23
 
+> **2026-12-16 — PR #211 discarded (DT-137).** The Owner closed #211 without merging: S2 is not
+> integrated and is not pending. The RAIT queue keeps its current order. See
+> [DT-137](docs/meta/decisions/rait.md#dt-137--pr-211-discarded-queue-order-kept-for-now-2026-12-16).
+> References to #211 as unmerged or pending below are dated provenance.
+> Milestone M2 (integrate RAIT S2) no longer has an implementation to integrate, and M3 needs a new
+> entry condition.
+
 > **Current authority — 2026-10-23:** The Owner approved the consolidated eight-milestone
 > roadmap and directed its recording in a PR, followed by beginning milestone 1.
 > [Section 11](#11-approved-consolidated-roadmap--2026-10-23) is the current remaining-work

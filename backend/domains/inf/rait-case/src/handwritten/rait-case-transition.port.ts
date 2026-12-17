@@ -1,5 +1,5 @@
 import type { Transaction } from '@stynx-nyx/data';
-import { DetranError } from '@detran/shared';
+import { DetranError, raitStreamPayload } from '@detran/shared';
 
 export type RaitCaseTransitionInput = {
   readonly tenantId: string;
@@ -109,13 +109,29 @@ export class RaitCaseTransitionPort {
         JSON.stringify({ from: input.expectedFrom, to }),
       ],
     );
+    // `topic` names the transition; the stream type is the contract's §2.1.
+    const event = { type: 'rait.case.changed' };
     await tx.query(
       "insert into integration.outbox (tenant_id, topic, aggregate_type, aggregate_id, payload, idempotency_key, status) values ($1,$2,'inf.rait_case',$3,$4,$5,'pending')",
       [
         input.tenantId,
         topic,
         input.caseId,
-        JSON.stringify({ caseId: input.caseId, to }),
+        JSON.stringify({
+          ...raitStreamPayload(
+            event.type,
+            'case',
+            input.caseId,
+            updated.rows[0].version,
+            {
+              caseId: input.caseId,
+              fromState: input.expectedFrom,
+              toState: to,
+            },
+          ),
+          caseId: input.caseId,
+          to,
+        }),
         `${input.idempotencyKey}:${topic}:${input.caseId}`,
       ],
     );

@@ -46,11 +46,11 @@ adicional por enquadramento ou risco nesta fase.
 A plataforma de worklist do RAIT suporta nativamente três estratégias de fila, configuráveis
 por pool — a escolha por pool é decisão do Owner, não uma imposição normativa:
 
-| Estratégia                | Como funciona                                                                                     | Uso recomendado                                                                                      |
-| ------------------------- | ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `pull` (claim-next)       | analista disponível puxa o próximo caso elegível da fila (FIFO, ou FIFO dentro da faixa de risco) | pool de 1º circuito (defesa prévia) — alto volume, decisão individual                                |
-| `round-robin`             | sistema atribui em rodízio fixo entre os membros ativos do pool                                   | pools pequenos e estáveis (poucos analistas), quando se quer garantir carga igual sem escolha manual |
-| `balanceamento por carga` | sistema atribui ao membro com menor carga aberta (contagem ponderada por complexidade/risco)      | pools heterogêneos em capacidade (analistas em regimes de trabalho distintos)                        |
+| Estratégia                | Como funciona                                                                                | Uso recomendado                                                                                      |
+| ------------------------- | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `pull` (claim-next)       | analista disponível puxa o próximo caso elegível da fila (ordem única, [WF-RAIT-004] §2)     | pool de 1º circuito (defesa prévia) — alto volume, decisão individual                                |
+| `round-robin`             | sistema atribui em rodízio fixo entre os membros ativos do pool                              | pools pequenos e estáveis (poucos analistas), quando se quer garantir carga igual sem escolha manual |
+| `balanceamento por carga` | sistema atribui ao membro com menor carga aberta (contagem ponderada por complexidade/risco) | pools heterogêneos em capacidade (analistas em regimes de trabalho distintos)                        |
 
 ## 3. Sorteio de relator (2º circuito — JARI/CETRAN)
 
@@ -90,7 +90,7 @@ tratar esta escada como definitiva em produção — ver `_intake/bpo-notes.md` 
 | ----------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | `SEM_RISCO`             | 0–11 meses             | fila normal                                                                                                         |
 | `ALERTA_N1`             | 12 meses (50% do teto) | notificação ao relator/analista responsável; caso sinalizado no dashboard                                           |
-| `ALERTA_N2`             | 18 meses (75%)         | notificação ao coordenador do pool; caso priorizado na fila/pauta                                                   |
+| `ALERTA_N2`             | 18 meses (75%)         | notificação ao coordenador do pool; caso priorizado na pauta (não na fila, DT-138)                                  |
 | `ALERTA_N3`             | 21 meses (87,5%)       | escalonamento ao gestor RAIT; entra em pauta prioritária obrigatória ([WF-RAIT-003])                                |
 | `CRITICO`               | 23 meses (95,8%)       | escalonamento ao presidente JARI/CETRAN; reunião extraordinária cabível; acompanhamento diário                      |
 | `PRESCRITO_OPERACIONAL` | 24 meses atingidos     | falha de processo — registro de incidente, apuração de causa, comunicação ao LEGAL/auditoria; nunca deveria ocorrer |

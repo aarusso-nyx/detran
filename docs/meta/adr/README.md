@@ -83,6 +83,7 @@ decision; `—` means no partial-validity note is recorded.
 | [ADR-0070](ADR-0070-postgres-date-as-civil-date-text.md)               | Postgres `date` reaches the API as `YYYY-MM-DD` text                                     | Accepted | —                                                                                                                       |
 | [ADR-0072](ADR-0072-sse-on-stynx-event-stream.md)                      | The four SSE streams run on StynxEventStreamService                                      | Accepted | —                                                                                                                       |
 | [ADR-0073](ADR-0073-national-transmissions-on-stynx-outbox.md)         | National transmissions (RENACH, RENAEST) on the STYNX outbox; connection pinned per item | Accepted | —                                                                                                                       |
+| [ADR-0074](ADR-0074-post-merge-ci-reuses-the-pull-request-run.md)      | A push to main reuses the CI run of its pull request                                     | Accepted | —                                                                                                                       |
 
 ADR-0012 and ADR-0013 were taken by the PEC port while the infractions definition round was open on its branch; the infractions ADRs were renumbered 0014…0021 on merge (2026-09-13).
 

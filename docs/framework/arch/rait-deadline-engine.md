@@ -77,7 +77,8 @@ PRESCRITO_OPERACIONAL`, com a escada de `WF-RAIT-002` §4.1 (B: 12/18/21/23 mese
   30/45/54/60 meses; A e C: parâmetro). Mudança de bandeira emite `RISCO_PRESCRICAO_ALTERADO` e,
   a partir de `ALERTA_N2`, cria `rait_clock_alert` para o papel do nível (`notified_role`);
   `PRESCRITO_OPERACIONAL` exige `incident_ref` (constraint).
-- Ordem única das filas (`RN-RAIT-141`) usa a pior bandeira do caso como primeira chave.
+- A bandeira não entra na ordem única das filas (`RN-RAIT-141`), por enquanto (DT-138). Antes, a pior
+  bandeira do caso era a primeira chave.
 
 ## 5. Varredura (job)
 

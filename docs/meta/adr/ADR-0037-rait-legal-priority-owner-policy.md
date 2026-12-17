@@ -6,6 +6,11 @@
 > O texto abaixo da linha horizontal é o original, byte a byte, inclusive o título com o número
 > antigo.
 
+> **Emenda de 2026-12-17 (DT-138).** O Owner retirou o risco de prescrição da ordem única, por
+> enquanto. Onde o texto abaixo diz que ele é o primeiro critério, vale a ordem: PCD = 80+ > 60+ >
+> ausência de prioridade comprovada, com desempate por `protocolled_at` e `id`. O resto da política
+> não muda. Registro: [DT-138](../decisions/rait.md#dt-138--prescription-risk-leaves-the-queue-order-for-now-2026-12-17).
+
 ---
 
 # ADR-0024: Política do Owner para prioridade de tramitação no RAIT

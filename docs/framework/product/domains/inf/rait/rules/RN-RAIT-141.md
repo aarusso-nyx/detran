@@ -11,14 +11,15 @@ sources:
     REF-CONTRAN-357,
     REF-LEI-10741-2003,
   ]
-updated: 2026-09-16
+updated: 2026-12-17
 ---
 
 **Regra.** A escolha de quem trabalha cada caso e de qual caso é trabalhado primeiro é feita pelo
 **sistema, por critério publicado e registrado**, nunca pelo interesse do requerente ou pela
-preferência do servidor. A ordem de consumo de toda fila do RAIT é: (1) bandeira de risco de
-prescrição; (2) prioridade legal de tramitação (pessoa com deficiência; pessoa idosa, fonte a
-capturar); (3) ordem cronológica do marco de tempestividade. A designação de relator é por
+preferência do servidor. A ordem de consumo de toda fila do RAIT é: (1) prioridade legal de
+tramitação (pessoa com deficiência; pessoa idosa); (2) ordem cronológica do marco de
+tempestividade. O risco de prescrição não é critério da ordem, por enquanto (ver "Critério
+suspenso"). A designação de relator é por
 **sorteio/rodízio registrado em ata** por lote, com ordem inicial aleatória e exclusão de impedidos.
 Desvio da ordem exige motivo tipado e fica no histórico do caso.
 
@@ -47,8 +48,13 @@ saltos de ordem exigem motivo em {`impedimento`, `afastamento`, `rebalanceamento
 princípio geral. A prioridade da pessoa idosa é regra de lei federal geral cuja aplicação ao
 processo administrativo estadual é a leitura corrente, mas o texto não está no corpus.
 
-**Política vigente do Owner (ADR-0024/OD-016, 2026-09-16).** Para o ordenamento,
-após o risco vigente de prescrição, PCD e a faixa 80+ têm o mesmo nível, seguido
+**Critério suspenso (DT-138, 2026-12-17).** Até esta data, a bandeira de risco de prescrição era o
+primeiro critério da ordem. O Owner o retirou da regra, por enquanto; só ele o reativa. A suspensão
+atinge apenas a ordem de consumo: bandeiras, alertas, incidentes, a entrada obrigatória na pauta da
+sessão e o motivo `risco_prescricao` de salto de ordem continuam valendo.
+
+**Política vigente do Owner (ADR-0024/OD-016, 2026-09-16; DT-138).** Para o ordenamento,
+PCD e a faixa 80+ têm o mesmo nível, seguido
 da faixa 60+ e da ausência de prioridade comprovada. O desempate usa
 protocolled_at e id, ambos ascendentes. Preservam-se todas as bases comprovadas;
 aplica-se o maior nível. Esta política complementa a redação histórica acima:

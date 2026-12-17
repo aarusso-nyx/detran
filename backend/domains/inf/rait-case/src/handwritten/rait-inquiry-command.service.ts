@@ -8,7 +8,11 @@ import { Injectable } from '@nestjs/common';
 import { RequestContext } from '@stynx-nyx/core';
 import { Database, type Transaction } from '@stynx-nyx/data';
 import type { TimerExpiredData } from '@detran/inf-deadlines';
-import { DetranError, withTenantContext } from '@detran/shared';
+import {
+  DetranError,
+  raitStreamPayload,
+  withTenantContext,
+} from '@detran/shared';
 
 import { RaitDeadlineEngineFactory } from './rait-case-command.service.js';
 
@@ -88,6 +92,15 @@ const validCivilDate = (value: unknown): value is string => {
     parsed.toISOString().slice(0, 10) === value
   );
 };
+
+/** Campos do evento que vão em `data` (contrato SSE §1). */
+function eventData(event: Record<string, unknown>): Record<string, unknown> {
+  return Object.fromEntries(
+    Object.entries(event).filter(
+      ([key]) => key !== 'type' && key !== 'aggregateId',
+    ),
+  );
+}
 
 @Injectable()
 export class RaitInquiryCommandService {
@@ -415,7 +428,18 @@ export class RaitInquiryCommandService {
               ? 'inf.rait_inquiry'
               : 'inf.rait_case',
             event.aggregateId,
-            JSON.stringify(event),
+            // A diligência é evento do caso (contrato SSE §2.1): o agregado
+            // é o caso, lido com `inf:rait-case`.
+            JSON.stringify({
+              ...event,
+              ...raitStreamPayload(
+                event.type,
+                'case',
+                current.case_id,
+                caseData.version,
+                eventData(event),
+              ),
+            }),
             `${key}:${event.type}`,
             'pending',
           ],

@@ -26,12 +26,12 @@ ensejará a prescrição da pretensão punitiva."_
 **Verificação — escada de alertas (proposta de desenho, não exigência legal).** Sobre
 `data_recebimento_pelo_orgao_julgador` de cada instância:
 
-| Marco                  | Ação do sistema                                                                                |
-| ---------------------- | ---------------------------------------------------------------------------------------------- |
-| 12 meses (50% do teto) | Sinalização no acervo do relator; processo entra em faixa "atenção"                            |
-| 18 meses (75%)         | Escalada à presidência da JARI/secretaria; priorização compulsória na pauta                    |
-| 21 meses (87,5%)       | Alerta crítico ao gestor do órgão; processo no topo absoluto da fila                           |
-| 24 meses               | Bloqueio de novas movimentações de mérito e abertura de tarefa de **declaração de prescrição** |
+| Marco                  | Ação do sistema                                                                                                    |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| 12 meses (50% do teto) | Sinalização no acervo do relator; processo entra em faixa "atenção"                                                |
+| 18 meses (75%)         | Escalada à presidência da JARI/secretaria; priorização compulsória na pauta                                        |
+| 21 meses (87,5%)       | Alerta crítico ao gestor do órgão; entrada obrigatória na pauta; não altera a ordem da fila, por enquanto (DT-138) |
+| 24 meses               | Bloqueio de novas movimentações de mérito e abertura de tarefa de **declaração de prescrição**                     |
 
 Nenhum processo pode sair do estado de julgamento pendente sem decisão ou sem declaração expressa de
 prescrição registrada e motivada.
