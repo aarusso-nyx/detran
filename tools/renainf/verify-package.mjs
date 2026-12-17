@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// ADR-0064. Integrity gate for the imported RENAINF simulator specification package
+// ADR-0065. Integrity gate for the imported RENAINF simulator specification package
 // (`renainf-mock/pacote/`). Plain Node ESM, no dependencies.
 //
 // 1. Byte identity: every file under `pacote/` matches `renainf-mock/MANIFEST.sha256`, and no
@@ -11,7 +11,7 @@
 // 4. Codec vectors: every vector's raw message has the declared size and each field's raw value
 //    is the slice of the message at the field's positions.
 // 5. Withheld sources: `fonte-anexos.sha256` is well formed (the files themselves are not in this
-//    repository, ADR-0064 decision 1).
+//    repository, ADR-0065 decision 1).
 
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -256,7 +256,7 @@ for (const relative of withheld.keys())
 for (const withheldDir of ['fonte', 'anexos'])
   if (fs.existsSync(path.join(packageRoot, withheldDir)))
     fail(
-      `pacote/${withheldDir}/ must not be versioned here (ADR-0064 decision 1)`,
+      `pacote/${withheldDir}/ must not be versioned here (ADR-0065 decision 1)`,
     );
 
 if (failures.length > 0) {

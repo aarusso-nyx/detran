@@ -2,7 +2,7 @@
 
 Specification of a simulator of **RENAINF**, the SERPRO national infraction base, and the place
 where that simulator is built. Absorbed into the detran monorepo by
-[ADR-0064](../docs/meta/adr/ADR-0064-renainf-simulator-absorption.md).
+[ADR-0065](../docs/meta/adr/ADR-0065-renainf-simulator-absorption.md).
 
 > **State: specification only.** No simulator code exists yet. Nothing here is a service you can
 > start. Passing the future simulator will not replace homologation at SERPRO.
@@ -26,7 +26,7 @@ catalogued conformance cases. Its text is in Portuguese, as is the manual's voca
 
 `pacote/` refers throughout to `fonte/` (the manual PDF, its page text and figures) and `anexos/`
 (complementary legislation and manuals). Those two directories are withheld from this public
-repository until the Owner confirms the right to publish them (ADR-0064, decision 1). They are
+repository until the Owner confirms the right to publish them (ADR-0065, decision 1). They are
 kept privately; `fonte-anexos.sha256` identifies the exact files. The package's rule that _the PDF
 prevails over every other file_ still holds: check a transcription against the private copy
 before implementing from it.
@@ -36,7 +36,7 @@ before implementing from it.
 `senatran-mock/` serves 19 RENAINF routes in REST/JSON, ported from a non-official corpus, and
 models the administrative process as the issuing agency sees it. This module specifies the
 protocol the real base speaks: fixed-width messages, propagation to other states, batch files.
-The two coexist until `packages/senatran-adapter` speaks the transactional protocol (ADR-0064,
+The two coexist until `packages/senatran-adapter` speaks the transactional protocol (ADR-0065,
 decision 6).
 
 ## Checks

@@ -1,5 +1,5 @@
 ---
-id: ADR-0064
+id: ADR-0065
 title: Absorb the RENAINF simulator specification package as renainf-mock
 type: adr
 status: active
@@ -9,7 +9,7 @@ supersedes: []
 superseded_by: null
 ---
 
-# ADR-0064: Absorb the RENAINF simulator specification package as `renainf-mock`
+# ADR-0065: Absorb the RENAINF simulator specification package as `renainf-mock`
 
 ## Status
 

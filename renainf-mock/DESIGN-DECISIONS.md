@@ -7,12 +7,12 @@ and are not repeated here. Entries below are numbered `RM-nnnn`.
 
 ## RM-0001 — Frozen import under `pacote/`
 
-**Context.** The package was produced in a local folder without version control. ADR-0064 absorbs
+**Context.** The package was produced in a local folder without version control. ADR-0065 absorbs
 it; ADR-0004 freezes an origin once its port lands.
 
 **Decision.** The package is imported unchanged under `pacote/`: 375 files, pinned one by one in
 `MANIFEST.sha256`. The origin's `fonte/` (313 files) and `anexos/` (89 files) are withheld
-(ADR-0064, decision 1) and listed in `fonte-anexos.sha256`. The origin's `graft/.cache/` is tool
+(ADR-0065, decision 1) and listed in `fonte-anexos.sha256`. The origin's `graft/.cache/` is tool
 residue and was not imported.
 
 **Consequence.** Paths inside the package (`dados/layouts-efetivos/…`, `fonte/…`) are relative to
@@ -25,7 +25,7 @@ fixes PostgreSQL + Node.js + Next.js in a single container and states that the t
 the single container cannot be changed. The monorepo runs NestJS 11 in its existing mock, Angular
 22 in its frontends and PostgreSQL as a separate Compose service.
 
-**Decision** (ADR-0064, decision 3). Document 06 is read with these replacements; everything it
+**Decision** (ADR-0065, decision 3). Document 06 is read with these replacements; everything it
 says that is not listed here stands.
 
 | Document 06                                                      | In this repository                                                                                         |

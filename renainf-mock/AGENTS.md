@@ -16,7 +16,7 @@ The root [`AGENTS.md`](../AGENTS.md) applies. These rules add to it.
    page, a return code or a decision `D-…`. Where the manual is silent or wrong, write the
    decision down; do not guess.
 4. **No leniency.** The simulator does not relax a check to suit a client.
-5. **The PDF prevails.** `fonte/` and `anexos/` are not in this repository (ADR-0064). When a
+5. **The PDF prevails.** `fonte/` and `anexos/` are not in this repository (ADR-0065). When a
    transcription must be checked against the manual and you have no access to the private copy,
    say so; do not treat the transcription as verified.
 6. **Roles.** The package's Leitor, Implementador, Verificador and Revisor are this repository's

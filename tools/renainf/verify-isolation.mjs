@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// ADR-0064 decision 2. The RENAINF simulator is built from the SERPRO manual only (the package's
+// ADR-0065 decision 2. The RENAINF simulator is built from the SERPRO manual only (the package's
 // "regra de isenção"): nothing under `renainf-mock/` may depend on the products that will be
 // tested against it. Inside one repository that isolation is a process rule; this gate makes the
 // mechanical part of it verifiable. Plain Node ESM, no dependencies.
@@ -84,7 +84,7 @@ for (const file of files) {
 
 if (violations.length > 0) {
   console.error(
-    `RENAINF simulator isolation violations (ADR-0064 decision 2):\n${violations.join('\n')}`,
+    `RENAINF simulator isolation violations (ADR-0065 decision 2):\n${violations.join('\n')}`,
   );
   process.exit(1);
 }

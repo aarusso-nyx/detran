@@ -24,7 +24,7 @@ Domains follow the national traffic systems:
 
 Transversal elements: `portal` and `dashboard` backend domains, `senatran-mock`
 (the ported national-API mock), `renainf-mock` (specification of the RENAINF
-transactional simulator, no code yet — ADR-0064) and `packages/senatran-adapter`.
+transactional simulator, no code yet — ADR-0065) and `packages/senatran-adapter`.
 
 ## Layout
 
@@ -33,7 +33,7 @@ backend/            # THE unified backend: app/ (composition root), domains/, da
 apps/               # frontends only: teat, boat, rait, portal, dashboard (+ pec slot, reserved)
 packages/           # senatran-adapter, ui
 senatran-mock/      # ported national-API mock (D-0001 standalone exception)
-renainf-mock/       # RENAINF transactional simulator: frozen specification package (ADR-0064)
+renainf-mock/       # RENAINF transactional simulator: frozen specification package (ADR-0065)
 tools/  docs/  .github/
 ```
 

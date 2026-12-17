@@ -74,7 +74,7 @@ decision; `—` means no partial-validity note is recorded.
 | [ADR-0061](ADR-0061-devai-270-measurement-adoption.md)                 | Governed DEVAI 2.7.0 measurement adoption and constitution review                       | Accepted | revogada → [ADR-0063](ADR-0063-remove-devai.md)                                                                         |
 | [ADR-0062](ADR-0062-source-bound-governed-upgrade-compatibility.md)    | Exact governed-upgrade transition; historical seals retained                            | Accepted | revogada → [ADR-0063](ADR-0063-remove-devai.md)                                                                         |
 | [ADR-0063](ADR-0063-remove-devai.md)                                   | Remove the DEVAI governance framework from DETRAN                                       | Accepted | —                                                                                                                       |
-| [ADR-0064](ADR-0064-renainf-simulator-absorption.md)                   | Absorb the RENAINF simulator specification package as `renainf-mock`                    | Accepted | —                                                                                                                       |
+| [ADR-0065](ADR-0065-renainf-simulator-absorption.md)                   | Absorb the RENAINF simulator specification package as `renainf-mock`                    | Accepted | —                                                                                                                       |
 
 ADR-0012 and ADR-0013 were taken by the PEC port while the infractions definition round was open on its branch; the infractions ADRs were renumbered 0014…0021 on merge (2026-09-13).
 
