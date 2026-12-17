@@ -59,3 +59,10 @@ day, when the field app was also split into TYX Talão and TYX Informe, ADR-0066
 (Angular/Capacitor homologation build, ADR-0033) to production. Revisit only after the backend
 convergence. Architecture record:
 [ADR-0068](../adr/ADR-0068-tyx-campo-expo-field-app.md).
+
+## DT-136 — o dia do TEAT segue o fuso do órgão (2026-12-16)
+
+Owner decision (OD-T74): "o dia do etilômetro, da medição de velocidade e da reimpressão do AIT também
+deve seguir o fuso do órgão". A validade do etilômetro e do certificado do medidor e a janela de
+reimpressão do AIT comparam o dia civil em `auth.tenants.timezone`, como o RAIT. Registro de
+arquitetura: [ADR-0070](../adr/ADR-0070-postgres-date-as-civil-date-text.md).

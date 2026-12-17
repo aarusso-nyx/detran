@@ -8,7 +8,7 @@
 // lança `NotFoundException` em vez de devolver `undefined`, CTG-0004 §6
 // pré-condições precisam do caminho "ausente" para os próprios erros de
 // negócio, não um 404 genérico).
-import { DetranError } from '@detran/shared';
+import { civilDayIn, DetranError, tenantTimeZone } from '@detran/shared';
 import type { RequestContext } from '@stynx-nyx/core';
 import type { Database, Transaction } from '@stynx-nyx/data';
 
@@ -109,7 +109,7 @@ export class CreateMeasurementCommand {
   ): Promise<Record<string, unknown>> {
     if (!this.deps.requestContext.hasActiveContext())
       throw new Error('Um comando de velocidade exige contexto de requisição');
-    this.deps.requestContext.snapshot();
+    const { tenantId } = this.deps.requestContext.snapshot();
 
     return this.deps.database.tx(async (tx) => {
       // 1. certificado do medidor vigente.
@@ -123,10 +123,12 @@ export class CreateMeasurementCommand {
         typeof certificate?.valid_until === 'string'
           ? certificate.valid_until
           : '';
-      if (
-        !certificate ||
-        validUntil.slice(0, 10) < input.measured_at.slice(0, 10)
-      )
+      // ADR-0070, OD-T74: o dia da medição é o do fuso do tenant.
+      const measuredOn = civilDayIn(
+        input.measured_at,
+        await tenantTimeZone(tx, String(tenantId)),
+      );
+      if (!certificate || validUntil.slice(0, 10) < measuredOn)
         throw new DetranError('TEAT.AIT_EQUIPMENT_REQUIRED', {
           status: 422,
           context: {

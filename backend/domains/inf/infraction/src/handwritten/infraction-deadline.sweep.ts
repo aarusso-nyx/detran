@@ -23,9 +23,14 @@ export class InfractionDeadlineSweep {
         const tx = rawTx as Tx;
         const timers = (
           await tx.query<{ id: string; timer_code: string }>(
-            `select id, timer_code from inf.infraction_timer
-          where status = 'armado' and satisfied_at is null and due_on < current_date
-          order by due_on, id for update skip locked limit $1`,
+            // rait-deadline-engine.md §5: "hoje" é a data civil no fuso do tenant.
+            `select timer.id, timer.timer_code
+               from inf.infraction_timer timer
+               join auth.tenants tenant on tenant.id = timer.tenant_id
+              where timer.status = 'armado' and timer.satisfied_at is null
+                and timer.due_on < (clock_timestamp() at time zone tenant.timezone)::date
+              order by timer.due_on, timer.id
+              limit $1 for update of timer skip locked`,
             [bounded],
           )
         ).rows;
