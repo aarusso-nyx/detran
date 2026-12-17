@@ -226,3 +226,27 @@ Gate B remains held, PR #211 unmerged, C6 blocked and S3 held. Cross-family revi
 remains unsatisfied. No additional path, security semantic, producer, threshold,
 host, proof, epoch, recovery, diagnostic, canonical-selection, index-CAS or merge
 effect is authorized. The approved validation and stop conditions still apply.
+
+## DT-137 — PR #211 discarded, queue order kept for now (2026-12-16)
+
+Owner decision, in the project chat on 2026-12-16 (UTC-3), transcribed:
+
+> entendido. Vamos desprezar o #211 e o branch de resgate. Mantemos, por enquanto o ordenamento
+> canonico.
+
+He was answering a summary that said #211 orders the analyst queue by prescription risk, while `main`
+orders it only by legal priority and protocol date.
+
+1. **#211 (RAIT S2) is closed, not merged and not to be ported.** Its risk, qualified-legacy and
+   atomic-claim work does not enter `main`. The approvals of S2 (#205) and the "keep #211 unmerged"
+   holds in the addenda above are history; there is nothing left to hold.
+2. **The queue keeps its current order "por enquanto".** `claim-next` sorts by legal priority
+   (`level_2`, `level_1`, none), then `protocolled_at`, then `id`, as it already did. No code changes.
+3. **S3 is not released by this decision.** Its entry condition was the integration of S2, which will
+   no longer happen through #211. Resuming S3 needs a new entry condition.
+
+**Reading to confirm.** [RN-RAIT-141](../../framework/product/domains/inf/rait/rules/RN-RAIT-141.md)
+puts the prescription-risk flag before legal priority. This entry reads "ordenamento canônico" as the
+order in `main`, because that is the order the answered summary described, and does not amend the
+rule. Whether the risk key is suspended or only not implemented yet is OD-S14-001 in the
+[decision register](../knowledge-base/open-decisions-rait.md).

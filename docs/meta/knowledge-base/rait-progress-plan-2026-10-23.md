@@ -1,5 +1,10 @@
 # RAIT progress plan — 2026-10-23
 
+> **2026-12-16 — PR #211 discarded (DT-137).** The Owner closed #211 without merging: S2 is not
+> integrated and is not pending. The RAIT queue keeps its current order. See
+> [DT-137](../decisions/rait.md#dt-137--pr-211-discarded-queue-order-kept-for-now-2026-12-16).
+> References to #211 as unmerged or pending below are dated provenance.
+
 > **Approved completion roadmap — 2026-10-23:** [COMPLETION-PLAN.md §11](../../../COMPLETION-PLAN.md#11-approved-consolidated-roadmap--2026-10-23)
 > is the Owner-approved remaining-work schedule. Original acceptance, decisions,
 > exclusions and histories remain binding. Begin milestone 1; #211 stays unmerged,
