@@ -215,6 +215,8 @@ describe('DETRAN runtime hooks', () => {
         waitAttempts: 100,
         waitIntervalMs: 50,
         durableStrict: true,
+        persistClientErrors: false,
+        fingerprintMismatchStatus: 409,
         store: expect.anything(),
       },
     });

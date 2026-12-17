@@ -66,7 +66,7 @@ function canonicalHash(payload: unknown): string {
 
 /**
  * O kernel aplica `@Idempotent()` a toda ação não-leitura: corpo divergente sob
- * a mesma `Idempotency-Key` devolve 422 (CTG-0001 §13 item 6). Cada requisição
+ * a mesma `Idempotency-Key` devolve 409 (CTG-0001 §13 item 6, ADR-0069). Cada requisição
  * leva uma chave nova, salvo quando o teste é justamente de replay.
  */
 function headers(role: string): Record<string, string> {

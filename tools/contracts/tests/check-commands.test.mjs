@@ -513,7 +513,7 @@ test('C-5-05 — dado contrato cujo nome de arquivo não corresponde a nenhum bl
   }
 });
 
-test('C-5-07 — dado resposta 4xx sem properties.code.enum quando checkCommands então um unknown-error-code; dada a mesma resposta com x-kernel idempotency então ok=true', async () => {
+test('C-5-07 — dado resposta 4xx sem properties.code.enum quando checkCommands então um unknown-error-code; x-kernel idempotency não a isenta (ADR-0069)', async () => {
   const missingEnum = await baselineContract();
   delete missingEnum.paths['/v1/demo/items/{id}/finalize'].post.responses['409']
     .content['application/json'].schema.properties.code.enum;
@@ -555,7 +555,9 @@ test('C-5-07 — dado resposta 4xx sem properties.code.enum quando checkCommands
       catalogPath: s2.catalogPath,
       blueprintsDir: s2.blueprintsDir,
     });
-    assert.equal(result.ok, true, JSON.stringify(result.problems));
+    assert.equal(result.ok, false);
+    assert.equal(result.problems.length, 1, JSON.stringify(result.problems));
+    assert.equal(result.problems[0].kind, 'unknown-error-code');
   } finally {
     await cleanup(s2);
   }
