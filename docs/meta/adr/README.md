@@ -81,6 +81,7 @@ decision; `—` means no partial-validity note is recorded.
 | [ADR-0068](ADR-0068-tyx-campo-expo-field-app.md)                       | TYX Talão stays on the Expo field app; detran serves its contract                       | Accepted | —                                                                                                                       |
 | [ADR-0069](ADR-0069-idempotency-409-and-client-error-retry.md)         | Idempotency key reuse answers 409 with the domain code; 4xx not replayed                | Accepted | —                                                                                                                       |
 | [ADR-0070](ADR-0070-postgres-date-as-civil-date-text.md)               | Postgres `date` reaches the API as `YYYY-MM-DD` text                                    | Accepted | —                                                                                                                       |
+| [ADR-0072](ADR-0072-sse-on-stynx-event-stream.md)                      | The four SSE streams run on StynxEventStreamService                                     | Accepted | —                                                                                                                       |
 
 ADR-0012 and ADR-0013 were taken by the PEC port while the infractions definition round was open on its branch; the infractions ADRs were renumbered 0014…0021 on merge (2026-09-13).
 
