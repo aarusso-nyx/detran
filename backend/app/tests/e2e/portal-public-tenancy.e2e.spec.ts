@@ -1114,4 +1114,42 @@ describe('OD-R22-37/63 — rate limit do POST público: Host recusado e JWT não
       );
     }
   });
+
+  it('dado Bearers forjados com tenant_id diferente a cada decisão de rota pública quando consume além do limite então todas contam na mesma janela do tenant do Host e a excedente é recusada', async () => {
+    withHostResolution(true);
+    const scope = `forged-${randomUUID()}`;
+    const consume = (forgedTenant: string) =>
+      detranPersistentPipelineStore.consume({
+        request: {
+          publicTenantRoute: true,
+          headers: { host: LOCAL_HOSTNAME },
+          originalUrl: '/v1/portal/manifestations',
+        },
+        bucketKey: `${scope}:tenant:${forgedTenant}`,
+        ttlMs: 3_600_000,
+        scope,
+        cost: 1,
+        limit: 2,
+        bucket: 'tenant',
+        tenantId: forgedTenant,
+        userId: ACTOR_B,
+      } as never);
+    try {
+      expect((await consume(randomUUID())).allowed).toBe(true);
+      expect((await consume(randomUUID())).allowed).toBe(true);
+      expect((await consume(randomUUID())).allowed).toBe(false);
+      const keys = new Set(
+        (await rateLimitWindows(PORTAL_TENANT_ID))
+          .map((row) => row.bucket_key)
+          .filter((key) => key.includes(scope)),
+      );
+      expect([...keys]).toEqual([`${scope}:tenant:${PORTAL_TENANT_ID}`]);
+    } finally {
+      await asOwnerRole(client);
+      await client.query(
+        `delete from integration.rate_limit_windows where bucket_key like $1`,
+        [`%${scope}%`],
+      );
+    }
+  });
 });

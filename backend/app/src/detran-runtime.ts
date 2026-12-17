@@ -833,6 +833,31 @@ function isPublicTenantRouteRequest(request: unknown): boolean {
   );
 }
 
+/**
+ * Chave da janela em rota pública, no formato do `RateLimitGuard`, só com o
+ * tenant do Host e o principal verificado (gravado pelo guard de autenticação).
+ */
+function publicRouteBucketKey(
+  context: RateLimitDecisionContext,
+  hostTenantId: string,
+): string {
+  const { bucket, scope } = context;
+  const request = context.request as {
+    ip?: string;
+    method?: string;
+    path?: string;
+    originalUrl?: string;
+    url?: string;
+    principal?: { id?: string };
+  };
+  if (bucket === 'ip') return `${scope}:ip:${request.ip ?? 'unknown'}`;
+  if (bucket === 'tenant') return `${scope}:tenant:${hostTenantId}`;
+  if (bucket === 'user')
+    return `${scope}:user:${request.principal?.id ?? 'anonymous'}`;
+  const path = request.path ?? request.originalUrl ?? request.url ?? '/';
+  return `${scope}:route:${hostTenantId}:${request.method ?? 'GET'}:${path.split('?', 1)[0]}`;
+}
+
 function missingPipelineContext(): Error {
   return new Error('DETRAN durable pipeline requires tenant and actor context');
 }
@@ -890,9 +915,17 @@ export class DetranPersistentPipelineStore
 
   consume(context: RateLimitDecisionContext): Promise<RateLimitDecision> {
     // OD-R22-63: a janela é contada no tenant efetivo do escopo (o do Host,
-    // com o ator nominal, em rota `@PublicTenantRoute`).
+    // com o ator nominal, em rota `@PublicTenantRoute`). A chave da janela é
+    // refeita junto: a do guard vem do JWT não verificado, e um `tenant_id`
+    // forjado por requisição abriria uma janela nova a cada vez.
     return this.runBound(context, (scope) =>
-      this.rateLimit.consume({ ...context, ...scope }),
+      this.rateLimit.consume({
+        ...context,
+        ...scope,
+        ...(scope.tenantId
+          ? { bucketKey: publicRouteBucketKey(context, scope.tenantId) }
+          : {}),
+      }),
     );
   }
 

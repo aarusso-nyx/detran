@@ -6,6 +6,7 @@ import {
   Injectable,
   Module,
   OnModuleInit,
+  UnauthorizedException,
 } from '@nestjs/common';
 import { APP_GUARD, APP_INTERCEPTOR, Reflector } from '@nestjs/core';
 import {
@@ -363,8 +364,19 @@ export class DetranStynxAuthContextGuard implements CanActivate {
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
-    if (isPublicTenantRoute(this.reflector, context))
-      return this.inner.canActivate(context);
+    if (isPublicTenantRoute(this.reflector, context)) {
+      try {
+        return await this.inner.canActivate(context);
+      } catch (error) {
+        // Token assinado sem `perms`/`roles`/`sid`: o guard publicado recusa
+        // com 401, mas na rota pública credencial inválida segue anônima
+        // (OD-P30). Ele limpa a identidade antes de validar e só a grava ao
+        // final, então nada parcial sobra. Falhas de infraestrutura (lista de
+        // revogação vencida, diretório) continuam propagando.
+        if (error instanceof UnauthorizedException) return true;
+        throw error;
+      }
+    }
     if (isDetranPublicRoute(this.reflector, context)) return true;
     if (isPlatformProbePath(context)) return true;
     const request = context.switchToHttp().getRequest<
