@@ -346,16 +346,19 @@ export class InfractionCommandService {
           : null;
     if (!required) return;
     const timer = rows(
-      await tx.query<{ due_on: string }>(
-        `select due_on from inf.infraction_timer where tenant_id = $1 and infraction_id = $2
-       and timer_code = $3 order by started_on desc limit 1 for update`,
+      await tx.query<{ due_on: string; expired: boolean }>(
+        // rait-deadline-engine.md §5: "hoje" é a data civil no fuso do tenant.
+        `select timer.due_on::text as due_on,
+                timer.due_on < (clock_timestamp() at time zone tenant.timezone)::date as expired
+           from inf.infraction_timer timer
+           join auth.tenants tenant on tenant.id = timer.tenant_id
+          where timer.tenant_id = $1 and timer.infraction_id = $2
+            and timer.timer_code = $3
+          order by timer.started_on desc limit 1 for update of timer`,
         [tenantId, current.id, required.code],
       ),
     )[0];
-    const isExpired = Boolean(
-      timer && timer.due_on < new Date().toISOString().slice(0, 10),
-    );
-    if (!timer || isExpired !== required.expired)
+    if (!timer || timer.expired !== required.expired)
       fail('RAIT.INFRACTION_TIMER_EXPIRED', 422, {
         timerCode: required.code,
         expiredOn: timer?.due_on,

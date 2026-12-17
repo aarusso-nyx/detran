@@ -410,6 +410,10 @@ function fixtureApproveBatch(
   };
 }
 
+/** "Hoje" no fuso do tenant de `$1` (rait-deadline-engine.md §5). */
+const TENANT_TODAY =
+  '(select (clock_timestamp() at time zone tenant.timezone)::date from auth.tenants tenant where tenant.id = $1)';
+
 @Injectable()
 export class RaitWorklistCommandService {
   private readonly deadlines = new RaitDeadlineEngineFactory();
@@ -1029,7 +1033,10 @@ export class RaitWorklistCommandService {
     await this.requireRapporteur(tx, context, item.member_id);
     if (item.accepted_at || item.declined_at)
       fail('RAIT.BATCH_STATE_INVALID', 409);
-    if (!item.claim_due_on || item.claim_due_on < (await this.today(tx)))
+    if (
+      !item.claim_due_on ||
+      item.claim_due_on < (await this.today(tx, context.tenantId))
+    )
       fail('RAIT.BATCH_CLAIM_EXPIRED', 409);
     const accepted = rows<Record<string, unknown>>(
       await tx.query(
@@ -1065,7 +1072,7 @@ export class RaitWorklistCommandService {
       expectedFrom: 'DISTRIBUIDO',
       idempotencyKey: input.headers['Idempotency-Key'],
     });
-    const today = await this.today(tx);
+    const today = await this.today(tx, context.tenantId);
     await this.deadlines.create(tx).arm({
       tenantId: context.tenantId,
       ownerKind: 'case',
@@ -1112,7 +1119,10 @@ export class RaitWorklistCommandService {
     await this.requireRapporteur(tx, context, item.member_id);
     if (item.accepted_at || item.declined_at)
       fail('RAIT.BATCH_STATE_INVALID', 409);
-    if (!item.claim_due_on || item.claim_due_on < (await this.today(tx)))
+    if (
+      !item.claim_due_on ||
+      item.claim_due_on < (await this.today(tx, context.tenantId))
+    )
       fail('RAIT.BATCH_CLAIM_EXPIRED', 409);
     await tx.query(
       `insert into inf.rait_impediment
@@ -1143,7 +1153,11 @@ export class RaitWorklistCommandService {
     if (!replacement) fail('RAIT.BATCH_NO_ELIGIBLE_MEMBERS', 422);
     const deadline = await this.deadlines
       .create(tx)
-      .computeDue('T-CLAIM', await this.today(tx), context.tenantId);
+      .computeDue(
+        'T-CLAIM',
+        await this.today(tx, context.tenantId),
+        context.tenantId,
+      );
     const reassigned = rows<Record<string, unknown>>(
       await tx.query(
         `update inf.rait_batch_item set member_id = $1, claim_due_on = $2,
@@ -1218,7 +1232,7 @@ export class RaitWorklistCommandService {
            from inf.rait_pool_member member
           where member.tenant_id = $1 and member.pool_id = $2
             and member.status = 'ATIVO' and member.member_role = 'relator'
-            and (member.mandate_ends_on is null or member.mandate_ends_on >= current_date)
+            and (member.mandate_ends_on is null or member.mandate_ends_on >= ${TENANT_TODAY})
           order by member.id for update`,
         [context.tenantId, batch.pool_id],
       ),
@@ -1246,7 +1260,7 @@ export class RaitWorklistCommandService {
         leftHash.localeCompare(rightHash) || left.id.localeCompare(right.id)
       );
     });
-    const today = await this.today(tx);
+    const today = await this.today(tx, context.tenantId);
     const claimDue = await this.deadlines
       .create(tx)
       .computeDue('T-CLAIM', today, context.tenantId);
@@ -1449,7 +1463,7 @@ export class RaitWorklistCommandService {
       await tx.query(
         `select id from inf.rait_pool_member
           where tenant_id = $1 and pool_id = $2 and person_id = $3
-            and status = 'ATIVO' and (mandate_ends_on is null or mandate_ends_on >= current_date)
+            and status = 'ATIVO' and (mandate_ends_on is null or mandate_ends_on >= ${TENANT_TODAY})
           for update`,
         [context.tenantId, poolId, context.actorId],
       ),
@@ -1467,7 +1481,7 @@ export class RaitWorklistCommandService {
         `select id from inf.rait_pool_member
           where tenant_id = $1 and id = $2 and person_id = $3
             and member_role = 'relator' and status = 'ATIVO'
-            and (mandate_ends_on is null or mandate_ends_on >= current_date)
+            and (mandate_ends_on is null or mandate_ends_on >= ${TENANT_TODAY})
           for update`,
         [context.tenantId, memberId, context.actorId],
       ),
@@ -1475,9 +1489,13 @@ export class RaitWorklistCommandService {
     if (!member) fail('RAIT.FORBIDDEN_ACTION', 403);
   }
 
-  private async today(tx: Tx): Promise<string> {
+  /** Data civil no fuso do tenant (rait-deadline-engine.md §5). */
+  private async today(tx: Tx, tenantId: string): Promise<string> {
     const value = rows<{ today: string }>(
-      await tx.query('select current_date::text as today'),
+      await tx.query(
+        'select (clock_timestamp() at time zone timezone)::date::text as today from auth.tenants where id = $1',
+        [tenantId],
+      ),
     )[0]?.today;
     if (!value || !isCivilDate(value))
       fail('RAIT.PARAMETER_SOURCE_PENDING', 422);

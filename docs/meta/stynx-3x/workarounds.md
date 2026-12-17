@@ -72,7 +72,7 @@ Nas rotas da lista, um cabeçalho presente e malformado continua recusado com 40
 `America/Sao_Paulo` e `America/Manaus` (`packages/ui/test/civil-date.spec.ts` e os specs de
 `deadline-chip` no RAIT e `deadline-card` no portal).
 
-**Pendência — a API não manda `AAAA-MM-DD`.** Os contratos declaram `due_on` e `ceiling_on` como
+**Pendência resolvida pela ADR-0070 (seção seguinte) — a API não mandava `AAAA-MM-DD`.** Os contratos declaram `due_on` e `ceiling_on` como
 `format: date`, mas `GET /v1/inf/rait/deadlines` e `GET /v1/inf/rait/clocks` respondem com
 instante: `"due_on": "2026-12-28T00:00:00.000Z"` com o processo em UTC e
 `"2026-12-28T04:00:00.000Z"` em `America/Manaus`. O driver `pg` converte a coluna `date` em `Date`
@@ -87,3 +87,13 @@ rotas com colunas `date` não foram medidas.
 traduzem, e a tela mostrava `ui.pagination.next` ou `ui.confirmDialog.cancel` no lugar do texto. O
 kit agora junta os catálogos pt-BR dos pacotes STYNX por baixo do catálogo do app, que continua
 prevalecendo. "Próxima" e "Página" ficam no kit porque o 3.2.0 os publica sem acento.
+
+## WP-S8 — data civil na API
+
+**Papel:** Engineer. **Base:** `main` em `f461f3d8`. Data: 2026-12-16.
+A correção do `stynxIntlDate` (item 9) só vale para `AAAA-MM-DD`, e a API mandava instante: 133 dos
+135 campos `format: date` com valor. O backend passa a entregar a coluna `date` como texto
+([ADR-0070](../adr/ADR-0070-postgres-date-as-civil-date-text.md)). O STYNX 3.2.0 não tem opção para o
+conversor de tipos do `pg`, por isso ele é instalado em `backend/app/src/pg-civil-date.ts`; sai se o
+STYNX passar a oferecer a opção. Medição por rota e guardas afetadas:
+[civil-dates-api.md](civil-dates-api.md).

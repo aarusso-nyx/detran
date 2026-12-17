@@ -123,6 +123,7 @@ import {
   isLocalRuntimeProfile,
   PORTAL_PUBLIC_ACTOR_ID,
 } from './detran-runtime.js';
+import { installCivilDateParser } from './pg-civil-date.js';
 import { PortalDelegationTargetsModule } from './portal-delegation.providers.js';
 import { BoatDocumentsRuntimeModule } from './boat-documents.js';
 import { PortalNationalReadPortsModule } from './portal-national-read.providers.js';
@@ -591,6 +592,7 @@ class ProvisioningPolicyGuard implements CanActivate {
 @Module({})
 export class AppModule {
   static forRoot(): DynamicModule {
+    installCivilDateParser();
     const local = isLocalRuntimeProfile(detranRuntimeProfile());
     const authImports = local
       ? [
