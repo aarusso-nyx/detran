@@ -19,6 +19,10 @@ Owner na mesma data. Aplica a regra de conexão fixada da
 idempotente que preserva ids, datas e pendências, com o legado congelado e nunca apagado) e
 OD-R22-43(b) (a aplicação mantém `role_app_backend`). Atende ao lado detran do pedido STYNX #320.
 
+**Vigência parcial.** A [ADR-0077](ADR-0077-national-transmissions-in-central-batches.md) substitui
+a seção "Transferência das pendências" (com o seu procedimento) e o despacho por tenant: as
+transmissões saem em lotes despachados pela Central, e não há fila antiga a transferir.
+
 ## Contexto
 
 RENACH e RENAEST eram transmitidos por dois laços próprios sobre `integration.outbox`, cada um com a
