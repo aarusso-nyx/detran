@@ -112,19 +112,29 @@ O RENAINF ainda não passa pelo outbox: `AitLifecycleService.publishViaRenainf` 
     `t0`, a divisão em _chunks_ por registros e bytes, a porta de envio em lote com resultado por
     item e o registro da tentativa por _chunk_ entram no `@stynx-nyx/outbox`. Até lá, o detran não
     monta uma segunda fila ao lado do pacote.
-12. **O despachante é um processo à parte, do mesmo artefato** (Owner, 2026-12-17, opção B). O box
-    fica no Postgres, na transação do domínio. O relay (reclamar, montar o lote, chamar o provedor,
-    gravar o resultado) roda num processo próprio: a mesma imagem e o mesmo código do backend, com
-    outro ponto de entrada. Esse processo não serve HTTP. A API não despacha. As consequências:
-    - só o processo despachante envia transmissões. A API continua com o adapter para as leituras
+12. **O despachante é um processo à parte, implantado do mesmo commit** (Owner, 2026-12-17 e
+    2026-12-18, opção B). O box fica no Postgres, na transação do domínio. O relay (reclamar, montar
+    o lote, chamar o provedor, gravar o resultado) roda num processo Node próprio, que não serve HTTP.
+    A API não despacha. As consequências:
+    - **Imagem única ou própria, a critério da implantação.** O processo despachante e a API
+      conectam no mesmo banco, com o mesmo papel e o mesmo RLS, e veem os mesmos dados. A imagem é só
+      empacotamento: um ponto de entrada na imagem do backend, ou um bundle próprio com os pacotes de
+      que o despachante precisa. A regra é implantar os dois do mesmo commit, para que código, schema
+      e armazenamento do outbox estejam na mesma versão.
+    - **O payload continua só com ids.** O despachante lê o estado atual do domínio no envio
+      (`loadSource`), e nenhuma cópia de CPF, resultado clínico ou dado de sinistro vai para
+      `outbox.events`, que é histórico imutável e não segue o expurgo do domínio. Sai o estado do
+      envio, não o do depósito.
+    - **Só o processo despachante envia transmissões.** A API continua com o adapter para as leituras
       síncronas que já faz (Portal, consultas de campo). Se o provedor separar credenciais ou origem
-      de escrita, a de escrita fica só no despachante;
-    - ele escala e falha sem afetar a API;
-    - ele começa pela agenda (do orquestrador ou da plataforma) e pelos pedidos de execução gravados
-      pela Central (decisão 5);
-    - pausar o despacho é não executar o processo.
+      de escrita, a de escrita fica só no despachante.
+    - Ele escala e falha sem afetar a API.
+    - Ele começa pela agenda (do orquestrador ou da plataforma) e pelos pedidos de execução gravados
+      pela Central (decisão 5).
+    - Pausar o despacho é não executar o processo.
 
-    A ADR-0002 continua com um só deployable: um artefato e um banco, com dois papéis de processo.
+    A ADR-0002 continua valendo: um banco e um código, implantados juntos, com dois papéis de
+    processo.
 
 ## Consequências
 
@@ -164,6 +174,9 @@ O RENAINF ainda não passa pelo outbox: `AitLifecycleService.publishViaRenainf` 
   Proxy e LocalStack sem ganho para volumes diários e mensais. Só vale reavaliar com destinos de alto
   volume e baixa latência, ou com vários consumidores do mesmo evento, e mesmo assim depois do relay,
   nunca no lugar do box.
+- **Payload autocontido no depósito.** Permitiria um despachante que não lê o domínio, mas copiaria
+  dado pessoal para um log imutável fora da retenção do domínio e enviaria o estado do depósito, não
+  o do envio.
 - **Relay dentro do processo da API.** Mistura a saída ao SENATRAN e as suas credenciais com o
   tráfego das telas, e pausar o despacho vira configuração da API.
 - **Manter a transferência por precaução.** Custa um procedimento manual e gatilhos de congelamento
