@@ -479,6 +479,10 @@ externo até a Fase 3.
 
 ## Decisões do Owner (2026-12-16)
 
+> **Precisada em 2026-12-17.** A [ADR-0076](ADR-0076-tenant-is-an-accredited-entity.md) define
+> que os credenciados (clínicas, CFCs, emplacadoras, depósitos) também são tenants. O DETRAN é o
+> tenant-mestre da instalação e os órgãos de trânsito continuam escopos de agência, como abaixo.
+
 - **Q-a — Quem edita conexões e rotas.** Cada instância do produto atende um DETRAN, isto é,
   um estado; o tenant é esse DETRAN e os órgãos de trânsito são os escopos de agência das
   rotas. O **administrador geral do DETRAN** da instância cria e edita conexões e rotas de

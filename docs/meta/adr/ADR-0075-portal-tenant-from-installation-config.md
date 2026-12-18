@@ -82,6 +82,9 @@ do que entrega:
 
 ## Ponto aberto: o que é um tenant
 
+**Fechado em 2026-12-17** pela [ADR-0076](ADR-0076-tenant-is-an-accredited-entity.md): o tenant é o
+credenciado. O texto abaixo é o registro de como a pergunta surgiu.
+
 Esta decisão vale para qualquer resposta, porque só depende de haver um tenant do Portal por
 instalação. Mas a premissa do Owner veio acompanhada de "os tenants são as clínicas e,
 eventualmente, outros credenciados", e os registros vigentes dizem outra coisa:
