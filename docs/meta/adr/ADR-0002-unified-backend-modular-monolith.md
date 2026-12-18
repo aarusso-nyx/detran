@@ -31,7 +31,8 @@ inherited debt rather than porting it:
 - One policy matrix namespaced `«domain»:«resource»:«action»` with the union of
   roles (pec's 15, teat's 9 staff roles, plus `CIDADAO`), enforced by decorators
   and a CI decorator check.
-- Tenancy (UF DETRANs) enforced on the request path via `withTenantContext` —
+- Tenancy (UF DETRANs; redefined by
+  [ADR-0076](ADR-0076-tenant-is-an-accredited-entity.md): a tenant is an accredited entity) enforced on the request path via `withTenantContext` —
   never owner-role `withSystemContext`; no optional-DB in-memory fallback (fail
   hard); RLS + entitlement policy + `enforce_tenant_id` triggers + RLS smoke gate.
 - Append-only hash-chained `audit.events` with an audit sink that actually

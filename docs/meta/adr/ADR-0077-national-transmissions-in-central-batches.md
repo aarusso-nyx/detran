@@ -16,7 +16,7 @@ superseded_by: null
 Aceita em 2026-12-17. As decisões de produto são do Owner, na mesma data, e são autoritativas:
 
 - nenhuma instalação tem dados reais nos três tópicos de transmissão;
-- as clínicas são tenants (ADR-0076, em revisão no PR #270);
+- as clínicas são tenants ([ADR-0076](ADR-0076-tenant-is-an-accredited-entity.md));
 - todos os destinos são sempre por lote: em cada execução sai "tudo que tiver no box até o momento",
   em pedaços (_chunks_) limitados por registros ou bytes, sem tamanho de lote fixo;
 - quem envia o lote é a Central, não cada clínica;
@@ -72,7 +72,8 @@ O RENAINF ainda não passa pelo outbox: `AitLifecycleService.publishViaRenainf` 
    provedor. Uma falha de transporte (rede, tempo esgotado, 5xx) devolve o _chunk_ inteiro para nova
    tentativa, com as mesmas chaves de idempotência e a mesma conexão. Os _chunks_ já confirmados não
    são reenviados.
-4. **A Central despacha.** O despacho é da instalação, não do tenant. Ele roda num job de fundo, fora
+4. **A Central despacha.** A Central é o DETRAN, isto é, o tenant-mestre da
+   [ADR-0076](ADR-0076-tenant-is-an-accredited-entity.md). O despacho é da instalação, não de cada tenant credenciado. Ele roda num job de fundo, fora
    do caminho da requisição, com a reclamação confiável do pacote (`dispatchEventsDue`), que atravessa
    tenants, no processo despachante da decisão 12. Isso não muda a regra da ADR-0002 (no caminho da requisição, nunca contexto de sistema com
    papel dono). Para ler a origem de cada item e gravar os efeitos de domínio, o despachante entra no
